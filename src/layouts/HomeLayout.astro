@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import NavBar from '@components/navigation/Navbar.astro';
 
 export interface Props {
 	title: string;
@@ -17,7 +18,7 @@ const {
 ---
 
 <BaseLayout {title} {contentType} {description} {image}>
-   <h2>NavBar Here :)</h2>
+   <NavBar></NavBar>
    <main class="">
         <slot />
     </main>
