@@ -96,7 +96,7 @@ useSeoMeta({
   description: () => post.value?.description || 'Technical writing and engineering insights by wesdevpro.',
   ogTitle: () => post.value?.title || 'Blog Post · wesdevpro',
   ogDescription: () => post.value?.description || 'Technical writing and engineering insights by wesdevpro.',
-  ogImage: () => post.value?.coverImage || '/images/wesdevpro-banner.jpg',
+  ogImage: () => `https://wesdevpro.com${post.value?.coverImage || '/images/wesdevpro-banner.jpg'}`,
   ogType: 'article',
   articlePublishedTime: () => post.value?.date ? new Date(post.value.date).toISOString() : undefined,
   twitterCard: 'summary_large_image'
@@ -115,8 +115,19 @@ useHead(() => {
           headline: post.value.title,
           description: post.value.description,
           datePublished: post.value.date ? new Date(post.value.date).toISOString() : undefined,
-          image: post.value.coverImage,
-          author: author.value?.name ? { '@type': 'Person', name: author.value.name } : undefined,
+          dateModified: new Date(post.value.updated || post.value.date).toISOString(),
+          // Search engines need an absolute URL here; coverImage is site-relative. Same reason ogImage above is absolute.
+          image: `https://wesdevpro.com${post.value.coverImage || '/images/wesdevpro-banner.jpg'}`,
+          author: author.value?.name
+            ? {
+                '@type': 'Person',
+                name: author.value.name,
+                ...(post.value.author === 'wesdevpro' ? { '@id': 'https://wesdevpro.com/about#person', url: 'https://wesdevpro.com/about' } : {}),
+              }
+            : undefined,
+          publisher: { '@id': 'https://wesdevpro.com/#organization' },
+          articleSection: post.value.category,
+          keywords: post.value.tags?.join(', '),
           mainEntityOfPage: url,
         }),
       },

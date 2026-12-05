@@ -4,7 +4,7 @@
       <SectionHeader
         eyebrow="Process"
         title="How a project runs"
-        subtitle="Four steps from the first call to launch."
+        subtitle="Six steps from the first conversation to handing you the keys."
       />
 
       <ol class="process-section__list">
@@ -24,23 +24,33 @@
 const steps = [
   {
     step: 1,
-    title: 'First call',
-    body: 'I ask about the business and what needs to get built, then tell you honestly whether it\'s a good fit.',
+    title: 'Discovery',
+    body: 'We talk through the business, the problem, and what a good result looks like. I ask how the work happens today, and I tell you honestly if I am not the right fit or if an off-the-shelf tool would do the job.',
   },
   {
     step: 2,
-    title: 'Scope and price',
-    body: 'You get a written scope and a starting price before I start any work.',
+    title: 'Scope and Price',
+    body: 'You get a written scope that says what I will build, what is out of scope, how long it should take, and what it costs. Nothing starts until you have read it and agreed to it.',
   },
   {
     step: 3,
     title: 'Build',
-    body: 'I build it and check in along the way, so nothing surprises you at the end.',
+    body: 'I build in short stages and show you working pieces along the way, not just at the end. If something changes the scope or the timeline, I tell you when I find it rather than at the deadline.',
   },
   {
     step: 4,
+    title: 'Testing',
+    body: 'I test with your real data and real devices, including phones, a keyboard, and a screen reader for anything on the web. You review the result too, because you know your business better than any test does.',
+  },
+  {
+    step: 5,
     title: 'Launch',
-    body: 'I put it live and walk you through how to run or update it yourself.',
+    body: 'I put the work live at a time that suits your business, with a way to roll back if anything goes wrong. I stay close to it for the first days after launch to catch problems while they are small.',
+  },
+  {
+    step: 6,
+    title: 'Handover',
+    body: 'You get the source code, every account, and documentation written for whoever works on it next. I walk you through the routine changes you can make yourself, so you are never stuck waiting on me.',
   },
 ]
 </script>
@@ -48,7 +58,7 @@ const steps = [
 <style scoped>
 .process-section__list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
   list-style: none;
   margin: 0;

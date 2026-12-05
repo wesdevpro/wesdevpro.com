@@ -1,6 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-// (touched to force a full dev-server restart after adding several new
-// auto-imported components mid-session — see the reconciliation pass)
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   modules: [
@@ -47,6 +45,13 @@ export default defineNuxtConfig({
         "/api/mcp/sections",
         "/api/mcp/search",
         "/api/mcp/page-info",
+        // Service pages are linked from the nav, footer, and /services, so
+        // the crawler should find them. Listed anyway so a broken link can
+        // never silently drop a service page from the build.
+        "/services/custom-software",
+        "/services/systems-integration",
+        "/services/web-development",
+        "/privacy",
       ],
     },
   },
@@ -56,6 +61,18 @@ export default defineNuxtConfig({
     // config to detect. Needed for @nuxtjs/sitemap and canonical tags to resolve to
     // the real domain instead of a fallback/localhost value.
     url: "https://wesdevpro.com",
+    name: "wesdevpro",
+    description:
+      "Custom software, systems integration, and websites for small businesses, built by an independent software engineer in South Carolina.",
+    defaultLocale: "en",
+  },
+  runtimeConfig: {
+    public: {
+      // Cloudflare Web Analytics site token. Set NUXT_PUBLIC_CF_BEACON_TOKEN
+      // in Netlify's build environment to turn analytics on; when it's empty
+      // the beacon script is not rendered at all (see app.vue).
+      cfBeaconToken: "",
+    },
   },
   routeRules: {
     // Old /projects IA -> new /work IA. True 301s on Netlify via the netlify-static

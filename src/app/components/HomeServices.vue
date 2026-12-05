@@ -3,17 +3,18 @@
     <div class="container is-max-desktop">
       <SectionHeader
         eyebrow="Services"
-        title="What I build"
-        subtitle="Three kinds of work, each scoped and priced before anything starts."
+        title="What I Build"
+        subtitle="Three kinds of work, each scoped and priced in writing before anything starts."
       />
 
       <div class="columns is-variable is-6">
-        <div v-for="service in services" :key="service.slug" class="column is-one-third">
+        <div v-for="service in services" :key="service.path" class="column is-one-third">
           <ServiceCard
             :title="service.title"
-            :who-for="service.oneLiner"
-            :href="`/services#${service.slug}`"
-            :cta-label="service.ctaLabel"
+            :who-for="service.summary"
+            :includes="service.includes?.slice(0, 3)"
+            :href="service.path"
+            :cta-label="`Explore ${service.title}`"
             keyline
           />
         </div>
@@ -23,27 +24,10 @@
 </template>
 
 <script setup lang="ts">
-// Slugs match the content filenames in content/services/ — also used as the
-// section `id`s on the Services page (see services.vue) so these links land
-// on the right section instead of all three pointing at the bare page.
-const services = [
-  {
-    slug: 'ai-tooling-integration',
-    title: 'AI tooling integration',
-    oneLiner: 'Sorting inquiries, pulling details from documents, or drafting a reply for you to check.',
-    ctaLabel: 'Discuss AI tooling',
-  },
-  {
-    slug: 'cloud-and-systems-integration',
-    title: 'Cloud and systems integration',
-    oneLiner: 'Your existing tools sharing data instead of you copying it by hand.',
-    ctaLabel: 'Discuss systems integration',
-  },
-  {
-    slug: 'website-design-and-build',
-    title: 'Custom website design and build',
-    oneLiner: 'A site that explains what you do and makes it easy to get in touch.',
-    ctaLabel: 'Discuss website design',
-  },
-]
+// Read from the services collection so the homepage and /services/<slug>
+// pages can't drift apart.
+const { data: services } = await useAsyncData('home-services', async () => {
+  const data = await queryCollection('services').all()
+  return data.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+})
 </script>

@@ -1,6 +1,6 @@
 ---
 name: writing
-description: Voice and prose rules for this site's blog posts, project write-ups, and page copy. Use when drafting or editing anything in content/blog, content/projects, or on-page copy (about.vue, contact.vue, hero sections) — new posts, edits to existing ones, or any prose meant to sound like Wesley wrote it.
+description: Voice and prose rules for this site's blog posts, case studies, service pages, and page copy. Use when drafting or editing anything in content/blog, content/work, content/services, or on-page copy (about.vue, contact.vue, hero sections) — new posts, edits to existing ones, or any prose meant to sound like Wesley wrote it.
 ---
 
 # Writing for wesdevpro.com
@@ -14,12 +14,17 @@ stop from happening again. Follow the rules below precisely, even where they con
 ## When to use
 
 - Writing or editing a post under `content/blog/`
-- Writing or editing a project write-up under `content/projects/`
+- Writing or editing a case study under `content/work/` (structure: `docs/CASE_STUDY_TEMPLATE.md`)
+- Writing or editing a service page under `content/services/`
 - Writing on-page copy: hero text, about/contact copy, card summaries, button labels
 - Editing existing site copy for tone
 
 For frontmatter fields and how they feed SEO, see the `seo` skill — this skill is about the prose
 itself.
+
+> Note: `analyst.md` and `wesdevpro.com.md` (the old `content/projects/`
+> collection) no longer exist in the repo. The quotes from them below are kept
+> as style examples only; don't link to them.
 
 ## 1. Point of view — the one house rule
 
@@ -112,7 +117,22 @@ strong foundation" (`analyst.md`), not "This project was a tremendous learning e
 | "Happy coding! — wesdevpro" (canned sign-off) | End on the last real point. No sign-off needed. |
 | "Wesley's interest in development began..." (third person, on a first-person site) | "My interest in development began..." |
 
-## 6. When unsure
+## 6. Punctuation and banned words
+
+**No em dashes (—) in anything a visitor reads.** Use a comma, a colon, a
+semicolon, parentheses, or a second sentence instead. `npm run check` fails the
+build if one reaches the generated HTML. Code comments are exempt.
+
+The banned vocabulary list lives in `docs/BRAND_GUIDELINES.md` (it reconciles
+`wesdevpro-style/references/voice.md` with the stricter list in
+`docs/wesdevpro-claude-code-prompt.md`; the stricter list wins). Words like
+"clear", "dependable", "seamless", and "leveraging" are out.
+
+Never invent a business commitment either: reply times, free consultations,
+guarantees, prices, client counts, or usage numbers. Those need Wesley's
+sign-off, so write `[TODO]` or leave a `TODO(wesley)` comment.
+
+## 7. When unsure
 
 If a fact, number, or specific claim isn't something you actually know (a metric, a date, a
 technical detail about how something failed or shipped), write `[TODO]` in its place rather than
@@ -128,3 +148,4 @@ honest gap, especially in a personal/professional-brand piece where the details 
 - [ ] No fragment bullet lists standing in for connected reasoning
 - [ ] No canned closing line ("Happy coding!", "This changes everything.")
 - [ ] Any unverified fact is `[TODO]`, not invented
+- [ ] No em dashes in visitor-facing text; no banned words

@@ -6,11 +6,11 @@
       <p>
         {{ error?.statusCode === 404
           ? "The page you're looking for doesn't exist, or the link is out of date."
-          : "Sorry — something broke on this end." }}
+          : "Sorry, something broke on this end." }}
       </p>
       <div class="empty-page__actions">
         <NuxtLink to="/work" class="button is-primary is-medium" @click="handleClick">See the Work <span aria-hidden="true">-&gt;</span></NuxtLink>
-        <NuxtLink to="/contact" class="button is-light is-medium" @click="handleClick">Contact <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <NuxtLink to="/contact" class="button is-light is-medium" @click="handleClick">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
       </div>
     </section>
   </NuxtLayout>

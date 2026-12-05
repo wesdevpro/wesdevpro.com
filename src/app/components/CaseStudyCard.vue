@@ -1,7 +1,10 @@
 <template>
   <article class="card content-card content-card--case-study is-fullheight" :class="{ 'has-keyline': keyline }">
-    <NuxtLink :to="path" class="content-card__media-link" :aria-label="`View ${name}`">
-      <MediaFrame :src="coverImage" :alt="`${name} preview`" />
+    <!-- Mouse-only shortcut: the title link below is the accessible path to
+         the same page, so this one is kept out of the tab order and the
+         accessibility tree instead of announcing a second, duplicate link. -->
+    <NuxtLink :to="path" class="content-card__media-link" tabindex="-1" aria-hidden="true">
+      <MediaFrame :src="coverImage" alt="" />
     </NuxtLink>
 
     <div class="card-content content-card__body">
@@ -18,11 +21,11 @@
         </a>
       </div>
 
-      <h2 class="title is-4 content-card__title">
+      <component :is="titleTag" class="title is-4 content-card__title">
         <NuxtLink :to="path" class="content-card__title-link">
           {{ name }}
         </NuxtLink>
-      </h2>
+      </component>
 
       <p v-if="description" class="content-card__summary">
         {{ description }}
@@ -59,12 +62,15 @@ interface Props {
   repoUrl?: string
   keyline?: boolean
   concept?: boolean
+  /** Heading level for the card title, so callers keep document order correct. */
+  titleTag?: 'h2' | 'h3'
 }
 
 const props = withDefaults(defineProps<Props>(), {
   keyline: false,
   concept: false,
   dateVerified: true,
+  titleTag: 'h2',
 })
 
 const previewTags = computed(() => props.tags?.slice(0, 3) ?? [])

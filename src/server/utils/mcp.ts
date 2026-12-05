@@ -5,7 +5,7 @@ export interface McpPageEntry {
   path: string
   title: string
   description: string
-  section: 'static' | 'blog' | 'work'
+  section: 'static' | 'blog' | 'work' | 'services'
   tags?: string[]
 }
 
@@ -16,7 +16,7 @@ export const mcpPageSchema = {
     path: { type: 'string' },
     title: { type: 'string' },
     description: { type: 'string' },
-    section: { type: 'string', enum: ['static', 'blog', 'work'] },
+    section: { type: 'string', enum: ['static', 'blog', 'work', 'services'] },
     tags: { type: 'array', items: { type: 'string' } },
   },
   required: ['id', 'path', 'title', 'description', 'section'],
@@ -80,17 +80,19 @@ function toRoutePath(relFile: string): string {
 }
 
 /**
- * Blog posts and work/case-study entries each render at a real, distinct
- * route (`[slug].vue`), so they're listed individually. Services render as
- * cards on the single `/services` page rather than their own routes, and
- * authors are page metadata rather than pages, so neither collection is
- * scanned here.
+ * Blog posts, work/case-study entries, and services each render at a real,
+ * distinct route (`[slug].vue`), so they're listed individually. Authors
+ * are page metadata rather than pages, so that collection is not scanned.
+ * Work entries marked `offline` 404 on the site, so they're left out here
+ * too rather than advertising a page that doesn't resolve.
  */
 async function getContentPages(event: H3Event): Promise<McpPageEntry[]> {
-  const [blogPosts, workItems] = await Promise.all([
+  const [blogPosts, allWorkItems, services] = await Promise.all([
     queryCollection(event, 'blog').all(),
     queryCollection(event, 'work').all(),
+    queryCollection(event, 'services').all(),
   ])
+  const workItems = allWorkItems.filter((item) => !item.offline)
 
   const blogPages: McpPageEntry[] = blogPosts.map((post) => ({
     id: post.path,
@@ -110,7 +112,15 @@ async function getContentPages(event: H3Event): Promise<McpPageEntry[]> {
     tags: item.tags,
   }))
 
-  return [...blogPages, ...workPages]
+  const servicePages: McpPageEntry[] = services.map((service) => ({
+    id: service.path,
+    path: service.path,
+    title: service.title,
+    description: service.summary ?? service.whoFor ?? '',
+    section: 'services',
+  }))
+
+  return [...blogPages, ...workPages, ...servicePages]
 }
 
 export async function getAllPages(event: H3Event): Promise<McpPageEntry[]> {
@@ -143,6 +153,7 @@ const sectionLabels: Record<McpPageEntry['section'], string> = {
   static: 'Site pages',
   blog: 'Blog posts',
   work: 'Work / case studies',
+  services: 'Services',
 }
 
 export function getSections(pages: McpPageEntry[]) {
@@ -174,7 +185,7 @@ export async function buildMcpManifest(event: H3Event) {
     actions: [
       {
         name: 'list-sections',
-        description: 'List the site\'s content sections (static pages, blog, work) with a count and the paths in each.',
+        description: 'List the site\'s content sections (static pages, blog, work, services) with a count and the paths in each.',
         endpoint: '/api/mcp/sections',
         method: 'GET',
         input_schema: {

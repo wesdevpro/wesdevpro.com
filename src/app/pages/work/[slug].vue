@@ -26,7 +26,8 @@
 
     <p class="detail-page__inquiry">
       Have something similar in mind?
-      <NuxtLink to="/contact">Get in touch <span aria-hidden="true">-&gt;</span></NuxtLink>
+      <NuxtLink to="/contact">Start a project <span aria-hidden="true">-&gt;</span></NuxtLink>
+      or <NuxtLink to="/services">see the services</NuxtLink>.
     </p>
 
     <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
@@ -98,7 +99,7 @@ const articleMeta = computed(() => {
   if (!visiblePost.value) return []
   const items: { label: string; value: string; href?: string }[] = []
   if (visiblePost.value.concept) {
-    items.push({ label: 'Status', value: 'Concept — not a delivered engagement' })
+    items.push({ label: 'Status', value: 'Concept, not a delivered engagement' })
   } else if (visiblePost.value.client) {
     items.push({ label: 'Status', value: 'Client Project' })
   } else if (visiblePost.value.repoUrl) {
@@ -114,7 +115,9 @@ const articleMeta = computed(() => {
   }
   if (visiblePost.value.liveUrl) items.push({ label: 'Live Site', value: visiblePost.value.liveUrl.replace(/^https?:\/\//, ''), href: visiblePost.value.liveUrl })
   if (visiblePost.value.repoUrl) items.push({ label: 'Repository', value: 'View source', href: visiblePost.value.repoUrl })
-  if (visiblePost.value.tags?.length) items.push({ label: 'Stack', value: visiblePost.value.tags.join(', ') })
+  // `stack` lists technologies actually used; `tags` are topics and are not
+  // shown here, so a tag like "migration" never reads as a technology.
+  if (visiblePost.value.stack?.length) items.push({ label: 'Stack', value: visiblePost.value.stack.join(', ') })
   return items
 })
 
@@ -126,7 +129,7 @@ function seoTitle(name?: string, concept?: boolean) {
 function seoDescription(description?: string, concept?: boolean) {
   const fallback = 'Project details and implementation notes by wesdevpro.'
   const text = description ?? fallback
-  return concept ? `Concept site — ${text}` : text
+  return concept ? `Concept site: ${text}` : text
 }
 
 useSeoMeta({
@@ -134,7 +137,7 @@ useSeoMeta({
   description: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
   ogTitle: () => (visiblePost.value?.name ? seoTitle(visiblePost.value.name, visiblePost.value.concept) : 'Work · wesdevpro'),
   ogDescription: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
-  ogImage: () => visiblePost.value?.coverImage || '/images/wesdevpro-banner.jpg',
+  ogImage: () => `https://wesdevpro.com${visiblePost.value?.coverImage || '/images/wesdevpro-banner.jpg'}`,
   twitterCard: 'summary_large_image'
 })
 

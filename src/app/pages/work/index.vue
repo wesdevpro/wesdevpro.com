@@ -37,7 +37,7 @@ useSeoMeta({
   description: 'Client work, open source contributions, and product-focused builds by wesdevpro.',
   ogTitle: 'Work · wesdevpro',
   ogDescription: 'Client work, open source contributions, and product-focused builds by wesdevpro.',
-  ogImage: '/images/wesdevpro-banner.jpg',
+  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
   twitterCard: 'summary_large_image'
 })
 

@@ -1,6 +1,6 @@
 ---
 name: BlueBird Theatre
-description: "A concept site built for a local community theater — not a delivered client engagement."
+description: "A concept site built for a local community theater, not a delivered client engagement."
 date: "01-01-2026"
 dateVerified: false
 order: 3

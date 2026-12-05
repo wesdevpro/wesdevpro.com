@@ -4,7 +4,7 @@
       <header class="section-header">
         <p class="section-header__eyebrow">Contact</p>
         <h1 class="title section-header__title">Tell me about the business and what it needs.</h1>
-        <p class="section-header__subtitle">Fill in the form below, or email me directly if you'd rather skip it.</p>
+        <p class="section-header__subtitle">A few sentences is enough to start. Only the first three fields are required, and there is no account to create.</p>
       </header>
 
       <div class="contact-panel box mt-5 surface-panel">
@@ -40,16 +40,6 @@
           </b-field>
           <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
 
-          <b-field label="Business name (optional)" label-for="contact-business">
-            <b-input
-              id="contact-business"
-              v-model="form.business"
-              name="business"
-              autocomplete="organization"
-              :compat-fallthrough="false"
-            />
-          </b-field>
-
           <b-field label="What do you need? (required)" label-for="contact-needs">
             <b-input
               id="contact-needs"
@@ -58,51 +48,114 @@
               name="needs"
               required
               aria-required="true"
+              :maxlength="NEEDS_MAX"
               :aria-invalid="fieldErrors.needs ? 'true' : undefined"
-              :aria-describedby="fieldErrors.needs ? 'contact-needs-error' : undefined"
+              :aria-describedby="fieldErrors.needs ? 'contact-needs-error contact-needs-hint' : 'contact-needs-hint'"
               :compat-fallthrough="false"
             />
           </b-field>
+          <p id="contact-needs-hint" class="contact-field-hint">What the business does, what you want built or fixed, and any deadline.</p>
           <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
 
-          <b-field label="Budget range (optional)" label-for="contact-budget">
+          <div class="columns contact-optional">
+            <div class="column">
+              <b-field label="Business name (optional)" label-for="contact-business">
+                <b-input
+                  id="contact-business"
+                  v-model="form.business"
+                  name="business"
+                  autocomplete="organization"
+                  :compat-fallthrough="false"
+                />
+              </b-field>
+            </div>
+            <div class="column">
+              <b-field label="Current website (optional)" label-for="contact-website">
+                <b-input
+                  id="contact-website"
+                  v-model="form.website"
+                  name="website"
+                  type="url"
+                  autocomplete="url"
+                  placeholder="example.com"
+                  :compat-fallthrough="false"
+                />
+              </b-field>
+            </div>
+          </div>
+
+          <b-field label="Service (optional)" label-for="contact-service">
             <b-select
-              id="contact-budget"
-              v-model="form.budget"
-              name="budget"
-              placeholder="Select a range"
+              id="contact-service"
+              v-model="form.service"
+              name="service"
+              placeholder="Select a service"
+              expanded
               :compat-fallthrough="false"
             >
-              <option value="under-2k">Under $2,000</option>
-              <option value="2k-5k">$2,000 - $5,000</option>
-              <option value="5k-10k">$5,000 - $10,000</option>
-              <option value="10k-plus">$10,000+</option>
-              <option value="not-sure">Not sure yet</option>
+              <option v-for="option in serviceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
             </b-select>
           </b-field>
 
+          <div class="columns contact-optional">
+            <div class="column">
+              <b-field label="Budget range (optional)" label-for="contact-budget">
+                <b-select
+                  id="contact-budget"
+                  v-model="form.budget"
+                  name="budget"
+                  placeholder="Select a range"
+                  expanded
+                  :compat-fallthrough="false"
+                >
+                  <option v-for="option in budgetOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </b-select>
+              </b-field>
+            </div>
+            <div class="column">
+              <b-field label="Timeline (optional)" label-for="contact-timeline">
+                <b-select
+                  id="contact-timeline"
+                  v-model="form.timeline"
+                  name="timeline"
+                  placeholder="Select a timeline"
+                  expanded
+                  :compat-fallthrough="false"
+                >
+                  <option v-for="option in timelineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </b-select>
+              </b-field>
+            </div>
+          </div>
+
           <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
 
-          <button type="submit" class="button is-primary is-medium" :disabled="isSubmitting">Send inquiry <span aria-hidden="true">-&gt;</span></button>
+          <button type="submit" class="button is-primary is-medium">Write the email <span aria-hidden="true">-&gt;</span></button>
+          <p class="contact-field-hint contact-submit-hint">This opens your email app with your message filled in, ready to send to me. Nothing is stored on this site.</p>
         </form>
 
         <div v-else ref="successEl" class="contact-form__success" role="status" tabindex="-1">
-          <p>Thanks — I'll get back to you shortly.</p>
+          <p class="contact-form__success-title">Your email app should have opened with the message ready to send.</p>
+          <p>If it didn't open, or you use webmail, copy the message below and send it to <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+          <label class="contact-copy__label" for="contact-composed">Your message</label>
+          <textarea id="contact-composed" class="textarea contact-copy__text" readonly :value="composed.body" rows="10" />
+          <div class="contact-copy__actions">
+            <button type="button" class="button is-primary" @click="copyMessage">{{ copyLabel }}</button>
+            <button type="button" class="button is-light" @click="openMail">Open email app again</button>
+            <button type="button" class="button is-light" @click="editMessage">Edit message</button>
+          </div>
+          <p class="contact-copy__status" aria-live="polite">{{ copyStatus }}</p>
         </div>
 
         <p class="contact-panel__secondary">
-          Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
+          Prefer to write your own? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
         </p>
       </div>
 
       <div class="columns mt-5">
         <div class="column">
-          <h2 class="title is-5">What to Include</h2>
-          <ul class="contact-list">
-            <li>What the business does</li>
-            <li>What you want automated, or what you want the site or system to do</li>
-            <li>Any deadline you're working against</li>
-          </ul>
+          <h2 class="title is-5">What Happens Next</h2>
+          <p>I read every message myself. If the project looks like a good fit, I'll suggest a short call to talk through the details. If it isn't, I'll say so and point you somewhere better suited when I can.</p>
         </div>
         <div class="column">
           <h2 class="title is-5">Also Find Me On</h2>
@@ -118,17 +171,48 @@
 
 <script setup lang="ts">
 const appConfig = useAppConfig()
+const route = useRoute()
+
+const serviceOptions = [
+  { value: 'custom-software', label: 'Custom software' },
+  { value: 'systems-integration', label: 'Systems integration' },
+  { value: 'web-development', label: 'Web development' },
+  { value: 'not-sure', label: 'Not sure yet' },
+]
+
+const budgetOptions = [
+  { value: 'under-2k', label: 'Under $2,000' },
+  { value: '2k-5k', label: '$2,000 to $5,000' },
+  { value: '5k-10k', label: '$5,000 to $10,000' },
+  { value: '10k-plus', label: '$10,000 or more' },
+  { value: 'not-sure', label: 'Not sure yet' },
+]
+
+const timelineOptions = [
+  { value: 'asap', label: 'As soon as possible' },
+  { value: '1-3-months', label: 'Within one to three months' },
+  { value: '3-plus-months', label: 'Three months or more' },
+  { value: 'exploring', label: 'Just exploring' },
+]
 
 const form = reactive({
   name: '',
   email: '',
-  business: '',
   needs: '',
+  business: '',
+  website: '',
+  service: '',
   budget: '',
+  timeline: '',
 })
 
+// mailto: URLs over roughly 2,000 characters get truncated or rejected by
+// some mail clients, so the free-text field is capped. The copy fallback
+// always carries the full text.
+const NEEDS_MAX = 1500
+const MAILTO_BODY_MAX = 1800
+
 const submitted = ref(false)
-const isSubmitting = ref(false)
 const error = ref('')
 const fieldErrors = reactive({
   name: '',
@@ -136,17 +220,69 @@ const fieldErrors = reactive({
   needs: '',
 })
 const errorEl = ref<HTMLElement | null>(null)
+
+// Service pages link here as /contact?service=<slug>. Applied after mount,
+// because the prerendered HTML has no query string and setting it during
+// setup would make the server and client markup disagree.
+onMounted(() => {
+  const requested = route.query.service
+  if (typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
+    form.service = requested
+  }
+})
+
 const successEl = ref<HTMLElement | null>(null)
+const copyStatus = ref('')
+const copyLabel = ref('Copy message')
 
-// TODO(wesley): wire this to a Cloudflare Worker endpoint once one exists
-// (under consideration, not built yet). This currently only validates in
-// the browser — no data leaves the client.
+// Deliberately loose: catches typos like a missing @ or domain without
+// rejecting unusual but valid addresses. The mail client is the real check.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function labelFor(options: { value: string; label: string }[], value: string) {
+  return options.find((o) => o.value === value)?.label
+}
+
+const composed = computed(() => {
+  const service = labelFor(serviceOptions, form.service)
+  const details = [
+    `Name: ${form.name.trim()}`,
+    `Email: ${form.email.trim()}`,
+    form.business.trim() ? `Business: ${form.business.trim()}` : '',
+    form.website.trim() ? `Website: ${form.website.trim()}` : '',
+    service ? `Service: ${service}` : '',
+    form.budget ? `Budget: ${labelFor(budgetOptions, form.budget)}` : '',
+    form.timeline ? `Timeline: ${labelFor(timelineOptions, form.timeline)}` : '',
+  ].filter(Boolean)
+  const subjectService = service && form.service !== 'not-sure' ? `: ${service}` : ''
+  const subjectBusiness = form.business.trim() ? ` (${form.business.trim()})` : ''
+  return {
+    subject: `Project inquiry${subjectService}${subjectBusiness}`,
+    body: [...details, '', form.needs.trim()].join('\n'),
+  }
+})
+
+const mailtoHref = computed(() => {
+  let body = composed.value.body
+  if (body.length > MAILTO_BODY_MAX) {
+    body = `${body.slice(0, MAILTO_BODY_MAX)}\n\n[Shortened to fit in an email link.]`
+  }
+  return `mailto:${appConfig.contactEmail}?subject=${encodeURIComponent(composed.value.subject)}&body=${encodeURIComponent(body)}`
+})
+
+function openMail() {
+  window.location.href = mailtoHref.value
+}
+
+// TODO(wesley): replace the mailto handoff with a POST to a Cloudflare
+// Worker endpoint once one exists (under consideration, not built yet).
+// Until then nothing is sent from this site: the visitor's own email app
+// sends the message, so no spam protection or data storage is needed here.
 async function onSubmit() {
-  if (isSubmitting.value) return
-  isSubmitting.value = true
-
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
-  fieldErrors.email = form.email.trim() ? '' : 'Enter your email.'
+  if (!form.email.trim()) fieldErrors.email = 'Enter your email.'
+  else if (!EMAIL_PATTERN.test(form.email.trim())) fieldErrors.email = 'Enter an email address like name@example.com.'
+  else fieldErrors.email = ''
   fieldErrors.needs = form.needs.trim() ? '' : 'Tell me what you need.'
 
   const missing = [fieldErrors.name, fieldErrors.email, fieldErrors.needs].filter(Boolean)
@@ -154,33 +290,53 @@ async function onSubmit() {
     error.value = 'Please fix the highlighted field' + (missing.length > 1 ? 's' : '') + ' below.'
     await nextTick()
     errorEl.value?.focus()
-    isSubmitting.value = false
     return
   }
 
   error.value = ''
+  openMail()
   submitted.value = true
   await nextTick()
   successEl.value?.focus()
-  isSubmitting.value = false
+}
+
+async function copyMessage() {
+  const text = `To: ${appConfig.contactEmail}\nSubject: ${composed.value.subject}\n\n${composed.value.body}`
+  try {
+    await navigator.clipboard.writeText(text)
+    copyLabel.value = 'Copied'
+    copyStatus.value = 'The message is copied. Paste it into a new email.'
+  } catch {
+    copyStatus.value = 'Copying is blocked in this browser. Select the text in the box above and copy it by hand.'
+  }
+}
+
+function editMessage() {
+  submitted.value = false
+  copyStatus.value = ''
+  copyLabel.value = 'Copy message'
 }
 
 useSeoMeta({
-  title: 'Contact',
-  description: 'Tell wesdevpro about your business and what you need built — AI tooling, a system integration, or a website.',
+  title: 'Contact: Start a Project',
+  description: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. I read every message myself.',
   ogTitle: 'Contact · wesdevpro',
-  ogDescription: 'Tell wesdevpro about your business and what you need built.',
-  ogImage: '/images/wesdevpro-banner.jpg',
+  ogDescription: 'Tell me about your business and what you need built.',
+  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
   twitterCard: 'summary_large_image'
 })
 </script>
 
 <style scoped>
 .contact-panel {
-  max-width: 40rem;
+  max-width: 44rem;
   margin-left: auto;
   margin-right: auto;
   border: 1px solid var(--color-border);
+}
+
+.contact-optional {
+  margin-bottom: 0;
 }
 
 .contact-panel__secondary {
@@ -198,8 +354,20 @@ useSeoMeta({
 .contact-field-error {
   color: var(--color-ink-deep);
   font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
   margin-top: -0.5rem;
   margin-bottom: 0.75rem;
+}
+
+.contact-field-hint {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+  margin-top: -0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.contact-submit-hint {
+  margin-top: 0.6rem;
 }
 
 .contact-form__error:focus,
@@ -209,7 +377,40 @@ useSeoMeta({
 }
 
 .contact-form__success {
-  padding: 1rem 0;
+  padding: 0.5rem 0;
+}
+
+.contact-form__success-title {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.contact-copy__label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.contact-copy__text {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.contact-copy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.contact-copy__status {
+  margin-top: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
 }
 
 .contact-list {

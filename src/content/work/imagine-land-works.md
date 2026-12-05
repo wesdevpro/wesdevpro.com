@@ -1,6 +1,6 @@
 ---
 name: Imagine Land Works
-description: "A public website for a licensed land-clearing and site-prep company, built to look credible and be findable."
+description: "A public website for a licensed land-clearing and site-prep company, built to look credible and be findable by the customers searching for that work."
 client: "Imagine Land Works"
 sector: "Landscaping and land clearing"
 liveUrl: "https://imaginelandworks.com"
@@ -10,37 +10,38 @@ order: 1
 ---
 
 <!--
-TODO(wesley): this file is intentionally sparse. Fill in once the real
-details are available:
-- coverImage / screenshots frontmatter fields — no screenshot files exist
-  anywhere in this repo yet; add them under public/images/work/ once
-  supplied, then wire the fields in.
-- a real engagement date to replace the placeholder above, then remove
-  `dateVerified: false` (or set it to true) so the date renders again
-- a real outcome sentence/metric below, if one exists
-- testimonial frontmatter (quote/author/business) — only if a real one exists
+TODO(wesley): this case study follows docs/CASE_STUDY_TEMPLATE.md but only
+contains facts already confirmed. It is under the 600-word density minimum
+until these are supplied:
+- coverImage and screenshots (desktop and mobile). Add them under
+  public/images/work/imagine-land-works/ and wire the frontmatter fields.
+- the real engagement date, then remove `dateVerified: false`
+- `stack:` frontmatter with the technologies actually used
+- the Approach and Implementation sections below (pages, structure, how the
+  inquiry path works, local search setup). The prompts are in the comments.
+- a Lighthouse run on the live site (date it), for Verified Outcomes
+- a testimonial, only if a real one exists, in the testimonial frontmatter
 -->
 
 ## The Problem
 
-Imagine Land Works didn't need a particular piece of technology. They needed
-to look credible to the people searching for a land-clearing or site-prep
-crew, and to actually be found when someone searched for one.
+Imagine Land Works is a licensed and insured land-clearing and site-prep company operating out of Lakeland, Florida. The business didn't need a particular piece of technology. It needed to look credible to the people searching for a land-clearing or site-prep crew, and to be found when someone searched for one.
 
-## What Was Built
+For a local service business, the website is often the first thing a customer sees after a search or a referral. If it looks unfinished or makes the business hard to contact, the customer moves on to the next result.
 
-A public website for Imagine Land Works, a licensed and insured land-clearing
-and site-prep company operating out of Lakeland, Florida.
+## What I Built
 
-## Outcome
+I built a public website for Imagine Land Works that presents the company as the licensed, insured operation it is and gives a prospective customer a direct path to get in touch. The site is live at [imaginelandworks.com](https://imaginelandworks.com).
 
-The site delivered on the brief: it's live and public at
-[imaginelandworks.com](https://imaginelandworks.com), presenting Imagine Land
-Works as the licensed, insured operation it is, with a clear path for a
-prospective customer to get in touch.
+<!--
+TODO(wesley): The Approach. How did you decide what the site needed? Which
+pages exist and why? What did the owner need to be able to update?
 
-No traffic, lead, or search-ranking figures have been collected for this
-project yet — this section will be updated if and when real numbers exist,
-rather than implying a measured result that hasn't been tracked.
+TODO(wesley): Implementation. Framework and hosting, how the contact or
+quote request reaches the owner, local search setup (titles, structured
+data, Google Business Profile link), and anything that was tricky.
+-->
 
-<!-- TODO(wesley): outcome metric, if one exists -->
+## Verified Outcomes
+
+The site is live and public. No traffic, lead, or search-ranking figures have been collected for this project yet, so I don't claim any. This section will be updated if and when measured numbers exist, rather than implying a result that hasn't been tracked.

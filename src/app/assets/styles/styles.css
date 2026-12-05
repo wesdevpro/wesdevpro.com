@@ -659,28 +659,11 @@ body,
   box-shadow: none;
 }
 
-/* The one allowed entrance motion: fade + rise, fires once. JS toggles
-   .is-visible via IntersectionObserver; reduced-motion is neutralized here
-   in CSS so no JS branching is needed for that case. */
-.reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--dur-slow) var(--ease-standard), transform var(--dur-slow) var(--ease-standard);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
+/* A `.reveal` entrance animation used to live here, but nothing ever added
+   its `.is-visible` class, so it was dead CSS and was removed. */
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  /* Everything else that transitions/transforms on hover, focus, or press —
+  /* Everything that transitions/transforms on hover, focus, or press —
      the navbar underline reveal, card hover/focus lift, button press, and
      the sitewide light/dark transition — is small (opacity/translateY-scale
      only) but still real motion, so it's neutralized here too. */

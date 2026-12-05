@@ -8,10 +8,11 @@
  * Space Grotesk  → display / headings (engineered grotesque, monospace lineage)
  * Inter          → body & UI
  * Inconsolata    → mono · the signature voice (eyebrows, labels, metadata, code)
- * All served from Google Fonts; importing the Google CSS ships the @font-face
- * closure to consumers. Self-host these three families for offline use.
+ * All served from Google Fonts. The stylesheet is loaded once, by the
+ * preconnected <link> in nuxt.config.ts `app.head`. An @import here used to
+ * load it a second time and block rendering, so it was removed.
+ * Self-hosting these three families is tracked in docs/WEBSITE_AUDIT.md.
  */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;650;700;750;800&family=Inconsolata:wght@400;500;600;700&display=swap");
 
 
 /* ==== colors.css ==== */

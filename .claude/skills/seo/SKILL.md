@@ -26,10 +26,14 @@ useSeoMeta({
   description: '...',
   ogTitle: 'About · wesdevpro',
   ogDescription: '...',
-  ogImage: '/images/wesdevpro-banner.jpg',
+  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
   twitterCard: 'summary_large_image'
 })
 ```
+
+`ogImage` must be an **absolute** URL. Social scrapers don't resolve
+site-relative paths. On content pages, prefix the frontmatter path:
+`` ogImage: () => `https://wesdevpro.com${post.value?.coverImage || '/images/wesdevpro-banner.jpg'}` ``.
 
 - `title` is plain (no site name) — [app.vue](../../../src/app/app.vue) sets
   `useHead({ titleTemplate: '%s · wesdevpro' })` globally, so every page's `<title>` gets the
@@ -54,7 +58,8 @@ SEO-relevant fields:
   when absent, don't rely on it being there), `coverImage` (optional, falls back to the banner),
   `author` (required, must match a `github` key in the `authors` collection — see
   `blog/[slug].vue`'s `queryCollection('authors').where('github', '=', post.value?.author)`).
-- `projects`: `name` (not `title`), `description` (optional), `coverImage` (optional).
+- `work`: `name` (not `title`), `description` (optional), `coverImage` (optional).
+- `services`: `title`, `seoTitle` (the page `<title>`), `summary` (the meta description).
 
 When adding a new markdown file under `content/blog/` or `content/projects/`, fill in
 `description` and `coverImage` even though the schema allows omitting them — omitting them is
@@ -69,13 +74,22 @@ their auto-detected defaults (page routes + content collections for the sitemap;
 via `public/_robots.txt`, which is served as `/robots.txt` — the leading underscore is a Nuxt
 public-asset convention, not a typo).
 
-**No `site.url` is configured anywhere** (no `site:` key in `nuxt.config.ts`, no `app.config.ts`,
-no env file). Both modules need a canonical site URL to emit fully-qualified `<loc>`/canonical
-URLs; without an explicit one they rely on deploy-platform auto-detection (Vercel/Netlify/CI env
-vars) at build time. If sitemap entries, canonical tags, or `ogUrl` ever show the wrong domain or
-`localhost`, this is the first thing to check — consider adding an explicit
-`site: { url: 'https://wesdevpro.com' }` to `nuxt.config.ts` rather than continuing to depend on
-auto-detection.
+`site.url` (`https://wesdevpro.com`), `site.name`, and `site.description` are set in
+`nuxt.config.ts`. Canonical and `og:url` tags are emitted once, globally, in `app.vue`.
+
+## Structured data
+
+- `app.vue` emits a global `@graph` with `WebSite` (`/#website`) and
+  `Organization` + `ProfessionalService` (`/#organization`). Page-level schema
+  references these by `@id` instead of repeating them.
+- `about.vue`: `Person` (`/about#person`).
+- `services/[slug].vue`: `Service`, `BreadcrumbList`, `FAQPage`.
+- `blog/[slug].vue`: `BlogPosting` (absolute image, `dateModified` from the
+  optional `updated` frontmatter, publisher by `@id`) plus `BreadcrumbList`.
+- `work/[slug].vue`: `BreadcrumbList`.
+
+Only facts the site states elsewhere go into schema: no street address, no
+invented service area, no ratings.
 
 ## Common pitfalls
 
@@ -85,4 +99,6 @@ auto-detection.
 | `title` includes "· wesdevpro" | Don't — `app.vue`'s `titleTemplate` already appends it; only `ogTitle` needs it written out |
 | Content-backed page's SEO tags are empty on first render | Use getter functions (`() => post.value?.x || fallback`), not plain values, so meta reacts to `useAsyncData` resolving |
 | New content markdown file omits `description`/`coverImage` | Fill them in — omission silently falls back to generic site-wide copy/image |
-| Sitemap/canonical URLs look wrong | Check for a missing/incorrect site URL — none is explicitly configured; see the Sitemap & robots section above |
+| Sitemap/canonical URLs look wrong | Check `site.url` in `nuxt.config.ts` |
+| `ogImage` is a relative path | Make it absolute (`https://wesdevpro.com/...`) |
+| New page breaks `npm run check` | Every page needs a title, a description of 170 characters or fewer, one `<h1>`, and alt text on every image |

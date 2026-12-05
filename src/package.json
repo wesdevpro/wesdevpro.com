@@ -12,7 +12,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check": "node scripts/check-dist.mjs"
   },
   "dependencies": {
     "@nuxt/content": "^3.12.0",

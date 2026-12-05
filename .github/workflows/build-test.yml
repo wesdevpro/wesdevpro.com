@@ -26,12 +26,20 @@ jobs:
         run: npm ci
         working-directory: src
 
-      # TODO(wesley): add a `- name: Lint / run: npm run lint` step and a
-      # `nuxt generate` step here (the actual static deploy artifact) once
-      # you've confirmed both pass locally — added in this session but not
-      # verified against a working node/npm environment, so left out of the
-      # CI gate rather than risk breaking it unverified.
+      - name: Lint
+        run: npm run lint
+        working-directory: src
 
       - name: Build
         run: npm run build
+        working-directory: src
+
+      # The static output Netlify actually deploys.
+      - name: Generate
+        run: npm run generate
+        working-directory: src
+
+      # Title, description, canonical, one h1, alt text, house style.
+      - name: Check generated pages
+        run: npm run check
         working-directory: src

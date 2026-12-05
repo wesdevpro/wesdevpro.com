@@ -1,16 +1,19 @@
 <template>
   <section class="hero home-hero">
     <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns">
-          <div class="column is-8-desktop is-full-tablet">
-            <p class="eyebrow">wesdevpro</p>
-            <h1 class="title">I build AI tools and <EmphasisWord>automation</EmphasisWord> for small businesses.</h1>
-            <p class="subtitle is-4">I wire them into the systems you already use, and build the website around them if you need one — one person, start to finish.</p>
+      <div class="container is-max-widescreen">
+        <div class="columns is-vcentered is-variable is-8">
+          <div class="column is-7-desktop is-full-tablet">
+            <p class="eyebrow">Software Engineering for Small Businesses</p>
+            <h1 class="title">I build software that takes the <EmphasisWord>repetitive</EmphasisWord> work off your team's plate.</h1>
+            <p class="subtitle is-4">Custom tools, connections between the systems you already use, and websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy.</p>
             <div class="hero-actions">
               <NuxtLink to="/contact" class="button is-primary is-medium">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
-              <NuxtLink to="/work" class="button is-light is-medium">See the Work <span aria-hidden="true">-&gt;</span></NuxtLink>
+              <NuxtLink to="/work" class="button is-light is-medium">Explore My Work <span aria-hidden="true">-&gt;</span></NuxtLink>
             </div>
+          </div>
+          <div class="column is-5-desktop is-full-tablet">
+            <SystemsDiagram />
           </div>
         </div>
       </div>
@@ -20,12 +23,10 @@
 
 <style scoped>
 /*
-  No `is-fullheight-with-navbar` here on purpose: forcing the hero to fill
-  the viewport pushed proof/work content below the fold regardless of how
-  short the headline was. There's also no media frame — no Imagine Land
-  Works screenshot exists in the repo yet (see MediaFrame.vue's no-`src`
-  fallback, an empty placeholder rectangle, which read as unfinished). Add a
-  framed <MediaFrame :src="..."> column back once a real screenshot lands.
+  No `is-fullheight-with-navbar`: forcing the hero to fill the viewport
+  pushed the proof content below the fold. The right column carries an
+  illustrative diagram (SystemsDiagram.vue) rather than a screenshot, since
+  no client screenshots exist in the repo yet.
 */
 .home-hero .hero-body {
   padding-top: clamp(2.5rem, 6vw, 4rem);

@@ -5,3 +5,31 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Set NUXT_PUBLIC_CF_BEACON_TOKEN in the Netlify UI (Site settings >
+  # Environment variables), not here, to turn on Cloudflare Web Analytics.
+
+# Security headers for every response. See docs/WEBSITE_AUDIT.md (security).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Report-Only first: the browser logs violations to the console without
+    # blocking anything. Check a deploy preview's console on every page
+    # (including client-side navigation between blog and work pages, which
+    # runs Nuxt Content's SQLite WASM), then rename this header to
+    # Content-Security-Policy to enforce it.
+    # 'unsafe-inline' in script-src covers the color-mode and Nuxt payload
+    # inline scripts. Replacing it with hashes is a tracked follow-up.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
+
+# Hashed build assets never change at the same URL, so they can be cached
+# for a year. HTML stays on Netlify's default revalidation.
+[[headers]]
+  for = "/_nuxt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

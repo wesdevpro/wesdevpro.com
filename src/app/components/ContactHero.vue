@@ -2,9 +2,9 @@
     <AccentBand>
         <div class="home-contact has-text-centered">
             <p class="eyebrow">Contact</p>
-            <h2 class="title is-2">Tell me what you need built.</h2>
-            <p class="subtitle is-5">One form, one reply, no sales team in between.</p>
-            <NuxtLink to="/contact" class="button is-primary is-medium home-contact__cta">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
+            <h2 class="title is-2">{{ title }}</h2>
+            <p class="subtitle is-5">{{ subtitle }}</p>
+            <NuxtLink :to="href" class="button is-primary is-medium home-contact__cta">{{ ctaLabel }} <span aria-hidden="true">-&gt;</span></NuxtLink>
             <p class="home-contact__secondary">
               Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
             </p>
@@ -14,6 +14,20 @@
 
 <script setup lang="ts">
 const appConfig = useAppConfig()
+
+withDefaults(defineProps<{
+  title?: string
+  subtitle?: string
+  href?: string
+  ctaLabel?: string
+}>(), {
+  title: 'Tell me what you need built.',
+  // TODO(wesley): if you want to commit to a reply time or a free first call,
+  // say so here. Neither is promised anywhere on the site yet.
+  subtitle: 'Describe the problem in a few sentences. I read every message myself, and the reply comes from me, not a sales team.',
+  href: '/contact',
+  ctaLabel: 'Start a Project',
+})
 </script>
 
 <style scoped>

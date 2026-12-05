@@ -1,0 +1,89 @@
+# QA Report
+
+**Date:** 2026-12-05. **Status:** build, lint and browser testing have **not been run yet**. Node runs in WSL on this machine, and by agreement the owner runs npm commands. Nothing below is marked as passed unless it was actually executed.
+
+## 1. Checks executed during implementation
+
+| Check | How | Result |
+|---|---|---|
+| Banned vocabulary in new and edited copy | `grep` across services content, case studies, homepage components, service, contact, privacy and about pages | 1 hit ("clear" on /about), fixed. 0 remaining. |
+| Em dashes in visitor-facing text | `grep` across components, pages and content, ignoring code comments | 5 found (about, error page, blog post, BlueBird description), all fixed. |
+| Stale links to old service anchors and slugs | `grep` for `services#`, `ai-tooling`, `website-design-and-build`, `cloud-and-systems` | 0 hits |
+| Meta description length (170 or fewer) | Python scan of page `description` and service `summary` | All within the limit (longest: home, 169) |
+| Title length | Manual review after shortening | All 63 characters or fewer including " · wesdevpro" |
+| Buefy statistics | npm downloads API, summed 18-month windows, 2016-01-01 to 2026-12-04 | 19,687,428 all-time, 1,965,302 for 2025-12-05 to 2026-12-04 |
+| Buefy stack claim | `buefy/buefy` `package.json` and `packages/buefy/package.json` on GitHub | Vue 3, TypeScript (vue-tsc), Bulma, Sass, Rollup, Vitest confirmed |
+| `npm run check` against the old `dist/` (baseline) | Not run: Node isn't available on the Windows side. The August `dist/` is stale anyway. | **Not executed** |
+
+## 2. Owner to run (record results here)
+
+```bash
+cd src
+rm -rf dist .output
+npm run lint        # expect exit 0
+npm run generate    # expect exit 0
+npm run check       # expect "0 problems"
+npm run preview
+```
+
+| Command | Date | Result | Notes |
+|---|---|---|---|
+| `npm run lint` | | | |
+| `npm run generate` | | | |
+| `npm run check` | | | |
+
+Likely first-run issues to watch for:
+- **Lint on type imports from `.vue` files:** `HomeProblems.vue` imports `ProblemItem` from `ProblemSolutionList.vue`.
+- **`scripts/check-dist.mjs` globals:** a `/* global */` comment is included in case the Nuxt ESLint config flags `process`.
+- **Content schema:** a service with a malformed `problems` or `faq` item fails the content build with a Zod error naming the file.
+
+## 3. Manual test matrix
+
+Run against `npm run preview` or a Netlify deploy preview. Mark each cell pass, fail, or n/a, with notes.
+
+| Area | What to check | `/` | `/services` | `/services/web-development` | `/work/buefy` | `/contact` | `/blog/buefy-migration` |
+|---|---|---|---|---|---|---|---|
+| Keyboard | Tab through everything in order. Focus ring visible. Skip link works. Nav burger operable. | | | | | | |
+| Tabs (home) | Arrow keys, Home and End switch the examples. Only the active tab is in the tab order. | | n/a | n/a | n/a | n/a | n/a |
+| Screen reader (NVDA and Firefox) | Landmarks, one h1, heading order, diagram description read, tab roles announced | | | | | | |
+| Forms | Empty submit shows errors and focuses the summary. A bad email shows the format error. A valid submit opens the mail app and shows the copy screen. `?service=` preselects the service. | n/a | n/a | n/a | n/a | | n/a |
+| Contrast | Both themes. Teal band text, diagram labels, muted text | | | | | | |
+| Reduced motion | OS setting on: no transitions | | | | | | |
+| Responsive | 320, 375, 768, 1024 and 1440px. No horizontal scroll. Diagram legible. | | | | | | |
+| Touch targets | Nav CTA, tabs and buttons are 44px or larger | | | | | | |
+| Images | Meaningful alt text. Decorative images hidden. | | | | | | |
+| Console | No errors. Record any CSP Report-Only violations. | | | | | | |
+
+## 4. Lighthouse
+
+**Targets:** Performance 95 or more, Accessibility 100, Best Practices 100, SEO 100. These are targets; a perfect score doesn't prove full WCAG 2.2 AA compliance, so the manual matrix still matters.
+
+**Conditions:** Chrome stable, incognito, Lighthouse "Mobile" preset (simulated throttling), the production build via a deploy preview, 3 runs, median recorded.
+
+| Page | Theme | Perf | A11y | BP | SEO | LCP | CLS | TBT | Date |
+|---|---|---|---|---|---|---|---|---|---|
+| `/` | light | | | | | | | | |
+| `/` | dark | | | | | | | | |
+| `/services/web-development` | light | | | | | | | | |
+| `/work/buefy` | light | | | | | | | | |
+| `/contact` | light | | | | | | | | |
+| `/blog/buefy-migration` | light | | | | | | | | |
+
+**Expected risks to Performance:**
+- Google Fonts, a third-party request (self-hosting is an open item).
+- The 270 KB PNG headshot, lazy-loaded on `/` but eager on `/about`.
+- The Buefy CSS size.
+
+## 5. Structured data and headers
+
+| Check | Tool | Result |
+|---|---|---|
+| JSON-LD on `/`, `/about`, a service page, `/work/buefy`, a blog post | [Rich Results Test](https://search.google.com/test/rich-results) and [Schema validator](https://validator.schema.org/) | |
+| Security headers | [securityheaders.com](https://securityheaders.com) on the deploy preview | |
+| CSP Report-Only violations | Browser console on every page | |
+| Social preview | LinkedIn Post Inspector on `/` | |
+
+## 6. Known gaps
+
+- No automated tests. That was a deliberate choice (no new dependencies); `npm run check` covers the structural rules.
+- Real-user Core Web Vitals need Cloudflare analytics enabled and enough traffic.

@@ -11,7 +11,7 @@ coverImage: "/images/buefy-banner.png"
 author: "wesdevpro"
 ---
 
-The transition from Vue 2 to Vue 3 has been one of the most anticipated upgrades in the Vue ecosystem. For developers relying on Buefy — a lightweight UI component library based on Bulma — this migration meant real technical work, not just a version bump.
+The transition from Vue 2 to Vue 3 has been one of the most anticipated upgrades in the Vue ecosystem. For developers relying on Buefy, a lightweight UI component library based on Bulma, this migration meant real technical work, not just a version bump.
 
 In this post, I'll walk through the key steps, lessons, and practices from migrating Buefy to Vue 3, based on my work as part of the [buefy-vue3-development-team](https://github.com/buefy/buefy-vue3-development-team).
 
@@ -35,4 +35,4 @@ Initial load times dropped by about 30%. TypeScript support and cleaner APIs mad
 
 I'm still working on full documentation for the Vue 3 components and migration guides for people upgrading their own apps. I'm also looking at whether integrating with Oruga UI makes sense for more flexibility down the line.
 
-Migrating Buefy to Vue 3 wasn't just a technical upgrade — it was a chance to rethink how the components are built. The process took longer than expected, but the result is a more modern, better-performing library. If you're migrating your own Vue 2 project, my advice is the same as anyone's: start small, test constantly, and don't fight the new patterns.
+Migrating Buefy to Vue 3 wasn't just a technical upgrade; it was a chance to rethink how the components are built. The process took longer than expected, but the result is a more modern, better-performing library. If you're migrating your own Vue 2 project, my advice is the same as anyone's: start small, test constantly, and don't fight the new patterns.
