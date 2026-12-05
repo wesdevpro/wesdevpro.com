@@ -7,7 +7,7 @@
       <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
       <div class="detail-page__meta">
         <span v-if="post.date" class="detail-page__meta-item">Published {{ publishedLabel }}</span>
-        <span v-if="post.tags?.length" class="detail-page__meta-item">{{ post.tags.length }} topic{{ post.tags.length === 1 ? '' : 's' }}</span>
+        <span v-if="post.category" class="detail-page__meta-item">{{ post.category }}</span>
       </div>
       <AuthorCard
         v-if="author?.name && author?.github"

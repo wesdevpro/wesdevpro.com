@@ -72,6 +72,9 @@ export default defineNuxtConfig({
       // in Netlify's build environment to turn analytics on; when it's empty
       // the beacon script is not rendered at all (see app.vue).
       cfBeaconToken: "",
+      // Google Search Console verification tag value. Leave empty when the
+      // site is verified by DNS instead (preferred).
+      googleSiteVerification: "",
     },
   },
   routeRules: {

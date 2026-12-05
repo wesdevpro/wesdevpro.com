@@ -9,6 +9,7 @@ tags:
   - "origin story"
   - "portfolio"
   - "business"
+category: "Behind the build"
 date: "2025-07-29"
 coverImage: "/images/wesdevpro-banner.jpg"
 author: "wesdevpro"

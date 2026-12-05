@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased: growth pass (2026-12-05)
+
+The brief's Phase 4: measurement and SEO gaps that need no accounts or npm.
+
+### Added
+- **Contact attribution:** an optional "How did you hear about me?" field, plus a `Came from:` line in the composed email (the previous in-site page, the external referrer host, or `utm_source`). The visitor sees both before sending. `/privacy` was updated to say so.
+- **`docs/inquiry-log-template.csv`**, for the monthly measurement review.
+- **Google Search Console tag verification**, rendered only when `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is set. DNS verification is still preferred.
+- **`public/images/logo.png`:** an unmodified copy of the approved diamond mark, now used as the Organization schema logo. Google ignores SVG logos there.
+- **Global `og:type: website` and `og:locale`.** Blog posts still override `og:type` with `article`.
+- **Blog categories:** `buefy-migration` is "Open source", `introduction-post` is "Behind the build".
+
+### Changed
+- The blog post header shows the category instead of a "N topics" count.
+- The blog index intro and meta description now address small business readers as well as developers.
+
 ## Unreleased: conversion pass (2026-12-05)
 
 The brief's Phase 3: removing dead ends from the visitor journey.

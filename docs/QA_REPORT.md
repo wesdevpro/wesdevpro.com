@@ -46,7 +46,7 @@ Run against `npm run preview` or a Netlify deploy preview. Mark each cell pass, 
 | Keyboard | Tab through everything in order. Focus ring visible. Skip link works. Nav burger operable. | | | | | | |
 | Tabs (home) | Arrow keys, Home and End switch the examples. Only the active tab is in the tab order. | | n/a | n/a | n/a | n/a | n/a |
 | Screen reader (NVDA and Firefox) | Landmarks, one h1, heading order, diagram description read, tab roles announced | | | | | | |
-| Forms | Empty submit shows errors and focuses the summary. A bad email shows the format error. A valid submit opens the mail app and shows the copy screen. `?service=` preselects the service. | n/a | n/a | n/a | n/a | | n/a |
+| Forms | Empty submit shows errors and focuses the summary. A bad email shows the format error. A valid submit opens the mail app and shows the copy screen. `?service=` preselects the service. After navigating from a service page, the composed email shows `Came from: page /services/...`, and the "How did you hear" answer appears when chosen. | n/a | n/a | n/a | n/a | | n/a |
 | Contrast | Both themes. Teal band text, diagram labels, muted text | | | | | | |
 | Reduced motion | OS setting on: no transitions | | | | | | |
 | Responsive | 320, 375, 768, 1024 and 1440px. No horizontal scroll. Diagram legible. | | | | | | |

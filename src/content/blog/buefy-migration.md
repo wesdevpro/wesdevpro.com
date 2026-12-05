@@ -6,6 +6,7 @@ tags:
   - "Software Migration"
   - "Vue2ToVue3"
   - "vue3"
+category: "Open source"
 date: "2025-09-07"
 coverImage: "/images/buefy-banner.png"
 author: "wesdevpro"

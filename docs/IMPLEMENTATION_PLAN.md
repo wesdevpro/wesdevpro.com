@@ -74,6 +74,15 @@ Ranked by business impact, then conversion, UX, technical quality, maintainabili
 - `category` and `updated` blog frontmatter.
 - SEO_STRATEGY.md (including the measurement plan), CONTENT_ROADMAP.md and BUSINESS_GROWTH_ROADMAP.md.
 
+**Second growth pass:**
+- contact attribution (an optional source field and a "Came from" line)
+- an inquiry log template
+- an env-driven Search Console tag
+- a raster Organization logo
+- default `og:type` and `og:locale`
+- categories on the existing posts
+- a repositioned blog index
+
 ### Phase 5: Quality assurance (owner to run)
 Follow [QA_REPORT.md](QA_REPORT.md). In short:
 
@@ -160,6 +169,7 @@ The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build 
 - [ ] `sitemap.xml` lists the three service pages and `/privacy`, and does not list `/work/bluebird-theatre`.
 - [ ] Open the console on every page, and navigate client-side between the blog and work pages. Note any CSP Report-Only violations, adjust the policy, then rename the header to `Content-Security-Policy`.
 - [ ] Set `NUXT_PUBLIC_CF_BEACON_TOKEN` in Netlify's environment variables, redeploy, and confirm the beacon loads and Cloudflare shows visits.
+- [ ] Verify the site in Google Search Console (DNS, or set `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) and submit `https://wesdevpro.com/sitemap.xml`.
 - [ ] Send yourself a test inquiry through `/contact` on desktop and phone.
 - [ ] Get owner approval to publish to production. **Nothing is deployed without it.**
 

@@ -15,7 +15,7 @@
         <p>I use Cloudflare Web Analytics to count page views and see which pages are useful. It does not use cookies or local storage, and it does not build a profile of you across other websites. I see aggregate numbers, such as how many people visited a page and which country or referring site they came from, never individual visitors.</p>
 
         <h2>The Contact Form</h2>
-        <p>The contact form does not send or store anything on this site. When you submit it, it opens your own email app with the message filled in, and you decide whether to send it. If you do, I receive it like any other email and use it only to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
+        <p>The contact form does not send or store anything on this site. When you submit it, it opens your own email app with the message filled in, including the page or site you arrived from, and you decide whether to send it. If you do, I receive it like any other email and use it only to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
 
         <h2>Services This Site Relies On</h2>
         <p>The site is hosted on Netlify, which keeps standard server logs, such as IP addresses and requested pages, for security and operations. Fonts load from Google Fonts, which means your browser requests them from Google's servers. Each of these providers handles that data under its own privacy policy.</p>

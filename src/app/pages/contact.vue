@@ -128,6 +128,19 @@
             </div>
           </div>
 
+          <b-field label="How did you hear about me? (optional)" label-for="contact-source">
+            <b-select
+              id="contact-source"
+              v-model="form.source"
+              name="source"
+              placeholder="Select one"
+              expanded
+              :compat-fallthrough="false"
+            >
+              <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+            </b-select>
+          </b-field>
+
           <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
 
           <button type="submit" class="button is-primary is-medium">Write the email <span aria-hidden="true">-&gt;</span></button>
@@ -188,6 +201,18 @@ const budgetOptions = [
   { value: 'not-sure', label: 'Not sure yet' },
 ]
 
+// Optional attribution question. It's the only way to learn which channels
+// bring inquiries, since the site runs no event tracking (see
+// docs/SEO_STRATEGY.md, measurement plan).
+const sourceOptions = [
+  { value: 'search', label: 'Search engine' },
+  { value: 'referral', label: 'Someone recommended you' },
+  { value: 'linkedin', label: 'LinkedIn' },
+  { value: 'github', label: 'GitHub or Buefy' },
+  { value: 'directory', label: 'A business directory' },
+  { value: 'other', label: 'Somewhere else' },
+]
+
 const timelineOptions = [
   { value: 'asap', label: 'As soon as possible' },
   { value: '1-3-months', label: 'Within one to three months' },
@@ -204,7 +229,15 @@ const form = reactive({
   service: '',
   budget: '',
   timeline: '',
+  source: '',
 })
+
+// Where the visitor arrived from, added to the composed email (which they
+// see before sending). Vue Router keeps the previous in-site path in
+// history.state.back; for a first page view, an external referrer's
+// hostname or a utm_source tag is used instead. Nothing is stored or sent
+// anywhere except in the email the visitor chooses to send.
+const arrivedFrom = ref('')
 
 // mailto: URLs over roughly 2,000 characters get truncated or rejected by
 // some mail clients, so the free-text field is capped. The copy fallback
@@ -225,6 +258,18 @@ const errorEl = ref<HTMLElement | null>(null)
 // because the prerendered HTML has no query string and setting it during
 // setup would make the server and client markup disagree.
 onMounted(() => {
+  const back = window.history.state?.back
+  const utm = typeof route.query.utm_source === 'string' ? route.query.utm_source : ''
+  let referrerHost = ''
+  try {
+    referrerHost = document.referrer ? new URL(document.referrer).hostname : ''
+  } catch {
+    referrerHost = ''
+  }
+  if (typeof back === 'string' && back) arrivedFrom.value = `page ${back.split('?')[0]}`
+  else if (utm) arrivedFrom.value = `campaign ${utm}`
+  else if (referrerHost && referrerHost !== window.location.hostname) arrivedFrom.value = referrerHost
+
   const requested = route.query.service
   if (typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
     form.service = requested
@@ -253,6 +298,8 @@ const composed = computed(() => {
     service ? `Service: ${service}` : '',
     form.budget ? `Budget: ${labelFor(budgetOptions, form.budget)}` : '',
     form.timeline ? `Timeline: ${labelFor(timelineOptions, form.timeline)}` : '',
+    form.source ? `Heard about me via: ${labelFor(sourceOptions, form.source)}` : '',
+    arrivedFrom.value ? `Came from: ${arrivedFrom.value}` : '',
   ].filter(Boolean)
   const subjectService = service && form.service !== 'not-sure' ? `: ${service}` : ''
   const subjectBusiness = form.business.trim() ? ` (${form.business.trim()})` : ''

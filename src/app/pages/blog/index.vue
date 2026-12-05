@@ -6,7 +6,7 @@
           <p class="listing-header__eyebrow">Writing</p>
           <h1 class="title is-1 listing-header__title">Blog Posts</h1>
           <p class="subtitle is-5 listing-header__subtitle">
-            Technical notes, product lessons, and practical implementation write-ups.
+            Practical writing on software, automation, and websites for small businesses, plus what I learn maintaining Buefy.
           </p>
         </header>
 
@@ -34,9 +34,9 @@
 <script setup async lang="ts">
 useSeoMeta({
   title: 'Blog',
-  description: 'Technical articles by wesdevpro on software engineering, Vue, Nuxt, and product development.',
+  description: 'Practical writing on custom software, business automation, and small business websites, plus notes from maintaining the Buefy open-source library.',
   ogTitle: 'Blog · wesdevpro',
-  ogDescription: 'Technical articles by wesdevpro on software engineering, Vue, Nuxt, and product development.',
+  ogDescription: 'Practical writing on software, automation, and websites for small businesses.',
   ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })

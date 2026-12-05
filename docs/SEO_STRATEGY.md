@@ -76,10 +76,16 @@ These will move local and buyer-intent rankings more than further on-page work:
 | Tool | Cost | What it measures |
 |---|---|---|
 | Cloudflare Web Analytics | Free | Page views, visits, referrers, countries, devices and Core Web Vitals (real-user LCP, INP, CLS). It is cookieless, so no consent banner is needed. Turn it on by setting `NUXT_PUBLIC_CF_BEACON_TOKEN` in Netlify. |
-| Google Search Console | Free | Search queries, impressions, click-through rate, indexing and rich-result errors. **Owner to set up**: verify via DNS. |
+| Google Search Console | Free | Search queries, impressions, click-through rate, indexing and rich-result errors. **Owner to set up.** Verify via DNS (preferred), or set `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Netlify to use the HTML-tag method. |
 | Your inbox | Free | **Qualified inquiries, the metric that matters.** Every inquiry from the form arrives with the subject "Project inquiry: ...". |
 
 Cloudflare Web Analytics doesn't track custom events such as button clicks. Until a Worker backend exists, count conversions from the inbox, not from clicks. Tagging the subject line makes that easy to filter.
+
+**Attribution without tracking.** Every inquiry email composed by the contact form carries two lines for this:
+- `Heard about me via:` is the visitor's optional answer: search, recommendation, LinkedIn, GitHub/Buefy, directory, or other.
+- `Came from:` is either the site page they were on before `/contact` (for example `page /services/web-development`), the external site that referred them, or a `utm_source` campaign tag.
+
+Both are visible to the visitor before they send. Log each inquiry in a copy of [inquiry-log-template.csv](inquiry-log-template.csv). Its columns match the email fields, plus qualified, call booked, won and value.
 
 ### Metrics and targets
 
