@@ -75,6 +75,14 @@ body,
 }
 
 
+/* Touch screens: NavBar.vue puts a "Start a Project" button in the brand
+   bar, which already takes the free space with margin-left: auto. Without
+   this the burger's own auto margin would split that space and leave the
+   button floating mid-bar. */
+.site-navbar .site-navbar__cta-item--touch + .navbar-burger {
+  margin-left: 0;
+}
+
 .site-navbar .navbar-start,
 .site-navbar .navbar-end {
   align-items: center;

@@ -61,6 +61,12 @@
           </div>
         </div>
       </div>
+
+      <p class="home-demos__next">
+        Recognize one of these from your own week?
+        <NuxtLink to="/contact?service=systems-integration">Tell me about it <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <span class="home-demos__or">or read more about <NuxtLink to="/services/systems-integration">systems integration</NuxtLink>.</span>
+      </p>
     </div>
   </section>
 </template>
@@ -326,6 +332,16 @@ function onKeydown(event: KeyboardEvent, index: number) {
 
 .demo-flow__steps li + li {
   margin-top: 0.5rem;
+}
+
+.home-demos__next {
+  margin-top: var(--space-md);
+  font-weight: var(--weight-semibold);
+}
+
+.home-demos__or {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 900px) {

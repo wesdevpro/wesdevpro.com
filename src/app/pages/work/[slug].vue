@@ -25,11 +25,7 @@
       {{ visiblePost.testimonial.quote }}
     </PullQuote>
 
-    <p class="detail-page__inquiry">
-      Have something similar in mind?
-      <NuxtLink to="/contact">Start a project <span aria-hidden="true">-&gt;</span></NuxtLink>
-      or <NuxtLink to="/services">see the services</NuxtLink>.
-    </p>
+    <NextStepPanel :services="relatedServices" />
 
     <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
       <NuxtLink :to="nextWork.path" class="detail-page__more-link">
@@ -73,6 +69,14 @@ const visiblePost = computed(() => (post.value && !post.value.offline ? post.val
 // this can never link somewhere that 404s, wrapping around to the first
 // visible entry.
 const { data: allWork } = await useVisibleWork()
+
+// Services list the case studies that demonstrate them (`relatedWork`), so
+// the reverse lookup here needs no extra frontmatter on work entries.
+const { data: services } = await useServices()
+const relatedServices = computed(() =>
+  (services.value ?? []).filter((service) => visiblePost.value && service.relatedWork?.includes(visiblePost.value.path))
+)
+
 
 const nextWork = computed(() => {
   const list = allWork.value
@@ -136,11 +140,6 @@ useSeoMeta({
   display: grid;
   gap: var(--space-md);
   margin-bottom: 2rem;
-}
-
-.detail-page__inquiry {
-  margin-top: 2.5rem;
-  font-weight: var(--weight-semibold);
 }
 
 .detail-page__testimonial {

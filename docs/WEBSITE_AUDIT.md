@@ -87,6 +87,7 @@ Severity scale:
 | X2 | There was no CSP. | Medium | Added a CSP as **Report-Only** first. Enforce it after a deploy-preview check (see QA_REPORT.md). |
 | X3 | There was no privacy notice, and analytics are now planned. | Medium | Added `/privacy`, which describes Cloudflare Web Analytics (cookieless), Netlify logs, Google Fonts and the mailto form. |
 | X4 | Secrets: none are in the repo. The analytics token is read from an env var at build time. | n/a | n/a |
+| X5 | Dependabot reports critical, high, moderate and low alerts in transitive npm dependencies, plus `nuxt` itself. The production exposure is minimal (static site, no server), but Windows command-injection issues affect the dev machine. | High | Planned: IMPLEMENTATION_PLAN.md, Phase 6 Part A. |
 
 ### Consistency and maintainability
 

@@ -24,6 +24,10 @@
       </div>
     </section>
 
+    <NextStepPanel title="Dealing with something like this in your business?" :services="relatedServices">
+      I build software, integrations, and websites for small businesses. Tell me what you're working on, and I'll tell you honestly whether I can help.
+    </NextStepPanel>
+
     <nav v-if="nextPost" class="detail-page__more" aria-label="More posts">
       <NuxtLink :to="nextPost.path" class="detail-page__more-link">
         Next: {{ nextPost.title }} <span aria-hidden="true">-&gt;</span>
@@ -84,6 +88,21 @@ const nextPost = computed(() => {
 })
 
 const publishedLabel = computed(() => (post.value?.date ? formatDate(post.value.date) : ''))
+
+// A post's category points readers at the service it relates to. Categories
+// with no single matching service (open source, behind the build) show no link.
+const CATEGORY_SERVICE: Record<string, string> = {
+  'AI for small businesses': '/services/custom-software',
+  'Business automation': '/services/systems-integration',
+  'Website strategy': '/services/web-development',
+  'Software engineering': '/services/custom-software',
+  'Business technology': '/services/systems-integration',
+}
+const { data: services } = await useServices()
+const relatedServices = computed(() => {
+  const target = post.value?.category ? CATEGORY_SERVICE[post.value.category] : undefined
+  return (services.value ?? []).filter((service) => service.path === target)
+})
 
 useSeoMeta({
   title: () => post.value?.title || 'Blog Post',

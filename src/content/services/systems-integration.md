@@ -40,8 +40,8 @@ faq:
     answer: "Vendors change their APIs from time to time, which is why every integration I build includes error alerts. If a connection breaks, you hear about it instead of discovering missing records weeks later. The documentation also explains how each connection works, so I or another developer can fix it quickly."
   - question: "Is it safe to connect my business systems this way?"
     answer: "I use each vendor's official authentication, give every integration only the access it needs, and store credentials in the platform's secret storage rather than in code. Data moves directly between your systems wherever possible. I document exactly what each integration can read and write, so you always know what has access to what."
-relatedWork:
-  - /work/imagine-land-works
+# relatedWork: add a case study here once one actually shows integration
+# work. Imagine Land Works is a website project, so it isn't listed.
 order: 2
 ---
 

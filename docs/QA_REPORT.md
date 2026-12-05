@@ -51,6 +51,8 @@ Run against `npm run preview` or a Netlify deploy preview. Mark each cell pass, 
 | Reduced motion | OS setting on: no transitions | | | | | | |
 | Responsive | 320, 375, 768, 1024 and 1440px. No horizontal scroll. Diagram legible. | | | | | | |
 | Touch targets | Nav CTA, tabs and buttons are 44px or larger | | | | | | |
+| Mobile nav (375px) | "Start a Project" is visible in the bar without opening the menu, sits next to the burger, and isn't duplicated inside the open menu | | | | | | |
+| Closing CTA | Case study and blog post end with the "Next Step" panel; related service links are correct; the contact link preselects the service where one applies | n/a | n/a | n/a | | n/a | |
 | Images | Meaningful alt text. Decorative images hidden. | | | | | | |
 | Console | No errors. Record any CSP Report-Only violations. | | | | | | |
 

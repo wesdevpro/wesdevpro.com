@@ -28,6 +28,7 @@ Ranked by business impact, then conversion, UX, technical quality, maintainabili
 | 8 | Brand, SEO, content and growth documentation | 1, 4 | Done |
 | 9 | Imagine Land Works content and screenshots | 3 | **Blocked on owner** |
 | 10 | Per-page OG images, self-hosted fonts, image optimization | 5 | Not started |
+| 6a | Resolve Dependabot security alerts (dev and CI exposure first; then upgrades, overrides, documented dismissals) | 6 | Planned (owner runs npm) |
 | 11 | Cloudflare Worker contact backend with Turnstile | future | Not started (owner decision pending) |
 
 ## Phases
@@ -59,6 +60,13 @@ Ranked by business impact, then conversion, UX, technical quality, maintainabili
 - Contact: new fields, validation, mailto handoff and copy fallback.
 - Case studies: Buefy rewritten to the template (about 780 words). Imagine Land Works restructured with TODO prompts.
 
+**Second conversion pass:**
+- mobile nav CTA outside the burger
+- `NextStepPanel` on case studies and blog posts
+- closing CTA bands on `/work` and `/blog`
+- a prompt under the automation examples
+- corrected the Imagine Land Works service mapping
+
 ### Phase 4: Growth (done)
 - Global schema graph; Service, FAQPage and Breadcrumb schema on service pages; BlogPosting fixes.
 - `site.name` and description, the analytics runtime config, and the prerender list.
@@ -80,8 +88,72 @@ npm run preview              # then walk through the manual checklist
 
 ### Phase 6: Deployment readiness
 
+Phase 6 has two parts. **Part A (dependency security) must be finished before Part B (deploy).**
+
+#### Part A: Dependency security (Dependabot alerts, 2026-12-05)
+
+GitHub Dependabot reports alerts against `src/package-lock.json`: 4 critical, about 25 high, and the rest moderate or low. **Every one is transitive except `nuxt`**, the only direct dependency flagged. Goal: every alert is either fixed by an upgrade, or dismissed in GitHub with a written reason recorded in the table below. "Ignore it" is not an option.
+
+**Exposure model.** The production site is static HTML, CSS and JS on Netlify. No Node server runs in production. That means:
+- **Production runtime:** server-side Nuxt and Nitro issues (route-rule bypasses, server islands, SSR error exposure, `useHeadSafe` in islands) have nothing to act on, because nothing is rendered on request. The only code from these packages that reaches visitors' browsers is the Vue and Nuxt client bundle.
+- **Developer machine and CI:** this is where the real risk is. Several issues are command or argument injection **on Windows** (cross-spawn, launch-editor, shell-quote), or dev-server problems (Vite `server.fs`, Nuxt devtools, simple-git, the Nitro dev bundle). Development happens on Windows and WSL, so these are fixed first even though they never reach visitors.
+
+**Alert inventory, grouped by what pulls them in**
+
+The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build tooling counts as `prod` even though it never ships to visitors.
+
+| Package (installed) | Severity | Pulled in by | Exposure | Planned fix |
+|---|---|---|---|---|
+| cross-spawn 7.0.6 | critical, high | eslint, execa, foreground-child, MCP client | Dev or CI on Windows | Upgrade the parents; override to the patched release if it is still 7.x |
+| shell-quote 1.10.0 | critical | launch-editor (Nuxt devtools) | Dev | Override to the patched release |
+| simple-git 3.36.0, @simple-git/argv-parser 1.1.1 | critical, high | @nuxt/devtools | Dev | Upgrade nuxt (which brings devtools); otherwise override |
+| launch-editor 2.14.1 | high, moderate | @nuxt/devtools, vite | Dev on Windows | Same as above |
+| vite 8.3.0 | moderate, low | @nuxt/vite-builder | Dev server | Upgrade nuxt; never expose the dev server (`dev:local` binds `0.0.0.0`, so only use it on a trusted network) |
+| nuxt, @nuxt/nitro-server, @nuxt/vite-builder, @nuxt/schema 4.5.2 | moderate, low | **direct** | Mostly server-only (n/a for static); dev-server config exposure | Upgrade `nuxt` to the latest 4.x |
+| devalue 5.9.2 | high, moderate, low | nuxt | Build-time serialization; client payload parsing | Upgrade nuxt; otherwise override |
+| seroval 1.6.7 | high, moderate | @nuxt/vite-builder | Build or dev | Upgrade nuxt; otherwise override |
+| undici 8.10.2 | high, moderate | nuxt | Build or dev (HTTP client) | Upgrade nuxt; otherwise override |
+| ws 8.21.3 | high | @nuxt/devtools, engine.io-client | Dev | Override to the patched 8.x |
+| node-forge 1.4.0 | high, moderate, low | listhen (Nuxt CLI and Nitro dev HTTPS) | Dev | Override to the patched 1.x |
+| tar 7.5.22 | high, moderate | @mapbox/node-pre-gyp via @vercel/nft | Build | Override to the patched 7.x |
+| source-map-js 1.2.1 | high | postcss, Vue compiler, css-tree | Build | Override to the patched 1.x |
+| zod 3.25.76 (prod), 4.6.5 (dev) | high | @nuxt/content, robots, sitemap (3.x); MCP SDK (4.x) | Build-time content validation of our own files | Upgrade the parents; override within each major |
+| @modelcontextprotocol/server and client 2.0.0 | high, moderate | @devframes/agentic via @eslint/config-inspector (@nuxt/eslint) | **Dev only**, never run as a server | Upgrade @nuxt/eslint; otherwise dismiss as "not used" (it's the ESLint config inspector's tooling) |
+| minimatch 5.1.9, 9.0.9, 10.2.6; glob 10.5.0, 13.0.6 | moderate | eslint, @nuxt/content, @vercel/nft, archiver | Build or lint, with our own patterns only | Override within each major |
+| fast-xml-parser 5.11.1 | moderate, low | sitemapd (@nuxtjs/sitemap) | Build, parsing our own sitemap | Upgrade @nuxtjs/sitemap; otherwise override |
+| terser 5.51.2, serialize-javascript 7.1.1 | moderate, low | vite, @rollup/plugin-terser (nitropack) | Build | Override within the major |
+
+**Steps (owner runs all npm commands; I prepare and review the changes)**
+
+1. **Baseline.** Start after the lockfile fix (`npm ci` passes). In WSL, from `src/`, run `npm audit --json > ../docs/security/audit-before.json` and `npm ls --all > ../docs/security/tree-before.txt`. Record the alert counts here.
+2. **Shrink the surface first** (each item is a reviewable, reversible change):
+   - [ ] **Replace `better-sqlite3` with Node's built-in SQLite.** Nuxt Content v3 supports `content: { experimental: { sqliteConnector: 'native' } }` on Node 22.5 or newer, and Netlify already pins Node 22. This drops a native addon, and with it the Windows/WSL native-module mismatch seen in August. Verify the option against the installed `@nuxt/content` version before relying on it, then `npm uninstall better-sqlite3`.
+   - [ ] Confirm that `@nuxt/devtools`, `@nuxt/eslint`'s config inspector and `listhen` are only exercised by `nuxt dev` and `eslint`. They can't be removed, because Nuxt and ESLint depend on them, but this justifies dismissing any residual dev-only alert that has no patch.
+3. **Upgrade direct dependencies** to the latest release within their current major (no major bumps without a separate decision): `nuxt`, `@nuxt/content`, `@nuxtjs/sitemap`, `@nuxtjs/robots`, `@nuxtjs/color-mode`, `@nuxt/eslint`, `eslint`, `vue`, `vue-router`, `buefy`, `sass`.
+   - Run `npm install <pkg>@^<current-major> ...`, then `npm update` to re-resolve transitive packages within their ranges. This alone should clear most alerts, since the majority are patch releases inside existing ranges.
+4. **Re-audit.** For each remaining alert, open the advisory on GitHub and read its **"Patched versions"** field. Don't guess versions. Then:
+   - If the patch is semver-compatible with the parent's declared range, add a scoped entry to `overrides` in `src/package.json`, for example `"overrides": { "node-forge": "^1.x.y" }`. Prefer nesting (`"listhen": { "node-forge": "..." }`) when only one parent needs it.
+   - If the patch needs a major bump the parent doesn't allow, don't force it. Check whether a newer parent has adopted it. If none has and the exposure is dev-only or server-only, dismiss the alert in GitHub with the reason "Vulnerable code is not actually used" or "Risk is tolerable", and record it in the table below.
+5. **Verify** with a clean install: `rm -rf node_modules && npm ci && npm run lint && npm run generate && npm run check && npm run preview`, then click through the QA matrix smoke rows.
+   - Compare `dist/` against the pre-upgrade build: page count, `_redirects`, and `sitemap.xml`.
+   - Run `npm audit` again, and save the output as `docs/security/audit-after.json`.
+6. **Commit** the lockfile and `package.json` changes as one reviewable commit, `fix(deps): resolve Dependabot security alerts`. Its body lists the overrides and each one's advisory link. Push it, confirm CI is green, and confirm GitHub shows 0 open alerts or only documented dismissals.
+7. **Keep it from recurring.** Add `.github/dependabot.yml` with weekly npm updates for `/src`, grouping minor and patch updates into one PR, plus monthly GitHub Actions updates. Remove each override once its parent ships the fix, so overrides don't silently pin old code.
+
+**Dismissal record** (fill in during step 4; GitHub dismissals must match):
+
+| Alert | Package | Reason | Exposure evidence | Revisit when |
+|---|---|---|---|---|
+| | | | | |
+
+**Done when:** `npm ci`, lint, generate and check pass on a clean install; CI is green; and every Dependabot alert is either closed by the upgrade or dismissed with a matching row above.
+
+#### Part B: Deploy
+
+
 **Pre-deploy checklist**
 
+- [ ] **Phase 6 Part A (dependency security) is done:** 0 open Dependabot alerts, or each dismissal is documented.
 - [ ] The Phase 5 commands all exit 0, and the results are recorded in QA_REPORT.md.
 - [ ] Open a deploy preview (push a branch and let Netlify build it).
 - [ ] In the preview, check `/_redirects` still contains the three `/projects` 301s, and that `/projects/buefy` lands on `/work/buefy`.

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased: conversion pass (2026-12-05)
+
+The brief's Phase 3: removing dead ends from the visitor journey.
+
+### Added
+- **Mobile nav CTA:** on touch screens, "Start a Project" now sits in the always-visible brand bar next to the burger, instead of hidden inside the collapsed menu (`NavBar.vue`, plus a burger-margin rule in `styles.css`).
+- **`NextStepPanel.vue`:** a closing call to action with related service links and a contact link that preselects the service when exactly one applies.
+  - **Case studies:** replaces the one-line "Get in touch". Related services come from each service's `relatedWork` list.
+  - **Blog posts:** previously had no CTA. Related services come from the post's `category`.
+- **Closing `ContactHero` band** on `/work` and `/blog`, which previously ended with no next step.
+- **Prompt under the homepage automation examples**, linking to systems integration and to the contact form with that service preselected.
+
+### Changed
+- Removed Imagine Land Works from systems integration's `relatedWork`. It's a website project, and listing it there implied integration work the case study doesn't show.
+
 ## Unreleased: foundation pass (2026-12-05)
 
 The brief's Phase 2: consolidating the design system and shared code. No visual redesign; the pages should look the same, except for the new visible breadcrumbs.

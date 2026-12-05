@@ -99,7 +99,8 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `ProcessSection` | The 6-step engagement process. |
 | `FaqSection` | Disclosure FAQ, with answers of 40 to 80 words. |
 | `CaseStudyCard`, `MediaFrame` | Work listings. |
-| `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. |
+| `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of home, services, work and blog index pages. |
+| `NextStepPanel` | The closing CTA on case studies and blog posts, with related service links and a service-preselecting contact link. |
 | `SystemsDiagram` | Hero illustration. |
 | `ProofStat` | Large figure plus label. Always paired with a measurement date. |
 | `ArticleHeader`, `PullQuote`, `Standfirst`, `Figure`, `Sidenote`, `DataTable`, `CodeSample` | Editorial furniture for case studies and posts. |

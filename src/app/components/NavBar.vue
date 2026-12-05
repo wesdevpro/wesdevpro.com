@@ -2,6 +2,11 @@
    <b-navbar class="site-navbar" :close-on-click="true" :mobile-burger="true" centered>
       <template #brand>
          <NavBrand />
+         <!-- Phones and tablets: the menu collapses behind the burger, so the
+              primary CTA sits in the always-visible brand bar instead. -->
+         <div class="navbar-item site-navbar__cta-item site-navbar__cta-item--touch is-hidden-desktop">
+            <NuxtLink to="/contact" class="button is-primary is-small site-navbar__cta">Start a Project</NuxtLink>
+         </div>
       </template>
       <template #start>
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/services'">Services</b-navbar-item>
@@ -10,7 +15,7 @@
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/blog'">Blog</b-navbar-item>
       </template>
       <template #end>
-         <b-navbar-item tag="div" class="site-navbar__cta-item">
+         <b-navbar-item tag="div" class="site-navbar__cta-item is-hidden-touch">
             <NuxtLink to="/contact" class="button is-primary site-navbar__cta">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
          </b-navbar-item>
          <ThemeToggle />
@@ -24,7 +29,7 @@ import { BNavbar, BNavbarItem } from "buefy";
 
 <style scoped>
 /* The primary CTA lives in the nav so "Start a Project" is one tap away on
-   every page. The Contact text link it replaces would be a duplicate path. */
+   every page: in the menu on desktop, in the brand bar on touch screens. */
 .site-navbar__cta-item {
   padding-block: 0;
 }
@@ -33,9 +38,9 @@ import { BNavbar, BNavbarItem } from "buefy";
   min-height: 2.75rem; /* 44px touch target */
 }
 
-@media (max-width: 1023px) {
-  .site-navbar__cta {
-    width: 100%;
-  }
+/* Pushes the touch CTA to the right, next to the burger. */
+.site-navbar__cta-item--touch {
+  margin-left: auto;
+  padding-right: 0;
 }
 </style>
