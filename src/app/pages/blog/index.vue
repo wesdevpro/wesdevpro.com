@@ -34,7 +34,7 @@ useSeoMeta({
   description: 'Technical articles by wesdevpro on software engineering, Vue, Nuxt, and product development.',
   ogTitle: 'Blog · wesdevpro',
   ogDescription: 'Technical articles by wesdevpro on software engineering, Vue, Nuxt, and product development.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 

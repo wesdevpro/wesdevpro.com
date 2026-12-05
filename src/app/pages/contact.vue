@@ -137,7 +137,7 @@
         <div v-else ref="successEl" class="contact-form__success" role="status" tabindex="-1">
           <p class="contact-form__success-title">Your email app should have opened with the message ready to send.</p>
           <p>If it didn't open, or you use webmail, copy the message below and send it to <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
-          <label class="contact-copy__label" for="contact-composed">Your message</label>
+          <label class="label contact-copy__label" for="contact-composed">Your message</label>
           <textarea id="contact-composed" class="textarea contact-copy__text" readonly :value="composed.body" rows="10" />
           <div class="contact-copy__actions">
             <button type="button" class="button is-primary" @click="copyMessage">{{ copyLabel }}</button>
@@ -322,7 +322,7 @@ useSeoMeta({
   description: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. I read every message myself.',
   ogTitle: 'Contact · wesdevpro',
   ogDescription: 'Tell me about your business and what you need built.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 </script>
@@ -388,11 +388,6 @@ useSeoMeta({
 .contact-copy__label {
   display: block;
   margin: 1rem 0 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
 }
 
 .contact-copy__text {

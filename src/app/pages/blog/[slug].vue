@@ -1,11 +1,12 @@
 <template>
   <article v-if="post" class="detail-page section is-medium">
+    <Breadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
     <header class="detail-page__header surface-panel">
       <p class="eyebrow">Blog</p>
       <h1 class="detail-page__title">{{ post.title }}</h1>
       <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
       <div class="detail-page__meta">
-        <span v-if="post.date" class="detail-page__meta-item">Published {{ formatDate(post.date) }}</span>
+        <span v-if="post.date" class="detail-page__meta-item">Published {{ publishedLabel }}</span>
         <span v-if="post.tags?.length" class="detail-page__meta-item">{{ post.tags.length }} topic{{ post.tags.length === 1 ? '' : 's' }}</span>
       </div>
       <AuthorCard
@@ -82,21 +83,14 @@ const nextPost = computed(() => {
   return list[(currentIndex + 1) % list.length]
 })
 
-function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC'
-  })
-}
+const publishedLabel = computed(() => (post.value?.date ? formatDate(post.value.date) : ''))
 
 useSeoMeta({
   title: () => post.value?.title || 'Blog Post',
   description: () => post.value?.description || 'Technical writing and engineering insights by wesdevpro.',
   ogTitle: () => post.value?.title || 'Blog Post · wesdevpro',
   ogDescription: () => post.value?.description || 'Technical writing and engineering insights by wesdevpro.',
-  ogImage: () => `https://wesdevpro.com${post.value?.coverImage || '/images/wesdevpro-banner.jpg'}`,
+  ogImage: () => absoluteUrl(post.value?.coverImage || DEFAULT_OG_IMAGE),
   ogType: 'article',
   articlePublishedTime: () => post.value?.date ? new Date(post.value.date).toISOString() : undefined,
   twitterCard: 'summary_large_image'
@@ -104,7 +98,7 @@ useSeoMeta({
 
 useHead(() => {
   if (!post.value) return {}
-  const url = `https://wesdevpro.com${route.path}`
+  const url = absoluteUrl(route.path)
   return {
     script: [
       {
@@ -117,29 +111,18 @@ useHead(() => {
           datePublished: post.value.date ? new Date(post.value.date).toISOString() : undefined,
           dateModified: new Date(post.value.updated || post.value.date).toISOString(),
           // Search engines need an absolute URL here; coverImage is site-relative. Same reason ogImage above is absolute.
-          image: `https://wesdevpro.com${post.value.coverImage || '/images/wesdevpro-banner.jpg'}`,
+          image: absoluteUrl(post.value.coverImage || DEFAULT_OG_IMAGE),
           author: author.value?.name
             ? {
                 '@type': 'Person',
                 name: author.value.name,
-                ...(post.value.author === 'wesdevpro' ? { '@id': 'https://wesdevpro.com/about#person', url: 'https://wesdevpro.com/about' } : {}),
+                ...(post.value.author === 'wesdevpro' ? { '@id': absoluteUrl('/about#person'), url: absoluteUrl('/about') } : {}),
               }
             : undefined,
-          publisher: { '@id': 'https://wesdevpro.com/#organization' },
+          publisher: { '@id': absoluteUrl('/#organization') },
           articleSection: post.value.category,
           keywords: post.value.tags?.join(', '),
           mainEntityOfPage: url,
-        }),
-      },
-      {
-        type: 'application/ld+json',
-        innerHTML: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Blog', item: 'https://wesdevpro.com/blog' },
-            { '@type': 'ListItem', position: 2, name: post.value.title, item: url },
-          ],
         }),
       },
     ],

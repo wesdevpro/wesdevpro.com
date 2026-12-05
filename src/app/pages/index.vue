@@ -19,7 +19,7 @@ useSeoMeta({
   description: 'I build custom software, connect the business systems you already use, and build websites that bring in inquiries. Independent software engineer based in South Carolina.',
   ogTitle: 'wesdevpro · Custom Software, Automation, and Websites for Small Businesses',
   ogDescription: 'Custom software, systems integration, and websites for small businesses, built directly by an experienced software engineer.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 

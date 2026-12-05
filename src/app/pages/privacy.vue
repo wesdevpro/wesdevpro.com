@@ -33,14 +33,14 @@
 // Update it whenever any of those change, and bump UPDATED.
 const appConfig = useAppConfig()
 const UPDATED = '2026-12-05'
-const updatedLabel = new Date(UPDATED).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+const updatedLabel = formatDate(UPDATED)
 
 useSeoMeta({
   title: 'Privacy Notice',
   description: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that opens your own email app.',
   ogTitle: 'Privacy Notice · wesdevpro',
   ogDescription: 'How wesdevpro.com handles data.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 </script>

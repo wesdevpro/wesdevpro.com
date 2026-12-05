@@ -6,8 +6,9 @@ description: How this Nuxt 4 site is structured — directory layout, module lis
 # Nuxt conventions in this repo
 
 This is a Nuxt 4 project (`srcDir` layout: everything app-level lives under `src/app/`, config
-files live at `src/`). Vue 3.5 + `vue-router` 5, no Pinia/state library, no `server/` API routes —
-content is served entirely through `@nuxt/content` collections, not a custom backend.
+files live at `src/`). Vue 3.5 + `vue-router` 5, no Pinia/state library. Content is served through
+`@nuxt/content` collections. `src/server/` holds only prerendered JSON for the agent-discovery
+manifest (see `src/server/README.md`); there is no runtime backend.
 
 ## When to use
 
@@ -33,8 +34,15 @@ src/
     └── assets/                sass/ (compiled separately, see the buefy skill) and images/
 ```
 
-There is no `composables/`, `utils/`, or `server/` directory yet — if you add one, it's a new
-convention, not an existing one to blindly follow.
+Shared code (both auto-imported by Nuxt):
+
+- `app/utils/site.ts`: `SITE_URL`, `DEFAULT_OG_IMAGE`, `absoluteUrl(path)`, `formatDate(date, 'short' | 'long')`.
+  Use these instead of hardcoding the domain or re-declaring a date formatter.
+- `app/composables/useContent.ts`: `useServices()` and `useVisibleWork()`. They hold the one
+  definition of sort order and the `offline` rule; never re-query and re-sort a collection inline.
+
+Auto-imported utils are reliable in `<script setup>`. In templates, compute a value in the script
+(e.g. `const dateLabel = computed(() => formatDate(...))`) rather than calling the util inline.
 
 ## Modules registered
 
@@ -85,4 +93,6 @@ matters for larger libraries; small utility packages are fine falling through to
 | New Vue plugin registered inside a component or `app.vue` | Put it in `app/plugins/` as `defineNuxtPlugin`, matching `buefy-plugin.ts` |
 | New content collection added without updating `content.config.ts` | Every collection needs a Zod schema there — content won't be queryable via `queryCollection()` otherwise |
 | Large new dependency bloats the default `vendor` chunk | Add an `id.includes(...)` branch in `nuxt.config.ts`'s `manualChunks` |
-| Assuming a `server/` API route exists for something | It doesn't — this site has no custom backend; data comes from `@nuxt/content` collections only |
+| Assuming a runtime `server/` API exists | It doesn't. `server/` only produces prerendered JSON; data comes from `@nuxt/content` |
+| Listing work or services with a fresh `queryCollection(...).all()` + sort | Use `useVisibleWork()` / `useServices()` |
+| Hand-writing `BreadcrumbList` JSON-LD | Use `<Breadcrumbs :items>`, which renders the trail and the schema together |

@@ -37,16 +37,9 @@ useSeoMeta({
   description: 'Client work, open source contributions, and product-focused builds by wesdevpro.',
   ogTitle: 'Work · wesdevpro',
   ogDescription: 'Client work, open source contributions, and product-focused builds by wesdevpro.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 
-const { data: projects } = await useAsyncData('work', async () => {
-  const data = await queryCollection('work').all()
-  return data
-    .filter((item) => !item.offline)
-    .sort((a, b) => {
-      return ((a.order ?? Infinity) - (b.order ?? Infinity)) || (new Date(b.date).getTime() - new Date(a.date).getTime())
-    })
-})
+const { data: projects } = await useVisibleWork()
 </script>

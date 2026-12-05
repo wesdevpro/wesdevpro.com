@@ -1,7 +1,7 @@
 <template>
   <header class="section-header">
     <p class="section-header__eyebrow">{{ eyebrow }}</p>
-    <component :is="level" class="title section-header__title">{{ title }}</component>
+    <component :is="level" :id="titleId" class="title section-header__title">{{ title }}</component>
     <p v-if="subtitle" class="section-header__subtitle">{{ subtitle }}</p>
   </header>
 </template>
@@ -12,6 +12,8 @@ interface Props {
   title: string
   subtitle?: string
   level?: 'h1' | 'h2'
+  /** id for the heading, so a parent <section> can point aria-labelledby at it */
+  titleId?: string
 }
 
 withDefaults(defineProps<Props>(), {

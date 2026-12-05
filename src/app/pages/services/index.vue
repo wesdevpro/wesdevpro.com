@@ -55,10 +55,7 @@
 </template>
 
 <script setup lang="ts">
-const { data: services } = await useAsyncData('services', async () => {
-  const data = await queryCollection('services').all()
-  return data.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
-})
+const { data: services } = await useServices()
 
 // Service-specific questions live on each /services/<slug> page. These are
 // the ones that apply to every engagement. The pricing and maintenance
@@ -89,24 +86,8 @@ useSeoMeta({
   description: 'Custom business software, systems integration and workflow automation, and website development for small businesses, from an engineer based in South Carolina.',
   ogTitle: 'Services · wesdevpro',
   ogDescription: 'Custom business software, systems integration and workflow automation, and website development for small businesses.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
-})
-
-useHead({
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wesdevpro.com/' },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://wesdevpro.com/services' },
-        ],
-      }),
-    },
-  ],
 })
 </script>
 

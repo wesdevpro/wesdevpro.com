@@ -2,12 +2,7 @@
   <div v-if="service" class="service-page">
     <section class="section service-hero">
       <div class="container is-max-desktop">
-        <nav class="breadcrumb service-breadcrumb" aria-label="Breadcrumb">
-          <ul>
-            <li><NuxtLink to="/services">Services</NuxtLink></li>
-            <li class="is-active"><NuxtLink :to="service.path" aria-current="page">{{ service.title }}</NuxtLink></li>
-          </ul>
-        </nav>
+        <Breadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
         <SectionHeader
           :eyebrow="service.title"
           :title="service.headline || service.title"
@@ -130,25 +125,24 @@ const contactHref = computed(() => `/contact?service=${slug.value}`)
 
 const faqItems = computed(() => service.value?.faq ?? [])
 
-const { data: relatedWork } = await useAsyncData(`service-related:${route.path}`, async () => {
+const { data: visibleWork } = await useVisibleWork()
+const relatedWork = computed(() => {
   const paths = service.value?.relatedWork ?? []
-  if (!paths.length) return []
-  const all = await queryCollection('work').all()
-  return all.filter((item) => paths.includes(item.path) && !item.offline)
-}, { watch: [service] })
+  return (visibleWork.value ?? []).filter((item) => paths.includes(item.path))
+})
 
 useSeoMeta({
   title: () => service.value?.seoTitle || service.value?.title || 'Service',
   description: () => service.value?.summary || 'A service offered by wesdevpro.',
   ogTitle: () => `${service.value?.title ?? 'Service'} · wesdevpro`,
   ogDescription: () => service.value?.summary || 'A service offered by wesdevpro.',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 
 useHead(() => {
   if (!service.value) return {}
-  const url = `https://wesdevpro.com${route.path}`
+  const url = absoluteUrl(route.path)
   return {
     script: [
       {
@@ -160,21 +154,10 @@ useHead(() => {
           serviceType: service.value.title,
           description: service.value.summary,
           url,
-          provider: { '@id': 'https://wesdevpro.com/#organization' },
+          provider: { '@id': absoluteUrl('/#organization') },
           areaServed: [
             { '@type': 'State', name: 'South Carolina' },
             { '@type': 'Country', name: 'United States' },
-          ],
-        }),
-      },
-      {
-        type: 'application/ld+json',
-        innerHTML: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Services', item: 'https://wesdevpro.com/services' },
-            { '@type': 'ListItem', position: 2, name: service.value.title, item: url },
           ],
         }),
       },
@@ -198,14 +181,6 @@ useHead(() => {
 </script>
 
 <style scoped>
-.service-breadcrumb {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  margin-bottom: var(--space-md);
-}
-
 .service-hero__actions {
   display: flex;
   flex-wrap: wrap;

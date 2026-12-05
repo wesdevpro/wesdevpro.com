@@ -4,14 +4,14 @@
     <p v-if="whoFor" class="service-card__who-for">{{ whoFor }}</p>
 
     <div v-if="includes?.length" class="service-card__group">
-      <p class="service-card__group-label">Includes</p>
+      <p class="label">Includes</p>
       <ul class="service-card__list service-card__list--includes">
         <li v-for="item in includes" :key="item">{{ item }}</li>
       </ul>
     </div>
 
     <div v-if="excludes?.length" class="service-card__group">
-      <p class="service-card__group-label">Scoped separately</p>
+      <p class="label">Scoped Separately</p>
       <ul class="service-card__list service-card__list--excludes">
         <li v-for="item in excludes" :key="item">{{ item }}</li>
       </ul>
@@ -70,15 +70,6 @@ withDefaults(defineProps<Props>(), {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-}
-
-.service-card__group-label {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
 }
 
 .service-card__list {

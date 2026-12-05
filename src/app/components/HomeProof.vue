@@ -1,8 +1,7 @@
 <template>
   <section class="section home-proof" aria-labelledby="home-proof-title">
     <div class="container is-max-desktop">
-      <p class="eyebrow">Credentials</p>
-      <h2 id="home-proof-title" class="title is-3 home-proof__title">Experience You Can Check</h2>
+      <SectionHeader eyebrow="Credentials" title="Experience You Can Check" title-id="home-proof-title" />
 
       <div class="columns is-variable is-8">
         <div v-if="bigStat" class="column is-5">
@@ -18,15 +17,15 @@
         <div class="column">
           <ul class="credentials">
             <li>
-              <p class="credentials__label">Open Source</p>
+              <p class="label">Open Source</p>
               <p>I'm the lead maintainer of <NuxtLink to="/work/buefy">Buefy</NuxtLink>, and I led its migration from Vue 2 to Vue 3. Other developers build products on that code, so every release has to keep their work running.</p>
             </li>
             <li>
-              <p class="credentials__label">Professional Engineering</p>
+              <p class="label">Professional Engineering</p>
               <p>I work full-time as a software engineer in financial technology, where software has to be correct and secure before it ships. I bring the same habits to client work.</p>
             </li>
             <li>
-              <p class="credentials__label">Across the Stack</p>
+              <p class="label">Across the Stack</p>
               <p>I build interfaces, databases, cloud services, and the integrations between them, so one person can carry a project from the first sketch to production.</p>
             </li>
           </ul>
@@ -40,9 +39,8 @@
 // Figures come from the Buefy entry's frontmatter, where the measurement
 // date and source are recorded next to them. Never show a figure here
 // without its date.
-const { data: buefy } = await useAsyncData('home-proof-buefy', () => {
-  return queryCollection('work').where('name', '=', 'Buefy').first()
-})
+const { data: work } = await useVisibleWork()
+const buefy = computed(() => work.value?.find((item) => item.path === '/work/buefy'))
 
 const bigStat = computed(() => buefy.value?.stat)
 const smallStat = computed(() => buefy.value?.secondaryStat)
@@ -50,7 +48,7 @@ const smallStat = computed(() => buefy.value?.secondaryStat)
 const statAsOf = computed(() => {
   const date = buefy.value?.stat?.asOf
   if (!date) return null
-  return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
+  return formatDate(date, 'short')
 })
 </script>
 
@@ -58,10 +56,6 @@ const statAsOf = computed(() => {
 .home-proof {
   border-top: var(--border-hairline);
   border-bottom: var(--border-hairline);
-}
-
-.home-proof__title {
-  margin-bottom: var(--space-lg);
 }
 
 .proof {
@@ -97,14 +91,5 @@ const statAsOf = computed(() => {
 
 .credentials li p:last-child {
   margin: 0;
-}
-
-.credentials__label {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
 }
 </style>

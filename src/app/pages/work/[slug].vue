@@ -1,5 +1,6 @@
 <template>
   <article v-if="visiblePost" class="detail-page section is-medium">
+    <Breadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
     <ArticleHeader
       :title="visiblePost.name"
       :standfirst="visiblePost.description"
@@ -71,12 +72,7 @@ const visiblePost = computed(() => (post.value && !post.value.offline ? post.val
 // "Next work" — same sort as the Work index, offline entries excluded so
 // this can never link somewhere that 404s, wrapping around to the first
 // visible entry.
-const { data: allWork } = await useAsyncData('all-work', async () => {
-  const data = await queryCollection('work').all()
-  return data
-    .filter((item) => !item.offline)
-    .sort((a, b) => ((a.order ?? Infinity) - (b.order ?? Infinity)) || (new Date(b.date).getTime() - new Date(a.date).getTime()))
-})
+const { data: allWork } = await useVisibleWork()
 
 const nextWork = computed(() => {
   const list = allWork.value
@@ -85,15 +81,6 @@ const nextWork = computed(() => {
   if (currentIndex === -1) return null
   return list[(currentIndex + 1) % list.length]
 })
-
-function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC'
-  })
-}
 
 const articleMeta = computed(() => {
   if (!visiblePost.value) return []
@@ -137,28 +124,11 @@ useSeoMeta({
   description: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
   ogTitle: () => (visiblePost.value?.name ? seoTitle(visiblePost.value.name, visiblePost.value.concept) : 'Work · wesdevpro'),
   ogDescription: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
-  ogImage: () => `https://wesdevpro.com${visiblePost.value?.coverImage || '/images/wesdevpro-banner.jpg'}`,
+  ogImage: () => absoluteUrl(visiblePost.value?.coverImage || DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 
-useHead(() => {
-  if (!visiblePost.value) return {}
-  return {
-    script: [
-      {
-        type: 'application/ld+json',
-        innerHTML: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Work', item: 'https://wesdevpro.com/work' },
-            { '@type': 'ListItem', position: 2, name: visiblePost.value.name, item: `https://wesdevpro.com${route.path}` },
-          ],
-        }),
-      },
-    ],
-  }
-})
+// BreadcrumbList schema is emitted by <Breadcrumbs> in the template.
 </script>
 
 <style scoped>

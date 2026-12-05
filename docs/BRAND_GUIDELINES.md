@@ -91,7 +91,9 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 
 | Component | Use |
 |---|---|
-| `SectionHeader` | Eyebrow, title and subtitle at the top of a section. |
+| `SectionHeader` | Eyebrow, title and subtitle at the top of a section. Its `title-id` prop lets a `<section aria-labelledby>` reference it. |
+| `.label` / `.label--accent` (global class) | Small mono uppercase metadata label (field names, statuses, captions). Use it instead of re-declaring mono, uppercase and tracking in scoped CSS. |
+| `Breadcrumbs` | Visible trail and `BreadcrumbList` schema from one `items` prop. Used on service, case-study and blog pages. |
 | `ServiceCard` | Service summary with deliverables and a CTA. |
 | `ProblemSolutionList` | Ruled two-column problem and fix list (home, service pages). Prefer it to card grids. |
 | `ProcessSection` | The 6-step engagement process. |

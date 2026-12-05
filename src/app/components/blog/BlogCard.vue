@@ -8,7 +8,7 @@
 
         <div class="card-content content-card__body">
             <div class="content-card__meta-row">
-                <p class="content-card__eyebrow">{{ formatDate(date) }}</p>
+                <p class="content-card__eyebrow">{{ dateLabel }}</p>
                 <p class="content-card__author">By {{ author }}</p>
             </div>
 
@@ -53,15 +53,8 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const dateLabel = computed(() => formatDate(props.date, 'short'))
+
 const previewTags = computed(() => props.tags?.slice(0, 2) ?? [])
 const overflowTagCount = computed(() => Math.max((props.tags?.length ?? 0) - previewTags.value.length, 0))
-
-function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC'
-  })
-}
 </script>

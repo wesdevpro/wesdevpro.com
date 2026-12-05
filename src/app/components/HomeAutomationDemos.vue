@@ -46,17 +46,17 @@
         <p class="demo-panel__intro">{{ demo.intro }}</p>
         <div class="demo-flow">
           <div class="demo-flow__col">
-            <p class="demo-flow__label">Before: arrives as</p>
+            <p class="label">Before: arrives as</p>
             <pre class="demo-flow__data">{{ demo.input }}</pre>
           </div>
           <div class="demo-flow__col">
-            <p class="demo-flow__label">What happens</p>
+            <p class="label">What happens</p>
             <ol class="demo-flow__steps">
               <li v-for="step in demo.steps" :key="step">{{ step }}</li>
             </ol>
           </div>
           <div class="demo-flow__col">
-            <p class="demo-flow__label demo-flow__label--out">After: ends up as</p>
+            <p class="label label--accent">After: ends up as</p>
             <pre class="demo-flow__data demo-flow__data--out">{{ demo.output }}</pre>
           </div>
         </div>
@@ -299,19 +299,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-md);
   margin-top: var(--space-md);
-}
-
-.demo-flow__label {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.demo-flow__label--out {
-  color: var(--color-accent);
 }
 
 .demo-flow__data {

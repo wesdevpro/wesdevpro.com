@@ -26,8 +26,5 @@
 <script setup lang="ts">
 // Read from the services collection so the homepage and /services/<slug>
 // pages can't drift apart.
-const { data: services } = await useAsyncData('home-services', async () => {
-  const data = await queryCollection('services').all()
-  return data.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
-})
+const { data: services } = await useServices()
 </script>

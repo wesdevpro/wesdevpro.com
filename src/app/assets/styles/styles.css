@@ -188,6 +188,24 @@ body,
   font-weight: var(--weight-bold);
 }
 
+/* Small mono metadata label: field names, statuses, "Problem" / "What I
+   do", stat captions. Same voice as the eyebrow but quieter and without the
+   slash, so it never competes with the section signature. Use this instead
+   of re-declaring mono + uppercase + tracking in a scoped style. */
+.label {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.label--accent {
+  color: var(--color-accent);
+}
+
 .listing-header__title,
 .section-header__title {
   font-size: var(--step-4);

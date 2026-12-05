@@ -43,6 +43,14 @@ Ranked by business impact, then conversion, UX, technical quality, maintainabili
 - Rewrote `ContactHero` and `ProcessSection` (6 steps) as shared, configurable components.
 - New shared components: `ProblemSolutionList` and `SystemsDiagram`. `CaseStudyCard` gained a `titleTag` prop.
 - Wrote BRAND_GUIDELINES.md and updated the writing and seo skills.
+- **Second foundation pass (consolidation):**
+  - a global `.label` class
+  - a `Breadcrumbs` component that generates its own schema
+  - `app/utils/site.ts` (site URL, `absoluteUrl`, `formatDate`)
+  - `app/composables/useContent.ts` (`useServices`, `useVisibleWork`)
+  - a `SectionHeader` `titleId` prop
+
+  This removed the duplicated label CSS, date formatters, domain strings, breadcrumb JSON-LD and collection queries.
 
 ### Phase 3: Conversion (done, except Imagine Land Works content)
 - `services` schema: `headline`, `summary`, `seoTitle`, `problems`, `useCases`, `faq`, `relatedWork`.

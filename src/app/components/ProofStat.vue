@@ -1,7 +1,7 @@
 <template>
   <div v-if="value !== undefined && value !== null && value !== ''" class="proof-stat" :class="{ 'proof-stat--big': big }">
     <p class="proof-stat__value" :class="{ 'is-pending': pending }">{{ value }}</p>
-    <p class="proof-stat__label">{{ label }}</p>
+    <p class="label proof-stat__label">{{ label }}</p>
   </div>
 </template>
 
@@ -57,10 +57,5 @@ withDefaults(defineProps<Props>(), {
 
 .proof-stat__label {
   margin: 0.2rem 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
 }
 </style>

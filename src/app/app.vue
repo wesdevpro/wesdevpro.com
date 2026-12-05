@@ -9,8 +9,6 @@ const route = useRoute()
 const config = useRuntimeConfig()
 const appConfig = useAppConfig()
 
-const SITE_URL = 'https://wesdevpro.com'
-
 // Function form (not a plain object) so the canonical href re-resolves on
 // client-side route changes, not just on first render.
 useHead(() => ({
@@ -55,7 +53,7 @@ useHead({
             name: 'wesdevpro',
             url: SITE_URL,
             logo: `${SITE_URL}/favicon.svg`,
-            image: `${SITE_URL}/images/wesdevpro-banner.jpg`,
+            image: absoluteUrl(DEFAULT_OG_IMAGE),
             email: appConfig.contactEmail,
             description: 'Custom software, systems integration and workflow automation, and website development for small businesses.',
             founder: { '@id': `${SITE_URL}/about#person` },

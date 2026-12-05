@@ -1,9 +1,9 @@
 <template>
   <ul class="problem-list">
     <li v-for="item in items" :key="item.problem" class="problem-list__item">
-      <p class="problem-list__label">Problem</p>
+      <p class="label">Problem</p>
       <p class="problem-list__problem">{{ item.problem }}</p>
-      <p class="problem-list__label problem-list__label--solution">What I do</p>
+      <p class="label label--accent problem-list__solution-label">What I do</p>
       <p class="problem-list__solution">{{ item.solution }}</p>
       <NuxtLink v-if="item.href" :to="item.href" class="problem-list__link">
         {{ item.linkLabel || 'See the service' }} <span aria-hidden="true">-&gt;</span>
@@ -40,18 +40,8 @@ defineProps<{ items: ProblemItem[] }>()
   border-top: var(--border-hairline);
 }
 
-.problem-list__label {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.problem-list__label--solution {
+.problem-list__solution-label {
   margin-top: 0.75rem;
-  color: var(--color-accent);
 }
 
 .problem-list__problem {

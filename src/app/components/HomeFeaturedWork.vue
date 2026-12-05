@@ -13,7 +13,7 @@
             <MediaFrame :src="item.coverImage" :alt="`${item.name} cover image`" />
           </div>
           <div class="featured-item__body">
-            <p class="featured-item__label">{{ labelFor(item) }}</p>
+            <p class="label label--accent">{{ labelFor(item) }}</p>
             <h3 class="title is-3 featured-item__title">{{ item.name }}</h3>
             <p v-if="item.description" class="featured-item__summary">{{ item.description }}</p>
             <NuxtLink :to="item.path" class="button is-primary">
@@ -27,13 +27,9 @@
 </template>
 
 <script setup lang="ts">
-const { data: work } = await useAsyncData('home-featured-work', async () => {
-  const data = await queryCollection('work').all()
-  return data
-    .filter((item) => !item.offline && !item.concept)
-    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
-    .slice(0, 2)
-})
+const { data: allWork } = await useVisibleWork()
+// Concept builds are never featured as proof on the homepage.
+const work = computed(() => (allWork.value ?? []).filter((item) => !item.concept).slice(0, 2))
 
 function labelFor(item: { client?: string; repoUrl?: string; sector?: string }) {
   if (item.client) return ['Client Project', item.sector].filter(Boolean).join(' · ')
@@ -58,15 +54,6 @@ function labelFor(item: { client?: string; repoUrl?: string; sector?: string }) 
 .featured-item--with-media {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
-}
-
-.featured-item__label {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-accent);
 }
 
 .featured-item__title {

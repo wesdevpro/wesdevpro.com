@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased: foundation pass (2026-12-05)
+
+The brief's Phase 2: consolidating the design system and shared code. No visual redesign; the pages should look the same, except for the new visible breadcrumbs.
+
+### Added
+- **`.label` and `.label--accent`:** a global mono metadata label class in `styles.css`. It replaces 9 scoped copies of the same rule (ProblemSolutionList, HomeProof, HomeFeaturedWork, HomeAutomationDemos, ServiceCard, ProofStat, contact).
+- **`Breadcrumbs.vue`:** a visible breadcrumb trail plus generated `BreadcrumbList` schema. Now on service pages and, for the first time visibly, on case studies and blog posts.
+- **`app/utils/site.ts`:** `SITE_URL`, `DEFAULT_OG_IMAGE`, `absoluteUrl()`, `formatDate()`. It replaces 5 local date formatters and about 20 hardcoded domain strings.
+- **`app/composables/useContent.ts`:** `useServices()` and `useVisibleWork()`. They replace 7 separate query-filter-sort blocks.
+- **`SectionHeader`:** a `titleId` prop.
+
+### Changed
+- `HomeProof` uses `SectionHeader` instead of hand-rolled eyebrow and heading markup.
+- Hand-written `BreadcrumbList` JSON-LD was removed from the services index, service, work and blog pages. Each detail page now gets it from `Breadcrumbs`; the services index has no breadcrumb schema, since it's a single level.
+- The `ServiceCard` label is now "Scoped Separately", in Title Case to match the other labels.
+- `nuxt` skill and BRAND_GUIDELINES.md: document the shared utils, composables, `.label` and `Breadcrumbs`.
+
 ## Unreleased: website transformation (2026-12-05)
 
 The full rationale is in `docs/WEBSITE_AUDIT.md`, and the status and the steps left for the owner are in `docs/IMPLEMENTATION_PLAN.md`.

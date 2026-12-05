@@ -76,15 +76,6 @@ const props = withDefaults(defineProps<Props>(), {
 const previewTags = computed(() => props.tags?.slice(0, 3) ?? [])
 const overflowTagCount = computed(() => Math.max((props.tags?.length ?? 0) - previewTags.value.length, 0))
 
-function formatDate(date: string | Date) {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC'
-  })
-}
-
 // Client / Open Source / Concept status should read unmistakably on every
 // card, not just the ones missing a verified date — inferred from existing
 // fields rather than a new required field, so nothing needs backfilling.
@@ -99,7 +90,7 @@ const statusLabel = computed(() => {
 // exact date rendered as if it were real.
 const eyebrowText = computed(() => {
   const status = statusLabel.value
-  const dateText = props.dateVerified ? formatDate(props.date) : null
+  const dateText = props.dateVerified ? formatDate(props.date, 'short') : null
   if (status && dateText) return `${status} · ${dateText}`
   return status || dateText
 })

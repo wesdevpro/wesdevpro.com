@@ -53,7 +53,7 @@ useSeoMeta({
   description: "Wesley Ford is a software engineer in South Carolina who builds custom software, system integrations, and websites for small businesses. Lead maintainer of Buefy.",
   ogTitle: 'About · wesdevpro',
   ogDescription: "Wesley Ford is a software engineer in South Carolina who builds custom software, system integrations, and websites for small businesses. Lead maintainer of Buefy.",
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
+  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
   twitterCard: 'summary_large_image'
 })
 
@@ -66,9 +66,9 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
-        '@id': 'https://wesdevpro.com/about#person',
+        '@id': absoluteUrl('/about#person'),
         name: 'Wesley Ford',
-        url: 'https://wesdevpro.com/about',
+        url: absoluteUrl('/about'),
         jobTitle: 'Software Engineer',
         description: 'Lead maintainer of Buefy, an open source Vue component library. Builds custom software, system integrations, and websites for small businesses.',
         knowsAbout: ['Software engineering', 'Systems integration', 'Workflow automation', 'Web development', 'Vue.js', 'Open source software'],
