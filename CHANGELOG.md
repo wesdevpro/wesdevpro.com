@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: deployment-readiness prep (2026-12-05)
+
+### Added
+- **`.github/dependabot.yml`:**
+  - weekly npm updates for `/src`, with minor and patch updates grouped into one PR
+  - monthly GitHub Actions updates
+
+### Changed
+- `ProblemItem` moved from `ProblemSolutionList.vue` to `app/types/problem.ts`, so no file imports a type from a `.vue` file.
+
 ## Unreleased: growth pass (2026-12-05)
 
 The brief's Phase 4: measurement and SEO gaps that need no accounts or npm.

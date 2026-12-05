@@ -13,12 +13,7 @@
 </template>
 
 <script setup lang="ts">
-export interface ProblemItem {
-  problem: string
-  solution: string
-  href?: string
-  linkLabel?: string
-}
+import type { ProblemItem } from '~/types/problem'
 
 defineProps<{ items: ProblemItem[] }>()
 </script>

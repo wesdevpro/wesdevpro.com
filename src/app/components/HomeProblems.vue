@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ProblemItem } from './ProblemSolutionList.vue'
+import type { ProblemItem } from '~/types/problem'
 
 const problems: ProblemItem[] = [
   {

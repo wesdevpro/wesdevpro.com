@@ -136,7 +136,7 @@ The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build 
 
 1. **Baseline.** Start after the lockfile fix (`npm ci` passes). In WSL, from `src/`, run `npm audit --json > ../docs/security/audit-before.json` and `npm ls --all > ../docs/security/tree-before.txt`. Record the alert counts here.
 2. **Shrink the surface first** (each item is a reviewable, reversible change):
-   - [ ] **Replace `better-sqlite3` with Node's built-in SQLite.** Nuxt Content v3 supports `content: { experimental: { sqliteConnector: 'native' } }` on Node 22.5 or newer, and Netlify already pins Node 22. This drops a native addon, and with it the Windows/WSL native-module mismatch seen in August. Verify the option against the installed `@nuxt/content` version before relying on it, then `npm uninstall better-sqlite3`.
+   - [ ] **Replace `better-sqlite3` with Node's built-in SQLite.** Nuxt Content v3 supports `content: { experimental: { sqliteConnector: 'native' } }` on Node 22.5 or newer, and Netlify already pins Node 22. This drops a native addon, and with it the Windows/WSL native-module mismatch seen in August. Verify the option against the installed `@nuxt/content` version before relying on it, then `npm uninstall better-sqlite3`. (Not yet verified: on 2026-12-05 `node_modules` wasn't readable from Windows, and the lockfile pins `@nuxt/content` 3.16.0. After `npm ci`, run `grep -rn sqliteConnector node_modules/@nuxt/content/dist/*.d.mts`. Only add the option if it shows up.)
    - [ ] Confirm that `@nuxt/devtools`, `@nuxt/eslint`'s config inspector and `listhen` are only exercised by `nuxt dev` and `eslint`. They can't be removed, because Nuxt and ESLint depend on them, but this justifies dismissing any residual dev-only alert that has no patch.
 3. **Upgrade direct dependencies** to the latest release within their current major (no major bumps without a separate decision): `nuxt`, `@nuxt/content`, `@nuxtjs/sitemap`, `@nuxtjs/robots`, `@nuxtjs/color-mode`, `@nuxt/eslint`, `eslint`, `vue`, `vue-router`, `buefy`, `sass`.
    - Run `npm install <pkg>@^<current-major> ...`, then `npm update` to re-resolve transitive packages within their ranges. This alone should clear most alerts, since the majority are patch releases inside existing ranges.
@@ -147,7 +147,7 @@ The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build 
    - Compare `dist/` against the pre-upgrade build: page count, `_redirects`, and `sitemap.xml`.
    - Run `npm audit` again, and save the output as `docs/security/audit-after.json`.
 6. **Commit** the lockfile and `package.json` changes as one reviewable commit, `fix(deps): resolve Dependabot security alerts`. Its body lists the overrides and each one's advisory link. Push it, confirm CI is green, and confirm GitHub shows 0 open alerts or only documented dismissals.
-7. **Keep it from recurring.** Add `.github/dependabot.yml` with weekly npm updates for `/src`, grouping minor and patch updates into one PR, plus monthly GitHub Actions updates. Remove each override once its parent ships the fix, so overrides don't silently pin old code.
+7. **Keep it from recurring.** (Done 2026-12-05: `.github/dependabot.yml` added.) `.github/dependabot.yml` sets up weekly npm updates for `/src`, grouping minor and patch updates into one PR, plus monthly GitHub Actions updates. Remove each override once its parent ships the fix, so overrides don't silently pin old code.
 
 **Dismissal record** (fill in during step 4; GitHub dismissals must match):
 
