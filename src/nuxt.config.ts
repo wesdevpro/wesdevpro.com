@@ -106,6 +106,14 @@ export default defineNuxtConfig({
     // no visual or behavioral change.
     inlineStyles: false,
   },
+  content: {
+    experimental: {
+      // Node's built-in SQLite (node:sqlite, Node 22.13+ without a flag)
+      // instead of the better-sqlite3 native addon: no install script to
+      // build, and no Windows/WSL binary mismatch. CI and Netlify run Node 22.
+      sqliteConnector: "native",
+    },
+  },
   colorMode: {
     preference: "system",
     fallback: "light",

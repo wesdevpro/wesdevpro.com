@@ -1,10 +1,12 @@
 <template>
-   <a href="#main-content" class="skip-link">Skip to content</a>
-   <NavBar />
-   <main id="main-content" class="container is-fluid site-main" tabindex="-1">
+  <div class="site-shell">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <NavBar />
+    <main id="main-content" class="container is-fluid site-main" tabindex="-1">
       <slot />
-   </main>
-   <NavFooter />
+    </main>
+    <NavFooter />
+  </div>
 </template>
 
 <style scoped>

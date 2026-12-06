@@ -2,7 +2,7 @@
   <div v-if="service" class="service-page">
     <section class="section service-hero">
       <div class="container is-max-desktop">
-        <Breadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
+        <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
         <SectionHeader
           :eyebrow="service.title"
           :title="service.headline || service.title"

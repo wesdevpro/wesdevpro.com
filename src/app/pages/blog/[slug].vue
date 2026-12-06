@@ -1,6 +1,6 @@
 <template>
   <article v-if="post" class="detail-page section is-medium">
-    <Breadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
+    <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
     <header class="detail-page__header surface-panel">
       <p class="eyebrow">Blog</p>
       <h1 class="detail-page__title">{{ post.title }}</h1>

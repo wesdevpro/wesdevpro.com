@@ -28,6 +28,8 @@ npm run preview
 
 | Command | Date | Result | Notes |
 |---|---|---|---|
+| `npm ci` | 2026-12-05 | Pass | 1050 packages. No EBADPLATFORM, so the lockfile fix works. npm audit: 41 vulnerabilities (4 critical, 16 high, 20 moderate, 1 low), handled in Phase 6 Part A. Install scripts blocked for `@parcel/watcher`, `better-sqlite3`, `esbuild` and `unrs-resolver`. |
+| `npm run lint` (first run) | 2026-12-05 | Fail: 7 errors, 17 warnings | Errors fixed: `Breadcrumbs` renamed to `SiteBreadcrumbs`; MDC components `Figure`, `Sidenote` and `Standfirst` exempted from the multi-word rule; layout wrapped in a single root; redundant `/* global */` removed from `check-dist.mjs`. Warnings were there before this work and are left as is. |
 | `npm run lint` | | | |
 | `npm run generate` | | | |
 | `npm run check` | | | |

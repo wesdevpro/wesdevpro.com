@@ -95,4 +95,4 @@ matters for larger libraries; small utility packages are fine falling through to
 | Large new dependency bloats the default `vendor` chunk | Add an `id.includes(...)` branch in `nuxt.config.ts`'s `manualChunks` |
 | Assuming a runtime `server/` API exists | It doesn't. `server/` only produces prerendered JSON; data comes from `@nuxt/content` |
 | Listing work or services with a fresh `queryCollection(...).all()` + sort | Use `useVisibleWork()` / `useServices()` |
-| Hand-writing `BreadcrumbList` JSON-LD | Use `<Breadcrumbs :items>`, which renders the trail and the schema together |
+| Hand-writing `BreadcrumbList` JSON-LD | Use `<SiteBreadcrumbs :items>`, which renders the trail and the schema together |

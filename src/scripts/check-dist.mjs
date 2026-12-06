@@ -7,8 +7,6 @@
 //
 // Exits 1 and lists every failure if any page breaks a rule.
 
-/* global process, console */
-
 import { readdir, readFile } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'

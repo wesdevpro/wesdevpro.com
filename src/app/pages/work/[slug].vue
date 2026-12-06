@@ -1,6 +1,6 @@
 <template>
   <article v-if="visiblePost" class="detail-page section is-medium">
-    <Breadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
+    <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
     <ArticleHeader
       :title="visiblePost.name"
       :standfirst="visiblePost.description"
@@ -132,7 +132,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image'
 })
 
-// BreadcrumbList schema is emitted by <Breadcrumbs> in the template.
+// BreadcrumbList schema is emitted by <SiteBreadcrumbs> in the template.
 </script>
 
 <style scoped>
