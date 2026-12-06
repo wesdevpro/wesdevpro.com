@@ -2,6 +2,16 @@
 
 ## Unreleased: deployment-readiness prep (2026-12-05)
 
+### Security
+- **The npm audit dropped from 41 vulnerabilities (4 critical) to 3 high, each dismissed with evidence** in `docs/IMPLEMENTATION_PLAN.md`, Phase 6 Part A.
+- **Upgrades within the current major versions:**
+  - `nuxt` 4.7.1, `@nuxt/content` 3.17.0, `vue` 3.5.47, `vue-router` 5.6.1
+  - `@nuxtjs/color-mode` 4.2.0, `@nuxtjs/robots` 6.2.4, `@nuxtjs/sitemap` 8.6.2
+  - `eslint` 10.16.0, `sass` 1.108.2
+  - plus `npm update`
+- **Overrides:** `engine.io-client` uses `ws` `^8.23.0`; `readdir-glob` uses `minimatch` `^11.0.10`.
+- **Native SQLite:** removed `better-sqlite3` in favor of Nuxt Content's native connector (`node:sqlite`).
+
 ### Added
 - **`.github/dependabot.yml`:**
   - weekly npm updates for `/src`, with minor and patch updates grouped into one PR

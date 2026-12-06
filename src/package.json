@@ -16,19 +16,27 @@
     "check": "node scripts/check-dist.mjs"
   },
   "dependencies": {
-    "@nuxt/content": "^3.12.0",
-    "@nuxtjs/color-mode": "^4.0.0",
-    "@nuxtjs/robots": "^6.0.6",
-    "@nuxtjs/sitemap": "^8.0.12",
+    "@nuxt/content": "^3.17.0",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@nuxtjs/robots": "^6.2.4",
+    "@nuxtjs/sitemap": "^8.6.2",
     "buefy": "^3.0.5",
-    "nuxt": "^4.4.2",
-    "vue": "^3.5.32",
-    "vue-router": "^5.0.4"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@nuxt/eslint": "^1.15.2",
-    "eslint": "^10.2.0",
-    "sass": "^1.99.0"
+    "eslint": "^10.16.0",
+    "sass": "^1.108.2"
+  },
+  "overrides": {
+    "engine.io-client": {
+      "ws": "^8.23.0"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.10"
+    }
   }
 }

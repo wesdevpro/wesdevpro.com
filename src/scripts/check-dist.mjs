@@ -55,7 +55,9 @@ function check(html) {
   if (h1Count !== 1) problems.push(`expected exactly one <h1>, found ${h1Count}`)
 
   for (const img of html.match(/<img\b[^>]*>/gi) || []) {
-    if (!/\salt=/.test(img)) problems.push(`<img> without alt: ${img.slice(0, 80)}`)
+    // Vue renders alt="" as a bare `alt`, which HTML treats as empty alt
+    // (a decorative image), so accept the attribute with or without a value.
+    if (!/\salt(?=[\s=>/])/.test(img)) problems.push(`<img> without alt: ${img.slice(0, 80)}`)
   }
 
   const text = visibleText(html)

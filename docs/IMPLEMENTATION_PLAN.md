@@ -28,7 +28,7 @@ Ranked by business impact, then conversion, UX, technical quality, maintainabili
 | 8 | Brand, SEO, content and growth documentation | 1, 4 | Done |
 | 9 | Imagine Land Works content and screenshots | 3 | **Blocked on owner** |
 | 10 | Per-page OG images, self-hosted fonts, image optimization | 5 | Not started |
-| 6a | Resolve Dependabot security alerts (dev and CI exposure first; then upgrades, overrides, documented dismissals) | 6 | Planned (owner runs npm) |
+| 6a | Resolve Dependabot security alerts (dev and CI exposure first; then upgrades, overrides, documented dismissals) | 6 | Done locally (41 to 3, the 3 documented). Left: dismiss the 3 alerts in GitHub, commit, CI green |
 | 11 | Cloudflare Worker contact backend with Turnstile | future | Not started (owner decision pending) |
 
 ## Phases
@@ -135,6 +135,13 @@ The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build 
 **Steps (owner runs all npm commands; I prepare and review the changes)**
 
 1. **Baseline.** Start after the lockfile fix (`npm ci` passes). In WSL, from `src/`, run `npm audit --json > ../docs/security/audit-before.json` and `npm ls --all > ../docs/security/tree-before.txt`. Record the alert counts here.
+   - **Done 2026-12-05.** 41 vulnerabilities: 4 critical, 16 high, 20 moderate, 1 low. Files: `docs/security/audit-before.json`, `outdated-before.txt` and `tree-before.txt`.
+   - **Fixed by the Nuxt upgrade (4.5.2 to 4.7.1):** `nuxt`, `@nuxt/nitro-server`, `@nuxt/schema` and `@nuxt/vite-builder`. All advisories are patched at 4.6.4 or below.
+   - **Transitive, with a fix inside the existing ranges** (`fixAvailable: true`), expected to clear with `npm update`:
+     - Critical: `cross-spawn`, `shell-quote`, `simple-git`, `@simple-git/argv-parser`.
+     - Others: `vite`, `launch-editor`, `devalue`, `seroval`, `undici`, `node-forge`, `tar`, `source-map-js`, `terser`, `serialize-javascript`, `fast-xml-parser`, `glob`, `archiver` and family, `@modelcontextprotocol/*`, the `@typescript-eslint/*` chain and `eslint`.
+   - **npm suggests `@nuxt/content@2.13.4`, a downgrade. Rejected.** Affected: `zod` (patched in 4.6.6), `ws` (8.23.0), `minimatch`, `socket.io-client` and `engine.io-client`. Re-check after `@nuxt/content` 3.17.0. If any remain, use same-major overrides only: `zod` `^4.6.6`, `ws` `^8.23.0`.
+   - **`npm ls` reports `invalid: cac@7.0.0` and `commander@11.1.0`.** Harmless. Both are *optional* peer dependencies of `@bomb.sh/tab`, the Nuxt CLI's shell-completion helper. It uses `citty`, which matches. No action.
 2. **Shrink the surface first** (each item is a reviewable, reversible change):
    - [ ] **Replace `better-sqlite3` with Node's built-in SQLite.** Nuxt Content v3 supports `content: { experimental: { sqliteConnector: 'native' } }` on Node 22.5 or newer, and Netlify already pins Node 22. This drops a native addon, and with it the Windows/WSL native-module mismatch seen in August. Verify the option against the installed `@nuxt/content` version before relying on it, then `npm uninstall better-sqlite3`. (2026-12-05: confirmed in `@nuxt/content` 3.16.0 `module.d.mts`, and set in `nuxt.config.ts`. npm 11 also blocked `better-sqlite3`'s install script. Remaining step: the owner runs `npm uninstall better-sqlite3`.)
    - [ ] Confirm that `@nuxt/devtools`, `@nuxt/eslint`'s config inspector and `listhen` are only exercised by `nuxt dev` and `eslint`. They can't be removed, because Nuxt and ESLint depend on them, but this justifies dismissing any residual dev-only alert that has no patch.
@@ -149,11 +156,33 @@ The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build 
 6. **Commit** the lockfile and `package.json` changes as one reviewable commit, `fix(deps): resolve Dependabot security alerts`. Its body lists the overrides and each one's advisory link. Push it, confirm CI is green, and confirm GitHub shows 0 open alerts or only documented dismissals.
 7. **Keep it from recurring.** (Done 2026-12-05: `.github/dependabot.yml` added.) `.github/dependabot.yml` sets up weekly npm updates for `/src`, grouping minor and patch updates into one PR, plus monthly GitHub Actions updates. Remove each override once its parent ships the fix, so overrides don't silently pin old code.
 
-**Dismissal record** (fill in during step 4; GitHub dismissals must match):
+**Steps 3 and 4 results (2026-12-05).**
+- Direct upgrades plus `npm update` took the audit from 41 to **15** (9 moderate, 6 high, 0 critical). File: `docs/security/audit-after-upgrade.json`.
+- Lint, generate and check all passed after the upgrade.
+- The 15 come from four root packages.
+
+**Overrides** in `src/package.json`. npm doesn't allow comments there, so the rationale lives here:
+
+| Override | Advisory | Why it's safe | Remove when |
+|---|---|---|---|
+| `engine.io-client` > `ws` `^8.23.0` | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), patched in 8.23.0 | Same major. `engine.io-client` pins `~8.21.0` even in its latest release (6.6.8). It reaches us via `socket.io-client`, which `@nuxt/content` uses for dev hot reload only. Clears `ws`, `engine.io-client` and `socket.io-client`. | `engine.io-client` allows `ws` 8.23 or newer |
+| `readdir-glob` > `minimatch` `^11.0.10` | [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) and GHSA-g3hv-75wg-m249, patched in 11.0.8 | Major bump for this one consumer. `readdir-glob` 4.0.0 itself moved to `minimatch` `^11.0.1`, so the API it uses works on 11. `archiver` 8 still pins `readdir-glob` `^3`. It clears the whole `nuxt`, `nitropack` and `archiver` chain (`archiver` zips deploy bundles for other presets, not `netlify-static`). | `archiver` depends on `readdir-glob` 4 |
+
+Applying the overrides on 2026-12-05:
+- `ws` resolved to 8.23.1.
+- The `minimatch` override didn't apply at first: npm kept the existing nested lockfile entry `node_modules/readdir-glob/node_modules/minimatch` (10.2.6) and reported it as `invalid`. I removed that entry by hand, keeping CRLF line endings, so `npm install` can dedupe to the root `minimatch` 11.0.10.
+
+**Final audit, 2026-12-05** (`docs/security/audit-after.json`):
+- **3 high, 0 critical, 0 moderate, 0 low**, down from 41: `zod`, `@nuxt/content` (flagged through `zod`) and `tar`. All three are in the dismissal table below.
+- `npm audit` says `tar` has a non-breaking fix via `npm audit fix`, but `npm audit fix --dry-run` reported "up to date" and changed nothing. That confirms no compatible fix exists, so the dismissal stands.
+- Generate and check passed after the overrides.
+
+**Dismissal record** (GitHub dismissals must match):
 
 | Alert | Package | Reason | Exposure evidence | Revisit when |
 |---|---|---|---|---|
-| | | | | |
+| [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) | `zod` 3.25.76 (and `@nuxt/content`, flagged through it) | Risk is tolerable | It's only patched in zod 4.6.6, and `@nuxt/content` 3.x requires `zod` `^3.25.76`. Forcing v4 is a major change under the content schema. The advisory is memory exhaustion when validating oversized input. Here zod only validates the site's own Markdown frontmatter at build time (trusted, owner-written files). It isn't used on any request path, and the site has no server. | `@nuxt/content` supports zod 4, or zod backports a fix to 3.x |
+| node-tar advisories (21, all patched in 8.0.2) | `tar` 7.5.24 | Vulnerable code is not actually used | The only consumer is `@mapbox/node-pre-gyp` (`^7.4.0`, unchanged in its latest release 2.0.3), pulled in by `@vercel/nft`. nft only uses it to *locate* native binaries (`@vercel/nft/out/analyze.js`). `tar` is loaded only by node-pre-gyp's `install`, `package` and `testpackage` commands, which never run here. No archive is ever extracted. | node-pre-gyp moves to tar 8 |
 
 **Done when:** `npm ci`, lint, generate and check pass on a clean install; CI is green; and every Dependabot alert is either closed by the upgrade or dismissed with a matching row above.
 

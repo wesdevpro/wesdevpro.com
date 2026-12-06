@@ -1,0 +1,10 @@
+Package             Current   Wanted   Latest  Location                         Depended by
+@nuxt/content        3.16.0   3.17.0   3.17.0  node_modules/@nuxt/content       src
+@nuxtjs/color-mode    4.0.1    4.2.0    4.2.0  node_modules/@nuxtjs/color-mode  src
+@nuxtjs/robots        6.2.3    6.2.4    7.1.0  node_modules/@nuxtjs/robots      src
+@nuxtjs/sitemap       8.5.1    8.6.2    9.3.0  node_modules/@nuxtjs/sitemap     src
+eslint              10.10.0  10.16.0  10.16.0  node_modules/eslint              src
+nuxt                  4.5.2    4.7.1    4.7.1  node_modules/nuxt                src
+sass                1.104.1  1.108.2  1.108.2  node_modules/sass                src
+vue                  3.5.42   3.5.47   3.5.47  node_modules/vue                 src
+vue-router            5.3.1    5.6.1    5.6.1  node_modules/vue-router          src
