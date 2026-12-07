@@ -35,12 +35,49 @@ npm run preview
 | `npm run check` (first run) | 2026-12-05 | Fail: 28 problems, a checker bug | It flagged the decorative logo `<img alt>`, because Vue renders `alt=""` as a bare `alt`, which is valid empty alt. The regex was fixed. Re-run pending. |
 | `npm run check` | 2026-12-05 | Pass | 17 pages checked, 0 problems. |
 | Generate and check after the overrides | 2026-12-05 | Pass | 44 routes, 0 problems. `npm audit`: 3 high, all documented dismissals. |
+| Lint, generate and check after self-hosting fonts (run by Claude in WSL) | 2026-12-07 | Pass | 0 errors, 44 routes, 0 problems. No Google Fonts URL anywhere in `dist/`. Three `<link rel="preload">` tags for the WOFF2 files. Compiled `@font-face` rules resolve to the same `/fonts/` URLs. A visual check in `npm run preview` is still to do. |
 | Lint, generate, check after the dependency upgrade (Nuxt 4.7.1, Vite 8.4.1, Vue 3.5.47) | 2026-12-05 | Pass | 0 errors. 44 routes. 0 problems. Two new build warnings, neither from site code: a `css.devSourcemap` deprecation from a module's config (not set in `nuxt.config.ts`), and PostCSS flagging `var(--bulma-$steps-divider-height)` in the compiled Buefy steps CSS. That's an upstream Buefy Sass bug (an unescaped variable name) and harmless, since this site doesn't use `b-steps`. |
 
 Likely first-run issues to watch for:
 - **Lint needs `.nuxt/`:** `eslint.config.mjs` imports `.nuxt/eslint.config.mjs`, which `npm ci` creates via Nuxt's `prepare` postinstall. If lint says the file is missing, run `npx nuxt prepare` first. (`ProblemItem` was moved to `app/types/problem.ts` so no file imports a type from a `.vue` file.)
 - **`scripts/check-dist.mjs` globals:** a `/* global */` comment is included in case the Nuxt ESLint config flags `process`.
 - **Content schema:** a service with a malformed `problems` or `faq` item fails the content build with a Zod error naming the file.
+
+## 2a. Static checks of the built `dist/` (executed 2026-12-05)
+
+Claude ran these read-only scripts against the `dist/` from the owner's `npm run generate` (Nuxt 4.7.1).
+
+| Check | Result |
+|---|---|
+| `_redirects` | Pass. 301s for `/projects`, `/projects/buefy` and `/projects/wesdevpro.com` (and their payloads), then `/* /404.html 404`. |
+| `sitemap.xml` | Pass. 14 URLs, including the 3 service pages and `/privacy`. `bluebird-theatre` is absent. |
+| `robots.txt` | Pass. Indexable, with the sitemap referenced. |
+| `_headers` (generated) | Pass. `noindex` on `/work/bluebird-theatre` and `/__nuxt_content/*`, immutable cache on `/_nuxt/*`. |
+| JSON-LD | Pass. Every block on 17 pages parses as JSON. No page has more than one `BreadcrumbList`. Types per page match SEO_STRATEGY.md. |
+| Internal links | Pass. Every `href="/..."` resolves to a built page, a file or a redirect. |
+| `og:image` | Pass. All absolute (`wesdevpro-banner.jpg` and `buefy-banner.png`). |
+| CSP inventory | Consistent with the Report-Only policy. At the time of the check, external subresources were only `fonts.googleapis.com`, `fonts.gstatic.com` and `avatars.githubusercontent.com` (the fonts have since been self-hosted, leaving GitHub avatars); other external URLs are plain links. Inline scripts are the import map, the color-mode script, `__NUXT_SITE_CONFIG__` and the `__NUXT__` config. No inline event handlers. |
+
+**CSP follow-up:** hash-based `script-src` isn't practical here. Nuxt writes page-specific inline config and payload scripts into every page, so the hashes would change with each page and build. Keep `'unsafe-inline'`, which is low risk on a static site that never renders visitor input. Drop the "replace with hashes" open item.
+
+**To verify on the deploy preview:**
+- **`/projects` redirect shadowing.** `dist/projects/index.html` (a meta-refresh stub) exists alongside the `_redirects` rule. Netlify doesn't apply an unforced redirect when a file exists at the path. Run `curl -sI <preview>/projects` and `<preview>/projects/buefy`.
+  - **Expected:** `301`.
+  - **If it's `200`:** visitors still reach `/work` through the meta refresh, but it isn't a true 301. The fix is to add `force = true` redirects for those three paths in `netlify.toml`.
+
+## 2b. Checks against a deployed site (`npm run check:preview -- <url>`)
+
+`src/scripts/check-preview.mjs` sends read-only GET requests and checks:
+- the security headers and CSP mode
+- the `/projects` 301s
+- 200 for every main page, and 404 for BlueBird and an unknown path
+- `sitemap.xml` and `robots.txt`
+- the self-hosted fonts
+- the immutable cache header on hashed assets
+
+| Target | Date | Result | Notes |
+|---|---|---|---|
+| Production `https://wesdevpro.com` (commit `2de7709`, pushed to `main`, so Netlify published it) | 2026-12-07 | 30 of 39 pass | **Live as expected:** headers, CSP (Report-Only), all pages 200, BlueBird and unknown paths 404, sitemap, robots, asset caching. **Failures:** (1) The 3 `/projects` URLs return `301 -> /projects/` and then the meta-refresh stub, which confirms the shadowing suspected in 2a. Fixed by `force = true` redirects in `netlify.toml`, not yet deployed. (2) Six font and CSP checks fail because self-hosting isn't deployed yet. |
 
 ## 3. Manual test matrix
 
@@ -77,8 +114,6 @@ Run against `npm run preview` or a Netlify deploy preview. Mark each cell pass, 
 | `/blog/buefy-migration` | light | | | | | | | | |
 
 **Expected risks to Performance:**
-- Google Fonts, a third-party request (self-hosting is an open item).
-- The 270 KB PNG headshot, lazy-loaded on `/` but eager on `/about`.
 - The Buefy CSS size.
 
 ## 5. Structured data and headers

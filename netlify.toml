@@ -16,7 +16,7 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
     # Report-Only first: the browser logs violations to the console without
     # blocking anything. Check a deploy preview's console on every page
@@ -24,8 +24,9 @@
     # runs Nuxt Content's SQLite WASM), then rename this header to
     # Content-Security-Policy to enforce it.
     # 'unsafe-inline' in script-src covers the color-mode and Nuxt payload
-    # inline scripts. Replacing it with hashes is a tracked follow-up.
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
+    # inline scripts. Hashes aren't practical: Nuxt writes page-specific
+    # inline config into every page (docs/QA_REPORT.md, section 2a).
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
 
 # Hashed build assets never change at the same URL, so they can be cached
 # for a year. HTML stays on Netlify's default revalidation.
@@ -33,3 +34,25 @@
   for = "/_nuxt/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Old /projects URLs. nuxt generate also writes `_redirects` 301s for these,
+# but it prerenders fallback stub pages at the same paths (for non-Netlify
+# hosts), and Netlify skips an unforced redirect when a file exists at the
+# path. `force = true` makes the 301 win over the stub.
+[[redirects]]
+  from = "/projects"
+  to = "/work"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/wesdevpro.com"
+  to = "/work"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/buefy"
+  to = "/work/buefy"
+  status = 301
+  force = true

@@ -21,7 +21,7 @@ Severity scale:
 | Content | Nuxt Content v3 collections for `blog` (2 posts), `work` (3 entries, 1 offline), `services` (3 entries) and `authors`. |
 | Build and deploy | `nuxt generate` with the `netlify-static` preset, on Netlify's free tier. `routeRules` redirects are emitted as real `_redirects` 301s. |
 | Server | Prerendered JSON endpoints for an agent-discovery manifest (`/.well-known/mcp.json`, `/api/mcp/*`). There is no runtime backend. |
-| CI | GitHub Actions runs `npm ci` and `npm run build` only. It runs no lint, no generate and no tests. |
+| CI | GitHub Actions runs `npm ci` and `npm run build` only. It runs no lint, no generate and no tests. (Now: lint, generate and `npm run check`.) |
 | Tests | None. No test framework is installed. |
 | Analytics | None. |
 | Security headers | None. |
@@ -66,8 +66,8 @@ Severity scale:
 | # | Finding | Severity | Change made | Expected benefit |
 |---|---|---|---|---|
 | P1 | Google Fonts loaded twice: via `<link>` and via a render-blocking `@import` in `tokens.css`. | High | Removed the `@import`. | One fewer blocking request on every page. |
-| P2 | Fonts are third-party (Google). | Medium | Open. Self-hosting the three families would remove a DNS and TLS hop and a privacy disclosure. | |
-| P3 | The headshot is a 408×408 PNG of 270 KB, used on `/about` and now on `/`. | Medium | Added width and height (no layout shift) and lazy loading on `/`. Converting it to WebP/AVIF is still open. | |
+| P2 | Fonts are third-party (Google). | Medium | Self-hosted (2026-12-05): one variable Latin WOFF2 per family in `public/fonts/` (about 105 KB total), with OFL texts included, preloaded, and `@font-face` in `tokens.css`. Google origins removed from the CSP and the privacy notice. | Two fewer third-party connections per page, and one less data disclosure. |
+| P3 | The headshot is a 408×408 PNG of 270 KB, used on `/about` and now on `/`. | Medium | Removed from the site entirely at the owner's request (2026-12-07). The founder section and `/about` are text only. | About 270 KB less on `/` and `/about`. |
 | P4 | `_nuxt` assets had no long-cache header. | Low | Added `Cache-Control: immutable` for `/_nuxt/*`. | Faster repeat visits. |
 
 ### Accessibility
@@ -87,7 +87,7 @@ Severity scale:
 | X2 | There was no CSP. | Medium | Added a CSP as **Report-Only** first. Enforce it after a deploy-preview check (see QA_REPORT.md). |
 | X3 | There was no privacy notice, and analytics are now planned. | Medium | Added `/privacy`, which describes Cloudflare Web Analytics (cookieless), Netlify logs, Google Fonts and the mailto form. |
 | X4 | Secrets: none are in the repo. The analytics token is read from an env var at build time. | n/a | n/a |
-| X5 | Dependabot reports critical, high, moderate and low alerts in transitive npm dependencies, plus `nuxt` itself. The production exposure is minimal (static site, no server), but Windows command-injection issues affect the dev machine. | High | Planned: IMPLEMENTATION_PLAN.md, Phase 6 Part A. |
+| X5 | Dependabot reports critical, high, moderate and low alerts in transitive npm dependencies, plus `nuxt` itself. The production exposure is minimal (static site, no server), but Windows command-injection issues affect the dev machine. | High | **Resolved locally (2026-12-05):** 41 findings down to 3 through in-major upgrades (Nuxt 4.7.1), two scoped overrides and removing `better-sqlite3`. The remaining 3 (`zod`, `tar`) are dismissed with evidence in IMPLEMENTATION_PLAN.md, Phase 6 Part A. |
 
 ### Consistency and maintainability
 
@@ -99,7 +99,7 @@ Severity scale:
 | M4 | The two docs disagree on banned words (`voice.md` allows "clear" and "dependable"; the docs prompt bans them). | Low | Reconciled in BRAND_GUIDELINES.md: the stricter list wins. |
 | M5 | The writing skill referenced deleted files and paths. | Low | Updated, and the "no em dashes, no invented commitments" rule was added. |
 | M6 | CI didn't lint or generate. | Medium | Added lint, generate and `npm run check` steps. |
-| M7 | `src/dist/` holds a stale August build, including old `projects/*` HTML. | Low | Open. It's gitignored output; delete it locally before the next generate. |
+| M7 | `src/dist/` holds a stale August build, including old `projects/*` HTML. | Low | Resolved: `dist/` was regenerated on 2026-12-05 (Nuxt 4.7.1). |
 
 ## 3. Features preserved
 
@@ -123,7 +123,8 @@ Ordered by business impact.
 2. **Contact delivery.** Mailto depends on the visitor having an email app. The Cloudflare Worker with Turnstile is the planned upgrade (owner decision, already noted).
 3. **Pricing.** Starting prices or ranges are still undecided, and the pricing FAQ is held back (owner).
 4. **Per-page OG images,** at least for the home, service and case-study pages.
-5. **Self-host fonts and convert the headshot to WebP/AVIF.**
-6. **Enforce the CSP** after the Report-Only check, then replace `'unsafe-inline'` in script-src with hashes.
+5. ~~Self-host fonts and fix the headshot weight.~~ Done 2026-12-07 (fonts self-hosted, headshot removed).
+6. **Enforce the CSP** after the Report-Only check. Script hashes aren't practical, because Nuxt writes page-specific inline scripts, so `'unsafe-inline'` stays (see QA_REPORT.md, section 2a).
 7. **Lighthouse and Core Web Vitals baselines.** Not yet run; see QA_REPORT.md.
+9. **Check the `/projects` redirect on the deploy preview.** A prerendered stub may shadow the `_redirects` 301 (QA_REPORT.md, section 2a).
 8. **Google Business Profile and directory listings** (Clutch, BBB). These are off-site, but they dominate local results (see SEO_STRATEGY.md).

@@ -46,7 +46,8 @@ Sources:
   - `Person` on `/about`.
   - `Service`, `FAQPage` and `BreadcrumbList` on service pages.
   - `BlogPosting` and `BreadcrumbList` on posts.
-  - `BreadcrumbList` on case studies and `/services`.
+  - `BreadcrumbList` on case studies.
+  - Index pages (`/services`, `/work`, `/blog`) carry only the global graph.
 - **Sitemap:** `@nuxtjs/sitemap` auto-discovers routes. Offline work entries are excluded via `routeRules`. The service pages and `/privacy` are prerendered explicitly.
 - **Robots:** permissive (`public/_robots.txt`), with the sitemap referenced.
 - **Headings:** one `<h1>` per page (enforced by `npm run check`), in logical order. The `titleTag` props on cards keep the levels correct.

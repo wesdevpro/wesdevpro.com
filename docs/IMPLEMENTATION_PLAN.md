@@ -189,12 +189,14 @@ Applying the overrides on 2026-12-05:
 #### Part B: Deploy
 
 
+**Deployment status (2026-12-07):** Netlify publishes `main` straight to production, so pushing commit `2de7709` deployed phases 1 through 6A. From here on, push work to a branch and open a PR so Netlify builds a **deploy preview**. Run `npm run check:preview -- <preview URL>` on it, and merge to `main` only after approval.
+
 **Pre-deploy checklist**
 
-- [ ] **Phase 6 Part A (dependency security) is done:** 0 open Dependabot alerts, or each dismissal is documented.
-- [ ] The Phase 5 commands all exit 0, and the results are recorded in QA_REPORT.md.
+- [x] **Phase 6 Part A (dependency security) is done:** 0 open Dependabot alerts, or each dismissal is documented.
+- [x] The Phase 5 commands all exit 0, and the results are recorded in QA_REPORT.md.
 - [ ] Open a deploy preview (push a branch and let Netlify build it).
-- [ ] In the preview, check `/_redirects` still contains the three `/projects` 301s, and that `/projects/buefy` lands on `/work/buefy`.
+- [ ] Run `npm run check:preview -- <preview URL>`; every check passes. This covers the redirects (now forced in `netlify.toml`, because the prerendered stubs shadowed `_redirects` in production), headers, statuses, sitemap, fonts and caching.
 - [ ] `sitemap.xml` lists the three service pages and `/privacy`, and does not list `/work/bluebird-theatre`.
 - [ ] Open the console on every page, and navigate client-side between the blog and work pages. Note any CSP Report-Only violations, adjust the policy, then rename the header to `Content-Security-Policy`.
 - [ ] Set `NUXT_PUBLIC_CF_BEACON_TOKEN` in Netlify's environment variables, redeploy, and confirm the beacon loads and Cloudflare shows visits.

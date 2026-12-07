@@ -26,9 +26,6 @@
           <p class="mt-5"><NuxtLink to="/contact" class="button is-primary">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink></p>
         </div>
         <div class="column is-5">
-          <figure class="about-photo-wrap mb-5">
-            <img class="about-photo" :src="headshot" alt="Portrait of Wesley Ford" width="408" height="408">
-          </figure>
           <div class="box surface-panel about-side-card">
             <p class="eyebrow">Quick Facts</p>
             <ul class="facts-list mt-2">
@@ -46,8 +43,6 @@
 </template>
 
 <script setup lang="ts">
-import headshot from '~/assets/images/LinkedIn Profile Picture.png'
-
 useSeoMeta({
   title: 'About',
   description: "Wesley Ford is a software engineer in South Carolina who builds custom software, system integrations, and websites for small businesses. Lead maintainer of Buefy.",
@@ -89,21 +84,6 @@ useHead({
 </script>
 
 <style scoped>
-.about-photo-wrap {
-  margin: 0;
-}
-
-.about-photo {
-  display: block;
-  width: 100%;
-  max-width: 24rem;
-  margin: 0 auto;
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline);
-  box-shadow: var(--shadow-soft);
-  object-fit: cover;
-}
-
 .about-side-card {
   padding: 1.25rem;
 }

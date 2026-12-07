@@ -109,7 +109,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 
 - **Diagrams** are inline SVG built from tokens (`--surface-card`, `--color-border-strong`, `--color-accent`), so they follow the theme. They need `role="img"`, a `<title>` and a `<desc>`. Labels use the mono voice.
 - **Screenshots** of client work go in `MediaFrame` with real alt text and a caption that says what it shows and why it matters. Use only screenshots the client has approved.
-- **Photography:** use only the approved headshot (`src/app/assets/images/LinkedIn Profile Picture.png`). No stock photos of people or "AI brains".
+- **Photography:** the site carries no photo of Wesley (removed at his request, 2026-12-07). Don't add one back without asking. No stock photos of people or "AI brains".
 - **Avoid** glowing AI graphics, gradient blobs, glassmorphism, and generic dashboard mockups presented as real work.
 
 ## 7. Demonstrations vs client work

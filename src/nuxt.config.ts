@@ -14,12 +14,17 @@ export default defineNuxtConfig({
         lang: "en",
       },
       link: [
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;650;700;750;800&family=Inconsolata:wght@400;500;600;700&display=swap",
-        },
+        // Self-hosted variable fonts (@font-face in tokens.css). Preloaded
+        // because all three voices appear above the fold on every page: the
+        // Inconsolata eyebrow, the Space Grotesk headline, and Inter body.
+        // Font preloads need crossorigin even on the same origin.
+        ...["space-grotesk", "inter", "inconsolata"].map((name) => ({
+          rel: "preload",
+          href: `/fonts/${name}-latin-var.woff2`,
+          as: "font",
+          type: "font/woff2",
+          crossorigin: "anonymous",
+        })),
       ],
     },
   },

@@ -8,11 +8,36 @@
  * Space Grotesk  → display / headings (engineered grotesque, monospace lineage)
  * Inter          → body & UI
  * Inconsolata    → mono · the signature voice (eyebrows, labels, metadata, code)
- * All served from Google Fonts. The stylesheet is loaded once, by the
- * preconnected <link> in nuxt.config.ts `app.head`. An @import here used to
- * load it a second time and block rendering, so it was removed.
- * Self-hosting these three families is tracked in docs/WEBSITE_AUDIT.md.
+ * Self-hosted from public/fonts/: one variable WOFF2 per family, Latin subset
+ * only (the site is English; other scripts fall back to the system stacks
+ * below). Same files Google Fonts serves, under the SIL Open Font License
+ * (texts in public/fonts/licenses/). nuxt.config.ts preloads all three.
+ * The weight ranges cover every weight the tokens use (400 to 800).
  */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inconsolata";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inconsolata-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 
 /* ==== colors.css ==== */

@@ -82,4 +82,4 @@ Below the minimum, the section is not ready. Mark it `TODO` rather than shipping
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 ```
 
-`references/tokens.css` already `@import`s the Google Fonts CSS; the explicit `<link>` is faster and preferred in HTML. Self-host all three families for offline builds.
+**In the wesdevpro.com repo, the fonts are self-hosted:** `src/public/fonts/*-latin-var.woff2`, with `@font-face` in `src/app/assets/styles/tokens.css` and preloads in `nuxt.config.ts`. Don't re-add the Google links there, or the CSP will block them. For other surfaces: `references/tokens.css` already `@import`s the Google Fonts CSS; the explicit `<link>` is faster and preferred in HTML. Self-host all three families for offline builds.

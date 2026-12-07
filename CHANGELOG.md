@@ -12,7 +12,19 @@
 - **Overrides:** `engine.io-client` uses `ws` `^8.23.0`; `readdir-glob` uses `minimatch` `^11.0.10`.
 - **Native SQLite:** removed `better-sqlite3` in favor of Nuxt Content's native connector (`node:sqlite`).
 
+### Performance and privacy
+- **Headshot removed:** the photo is gone from the homepage founder section and `/about`, at the owner's request. Both are now text only. This saves about 270 KB.
+- **Self-hosted fonts:** Space Grotesk, Inter and Inconsolata, one variable Latin WOFF2 each (about 105 KB total), preloaded, with OFL license texts in `public/fonts/licenses/`.
+  - The Google Fonts `<link>` and preconnects are gone.
+  - `fonts.googleapis.com` and `fonts.gstatic.com` were removed from the CSP.
+  - `/privacy` now says fonts are served from this site, and names the GitHub avatar images on blog posts.
+
+### Fixed
+- **`/projects` redirects:** in production, `/projects`, `/projects/buefy` and `/projects/wesdevpro.com` served the meta-refresh stub pages instead of 301s, because Netlify doesn't apply an unforced redirect when a file exists at the path. `netlify.toml` now has `force = true` redirects for them.
+- **`Permissions-Policy`:** removed `interest-cohort` (Google's retired FLoC proposal), which Chrome logs as an unrecognized feature.
+
 ### Added
+- **`npm run check:preview -- <url>`** (`scripts/check-preview.mjs`): a zero-dependency, read-only check of a deployed site.
 - **`.github/dependabot.yml`:**
   - weekly npm updates for `/src`, with minor and patch updates grouped into one PR
   - monthly GitHub Actions updates
