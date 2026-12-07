@@ -28,7 +28,7 @@ Ranked by business impact, then conversion, UX, technical quality, maintainabili
 | 8 | Brand, SEO, content and growth documentation | 1, 4 | Done |
 | 9 | Imagine Land Works content and screenshots | 3 | **Blocked on owner** |
 | 10 | Per-page OG images, self-hosted fonts, image optimization | 5 | Not started |
-| 6a | Resolve Dependabot security alerts (dev and CI exposure first; then upgrades, overrides, documented dismissals) | 6 | Done locally (41 to 3, the 3 documented). Left: dismiss the 3 alerts in GitHub, commit, CI green |
+| 6a | Resolve Dependabot security alerts (dev and CI exposure first; then upgrades, overrides, documented dismissals) | 6 | **Done 2026-12-07: `npm audit` reports 0 vulnerabilities**, with no dismissals needed |
 | 11 | Cloudflare Worker contact backend with Turnstile | future | Not started (owner decision pending) |
 
 ## Phases
@@ -167,17 +167,21 @@ The lockfile's `prod` flag only means "not under devDependencies". Nuxt's build 
 |---|---|---|---|
 | `engine.io-client` > `ws` `^8.23.0` | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), patched in 8.23.0 | Same major. `engine.io-client` pins `~8.21.0` even in its latest release (6.6.8). It reaches us via `socket.io-client`, which `@nuxt/content` uses for dev hot reload only. Clears `ws`, `engine.io-client` and `socket.io-client`. | `engine.io-client` allows `ws` 8.23 or newer |
 | `readdir-glob` > `minimatch` `^11.0.10` | [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) and GHSA-g3hv-75wg-m249, patched in 11.0.8 | Major bump for this one consumer. `readdir-glob` 4.0.0 itself moved to `minimatch` `^11.0.1`, so the API it uses works on 11. `archiver` 8 still pins `readdir-glob` `^3`. It clears the whole `nuxt`, `nitropack` and `archiver` chain (`archiver` zips deploy bundles for other presets, not `netlify-static`). | `archiver` depends on `readdir-glob` 4 |
+| `zod` `^4.6.6` (global) | [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), patched only in 4.6.6 | `@nuxt/content` declares `zod` `^3.25.76`, but 3.17 explicitly supports zod 4: it checks `schema.def ? "zod4" : "zod3"` and loads `zod/v4`. `content.config.ts` imports `z` from `zod` and uses only `object`, `string`, `array`, `enum`, `boolean`, `number`, `coerce` and `optional`, which are unchanged in v4. The sitemap and robots modules accept `zod >=3`. Generate re-parsed the content without errors. | `@nuxt/content` declares zod 4 |
+| `@mapbox/node-pre-gyp` > `tar` `^8.0.2` | 22 node-tar advisories, patched in 8.0.0 and 8.0.2 | Major bump, but node-pre-gyp only loads `tar` inside its `install`, `package` and `testpackage` commands, which load only when one of them runs (`lib/node-pre-gyp.js`). `@vercel/nft` only calls its binary-locating `find`. So the build never loads `tar`. `tar` 8 needs Node 22 or later, which CI and Netlify already use. | node-pre-gyp depends on `tar` 8 |
 
 Applying the overrides on 2026-12-05:
 - `ws` resolved to 8.23.1.
 - The `minimatch` override didn't apply at first: npm kept the existing nested lockfile entry `node_modules/readdir-glob/node_modules/minimatch` (10.2.6) and reported it as `invalid`. I removed that entry by hand, keeping CRLF line endings, so `npm install` can dedupe to the root `minimatch` 11.0.10.
+
+**Update 2026-12-07:** with the `zod` and `tar` overrides, `npm audit` reports **0 vulnerabilities**. Lint, generate and check pass, and GitHub Actions moved to `checkout@v7` and `setup-node@v7`.
 
 **Final audit, 2026-12-05** (`docs/security/audit-after.json`):
 - **3 high, 0 critical, 0 moderate, 0 low**, down from 41: `zod`, `@nuxt/content` (flagged through `zod`) and `tar`. All three are in the dismissal table below.
 - `npm audit` says `tar` has a non-breaking fix via `npm audit fix`, but `npm audit fix --dry-run` reported "up to date" and changed nothing. That confirms no compatible fix exists, so the dismissal stands.
 - Generate and check passed after the overrides.
 
-**Dismissal record** (GitHub dismissals must match):
+**Dismissal record.** Superseded on 2026-12-07: both rows below were resolved by the `zod` and `tar` overrides above, so nothing needs dismissing. They're kept for history.
 
 | Alert | Package | Reason | Exposure evidence | Revisit when |
 |---|---|---|---|---|

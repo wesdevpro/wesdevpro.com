@@ -33,6 +33,10 @@
     "sass": "^1.108.2"
   },
   "overrides": {
+    "zod": "^4.6.6",
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
+    },
     "engine.io-client": {
       "ws": "^8.23.0"
     },

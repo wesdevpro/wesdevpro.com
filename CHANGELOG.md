@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: dependency security, final pass (2026-12-07)
+
+- **`npm audit` reports 0 vulnerabilities.** The last two alerts are fixed with overrides instead of dismissed:
+  - `zod` `^4.6.6`: `@nuxt/content` 3.17 supports zod 4 natively.
+  - `@mapbox/node-pre-gyp` > `tar` `^8.0.2`: the build never loads `tar`.
+- **CI:** `actions/checkout` and `actions/setup-node` moved from v4 to v7 (the closed Dependabot PRs #34 and #35).
+
 ## Unreleased: deployment-readiness prep (2026-12-05)
 
 ### Security
