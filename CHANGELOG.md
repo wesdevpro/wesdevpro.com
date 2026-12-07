@@ -8,6 +8,18 @@
 - **`/projects` redirects, actually fixed:** production still returned `301 -> /projects/` and then a 200 meta-refresh stub, even with forced rules, because the prerendered `dist/projects/` folder triggered Netlify's trailing-slash handling first. Their routeRules now set `prerender: false`, so no stub is generated and `_redirects` serves the 301 to `/work`.
 - **CI:** `actions/checkout` and `actions/setup-node` moved from v4 to v7 (the closed Dependabot PRs #34 and #35).
 
+## Unreleased: compliance and privacy audit (2026-12-07)
+
+The audit, the owner questionnaire and the unpublished legal drafts are in `docs/compliance/` (start with `AUDIT_REPORT.md`).
+- **Guard against trackers:** `npm run check` now fails a page that does any of these:
+  - loads from a third-party host other than the Cloudflare analytics beacon or GitHub avatars
+  - contains a known tracking or advertising script
+  - has no link to `/privacy`
+  
+  The site needs no cookie banner only while this holds.
+- **License notices:** the Font Awesome license now ships with its webfonts in `public/fonts/licenses/`. `/third-party-notices.txt` lists the open-source software sent to browsers, because minification strips the license comments.
+- **Contact form:** the submit hint links to the privacy notice.
+
 ## Unreleased: deployment-readiness prep (2026-12-05)
 
 ### Security

@@ -30,6 +30,35 @@ async function walk(dir) {
   return out
 }
 
+// Third-party hosts a page may load anything from, and why. The site is
+// cookieless and needs no consent banner only while this list stays this
+// short (docs/compliance/COOKIE_INVENTORY.md). Adding a host here means
+// updating that inventory and the privacy notice in the same change, and
+// re-checking whether consent is now required.
+const ALLOWED_THIRD_PARTY_HOSTS = new Map([
+  ['static.cloudflareinsights.com', 'Cloudflare Web Analytics beacon (cookieless), only when NUXT_PUBLIC_CF_BEACON_TOKEN is set'],
+  ['avatars.githubusercontent.com', 'Blog author avatar image'],
+])
+
+// Known tracking and advertising signatures, caught even when inlined.
+const TRACKER_PATTERN = /googletagmanager\.com|google-analytics\.com|\bgtag\(|connect\.facebook\.net|\bfbq\(|clarity\.ms|hotjar\.com|doubleclick\.net|snap\.licdn\.com|analytics\.tiktok\.com/i
+
+// Hosts of resources the browser fetches on page load. Plain links
+// (<a href>) are excluded: following one is the visitor's choice.
+function thirdPartyHosts(html) {
+  const hosts = new Set()
+  for (const [tag, name] of html.matchAll(/<(script|iframe|img|embed|object|video|audio|source|link)\b[^>]*>/gi)) {
+    if (name.toLowerCase() === 'link' && !/\srel="(?:stylesheet|preload|modulepreload|prefetch|preconnect|dns-prefetch|icon|apple-touch-icon|manifest)"/i.test(tag)) continue
+    for (const [, value] of tag.matchAll(/\s(?:src|href|data|srcset|poster)="([^"]+)"/gi)) {
+      for (const candidate of value.split(',')) {
+        const host = candidate.trim().match(/^(?:https?:)?\/\/([^/\s:]+)/i)?.[1]?.toLowerCase()
+        if (host && host !== 'wesdevpro.com' && host !== 'www.wesdevpro.com') hosts.add(host)
+      }
+    }
+  }
+  return hosts
+}
+
 function visibleText(html) {
   return html
     .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
@@ -59,6 +88,16 @@ function check(html) {
     // (a decorative image), so accept the attribute with or without a value.
     if (!/\salt(?=[\s=>/])/.test(img)) problems.push(`<img> without alt: ${img.slice(0, 80)}`)
   }
+
+  for (const host of thirdPartyHosts(html)) {
+    if (!ALLOWED_THIRD_PARTY_HOSTS.has(host)) problems.push(`loads from unregistered third-party host ${host} (register it in check-dist.mjs and docs/compliance/COOKIE_INVENTORY.md, and update /privacy)`)
+  }
+  const tracker = html.match(TRACKER_PATTERN)?.[0]
+  if (tracker) problems.push(`tracking or advertising code found (${tracker}); the site has no consent banner, so this cannot ship as is`)
+
+  // The privacy notice must be one click away from every page (CalOPPA
+  // "conspicuously posted"). The footer carries the link.
+  if (!/<a\b[^>]*\shref="\/privacy"/i.test(html)) problems.push('no link to /privacy')
 
   const text = visibleText(html)
   if (text.includes('—')) problems.push('em dash in visible text (house style: none)')

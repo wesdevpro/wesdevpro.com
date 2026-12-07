@@ -144,7 +144,7 @@
           <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
 
           <button type="submit" class="button is-primary is-medium">Write the email <span aria-hidden="true">-&gt;</span></button>
-          <p class="contact-field-hint contact-submit-hint">This opens your email app with your message filled in, ready to send to me. Nothing is stored on this site.</p>
+          <p class="contact-field-hint contact-submit-hint">This opens your email app with your message filled in, ready to send to me. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
         </form>
 
         <div v-else ref="successEl" class="contact-form__success" role="status" tabindex="-1">
