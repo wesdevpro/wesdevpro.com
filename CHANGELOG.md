@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: accessibility fixes and analytics (2026-12-07)
+
+- **Lighthouse accessibility is 100 on 8 pages in both themes** (local build). Production scored 89 to 94 before these fixes; details in `docs/QA_REPORT.md` section 4.
+  - Muted text darkened (light `#585C62`, dark `#B8BCC0`) to reach 4.5:1 on every surface.
+  - Teal band text is no longer dimmed.
+  - Links use the brand link color again. Bulma's `a` rule loaded later and had been overriding it with its default blue. The dark link token is now `#5CC8DA`.
+  - Links inside running text are underlined.
+  - AuthorCard links meet the 24px target size.
+- **Cloudflare Web Analytics is on.** The public site token is the `cfBeaconToken` default in `nuxt.config.ts`, so the beacon renders on every page. Cloudflare must stay on "Enable with JS Snippet installation" to avoid double counting.
+
 ## Unreleased: launch checks (2026-12-07)
 
 - **CSP enforced.** `netlify.toml` now sends `Content-Security-Policy` instead of `-Report-Only`. A headless-Chrome probe found zero violations, on production (report-only) and on a local build served with the enforced header. It covered every page and client-side navigation between the blog, work and service pages, which loads Nuxt Content's SQLite WASM.

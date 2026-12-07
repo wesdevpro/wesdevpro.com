@@ -102,7 +102,7 @@
   --color-ink-deep:        #002F5A;  /* logo navy — deep headings, structural (non-accent) keyline */
   --color-text-strong:     var(--color-ink);
   --color-text:            #2A2F35;
-  --color-text-muted:      #6B6F75;
+  --color-text-muted:      #585C62;  /* 4.7:1 on surface-3, the darkest paper tone (WCAG AA) */
 
   --color-border:          #E3DED5;
   --color-border-strong:   #C9C2B6;
@@ -169,7 +169,7 @@
     --color-ink-deep:        #F6F4F0;  /* no separate deep-navy needed once ink is already near-white */
     --color-text-strong:     var(--color-ink);
     --color-text:            #DFE1E3;
-    --color-text-muted:      #A9ADB1;
+    --color-text-muted:      #B8BCC0;  /* 4.8:1 on dark surface-3 (WCAG AA) */
 
     --color-border:          #3A3C3F;
     --color-border-strong:   #56585B;
@@ -177,7 +177,7 @@
     --color-accent:          #2DD2BC;
     --color-accent-soft:     #0D302E;
     --color-on-accent:       #06231F;  /* dark type on bright teal — do NOT reverse white out of #2DD2BC, it's too bright to carry it */
-    --color-link:            #29ADC4;
+    --color-link:            #5CC8DA;  /* 4.7:1 on dark surface-3 (WCAG AA) */
     --color-focus:           #64DECD;
 
     --color-primary-soft: var(--color-accent-soft);
@@ -230,7 +230,7 @@
   --color-ink-deep:        #002F5A;
   --color-text-strong:     var(--color-ink);
   --color-text:            #2A2F35;
-  --color-text-muted:      #6B6F75;
+  --color-text-muted:      #585C62;  /* 4.7:1 on surface-3, the darkest paper tone (WCAG AA) */
 
   --color-border:          #E3DED5;
   --color-border-strong:   #C9C2B6;
@@ -278,7 +278,7 @@
   --color-ink-deep:        #F6F4F0;
   --color-text-strong:     var(--color-ink);
   --color-text:            #DFE1E3;
-  --color-text-muted:      #A9ADB1;
+  --color-text-muted:      #B8BCC0;  /* 4.8:1 on dark surface-3 (WCAG AA) */
 
   --color-border:          #3A3C3F;
   --color-border-strong:   #56585B;
@@ -286,7 +286,7 @@
   --color-accent:          #2DD2BC;
   --color-accent-soft:     #0D302E;
   --color-on-accent:       #06231F;
-  --color-link:            #29ADC4;
+  --color-link:            #5CC8DA;  /* 4.7:1 on dark surface-3 (WCAG AA) */
   --color-focus:           #64DECD;
 
   --color-primary-soft: var(--color-accent-soft);
@@ -543,16 +543,8 @@ small {
   color: var(--color-text-muted);
 }
 
-a {
-  color: var(--color-link);
-  text-decoration-thickness: 1.2px;
-  text-underline-offset: 0.17em;
-  transition: color var(--dur-fast) var(--ease-standard);
-}
-
-a:hover {
-  color: var(--color-accent);
-}
+/* Link color and underline rules live in styles.css: buefy.css loads after
+   this file and its own `a` rule would otherwise win. */
 
 code, pre, kbd, samp {
   font-family: var(--font-family-code);

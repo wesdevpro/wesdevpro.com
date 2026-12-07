@@ -75,10 +75,12 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      // Cloudflare Web Analytics site token. Set NUXT_PUBLIC_CF_BEACON_TOKEN
-      // in Netlify's build environment to turn analytics on; when it's empty
-      // the beacon script is not rendered at all (see app.vue).
-      cfBeaconToken: "",
+      // Cloudflare Web Analytics site token. It is public by design (it ships
+      // in every page), so it lives here. NUXT_PUBLIC_CF_BEACON_TOKEN overrides
+      // it; set that to an empty string to turn the beacon off. In Cloudflare,
+      // keep the site on "Enable with JS Snippet installation" so automatic
+      // injection doesn't count every visit twice.
+      cfBeaconToken: "4ec03eed5f5745a2b45f00c631455d49",
       // Google Search Console verification tag value. Leave empty when the
       // site is verified by DNS instead (preferred).
       googleSiteVerification: "",

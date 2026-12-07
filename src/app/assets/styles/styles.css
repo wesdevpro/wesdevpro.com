@@ -1,7 +1,27 @@
 /* Font-family, --step-*, and --radius-* tokens now live in tokens.css (loaded first).
-   Global element defaults (html, body, headings, p/li, small, a, :focus-visible) are
+   Global element defaults (html, body, headings, p/li, small, :focus-visible) are
    also covered by tokens.css's base layer — only Bulma-specific classes not reached
    by that framework-agnostic layer are extended here. */
+
+/* Base links. Declared here, after buefy.css, so Bulma's `a` rule (its
+   default blue) doesn't override the brand link token. */
+a {
+  color: var(--color-link);
+  text-decoration-thickness: 1.2px;
+  text-underline-offset: 0.17em;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* Links inside running text are underlined so they don't rely on color
+   alone (WCAG 1.4.1, Lighthouse link-in-text-block). Buttons, nav and
+   cards keep their own treatment. */
+:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.level-item) {
+  text-decoration-line: underline;
+}
 
 body,
 .navbar,
@@ -526,6 +546,15 @@ body,
 .author-card__name {
   font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
+}
+
+/* Inline-flex with a 24px minimum keeps both links at the WCAG 2.5.8
+   target size without changing how the card reads. */
+.author-card__name a,
+.author-card__meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .author-card__meta {

@@ -52,7 +52,7 @@ withDefaults(defineProps<{
 
 .home-contact__secondary {
   margin-top: 1.1rem;
-  color: color-mix(in srgb, var(--color-on-accent) 80%, transparent);
+  color: var(--color-on-accent);
   font-size: var(--step--1);
 }
 </style>

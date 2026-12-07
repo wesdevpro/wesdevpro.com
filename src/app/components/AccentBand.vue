@@ -22,13 +22,13 @@ withDefaults(defineProps<{ tight?: boolean }>(), { tight: false })
   color: var(--color-on-accent);
 }
 .band :deep(.eyebrow) {
-  color: color-mix(in srgb, var(--color-on-accent) 75%, transparent);
+  color: var(--color-on-accent); /* full strength: any dimming drops below 4.5:1 */
 }
 .band :deep(.eyebrow::before) {
   color: var(--color-on-accent); /* the slash reverses too — it can't stay teal on a teal band */
 }
 .band :deep(p) {
-  color: color-mix(in srgb, var(--color-on-accent) 88%, transparent);
+  color: var(--color-on-accent);
 }
 .band--tight {
   padding-block: var(--space-xl);

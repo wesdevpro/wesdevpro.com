@@ -113,16 +113,42 @@ Run against `npm run preview` or a Netlify deploy preview. Mark each cell pass, 
 
 **Targets:** Performance 95 or more, Accessibility 100, Best Practices 100, SEO 100. These are targets; a perfect score doesn't prove full WCAG 2.2 AA compliance, so the manual matrix still matters.
 
-**Conditions:** Chrome stable, incognito, Lighthouse "Mobile" preset (simulated throttling), the production build via a deploy preview, 3 runs, median recorded.
+**Run 1 (production, before the fixes below).** Lighthouse 13 (latest via npx) with Chrome for Testing 158 in WSL, headless, "Mobile" preset with simulated throttling, against https://wesdevpro.com, 3 runs per page, median recorded. Executed 2026-12-07.
 
 | Page | Theme | Perf | A11y | BP | SEO | LCP | CLS | TBT | Date |
 |---|---|---|---|---|---|---|---|---|---|
-| `/` | light | | | | | | | | |
-| `/` | dark | | | | | | | | |
-| `/services/web-development` | light | | | | | | | | |
-| `/work/buefy` | light | | | | | | | | |
-| `/contact` | light | | | | | | | | |
-| `/blog/buefy-migration` | light | | | | | | | | |
+| `/` | light | 99 | 94 | 100 | 100 | 1.60s | 0 | under 90ms | 2026-12-07 |
+| `/services/web-development` | light | 99 | 93 | 100 | 100 | 1.54s | 0 | under 90ms | 2026-12-07 |
+| `/work/buefy` | light | 99 | 93 | 100 | 100 | 1.53s | 0 | under 90ms | 2026-12-07 |
+| `/contact` | light | 100 | 94 | 100 | 100 | 1.53s | 0 | under 90ms | 2026-12-07 |
+| `/blog/buefy-migration` | light | 99 | 89 | 100 | 100 | 1.58s | 0 | under 90ms | 2026-12-07 |
+
+TBT ranged from 34ms to 89ms across the five pages.
+
+**Accessibility failures found in run 1, and the fix for each:**
+
+| Audit | Where | Cause | Fix |
+|---|---|---|---|
+| color-contrast | Eyebrows, subtitles, meta text, contact labels and hints, footer | `--color-text-muted` `#6B6F75` was 4.32:1 on surface-2 and 3.56:1 on surface-3 | Light muted is now `#585C62` (4.74:1 on surface-3). Dark muted is now `#B8BCC0` (4.8:1 on dark surface-3, up from 4.06:1) |
+| color-contrast | Teal band eyebrow and paragraphs, contact band secondary line | On-accent text dimmed to 75 to 88% opacity (3.66:1 and 4.42:1) | Full-strength `--color-on-accent` (5.23:1) |
+| color-contrast (dark) | Links on dark surfaces | buefy.css loads after tokens.css, so Bulma's default link blue overrode `--color-link` site-wide (2.86:1 on dark surface-3) | The `a` rule moved to styles.css, after buefy.css. Dark `--color-link` is now `#5CC8DA` (4.69:1 on dark surface-3) |
+| link-in-text-block | Links inside paragraphs and lists | Links had no underline and relied on color | Links inside `p`, `li`, `td`, `dd`, `blockquote` and `figcaption` are underlined, except buttons and nav items |
+| target-size | AuthorCard name and GitHub links | 20px and 15px tall | `inline-flex` with a 24px minimum height |
+
+**Run 2 (local build after the fixes, accessibility only).** Same Lighthouse and Chrome, against `dist/` served locally with `python3 -m http.server`, one run per page. The dark run forces `prefers-color-scheme: dark` with `--blink-settings=preferredColorScheme=0`. Executed 2026-12-07.
+
+| Page | Light A11y | Dark A11y |
+|---|---|---|
+| `/` | 100 | 100 |
+| `/services` | 100 | 100 |
+| `/services/web-development` | 100 | 100 |
+| `/work` | 100 | 100 |
+| `/work/buefy` | 100 | 100 |
+| `/about` | 100 | 100 |
+| `/contact` | 100 | 100 |
+| `/blog/buefy-migration` | 100 | 100 |
+
+Performance, Best Practices and SEO were not re-measured in run 2. Re-run all four categories against production after the deploy; the Cloudflare beacon adds one deferred script.
 
 **Expected risks to Performance:**
 - The Buefy CSS size.
