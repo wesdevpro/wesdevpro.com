@@ -36,14 +36,16 @@ export default defineNuxtConfig({
     // the free tier regardless of traffic.
     preset: "netlify-static",
     prerender: {
-      // /projects and its old slugs are no longer linked from anywhere (the
-      // projects/ route directory was removed), so nuxt generate's link-crawler
-      // will never discover them on its own — they must be listed explicitly or
-      // the redirect rules below produce dead 404s instead of redirecting.
+      // The old /projects URLs are deliberately NOT prerendered (Nitro would
+      // otherwise prerender redirect routeRules by itself; see `prerender:
+      // false` on them in routeRules). The
+      // netlify-static preset writes their routeRules redirects to
+      // `_redirects` on its own. Prerendering them produced meta-refresh stub
+      // pages at dist/projects/, and because that folder existed, Netlify
+      // answered /projects with a trailing-slash 301 and then served the stub
+      // with a 200, instead of the 301 to /work (seen in production on
+      // 2026-12-07, even with forced rules in netlify.toml).
       routes: [
-        "/projects",
-        "/projects/wesdevpro.com",
-        "/projects/buefy",
         // Agent-discovery manifest (see src/server/README.md) — not linked from
         // any page, so nuxt generate's link-crawler won't find these on its own.
         "/.well-known/mcp.json",
@@ -84,10 +86,12 @@ export default defineNuxtConfig({
   },
   routeRules: {
     // Old /projects IA -> new /work IA. True 301s on Netlify via the netlify-static
-    // preset above; falls back to a prerendered redirect stub on other static hosts.
-    "/projects": { redirect: { to: "/work", statusCode: 301 } },
-    "/projects/wesdevpro.com": { redirect: { to: "/work", statusCode: 301 } },
-    "/projects/buefy": { redirect: { to: "/work/buefy", statusCode: 301 } },
+    // preset's `_redirects`. `prerender: false` stops Nitro writing stub pages
+    // that would shadow them (see the prerender comment above). On a host
+    // without `_redirects` support these URLs would 404.
+    "/projects": { redirect: { to: "/work", statusCode: 301 }, prerender: false },
+    "/projects/wesdevpro.com": { redirect: { to: "/work", statusCode: 301 }, prerender: false },
+    "/projects/buefy": { redirect: { to: "/work/buefy", statusCode: 301 }, prerender: false },
     // content/work/bluebird-theatre.md has `offline: true` and 404s (see
     // work/[slug].vue's visiblePost guard) — @nuxtjs/sitemap's content
     // auto-discovery doesn't know about that flag, so without this it gets

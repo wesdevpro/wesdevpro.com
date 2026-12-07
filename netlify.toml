@@ -35,10 +35,10 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Old /projects URLs. nuxt generate also writes `_redirects` 301s for these,
-# but it prerenders fallback stub pages at the same paths (for non-Netlify
-# hosts), and Netlify skips an unforced redirect when a file exists at the
-# path. `force = true` makes the 301 win over the stub.
+# Old /projects URLs. nuxt generate also writes these to `_redirects`; these
+# forced copies are a backstop. The real fix (2026-12-07) was `prerender: false`
+# on their routeRules: the prerendered stub folder made Netlify answer with a
+# trailing-slash 301 and a 200 stub before any redirect rule ran.
 [[redirects]]
   from = "/projects"
   to = "/work"
