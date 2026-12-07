@@ -202,7 +202,7 @@ Applying the overrides on 2026-12-05:
 - [ ] Open a deploy preview (push a branch and let Netlify build it).
 - [ ] Run `npm run check:preview -- <preview URL>`; every check passes. This covers the redirects (now forced in `netlify.toml`, because the prerendered stubs shadowed `_redirects` in production), headers, statuses, sitemap, fonts and caching.
 - [ ] `sitemap.xml` lists the three service pages and `/privacy`, and does not list `/work/bluebird-theatre`.
-- [ ] Open the console on every page, and navigate client-side between the blog and work pages. Note any CSP Report-Only violations, adjust the policy, then rename the header to `Content-Security-Policy`.
+- [x] (2026-12-07, headless-Chrome probe: zero violations; header now enforced) Open the console on every page, and navigate client-side between the blog and work pages. Note any CSP Report-Only violations, adjust the policy, then rename the header to `Content-Security-Policy`.
 - [ ] Set `NUXT_PUBLIC_CF_BEACON_TOKEN` in Netlify's environment variables, redeploy, and confirm the beacon loads and Cloudflare shows visits.
 - [ ] Verify the site in Google Search Console (DNS, or set `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) and submit `https://wesdevpro.com/sitemap.xml`.
 - [ ] Send yourself a test inquiry through `/contact` on desktop and phone.

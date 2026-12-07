@@ -9,137 +9,142 @@
 
       <div class="contact-panel box mt-5 surface-panel">
         <form v-if="!submitted" novalidate @submit.prevent="onSubmit">
-          <b-field label="Name (required)" label-for="contact-name">
-            <b-input
-              id="contact-name"
-              v-model="form.name"
-              name="name"
-              autocomplete="name"
-              required
-              aria-required="true"
-              :aria-invalid="fieldErrors.name ? 'true' : undefined"
-              :aria-describedby="fieldErrors.name ? 'contact-name-error' : undefined"
-              :compat-fallthrough="false"
-            />
-          </b-field>
+          <!--
+            Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
+            inside Nuxt's server render those components came out as empty
+            comments, so the prerendered page had no form fields at all and
+            hydration reported mismatches (found 2026-12-07). Native controls
+            render on the server, work before JavaScript loads, and look the
+            same because Buefy only wraps these Bulma classes.
+          -->
+          <div class="field">
+            <label class="label" for="contact-name">Name (required)</label>
+            <div class="control">
+              <input
+                id="contact-name"
+                v-model="form.name"
+                class="input"
+                type="text"
+                name="name"
+                autocomplete="name"
+                required
+                aria-required="true"
+                :aria-invalid="fieldErrors.name ? 'true' : undefined"
+                :aria-describedby="fieldErrors.name ? 'contact-name-error' : undefined"
+              >
+            </div>
+          </div>
           <p v-if="fieldErrors.name" id="contact-name-error" class="contact-field-error">{{ fieldErrors.name }}</p>
 
-          <b-field label="Email (required)" label-for="contact-email">
-            <b-input
-              id="contact-email"
-              v-model="form.email"
-              type="email"
-              name="email"
-              autocomplete="email"
-              required
-              aria-required="true"
-              :aria-invalid="fieldErrors.email ? 'true' : undefined"
-              :aria-describedby="fieldErrors.email ? 'contact-email-error' : undefined"
-              :compat-fallthrough="false"
-            />
-          </b-field>
+          <div class="field">
+            <label class="label" for="contact-email">Email (required)</label>
+            <div class="control">
+              <input
+                id="contact-email"
+                v-model="form.email"
+                class="input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                :aria-invalid="fieldErrors.email ? 'true' : undefined"
+                :aria-describedby="fieldErrors.email ? 'contact-email-error' : undefined"
+              >
+            </div>
+          </div>
           <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
 
-          <b-field label="What do you need? (required)" label-for="contact-needs">
-            <b-input
-              id="contact-needs"
-              v-model="form.needs"
-              type="textarea"
-              name="needs"
-              required
-              aria-required="true"
-              :maxlength="NEEDS_MAX"
-              :aria-invalid="fieldErrors.needs ? 'true' : undefined"
-              :aria-describedby="fieldErrors.needs ? 'contact-needs-error contact-needs-hint' : 'contact-needs-hint'"
-              :compat-fallthrough="false"
-            />
-          </b-field>
-          <p id="contact-needs-hint" class="contact-field-hint">What the business does, what you want built or fixed, and any deadline.</p>
+          <div class="field">
+            <label class="label" for="contact-needs">What do you need? (required)</label>
+            <div class="control">
+              <textarea
+                id="contact-needs"
+                v-model="form.needs"
+                class="textarea"
+                name="needs"
+                required
+                aria-required="true"
+                :maxlength="NEEDS_MAX"
+                :aria-invalid="fieldErrors.needs ? 'true' : undefined"
+                :aria-describedby="fieldErrors.needs ? 'contact-needs-error contact-needs-hint' : 'contact-needs-hint'"
+              />
+            </div>
+          </div>
+          <p id="contact-needs-hint" class="contact-field-hint">What the business does, what you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
           <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
 
           <div class="columns contact-optional">
             <div class="column">
-              <b-field label="Business name (optional)" label-for="contact-business">
-                <b-input
-                  id="contact-business"
-                  v-model="form.business"
-                  name="business"
-                  autocomplete="organization"
-                  :compat-fallthrough="false"
-                />
-              </b-field>
+              <div class="field">
+                <label class="label" for="contact-business">Business name (optional)</label>
+                <div class="control">
+                  <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization">
+                </div>
+              </div>
             </div>
             <div class="column">
-              <b-field label="Current website (optional)" label-for="contact-website">
-                <b-input
-                  id="contact-website"
-                  v-model="form.website"
-                  name="website"
-                  type="url"
-                  autocomplete="url"
-                  placeholder="example.com"
-                  :compat-fallthrough="false"
-                />
-              </b-field>
+              <div class="field">
+                <label class="label" for="contact-website">Current website (optional)</label>
+                <div class="control">
+                  <input id="contact-website" v-model="form.website" class="input" type="url" name="website" autocomplete="url" placeholder="example.com">
+                </div>
+              </div>
             </div>
           </div>
 
-          <b-field label="Service (optional)" label-for="contact-service">
-            <b-select
-              id="contact-service"
-              v-model="form.service"
-              name="service"
-              placeholder="Select a service"
-              expanded
-              :compat-fallthrough="false"
-            >
-              <option v-for="option in serviceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-            </b-select>
-          </b-field>
+          <div class="field">
+            <label class="label" for="contact-service">Service (optional)</label>
+            <div class="control is-expanded">
+              <div class="select is-fullwidth">
+                <select id="contact-service" v-model="form.service" name="service">
+                  <option value="" disabled hidden>Select a service</option>
+                  <option v-for="option in serviceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
           <div class="columns contact-optional">
             <div class="column">
-              <b-field label="Budget range (optional)" label-for="contact-budget">
-                <b-select
-                  id="contact-budget"
-                  v-model="form.budget"
-                  name="budget"
-                  placeholder="Select a range"
-                  expanded
-                  :compat-fallthrough="false"
-                >
-                  <option v-for="option in budgetOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                </b-select>
-              </b-field>
+              <div class="field">
+                <label class="label" for="contact-budget">Budget range (optional)</label>
+                <div class="control is-expanded">
+                  <div class="select is-fullwidth">
+                    <select id="contact-budget" v-model="form.budget" name="budget">
+                      <option value="" disabled hidden>Select a range</option>
+                      <option v-for="option in budgetOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="column">
-              <b-field label="Timeline (optional)" label-for="contact-timeline">
-                <b-select
-                  id="contact-timeline"
-                  v-model="form.timeline"
-                  name="timeline"
-                  placeholder="Select a timeline"
-                  expanded
-                  :compat-fallthrough="false"
-                >
-                  <option v-for="option in timelineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                </b-select>
-              </b-field>
+              <div class="field">
+                <label class="label" for="contact-timeline">Timeline (optional)</label>
+                <div class="control is-expanded">
+                  <div class="select is-fullwidth">
+                    <select id="contact-timeline" v-model="form.timeline" name="timeline">
+                      <option value="" disabled hidden>Select a timeline</option>
+                      <option v-for="option in timelineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <b-field label="How did you hear about me? (optional)" label-for="contact-source">
-            <b-select
-              id="contact-source"
-              v-model="form.source"
-              name="source"
-              placeholder="Select one"
-              expanded
-              :compat-fallthrough="false"
-            >
-              <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-            </b-select>
-          </b-field>
+          <div class="field">
+            <label class="label" for="contact-source">How did you hear about me? (optional)</label>
+            <div class="control is-expanded">
+              <div class="select is-fullwidth">
+                <select id="contact-source" v-model="form.source" name="source">
+                  <option value="" disabled hidden>Select one</option>
+                  <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
           <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
 

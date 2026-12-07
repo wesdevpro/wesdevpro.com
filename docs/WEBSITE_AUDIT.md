@@ -84,7 +84,7 @@ Severity scale:
 | # | Finding | Severity | Change made |
 |---|---|---|---|
 | X1 | There were no security headers. | High | Added HSTS, nosniff, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy and COOP in `netlify.toml`. |
-| X2 | There was no CSP. | Medium | Added a CSP as **Report-Only** first. Enforce it after a deploy-preview check (see QA_REPORT.md). |
+| X2 | There was no CSP. | Medium | Shipped Report-Only first, then **enforced on 2026-12-07** after a headless-Chrome probe of every page and client-side navigation found zero violations. |
 | X3 | There was no privacy notice, and analytics are now planned. | Medium | Added `/privacy`, which describes Cloudflare Web Analytics (cookieless), Netlify logs, Google Fonts and the mailto form. |
 | X4 | Secrets: none are in the repo. The analytics token is read from an env var at build time. | n/a | n/a |
 | X5 | Dependabot reports critical, high, moderate and low alerts in transitive npm dependencies, plus `nuxt` itself. The production exposure is minimal (static site, no server), but Windows command-injection issues affect the dev machine. | High | **Resolved locally (2026-12-05):** 41 findings down to 3 through in-major upgrades (Nuxt 4.7.1), two scoped overrides and removing `better-sqlite3`. The remaining 3 (`zod`, `tar`) are dismissed with evidence in IMPLEMENTATION_PLAN.md, Phase 6 Part A. |

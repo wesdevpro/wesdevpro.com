@@ -80,6 +80,16 @@ Claude ran these read-only scripts against the `dist/` from the owner's `npm run
 |---|---|---|---|
 | Production `https://wesdevpro.com` (commit `2de7709`, pushed to `main`, so Netlify published it) | 2026-12-07 | 30 of 39 pass | **Live as expected:** headers, CSP (Report-Only), all pages 200, BlueBird and unknown paths 404, sitemap, robots, asset caching. **Failures:** (1) The 3 `/projects` URLs return `301 -> /projects/` and then the meta-refresh stub, which confirms the shadowing suspected in 2a. Fixed by `force = true` redirects in `netlify.toml`, not yet deployed. (2) Six font and CSP checks fail because self-hosting isn't deployed yet. |
 
+## 2c. Browser probe (headless Chrome over the DevTools protocol, 2026-12-07)
+
+Claude drove headless Chrome with a throwaway profile. It loaded every page, clicked client-side links (`/blog` to the post, `/work` to `/work/buefy`, `/` to `/services/web-development`, `/work/buefy` to the post), and recorded CSP violations, console errors and exceptions.
+
+| Target | Result |
+|---|---|
+| Production, CSP Report-Only | **0 CSP violations.** The only CSP message: `upgrade-insecure-requests` is ignored in report-only mode (expected). Found 2 issues: (1) `/contact` logged "Hydration completed but contains mismatches"; (2) the 404 page logs `NUXT_E1005` (Nuxt's not-found error, expected on a 404). |
+| Diagnosis of (1) | A build with `__VUE_PROD_HYDRATION_MISMATCH_DETAILS__` showed 8 node mismatches (server `#comment`, client `div`). The prerendered form had 0 inputs, 0 selects and 0 labels: Buefy's form components rendered as empty comments in Nuxt's server render. In isolation, Vue's server renderer renders them correctly, so the cause is inside Nuxt's runtime. The fix was to replace them with native Bulma markup. |
+| Local build after the fix, served with the **enforced** CSP header | **0 findings** on all pages and all client navigations. `/contact` has 9 controls in the prerendered HTML, and `?service=web-development` preselects the service. |
+
 ## 3. Manual test matrix
 
 Run against `npm run preview` or a Netlify deploy preview. Mark each cell pass, fail, or n/a, with notes.

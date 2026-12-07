@@ -18,15 +18,15 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
-    # Report-Only first: the browser logs violations to the console without
-    # blocking anything. Check a deploy preview's console on every page
-    # (including client-side navigation between blog and work pages, which
-    # runs Nuxt Content's SQLite WASM), then rename this header to
-    # Content-Security-Policy to enforce it.
+    # Enforced since 2026-12-07. It ran as Report-Only first; a headless-Chrome
+    # probe of production (every page, plus client-side navigation between
+    # blog, work and service pages, which loads Nuxt Content's SQLite WASM)
+    # recorded zero violations. Before adding a third-party script, font, image
+    # or API, add its origin here or the browser will block it.
     # 'unsafe-inline' in script-src covers the color-mode and Nuxt payload
     # inline scripts. Hashes aren't practical: Nuxt writes page-specific
     # inline config into every page (docs/QA_REPORT.md, section 2a).
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; object-src 'none'; upgrade-insecure-requests"
 
 # Hashed build assets never change at the same URL, so they can be cached
 # for a year. HTML stays on Netlify's default revalidation.

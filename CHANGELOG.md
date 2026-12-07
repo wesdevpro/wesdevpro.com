@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: launch checks (2026-12-07)
+
+- **CSP enforced.** `netlify.toml` now sends `Content-Security-Policy` instead of `-Report-Only`. A headless-Chrome probe found zero violations, on production (report-only) and on a local build served with the enforced header. It covered every page and client-side navigation between the blog, work and service pages, which loads Nuxt Content's SQLite WASM.
+- **The contact form now renders on the server.** Inside Nuxt's server render, Buefy's `b-field`, `b-input` and `b-select` came out as empty comments, so the prerendered `/contact` had no fields (only the submit button), and production logged "Hydration completed but contains mismatches".
+  - The form now uses the same Bulma markup natively. The IDs, names, `autocomplete`, ARIA wiring and `?service=` prefill are unchanged.
+  - The needs hint states the 1,500-character limit, since Buefy's counter is gone.
+  - Verified: 9 controls in the prerendered HTML, no hydration warnings.
+
 ## Unreleased: dependency security, final pass (2026-12-07)
 
 - **`npm audit` reports 0 vulnerabilities.** The last two alerts are fixed with overrides instead of dismissed:
