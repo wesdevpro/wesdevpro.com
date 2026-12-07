@@ -19,6 +19,15 @@
   - `fonts.googleapis.com` and `fonts.gstatic.com` were removed from the CSP.
   - `/privacy` now says fonts are served from this site, and names the GitHub avatar images on blog posts.
 
+### Content
+- **Removed the "Life and Mission of wesdevpro" post.** It duplicated `/about`, described the day job in detail and hardcoded an email address. `/blog/introduction-post` now 301s to `/about`.
+- **Rewrote "Migrating Buefy from Vue 2 to Vue 3"** to the writing skill's rules, and corrected it against the Buefy repository:
+  - The components still use the Options API inside `defineComponent`; they were not refactored to the Composition API.
+  - Testing is Vitest only, not Playwright.
+  - The unsourced "about 30% faster" claim was removed, with a `TODO(wesley)` in the frontmatter.
+  - It now opens with Vue 2's end-of-life date and cites the dated npm install figure.
+  - It ends with links to the custom software service and the Buefy case study.
+
 ### Fixed
 - **`/projects` redirects:** in production, `/projects`, `/projects/buefy` and `/projects/wesdevpro.com` served the meta-refresh stub pages instead of 301s, because Netlify doesn't apply an unforced redirect when a file exists at the path. `netlify.toml` now has `force = true` redirects for them.
 - **`Permissions-Policy`:** removed `interest-cohort` (Google's retired FLoC proposal), which Chrome logs as an unrecognized feature.

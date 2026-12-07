@@ -6,10 +6,10 @@ description: Voice and prose rules for this site's blog posts, case studies, ser
 # Writing for wesdevpro.com
 
 **This overrides Claude's default writing style.** The default (declarative previews, fragment
-bullet lists, tidy three-act blog-post structure, upbeat sign-offs) reads as generated, and this
-site already has one real example of it —
-[buefy-migration.md](../../../src/content/blog/buefy-migration.md) — which this skill exists to
-stop from happening again. Follow the rules below precisely, even where they contradict habit.
+bullet lists, tidy three-act blog-post structure, upbeat sign-offs) reads as generated. The original
+`buefy-migration.md` was a real example of it (rewritten to these rules on 2026-12-07; the
+"Bad" quotes below come from the old version), and this skill exists to stop that from
+happening again. Follow the rules below precisely, even where they contradict habit.
 
 ## When to use
 
@@ -34,8 +34,8 @@ already establishes that voice —
 fintech..."*, [wesdevpro.com.md](../../../src/content/projects/wesdevpro.com.md): *"wesdevpro.com
 is the central platform for **my** engineering brand."*
 
-Some existing content drifts into third person (`Wesley's interest in development began...` in
-`introduction-post.md`; `Wesley helped create Analyst...` in `analyst.md`). That drift is a defect
+Some past content drifted into third person (`Wesley's interest in development began...` in
+the since-deleted `introduction-post.md`; `Wesley helped create Analyst...` in `analyst.md`). That drift is a defect
 to fix when touched, not a second acceptable style — don't extend it into new content, and prefer
 converting a paragraph to first person over leaving it inconsistent when editing nearby text.
 

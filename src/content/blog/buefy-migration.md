@@ -1,39 +1,39 @@
 ---
 title: "Migrating Buefy from Vue 2 to Vue 3"
-description: "Lessons learned, migration strategy, and key technical wins from moving Buefy from Vue 2 to Vue 3."
+description: "What moving Buefy, an open source Vue component library, from Vue 2 to Vue 3 involved, and what it means if your own app still runs on Vue 2."
 tags:
   - "Buefy"
-  - "Software Migration"
-  - "Vue2ToVue3"
-  - "vue3"
+  - "Vue 3"
+  - "Migration"
+  - "Open source"
 category: "Open source"
 date: "2025-09-07"
+updated: "2026-12-07"
 coverImage: "/images/buefy-banner.png"
 author: "wesdevpro"
+# TODO(wesley): if you measured bundle size or load time before and after the
+# port, add the numbers and how they were measured. The earlier "about 30%"
+# figure was removed because it had no source. Also confirm whether the Vue 3
+# documentation and migration guide are still outstanding; if so, say so in
+# "Where It Stands".
 ---
 
-The transition from Vue 2 to Vue 3 has been one of the most anticipated upgrades in the Vue ecosystem. For developers relying on Buefy, a lightweight UI component library based on Bulma, this migration meant real technical work, not just a version bump.
+Vue 2 reached end of life on December 31, 2023, which meant no more security fixes or browser compatibility updates for anything still built on it. Buefy, the Bulma-based component library I now maintain, was one of those things, so moving it to Vue 3 stopped being optional and became the only way to keep it usable. I did that work with the [Buefy Vue 3 development team](https://github.com/buefy/buefy-vue3-development-team), and this post covers what the port involved.
 
-In this post, I'll walk through the key steps, lessons, and practices from migrating Buefy to Vue 3, based on my work as part of the [buefy-vue3-development-team](https://github.com/buefy/buefy-vue3-development-team).
+## What Changed in the Code
 
-## Why the Migration Mattered
+Buefy's components still use the Options API, wrapped in `defineComponent`, so each one stayed close to its Vue 2 version instead of being rewritten from scratch. That made the port something we could review one component at a time, which matters in a library where every component is someone else's dependency.
 
-Vue 3 brought the Composition API for better logic reuse, smaller bundle sizes and improved performance, Teleport, Fragments, and Suspense for more flexible rendering, and TypeScript support built into the core. Staying on Vue 2 meant Buefy would keep falling behind on compatibility and performance, so the migration wasn't optional.
+Most of the real work came from Vue 3's breaking changes. Vue 3 folded `$listeners` into `$attrs` and changed how `v-model` works on components, so any component that forwarded events or bound a value needed its wiring rewritten, not just renamed. Several community plugins Buefy relied on had stopped being maintained and never got Vue 3 versions, so I forked some of them and replaced others.
 
-## Migration Strategy
+The Vue 3 codebase is written in TypeScript, type-checked with `vue-tsc`, and covered by unit tests in [Vitest](https://vitest.dev/). Those tests are what make a change like this safe to ship, because when a refactor changes how a component behaves, a test fails before someone's app does.
 
-I approached the migration in phases. First, I audited the existing components, identifying the ones that relied heavily on the Options API and deprecated lifecycle hooks. Next, I refactored what I could to the Composition API, which cleaned up the separation of concerns and made the codebase easier to extend. Some third-party libraries Buefy depended on weren't Vue 3-compatible, so I either upgraded them or replaced them. Throughout, I used [Vitest](https://vitest.dev/) and [Playwright](https://playwright.dev/) to keep components behaving consistently across versions.
+## Where It Stands
 
-## Challenges
+People still depend on Buefy: it was installed about 1.97 million times in the twelve months to December 4, 2026, according to the npm registry. That number is the reason the migration had to be careful. A breaking change in a component library doesn't break one site; it breaks every app that updates to it.
 
-Bulma is good for styling, but it doesn't have the flexibility of a utility-first framework like Tailwind, so some Vue 3 features needed custom CSS. Vue 3 also changed how `$listeners` and `$attrs` behave, which meant rewriting patterns that simply didn't translate from Vue 2. A lot of the community plugins built for Vue 2 weren't maintained anymore, so I had to fork some and build replacements for others.
+## If Your Own App Still Runs on Vue 2
 
-## What Improved
+The same end-of-life date applies to any business app built on Vue 2. It still runs, but it no longer gets security fixes, and the libraries around it are dropping support one by one. In my experience, moving it is usually a port rather than a rewrite, done in small steps with tests around the parts that matter most.
 
-Initial load times dropped by about 30%. TypeScript support and cleaner APIs made the codebase easier to work in. And the library is now aligned with where the Vue ecosystem is heading, instead of trailing behind it.
-
-## What's Next
-
-I'm still working on full documentation for the Vue 3 components and migration guides for people upgrading their own apps. I'm also looking at whether integrating with Oruga UI makes sense for more flexibility down the line.
-
-Migrating Buefy to Vue 3 wasn't just a technical upgrade; it was a chance to rethink how the components are built. The process took longer than expected, but the result is a more modern, better-performing library. If you're migrating your own Vue 2 project, my advice is the same as anyone's: start small, test constantly, and don't fight the new patterns.
+If that describes software your business depends on, it's the kind of work I take on through [custom software](/services/custom-software). The [Buefy case study](/work/buefy) covers the project in more detail.

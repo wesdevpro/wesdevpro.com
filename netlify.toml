@@ -56,3 +56,9 @@
   to = "/work/buefy"
   status = 301
   force = true
+
+# Removed blog post (2026-12-07): it duplicated /about.
+[[redirects]]
+  from = "/blog/introduction-post"
+  to = "/about"
+  status = 301

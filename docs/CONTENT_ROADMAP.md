@@ -46,7 +46,6 @@ These are enforced by the `blog` schema in `src/content.config.ts`:
 - Who should own your website's domain and hosting (hint: you)
 - Spreadsheet to web app: signs you've outgrown the spreadsheet
 - What "accessible website" means and why it matters for small businesses
-- Rewrite `introduction-post.md` to the current positioning and in first person (the writing skill flags its third-person drift)
 
 ## Publishing checklist
 
