@@ -5,8 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Set NUXT_PUBLIC_CF_BEACON_TOKEN in the Netlify UI (Site settings >
-  # Environment variables), not here, to turn on Cloudflare Web Analytics.
+  # The Cloudflare Web Analytics token is the cfBeaconToken default in
+  # src/nuxt.config.ts. NUXT_PUBLIC_CF_BEACON_TOKEN in the Netlify UI
+  # overrides it; leave that unset.
 
 # Security headers for every response. See docs/WEBSITE_AUDIT.md (security).
 [[headers]]
@@ -35,30 +36,8 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Old /projects URLs. nuxt generate also writes these to `_redirects`; these
-# forced copies are a backstop. The real fix (2026-12-07) was `prerender: false`
-# on their routeRules: the prerendered stub folder made Netlify answer with a
-# trailing-slash 301 and a 200 stub before any redirect rule ran.
-[[redirects]]
-  from = "/projects"
-  to = "/work"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/projects/wesdevpro.com"
-  to = "/work"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/projects/buefy"
-  to = "/work/buefy"
-  status = 301
-  force = true
-
-# Removed blog post (2026-12-07): it duplicated /about.
-[[redirects]]
-  from = "/blog/introduction-post"
-  to = "/about"
-  status = 301
+# Redirects live in src/nuxt.config.ts routeRules, which nuxt generate writes
+# to `_redirects`. Don't add [[redirects]] here: Netlify reads `_redirects`
+# first, and its final `/* /404.html 404` catch-all matches before any rule in
+# this file (a /blog/introduction-post rule here returned 404 in production,
+# 2026-12-07).

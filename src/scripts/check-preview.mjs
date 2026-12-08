@@ -47,11 +47,15 @@ async function checkRedirects() {
     ['/projects', '/work'],
     ['/projects/wesdevpro.com', '/work'],
     ['/projects/buefy', '/work/buefy'],
+    ['/blog/introduction-post', '/about'],
+    // Trailing-slash variants redirect to the canonical slashless URL.
+    ['/about/', '/about'],
   ]
   for (const [from, to] of cases) {
     const { res } = await get(from)
     const location = (res.headers.get('location') || '').replace(base, '')
-    record(res.status === 301 && location.replace(/\/$/, '') === to, `redirect ${from}`, `${res.status} -> ${location || '(none)'}`)
+    const target = to === '/' ? location : location.replace(/\/$/, '')
+    record(res.status === 301 && target === to, `redirect ${from}`, `${res.status} -> ${location || '(none)'}`)
   }
 }
 
@@ -60,8 +64,10 @@ async function checkStatuses() {
     '/services/web-development', '/work', '/work/buefy', '/work/imagine-land-works', '/blog',
     '/blog/buefy-migration', '/about', '/contact', '/privacy']
   for (const path of pages) {
-    const { res, body } = await get(path, { follow: true })
-    record(res.status === 200, `200 ${path}`, String(res.status))
+    // Not followed: the canonical URL itself must answer 200, not redirect
+    // to a trailing-slash copy (Netlify does that for folder/index.html).
+    const { res, body } = await get(path)
+    record(res.status === 200, `200 ${path}`, `${res.status}${res.headers.get('location') ? ` -> ${res.headers.get('location')}` : ''}`)
     if (path === '/') {
       record(!/fonts\.(googleapis|gstatic)\.com/.test(body), 'home HTML has no Google Fonts URL')
       record(/rel="preload"[^>]*\.woff2/.test(body), 'home HTML preloads fonts')

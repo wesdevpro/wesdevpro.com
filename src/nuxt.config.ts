@@ -36,6 +36,12 @@ export default defineNuxtConfig({
     // the free tier regardless of traffic.
     preset: "netlify-static",
     prerender: {
+      // Write about.html, not about/index.html. With a folder index, Netlify
+      // answers /about with a 301 to /about/, so every canonical URL, sitemap
+      // entry and internal link (all slashless) went through a redirect first
+      // (seen in production on 2026-12-07). With about.html, /about is a 200
+      // and /about/ redirects to /about.
+      autoSubfolderIndex: false,
       // The old /projects URLs are deliberately NOT prerendered (Nitro would
       // otherwise prerender redirect routeRules by itself; see `prerender:
       // false` on them in routeRules). The
@@ -94,6 +100,10 @@ export default defineNuxtConfig({
     "/projects": { redirect: { to: "/work", statusCode: 301 }, prerender: false },
     "/projects/wesdevpro.com": { redirect: { to: "/work", statusCode: 301 }, prerender: false },
     "/projects/buefy": { redirect: { to: "/work/buefy", statusCode: 301 }, prerender: false },
+    // Removed post (2026-12-07). It has to be here, not in netlify.toml:
+    // `_redirects` ends with a `/* /404.html 404` catch-all, and Netlify reads
+    // `_redirects` before netlify.toml, so the toml rule never ran.
+    "/blog/introduction-post": { redirect: { to: "/about", statusCode: 301 }, prerender: false },
     // content/work/bluebird-theatre.md has `offline: true` and 404s (see
     // work/[slug].vue's visiblePost guard) — @nuxtjs/sitemap's content
     // auto-discovery doesn't know about that flag, so without this it gets
