@@ -707,11 +707,16 @@ body,
   border-color: var(--color-border-strong);
 }
 
+/* Bulma's `.input:focus { outline: none }` outranks the global
+   input:focus-visible ring in tokens.css, which left a 1px border color
+   change as the only focus cue (found 2026-12-07). Restore the ring here. */
 .input:focus-visible,
 .textarea:focus-visible,
 .select select:focus-visible {
   border-color: var(--color-accent);
   box-shadow: none;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 /* A `.reveal` entrance animation used to live here, but nothing ever added
