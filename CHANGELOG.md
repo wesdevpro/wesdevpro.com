@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased: final production audit (2026-12-07)
+
+Results are in `docs/QA_REPORT.md`, sections 4 (run 3) and 4a.
+
+- **Lighthouse on production, 8 pages, median of 3:**
+  - Mobile: Performance 96 to 99, Accessibility, Best Practices and SEO 100.
+  - Desktop: 100 in every category.
+  - Dark theme: Accessibility 100 on every page.
+- **Pages answer 200 at their canonical URL.** Before this, every page except `/` sent a 301 to a trailing-slash copy, because Netlify redirects `folder/index.html`. Pages are now prerendered as `name.html` (`autoSubfolderIndex: false`).
+- **`/blog/introduction-post` redirects to `/about` again.** The rule moved from `netlify.toml` to routeRules: `_redirects`' 404 catch-all had matched first. The redundant `netlify.toml` redirects are gone.
+- **The contact form's fields show the focus ring.** Bulma's `outline: none` had hidden it.
+- **`check:preview`** now fails a page that redirects instead of answering 200, and checks the two redirects above.
+- **Verified:**
+  - On all 13 pages, the analytics beacon loads once and posts RUM data (204).
+  - No console errors, failed requests or CSP violations.
+  - Security headers, canonicals, sitemap, robots.txt, JSON-LD, redirects, social tags and internal links.
+
 ## Unreleased: accessibility fixes and analytics (2026-12-07)
 
 - **Lighthouse accessibility is 100 on 8 pages in both themes** (local build). Production scored 89 to 94 before these fixes; details in `docs/QA_REPORT.md` section 4.

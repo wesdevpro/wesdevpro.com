@@ -148,19 +148,94 @@ TBT ranged from 34ms to 89ms across the five pages.
 | `/contact` | 100 | 100 |
 | `/blog/buefy-migration` | 100 | 100 |
 
-Performance, Best Practices and SEO were not re-measured in run 2. Re-run all four categories against production after the deploy; the Cloudflare beacon adds one deferred script.
+Performance, Best Practices and SEO were not re-measured in run 2. Run 3 below re-measures all four categories on production.
+
+**Run 3 (final production audit, after every fix in section 4a).** Same Lighthouse and Chrome as run 1, against https://wesdevpro.com at commit `b2d407b`, 3 runs per page per mode, median recorded. Mobile is the default preset (simulated throttling); desktop is `--preset=desktop`; dark is accessibility only with `--blink-settings=preferredColorScheme=0`. 72 runs, all completed, each final URL equal to the requested URL (no redirects). Executed 2026-12-07.
+
+| Page | Mobile Perf | A11y | BP | SEO | LCP | TBT | Desktop Perf | A11y | BP | SEO | LCP | Dark A11y |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `/` | 99 | 100 | 100 | 100 | 1.77s | 56ms | 100 | 100 | 100 | 100 | 0.65s | 100 |
+| `/services` | 99 | 100 | 100 | 100 | 1.70s | 0ms | 100 | 100 | 100 | 100 | 0.64s | 100 |
+| `/services/web-development` | 99 | 100 | 100 | 100 | 1.71s | 0ms | 100 | 100 | 100 | 100 | 0.66s | 100 |
+| `/work` | 99 | 100 | 100 | 100 | 1.62s | 0ms | 100 | 100 | 100 | 100 | 0.72s | 100 |
+| `/work/buefy` | 99 | 100 | 100 | 100 | 1.63s | 0ms | 100 | 100 | 100 | 100 | 0.66s | 100 |
+| `/about` | 99 | 100 | 100 | 100 | 1.55s | 0ms | 100 | 100 | 100 | 100 | 0.60s | 100 |
+| `/contact` | 96 | 100 | 100 | 100 | 1.56s | 215ms | 100 | 100 | 100 | 100 | 0.63s | 100 |
+| `/blog/buefy-migration` | 99 | 100 | 100 | 100 | 1.57s | 14ms | 100 | 100 | 100 | 100 | 0.62s | 100 |
+
+CLS is 0.000 on mobile and 0.002 on desktop for every page. No weighted Accessibility, Best Practices or SEO audit failed in any of the 72 runs.
+
+**Against the run 1 baseline (mobile medians, the five pages measured in both):**
+
+| Page | Perf | A11y | BP | SEO | LCP |
+|---|---|---|---|---|---|
+| `/` | 99 -> 99 | 94 -> 100 | 100 -> 100 | 100 -> 100 | 1.60s -> 1.77s |
+| `/services/web-development` | 99 -> 99 | 93 -> 100 | 100 -> 100 | 100 -> 100 | 1.54s -> 1.71s |
+| `/work/buefy` | 99 -> 99 | 93 -> 100 | 100 -> 100 | 100 -> 100 | 1.53s -> 1.63s |
+| `/contact` | 100 -> 96 | 94 -> 100 | 100 -> 100 | 100 -> 100 | 1.53s -> 1.56s |
+| `/blog/buefy-migration` | 99 -> 99 | 89 -> 100 | 100 -> 100 | 100 -> 100 | 1.58s -> 1.57s |
+
+Accessibility reached the target on every page. LCP is 0.1 to 0.2s higher on three pages, and `/contact` Performance dropped from 100 to 96 (TBT 215ms median); every page is still above the 95 target. Not verified: whether that comes from the analytics beacon, which now loads on every page, or from run-to-run variance. Run 1 measured `/contact` before the beacon existed. Lighthouse's remaining opportunities are the same as before: unused CSS (about 73 KiB, mostly Buefy) and unused JavaScript (about 160 KiB).
 
 **Expected risks to Performance:**
 - The Buefy CSS size.
+
+## 4a. Final production audit (2026-12-07)
+
+Everything in this section was executed against https://wesdevpro.com on 2026-12-07. Results are split into verified, assumed and outstanding.
+
+**Defects found and fixed during the audit (all deployed and re-verified):**
+
+| Defect | Evidence | Fix | Commit |
+|---|---|---|---|
+| Every page except `/` answered with a 301 to a trailing-slash copy (`/about` -> `/about/`). Every canonical, sitemap entry and internal link went through a redirect. | `curl -I` on production and on the `.netlify.app` URL; `check:preview` had passed because it followed redirects | Nitro `autoSubfolderIndex: false`: pages are written as `about.html`, so `/about` is a 200 and `/about/` redirects to `/about` | `9787f16` |
+| `/blog/introduction-post` returned 404 instead of redirecting to `/about` | `curl -I` | Moved from `netlify.toml` to routeRules. Netlify reads `_redirects` first, and its `/* /404.html 404` catch-all matched before the toml rule | `9787f16` |
+| Contact form fields had no focus ring, only a 1px border color change | Keyboard probe: 9 of 30 focus stops on `/contact` had no outline or shadow | Restored the 2px ring on `.input`, `.textarea` and `.select select`. Bulma's `outline: none` had outranked the global rule | `b2d407b` |
+| `check:preview` couldn't catch the first two defects | It followed redirects | It now requires a direct 200 per page and checks `/blog/introduction-post` and `/about/` | `9787f16` |
+
+**Verified:**
+
+| Check | Method | Result |
+|---|---|---|
+| Lighthouse, 8 pages, mobile and desktop, 3 runs each | Section 4, run 3 | All four categories at or above target; Accessibility 100 everywhere |
+| Accessibility in both themes | Lighthouse, dark forced, 3 runs per page | 100 on all 8 pages in light and dark |
+| Analytics beacon loads exactly once | Headless Chrome with the Network domain on all 13 sitemap pages, cache disabled | One `<script>` tag in the HTML, one `beacon.min.js` request (200) per page, no second injected copy |
+| Beacon submits RUM data | Same probe | `POST https://cloudflareinsights.com/cdn-cgi/rum` returned 204 on all 13 pages (after a 200 preflight) |
+| Console errors, failed requests, CSP violations | Same probe | 0 on all 13 pages |
+| Security headers | `curl -I /` | HSTS (1 year, subdomains), enforced CSP, `nosniff`, `DENY`, `strict-origin-when-cross-origin`, Permissions-Policy, COOP `same-origin` |
+| Canonical URLs | HTML of all 13 pages | One canonical each, absolute, slashless, equal to the URL served |
+| Sitemap and robots.txt | Fetched | 13 URLs, all answer 200 directly; robots allows all and points to the sitemap |
+| Structured data | Parsed every JSON-LD block on 13 pages | All valid JSON. WebSite plus Organization/ProfessionalService on every page; Person on `/about`; Service, FAQPage and BreadcrumbList on service pages; BlogPosting and BreadcrumbList on the post; BreadcrumbList on case studies. Not run through Google's Rich Results Test |
+| Redirects | `curl -I` | `/projects`, `/projects/wesdevpro.com`, `/projects/buefy`, `/blog/introduction-post` and trailing-slash URLs all 301 to the right target; `http://` 301s to `https://`; unknown paths 404 |
+| Social metadata | HTML of all 13 pages | `og:title`, `og:description`, `og:image` (absolute https), `og:url` (matches canonical), `og:type`, `twitter:card` and `description` present once each. No `twitter:title`, `twitter:description` or `twitter:image`; X falls back to the `og:` tags, so this isn't a defect |
+| Broken internal links | Crawled every `href` on 13 pages, no redirect following | 18 internal URLs, all 200. Plus all 36 same-origin and avatar assets 200 |
+| Keyboard navigation and focus | Headless Chrome, Tab key events: 45 stops on `/`, 30 on `/contact` | Skip link is the first stop and moves focus to `#main-content`. After the fix, every stop has a visible indicator |
+| Reduced motion | Emulated `prefers-reduced-motion: reduce`, computed styles on `/`, `/contact`, `/work/buefy` | No CSS animations in either mode, `scroll-behavior: auto`. Transforms (card lift, button press, nav underline) are turned off. Color and border fades of 140 to 240ms remain; they aren't motion |
+| Production runtime config | Rendered page config | `cfBeaconToken` is the expected token; no `google-site-verification` meta (expected if Search Console is verified by DNS) |
+
+**Assumptions (not verified):**
+
+- Netlify environment variables. The Netlify CLI isn't installed and the dashboard wasn't accessed. The rendered config only shows that `NUXT_PUBLIC_CF_BEACON_TOKEN` is unset or equal to the default.
+- That Cloudflare is set to "Enable with JS Snippet installation". The probe saw no automatically injected second beacon, which is consistent with that setting.
+- The automated crawler saw Cloudflare's email obfuscation link (`/cdn-cgi/l/email-protection`) on some pages. Chrome got plain `mailto:` links and no decode script. Real visitors appear to get plain links, but that wasn't tested on other browsers.
+
+**Outstanding manual tasks (owner):**
+
+- `www.wesdevpro.com` serves the full site with a 200 instead of redirecting to the apex. Every page's canonical points to the apex, so search impact is limited. Add a 301 in Netlify domain settings or a Cloudflare redirect rule.
+- Confirm in the Cloudflare dashboard that visits appear, and that the setting is "Enable with JS Snippet installation".
+- Check the Netlify environment variables in the UI: leave `NUXT_PUBLIC_CF_BEACON_TOKEN` unset, and set `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` only if you verify by meta tag.
+- Google Search Console: verify, submit the sitemap, and check that the former 301 pages get re-crawled.
+- Rich Results Test, LinkedIn Post Inspector and a screen reader pass (NVDA). These need a person or a Google account.
+- The manual matrix in section 3 (real devices, 320 to 1440px, touch, mail app on phone and desktop).
 
 ## 5. Structured data and headers
 
 | Check | Tool | Result |
 |---|---|---|
-| JSON-LD on `/`, `/about`, a service page, `/work/buefy`, a blog post | [Rich Results Test](https://search.google.com/test/rich-results) and [Schema validator](https://validator.schema.org/) | |
-| Security headers | [securityheaders.com](https://securityheaders.com) on the deploy preview | |
-| CSP Report-Only violations | Browser console on every page | |
-| Social preview | LinkedIn Post Inspector on `/` | |
+| JSON-LD on `/`, `/about`, a service page, `/work/buefy`, a blog post | [Rich Results Test](https://search.google.com/test/rich-results) and [Schema validator](https://validator.schema.org/) | Owner to run. JSON validity and types verified in 4a |
+| Security headers | [securityheaders.com](https://securityheaders.com) | Owner to run. Headers verified with `curl` in 4a |
+| CSP violations (enforced) | Headless Chrome on all 13 pages | 0 (section 4a) |
+| Social preview | LinkedIn Post Inspector on `/` | Owner to run. Tags verified in 4a |
 
 ## 6. Known gaps
 
