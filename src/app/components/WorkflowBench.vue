@@ -170,7 +170,7 @@
 </template>
 
 <script setup lang="ts">
-import { workflows, type Workflow } from '~/utils/workflows'
+import type { Workflow } from '~/utils/workflows'
 
 const props = defineProps<{
   /** Show only this service's workflows (used on service pages). */
@@ -209,7 +209,7 @@ function defaultsFor(item: Workflow): Record<FieldKey, string> {
 }
 
 // Kept per workflow, so switching tabs doesn't lose what the visitor typed.
-const values = reactive(Object.fromEntries(workflows.map((item) => [item.id, defaultsFor(item)])) as Record<string, Record<FieldKey, string>>)
+const values = reactive<Record<string, Record<FieldKey, string>>>(Object.fromEntries(workflows.map((item) => [item.id, defaultsFor(item)])))
 
 function resetValues(item: Workflow) {
   values[item.id] = defaultsFor(item)
