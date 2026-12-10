@@ -106,12 +106,7 @@ const active = ref(0)
 const tabEls = ref<HTMLButtonElement[]>([])
 
 function onKeydown(event: KeyboardEvent, index: number) {
-  const last = changes.length - 1
-  let next: number | null = null
-  if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1
-  else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1
-  else if (event.key === 'Home') next = 0
-  else if (event.key === 'End') next = last
+  const next = tabKeyTarget(event.key, index, changes.length)
   if (next === null) return
   event.preventDefault()
   active.value = next

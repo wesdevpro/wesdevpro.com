@@ -319,12 +319,7 @@ function showAll() {
 // WAI-ARIA tabs pattern. The list is vertical on desktop and wraps on
 // small screens, so both arrow axes move between tabs.
 function onKeydown(event: KeyboardEvent, index: number) {
-  const last = items.value.length - 1
-  let next: number | null = null
-  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index === last ? 0 : index + 1
-  else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index === 0 ? last : index - 1
-  else if (event.key === 'Home') next = 0
-  else if (event.key === 'End') next = last
+  const next = tabKeyTarget(event.key, index, items.value.length, true)
   if (next === null) return
   event.preventDefault()
   active.value = next
