@@ -21,7 +21,7 @@
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/robots": "^6.2.4",
     "@nuxtjs/sitemap": "^8.6.2",
-    "buefy": "^3.0.5",
+    "buefy": "^3.1.1",
     "nuxt": "^4.7.1",
     "vue": "^3.5.47",
     "vue-router": "^5.6.1"

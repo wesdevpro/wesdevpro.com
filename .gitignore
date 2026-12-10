@@ -121,3 +121,6 @@ web_modules/
 .env.*
 !.env.example
 
+
+# Private overnight working notes and screenshots
+.overnight/

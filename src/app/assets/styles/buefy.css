@@ -35150,13 +35150,15 @@ has-background-accent.is-hoverable:active {
   transition: transform var(--bulma-speed-slower) cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.slide-prev-leave-to, .slide-next-enter-from {
+.slide-prev-leave-to,
+.slide-next-enter-from {
   transform: translate3d(-100%, 0, 0);
   position: absolute;
   width: 100%;
 }
 
-.slide-prev-enter-from, .slide-next-leave-to {
+.slide-prev-enter-from,
+.slide-next-leave-to {
   transform: translate3d(100%, 0, 0);
   position: absolute;
   width: 100%;
@@ -35169,13 +35171,15 @@ has-background-accent.is-hoverable:active {
   transition: transform var(--bulma-speed-slower) cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.slide-up-leave-to, .slide-down-enter-from {
+.slide-up-leave-to,
+.slide-down-enter-from {
   transform: translate3d(0, -100%, 0);
   position: absolute;
   height: 100%;
 }
 
-.slide-up-enter-from, .slide-down-leave-to {
+.slide-up-enter-from,
+.slide-down-leave-to {
   transform: translate3d(0, 100%, 0);
   position: absolute;
   height: 100%;
@@ -35190,12 +35194,14 @@ has-background-accent.is-hoverable:active {
   transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
 }
 
-.slide-enter-to, .slide-leave-from {
+.slide-enter-to,
+.slide-leave-from {
   max-height: 100px;
   overflow: hidden;
 }
 
-.slide-enter-from, .slide-leave-to {
+.slide-enter-from,
+.slide-leave-to {
   overflow: hidden;
   max-height: 0;
 }
@@ -35225,7 +35231,9 @@ has-background-accent.is-hoverable:active {
   text-overflow: ellipsis;
 }
 .autocomplete .dropdown-item.is-hovered {
-  --bulma-dropdown-item-background-l-delta: var(--bulma-dropdown-item-hover-background-l-delta);
+  --bulma-dropdown-item-background-l-delta: var(
+      --bulma-dropdown-item-hover-background-l-delta
+  );
   --bulma-dropdown-item-border-l-delta: var(--bulma-dropdown-item-hover-border-l-delta);
 }
 .autocomplete .dropdown-item.is-disabled {
@@ -36529,7 +36537,9 @@ div.b-colorpicker-square .colorpicker-square-slider-sl .sl-range-thumb:active {
     overflow-y: auto;
     z-index: 50 !important;
   }
-  .dropdown.is-mobile-modal:not(.is-hoverable) > .dropdown-menu > .dropdown-content > .dropdown-item, .dropdown .dropdown-menu .has-link .dropdown.is-mobile-modal:not(.is-hoverable) > .dropdown-menu > .dropdown-content > a, .dropdown.is-mobile-modal:not(.is-hoverable) > .dropdown-menu > .dropdown-content > .has-link a, .dropdown.is-mobile-modal.is-touch-enabled > .dropdown-menu > .dropdown-content > .dropdown-item, .dropdown .dropdown-menu .has-link .dropdown.is-mobile-modal.is-touch-enabled > .dropdown-menu > .dropdown-content > a, .dropdown.is-mobile-modal.is-touch-enabled > .dropdown-menu > .dropdown-content > .has-link a {
+  .dropdown.is-mobile-modal:not(.is-hoverable) > .dropdown-menu > .dropdown-content > .dropdown-item, .dropdown .dropdown-menu .has-link .dropdown.is-mobile-modal:not(.is-hoverable) > .dropdown-menu > .dropdown-content > a,
+  .dropdown.is-mobile-modal:not(.is-hoverable) > .dropdown-menu > .dropdown-content > .has-link a, .dropdown.is-mobile-modal.is-touch-enabled > .dropdown-menu > .dropdown-content > .dropdown-item, .dropdown .dropdown-menu .has-link .dropdown.is-mobile-modal.is-touch-enabled > .dropdown-menu > .dropdown-content > a,
+  .dropdown.is-mobile-modal.is-touch-enabled > .dropdown-menu > .dropdown-content > .has-link a {
     padding: 1rem 1.5rem;
   }
 }
@@ -36680,7 +36690,8 @@ div.b-colorpicker-square .colorpicker-square-slider-sl .sl-range-thumb:active {
 }
 .field.is-floating-in-label > .label + .field-body > .is-grouped .control .input,
 .field.is-floating-in-label > .label + .field-body > .is-grouped .control .textarea,
-.field.is-floating-in-label > .label + .field-body > .is-grouped .control select, .field.is-floating-in-label > .label + .field-body > .has-addons .control .input,
+.field.is-floating-in-label > .label + .field-body > .is-grouped .control select,
+.field.is-floating-in-label > .label + .field-body > .has-addons .control .input,
 .field.is-floating-in-label > .label + .field-body > .has-addons .control .textarea,
 .field.is-floating-in-label > .label + .field-body > .has-addons .control select {
   padding-top: calc(var(--bulma-floating-in-height) * 0.5 - var(--bulma-size-large) * 0.75 * 0.5);
@@ -36689,7 +36700,8 @@ div.b-colorpicker-square .colorpicker-square-slider-sl .sl-range-thumb:active {
 .field.is-floating-in-label > .label + .field-body > .is-grouped .control .input,
 .field.is-floating-in-label > .label + .field-body > .is-grouped .control .textarea,
 .field.is-floating-in-label > .label + .field-body > .is-grouped .control select,
-.field.is-floating-in-label > .label + .field-body > .is-grouped .control .button, .field.is-floating-in-label > .label + .field-body > .has-addons .control .input,
+.field.is-floating-in-label > .label + .field-body > .is-grouped .control .button,
+.field.is-floating-in-label > .label + .field-body > .has-addons .control .input,
 .field.is-floating-in-label > .label + .field-body > .has-addons .control .textarea,
 .field.is-floating-in-label > .label + .field-body > .has-addons .control select,
 .field.is-floating-in-label > .label + .field-body > .has-addons .control .button {
@@ -37342,98 +37354,125 @@ div.b-colorpicker-square .colorpicker-square-slider-sl .sl-range-thumb:active {
   --bulma-progress-value-color: var(--bulma-text);
   --bulma-progress-value-color-invert: #fff;
 }
-.progress-wrapper .progress.is-white, .progress-wrapper .is-white.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-white {
+.progress-wrapper .progress.is-white, .progress-wrapper .is-white.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-white {
   --bulma-progress-value-color: var(--bulma-white);
   --bulma-progress-value-background-color: var(--bulma-white);
 }
-.progress-wrapper .progress.is-white.is-more-than-half + .progress-value, .progress-wrapper .is-white.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-white.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-white.is-more-than-half + .progress-value, .progress-wrapper .is-white.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-white.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-white-invert);
 }
-.progress-wrapper .progress.is-black, .progress-wrapper .is-black.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-black {
+.progress-wrapper .progress.is-black, .progress-wrapper .is-black.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-black {
   --bulma-progress-value-color: var(--bulma-black);
   --bulma-progress-value-background-color: var(--bulma-black);
 }
-.progress-wrapper .progress.is-black.is-more-than-half + .progress-value, .progress-wrapper .is-black.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-black.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-black.is-more-than-half + .progress-value, .progress-wrapper .is-black.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-black.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-black-invert);
 }
-.progress-wrapper .progress.is-light, .progress-wrapper .is-light.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-light {
+.progress-wrapper .progress.is-light, .progress-wrapper .is-light.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-light {
   --bulma-progress-value-color: var(--bulma-light);
   --bulma-progress-value-background-color: var(--bulma-light);
 }
-.progress-wrapper .progress.is-light.is-more-than-half + .progress-value, .progress-wrapper .is-light.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-light.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-light.is-more-than-half + .progress-value, .progress-wrapper .is-light.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-light.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-light-invert);
 }
-.progress-wrapper .progress.is-dark, .progress-wrapper .is-dark.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-dark {
+.progress-wrapper .progress.is-dark, .progress-wrapper .is-dark.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-dark {
   --bulma-progress-value-color: var(--bulma-dark);
   --bulma-progress-value-background-color: var(--bulma-dark);
 }
-.progress-wrapper .progress.is-dark.is-more-than-half + .progress-value, .progress-wrapper .is-dark.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-dark.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-dark.is-more-than-half + .progress-value, .progress-wrapper .is-dark.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-dark.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-dark-invert);
 }
-.progress-wrapper .progress.is-text, .progress-wrapper .is-text.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-text {
+.progress-wrapper .progress.is-text, .progress-wrapper .is-text.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-text {
   --bulma-progress-value-color: var(--bulma-text);
   --bulma-progress-value-background-color: var(--bulma-text);
 }
-.progress-wrapper .progress.is-text.is-more-than-half + .progress-value, .progress-wrapper .is-text.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-text.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-text.is-more-than-half + .progress-value, .progress-wrapper .is-text.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-text.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-text-invert);
 }
-.progress-wrapper .progress.is-primary, .progress-wrapper .is-primary.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-primary {
+.progress-wrapper .progress.is-primary, .progress-wrapper .is-primary.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-primary {
   --bulma-progress-value-color: var(--bulma-primary);
   --bulma-progress-value-background-color: var(--bulma-primary);
 }
-.progress-wrapper .progress.is-primary.is-more-than-half + .progress-value, .progress-wrapper .is-primary.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-primary.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-primary.is-more-than-half + .progress-value, .progress-wrapper .is-primary.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-primary.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-primary-invert);
 }
-.progress-wrapper .progress.is-link, .progress-wrapper .is-link.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-link {
+.progress-wrapper .progress.is-link, .progress-wrapper .is-link.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-link {
   --bulma-progress-value-color: var(--bulma-link);
   --bulma-progress-value-background-color: var(--bulma-link);
 }
-.progress-wrapper .progress.is-link.is-more-than-half + .progress-value, .progress-wrapper .is-link.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-link.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-link.is-more-than-half + .progress-value, .progress-wrapper .is-link.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-link.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-link-invert);
 }
-.progress-wrapper .progress.is-info, .progress-wrapper .is-info.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-info {
+.progress-wrapper .progress.is-info, .progress-wrapper .is-info.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-info {
   --bulma-progress-value-color: var(--bulma-info);
   --bulma-progress-value-background-color: var(--bulma-info);
 }
-.progress-wrapper .progress.is-info.is-more-than-half + .progress-value, .progress-wrapper .is-info.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-info.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-info.is-more-than-half + .progress-value, .progress-wrapper .is-info.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-info.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-info-invert);
 }
-.progress-wrapper .progress.is-success, .progress-wrapper .is-success.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-success {
+.progress-wrapper .progress.is-success, .progress-wrapper .is-success.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-success {
   --bulma-progress-value-color: var(--bulma-success);
   --bulma-progress-value-background-color: var(--bulma-success);
 }
-.progress-wrapper .progress.is-success.is-more-than-half + .progress-value, .progress-wrapper .is-success.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-success.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-success.is-more-than-half + .progress-value, .progress-wrapper .is-success.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-success.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-success-invert);
 }
-.progress-wrapper .progress.is-warning, .progress-wrapper .is-warning.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-warning {
+.progress-wrapper .progress.is-warning, .progress-wrapper .is-warning.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-warning {
   --bulma-progress-value-color: var(--bulma-warning);
   --bulma-progress-value-background-color: var(--bulma-warning);
 }
-.progress-wrapper .progress.is-warning.is-more-than-half + .progress-value, .progress-wrapper .is-warning.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-warning.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-warning.is-more-than-half + .progress-value, .progress-wrapper .is-warning.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-warning.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-warning-invert);
 }
-.progress-wrapper .progress.is-danger, .progress-wrapper .is-danger.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-danger {
+.progress-wrapper .progress.is-danger, .progress-wrapper .is-danger.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-danger {
   --bulma-progress-value-color: var(--bulma-danger);
   --bulma-progress-value-background-color: var(--bulma-danger);
 }
-.progress-wrapper .progress.is-danger.is-more-than-half + .progress-value, .progress-wrapper .is-danger.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-danger.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-danger.is-more-than-half + .progress-value, .progress-wrapper .is-danger.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-danger.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-danger-invert);
 }
-.progress-wrapper .progress.is-secondary, .progress-wrapper .is-secondary.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-secondary {
+.progress-wrapper .progress.is-secondary, .progress-wrapper .is-secondary.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-secondary {
   --bulma-progress-value-color: var(--bulma-secondary);
   --bulma-progress-value-background-color: var(--bulma-secondary);
 }
-.progress-wrapper .progress.is-secondary.is-more-than-half + .progress-value, .progress-wrapper .is-secondary.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-secondary.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-secondary.is-more-than-half + .progress-value, .progress-wrapper .is-secondary.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-secondary.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-secondary-invert);
 }
-.progress-wrapper .progress.is-accent, .progress-wrapper .is-accent.progress-wrapper.is-not-native, .progress-wrapper .progress-bar.is-accent {
+.progress-wrapper .progress.is-accent, .progress-wrapper .is-accent.progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar.is-accent {
   --bulma-progress-value-color: var(--bulma-accent);
   --bulma-progress-value-background-color: var(--bulma-accent);
 }
-.progress-wrapper .progress.is-accent.is-more-than-half + .progress-value, .progress-wrapper .is-accent.is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-accent.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-accent.is-more-than-half + .progress-value, .progress-wrapper .is-accent.is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-accent.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-accent-invert);
 }
-.progress-wrapper .progress.is-more-than-half + .progress-value, .progress-wrapper .is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-more-than-half + .progress-value, .progress-wrapper .is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-more-than-half + .progress-value {
   --bulma-progress-value-color: var(--bulma-progress-value-color-invert);
 }
 .progress-wrapper.is-not-native .progress-bar.is-white {
@@ -37478,7 +37517,8 @@ div.b-colorpicker-square .colorpicker-square-slider-sl .sl-range-thumb:active {
 .progress-wrapper.is-squared {
   --bulma-progress-border-radius: 0;
 }
-.progress-wrapper.is-squared .progress, .progress-wrapper.is-squared .progress-wrapper.is-not-native, .progress-wrapper.is-squared .progress-bar {
+.progress-wrapper.is-squared .progress, .progress-wrapper.is-squared .progress-wrapper.is-not-native,
+.progress-wrapper.is-squared .progress-bar {
   --bulma-progress-border-radius: 0;
 }
 
@@ -37500,25 +37540,40 @@ div.b-colorpicker-square .colorpicker-square-slider-sl .sl-range-thumb:active {
   color: var(--bulma-progress-value-color);
   white-space: nowrap;
 }
-.progress-wrapper .progress, .progress-wrapper .progress-wrapper.is-not-native, .progress-wrapper .progress-bar {
+.progress-wrapper .progress, .progress-wrapper .progress-wrapper.is-not-native,
+.progress-wrapper .progress-bar {
   margin-bottom: 0;
 }
-.progress-wrapper .progress.is-small + .progress-value, .progress-wrapper .is-small.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress.is-small .progress-value, .progress-wrapper .is-small.progress-wrapper.is-not-native .progress-value, .progress-wrapper .progress-bar.is-small + .progress-value, .progress-wrapper .progress-bar.is-small .progress-value {
+.progress-wrapper .progress.is-small + .progress-value, .progress-wrapper .is-small.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress.is-small .progress-value,
+.progress-wrapper .is-small.progress-wrapper.is-not-native .progress-value,
+.progress-wrapper .progress-bar.is-small + .progress-value,
+.progress-wrapper .progress-bar.is-small .progress-value {
   font-size: calc(var(--bulma-size-small) / 1.5);
   line-height: var(--bulma-size-small);
 }
-.progress-wrapper .progress.is-medium + .progress-value, .progress-wrapper .is-medium.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress.is-medium .progress-value, .progress-wrapper .is-medium.progress-wrapper.is-not-native .progress-value, .progress-wrapper .progress-bar.is-medium + .progress-value, .progress-wrapper .progress-bar.is-medium .progress-value {
+.progress-wrapper .progress.is-medium + .progress-value, .progress-wrapper .is-medium.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress.is-medium .progress-value,
+.progress-wrapper .is-medium.progress-wrapper.is-not-native .progress-value,
+.progress-wrapper .progress-bar.is-medium + .progress-value,
+.progress-wrapper .progress-bar.is-medium .progress-value {
   font-size: calc(var(--bulma-size-medium) / 1.5);
   line-height: var(--bulma-size-medium);
 }
-.progress-wrapper .progress.is-large + .progress-value, .progress-wrapper .is-large.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress.is-large .progress-value, .progress-wrapper .is-large.progress-wrapper.is-not-native .progress-value, .progress-wrapper .progress-bar.is-large + .progress-value, .progress-wrapper .progress-bar.is-large .progress-value {
+.progress-wrapper .progress.is-large + .progress-value, .progress-wrapper .is-large.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress.is-large .progress-value,
+.progress-wrapper .is-large.progress-wrapper.is-not-native .progress-value,
+.progress-wrapper .progress-bar.is-large + .progress-value,
+.progress-wrapper .progress-bar.is-large .progress-value {
   font-size: calc(var(--bulma-size-large) / 1.5);
   line-height: var(--bulma-size-large);
 }
-.progress-wrapper .progress::-webkit-progress-value, .progress-wrapper .progress-wrapper.is-not-native::-webkit-progress-value, .progress-wrapper .progress-bar::-webkit-progress-value {
+.progress-wrapper .progress::-webkit-progress-value, .progress-wrapper .progress-wrapper.is-not-native::-webkit-progress-value,
+.progress-wrapper .progress-bar::-webkit-progress-value {
   transition: width 0.5s ease;
 }
-.progress-wrapper .progress.is-more-than-half + .progress-value, .progress-wrapper .is-more-than-half.progress-wrapper.is-not-native + .progress-value, .progress-wrapper .progress-bar.is-more-than-half + .progress-value {
+.progress-wrapper .progress.is-more-than-half + .progress-value, .progress-wrapper .is-more-than-half.progress-wrapper.is-not-native + .progress-value,
+.progress-wrapper .progress-bar.is-more-than-half + .progress-value {
   color: var(--bulma-progress-value-color);
 }
 .progress-wrapper.is-not-native {
@@ -38364,7 +38419,8 @@ MIT (https://github.com/Wikiki/bulma-steps/blob/master/LICENSE)
   height: calc(var(--bulma-step-size) * 2);
   width: calc(var(--bulma-step-size) * 2);
 }
-.b-steps .steps .step-items .step-item .step-marker .icon *, .b-steps .steps .step-items .step-item .step-marker .icon *:before {
+.b-steps .steps .step-items .step-item .step-marker .icon *,
+.b-steps .steps .step-items .step-item .step-marker .icon *:before {
   font-size: var(--bulma-step-size);
 }
 .b-steps .steps .step-items .step-item .step-details .step-title {
@@ -39036,7 +39092,8 @@ MIT (https://github.com/Wikiki/bulma-steps/blob/master/LICENSE)
 .touch-dragged-cell .table {
   width: 100%;
 }
-.touch-dragged-cell .table tr, .touch-dragged-cell .table td {
+.touch-dragged-cell .table tr,
+.touch-dragged-cell .table td {
   background-color: transparent;
 }
 
