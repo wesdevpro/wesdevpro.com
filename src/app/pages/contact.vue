@@ -1,13 +1,26 @@
 <template>
-  <section class="section is-medium page-contact">
-    <div class="container is-max-desktop">
+  <section class="section page-contact">
+    <div class="wrap contact-layout">
+      <div class="contact-layout__intro">
       <header class="section-header">
         <p class="section-header__eyebrow">Contact</p>
         <h1 class="title section-header__title">Tell me about the business and what it needs.</h1>
         <p class="section-header__subtitle">A few sentences is enough to start. Only the first three fields are required, and there is no account to create.</p>
       </header>
+      <h2 class="contact-next__title">What Happens Next</h2>
+      <ol class="ruled contact-next">
+        <li><span class="contact-next__n" aria-hidden="true">1</span>I read every message myself.</li>
+        <li><span class="contact-next__n" aria-hidden="true">2</span>If the project looks like a good fit, I suggest a short call to talk through the details. If it isn't, I say so and point you somewhere better suited when I can.</li>
+        <li><span class="contact-next__n" aria-hidden="true">3</span>Before any work starts, you get a written scope, a timeline and a price to read and agree to.</li>
+      </ol>
+      <p class="contact-elsewhere">
+        <span class="label">Also Find Me On</span>
+        <a href="https://github.com/wesdevpro" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/wesdevpro" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+      </div>
 
-      <div class="contact-panel box mt-5 surface-panel">
+      <div class="contact-panel box surface-panel">
         <form v-if="!submitted" novalidate @submit.prevent="onSubmit">
           <!--
             Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
@@ -73,6 +86,7 @@
           </div>
           <p id="contact-needs-hint" class="contact-field-hint">What the business does, what you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
           <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
+          <p class="contact-optional__title"><span class="label">Optional</span> Helps me reply with something useful, but skip anything you'd rather not say.</p>
 
           <div class="columns contact-optional">
             <div class="column">
@@ -168,20 +182,6 @@
         <p class="contact-panel__secondary">
           Prefer to write your own? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
         </p>
-      </div>
-
-      <div class="columns mt-5">
-        <div class="column">
-          <h2 class="title is-5">What Happens Next</h2>
-          <p>I read every message myself. If the project looks like a good fit, I'll suggest a short call to talk through the details. If it isn't, I'll say so and point you somewhere better suited when I can.</p>
-        </div>
-        <div class="column">
-          <h2 class="title is-5">Also Find Me On</h2>
-          <ul class="contact-list">
-            <li><a href="https://github.com/wesdevpro" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/wesdevpro" target="_blank" rel="noopener">LinkedIn</a></li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
@@ -389,11 +389,68 @@ useSeoMeta({
 </script>
 
 <style scoped>
+.contact-layout {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gutter);
+  align-items: start;
+}
+
+.contact-next__title {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step-1);
+}
+
+.contact-next > li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  padding-block: var(--space-sm);
+}
+
+.contact-next__n {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+.contact-elsewhere {
+  margin-top: var(--space-lg);
+}
+
+.contact-elsewhere .label {
+  display: block;
+}
+
+.contact-optional__title {
+  margin: var(--space-lg) 0 var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: var(--border-hairline);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
+.contact-optional__title .label {
+  display: block;
+}
+
 .contact-panel {
-  max-width: 44rem;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0;
   border: var(--border-hairline);
+  border-top: var(--keyline-width) solid var(--color-accent);
+}
+
+@media (min-width: 1024px) {
+  .contact-layout {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .contact-layout__intro {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-lg));
+  }
+
+  .contact-panel {
+    grid-column: 6 / span 7;
+  }
 }
 
 .contact-optional {
@@ -469,12 +526,4 @@ useSeoMeta({
   color: var(--color-text-muted);
 }
 
-.contact-list {
-  list-style: disc;
-  padding-left: 1.2rem;
-}
-
-.contact-list li + li {
-  margin-top: 0.4rem;
-}
 </style>
