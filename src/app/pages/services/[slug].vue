@@ -215,7 +215,7 @@ useHead(() => {
 .service-deliverables {
   border-top: var(--border-hairline);
   border-bottom: var(--border-hairline);
-  background: var(--surface-sunken);
+  background: var(--surface-raised);
 }
 
 .service-deliverables__grid {

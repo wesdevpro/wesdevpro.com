@@ -334,7 +334,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 
 <style scoped>
 .bench {
-  background: var(--surface-sunken);
+  background: var(--surface-raised);
   border-top: var(--border-hairline);
   border-bottom: var(--border-hairline);
 }
