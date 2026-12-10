@@ -47,6 +47,7 @@ withDefaults(defineProps<{
 
 .home-contact .subtitle {
   max-width: var(--measure-lede);
+  margin-top: var(--space-sm);
   margin-bottom: 0;
 }
 

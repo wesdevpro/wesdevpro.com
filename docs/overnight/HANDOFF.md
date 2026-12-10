@@ -19,6 +19,7 @@ Every route moved from a 960px centered column onto the 1280px, 12-column grid t
   - Every link and button arrow is drawn the same way, as Inter's arrow.
   - A case card without an image keeps its own height instead of stretching into an empty block.
   - The footer email link has a 24px target.
+  - The contact band heading no longer touches its paragraph. Bulma pulls a subtitle up under a title, which left no gap.
   - Every heading renders at the display weight. Bulma's reset loads after `tokens.css` and had set every heading without its own weight rule to 400, including the case study and post titles.
 - **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, dead CSS removed, and one shared arrow-key helper (`utils/tabs.ts`) for the bench and the Vue 3 comparison tabs.
 
