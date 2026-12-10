@@ -61,6 +61,8 @@
       </div>
     </SplitSection>
 
+    <WorkflowBench v-if="hasWorkflows" :service="slug" />
+
     <ProcessSection />
 
     <FaqSection v-if="faqItems.length" :items="faqItems" />
@@ -109,6 +111,9 @@ if (!service.value) {
 
 const slug = computed(() => route.path.split('/').pop())
 const contactHref = computed(() => `/contact?service=${slug.value}`)
+
+// The workflow bench appears on services that have illustrative workflows.
+const hasWorkflows = computed(() => workflows.some((item) => item.service.slug === slug.value))
 
 const faqItems = computed(() => service.value?.faq ?? [])
 

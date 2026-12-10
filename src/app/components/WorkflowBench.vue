@@ -1,10 +1,10 @@
 <template>
-  <section id="automation-examples" class="section bench" aria-labelledby="bench-title">
+  <section :id="service ? 'workflow-examples' : 'automation-examples'" class="section bench" aria-labelledby="bench-title">
     <div class="wrap">
       <div class="bench__head">
         <SectionHeader
-          eyebrow="Where the Week Goes"
-          title="Pick a Job Your Team Does by Hand"
+          :eyebrow="service ? 'Try It' : 'Where the Week Goes'"
+          :title="service ? 'Do the Arithmetic for Your Week' : 'Pick a Job Your Team Does by Hand'"
           subtitle="Step through what changes when it is automated, then put in your own numbers to see what it costs your week today."
           title-id="bench-title"
         />
@@ -17,7 +17,7 @@
       <div class="bench__layout">
         <div class="bench__picker" role="tablist" aria-label="Common jobs done by hand">
           <button
-            v-for="(item, index) in workflows"
+            v-for="(item, index) in items"
             :id="`demo-tab-${item.id}`"
             :key="item.id"
             ref="tabEls"
@@ -37,7 +37,7 @@
         </div>
 
         <div
-          v-for="(item, index) in workflows"
+          v-for="(item, index) in items"
           :id="`demo-panel-${item.id}`"
           :key="item.id"
           role="tabpanel"
@@ -158,7 +158,9 @@
 
           <p class="bench__next">
             <NuxtLink :to="`/contact?service=${item.service.slug}`">Tell Me About Yours <span aria-hidden="true">-&gt;</span></NuxtLink>
-            {{ ' ' }}<span class="bench__or">or read about <NuxtLink :to="`/services/${item.service.slug}`">{{ item.service.title.toLowerCase() }}</NuxtLink>.</span>
+            <template v-if="!service">
+              {{ ' ' }}<span class="bench__or">or read about <NuxtLink :to="`/services/${item.service.slug}`">{{ item.service.title.toLowerCase() }}</NuxtLink>.</span>
+            </template>
           </p>
         </div>
       </div>
@@ -169,6 +171,13 @@
 
 <script setup lang="ts">
 import { workflows, type Workflow } from '~/utils/workflows'
+
+const props = defineProps<{
+  /** Show only this service's workflows (used on service pages). */
+  service?: string
+}>()
+
+const items = computed(() => (props.service ? workflows.filter((item) => item.service.slug === props.service) : workflows))
 
 // Static, simulated examples. No network calls and no AI API: this section
 // explains the shape of the work and does the arithmetic in the browser.
@@ -248,11 +257,11 @@ function barWidth(result: Result) {
 
 // Shared with SystemsDiagram.vue in the hero, which selects a workflow when
 // one of its input nodes is clicked.
-const activeId = useState<string>('activeDemo', () => workflows[0]!.id)
+const activeId = useState<string>(props.service ? `activeDemo:${props.service}` : 'activeDemo', () => items.value[0]!.id)
 const active = computed({
-  get: () => Math.max(0, workflows.findIndex((item) => item.id === activeId.value)),
+  get: () => Math.max(0, items.value.findIndex((item) => item.id === activeId.value)),
   set: (index: number) => {
-    activeId.value = workflows[index]!.id
+    activeId.value = items.value[index]!.id
   },
 })
 const tabEls = ref<HTMLButtonElement[]>([])
@@ -265,7 +274,7 @@ const outputShown = ref(true)
 const announcement = ref('')
 const nextEl = ref<HTMLButtonElement[] | HTMLButtonElement | null>(null)
 
-const activeWorkflow = computed(() => workflows[active.value]!)
+const activeWorkflow = computed(() => items.value[active.value]!)
 
 function resetStepping() {
   stepping.value = false
@@ -310,7 +319,7 @@ function showAll() {
 // WAI-ARIA tabs pattern. The list is vertical on desktop and wraps on
 // small screens, so both arrow axes move between tabs.
 function onKeydown(event: KeyboardEvent, index: number) {
-  const last = workflows.length - 1
+  const last = items.value.length - 1
   let next: number | null = null
   if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index === last ? 0 : index + 1
   else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index === 0 ? last : index - 1
