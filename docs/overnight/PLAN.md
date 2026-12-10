@@ -34,7 +34,7 @@ Status: not started · in progress · implemented · verified · blocked. "Verif
 | 404 / error | verified | Rebuilt as a split layout with real destinations |
 
 ## Remaining
-- Lighthouse not run (not installed; installing is out of scope). Lab LCP and CLS measured in headless Chromium instead; see HANDOFF.
+- Lighthouse run locally against the starting commit, built and served the same way: no regression beyond run-to-run noise (see HANDOFF). Still to run on a deploy preview.
 - Imagine Land Works screenshots and cover image: TODO(wesley).
 - Deploy preview: not created; the branch is held locally (see HANDOFF).
 

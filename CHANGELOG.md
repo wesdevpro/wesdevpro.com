@@ -11,7 +11,7 @@ Branch `feature/wesdevpro-full-site-transformation`. Only dependency change: Bue
 - **Services:** numbered service rows (`ServiceRows`) replace the three identical cards. Service pages are recomposed.
 - **Contact:** two columns, with next steps beside the form and optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
 - **Header and footer:** aligned to the same left and right edges as page content at every width.
-- **Fixes:** the space before button and link arrows, paragraph spacing on /about, the empty image placeholder on case cards, hero spacing, the hero diagram controls, and the 404 page layout.
+- **Fixes:** the space before button and link arrows, paragraph spacing on /about, the empty image placeholder on case cards, hero spacing, the hero diagram controls, a readable hero diagram on phones, /about alignment, article heading colour, the navbar arrow, and the 404 page layout.
 
 ## Unreleased: brand, SEO and interactivity pass (2026-12-07)
 

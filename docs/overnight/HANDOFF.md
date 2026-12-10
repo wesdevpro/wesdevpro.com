@@ -10,7 +10,7 @@ Every route moved from a 960px centered column onto the 1280px, 12-column grid t
 - **Services:** `ServiceRows` (numbered, ruled) replaces three identical `ServiceCard`s on home and `/services`. Service pages are recomposed: offer beside "who it's for", split sections, a full-width deliverables band.
 - **Contact:** two columns with next steps beside the form; optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
 - **Header and footer:** now share the content edge, so the logo, page text and footer line up at every width.
-- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, and dead CSS removed.
+- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, a top-to-bottom drawing of the hero diagram on phones (the wide one shrank its labels to about 8px), section padding that varies by weight, `/about` aligned with the grid, article headings in ink rather than link colour, the navbar arrow drawn like the others, and dead CSS removed.
 
 ## Run it
 
@@ -43,7 +43,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | Focus and headings (home, contact, Buefy case, a service page, 375px, reduced motion) | Every focusable element shows a visible focus style; one `h1` per page; no looping animations |
 | Lab LCP / CLS, homepage at 375px, local static server | About 124 to 204ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
 | Homepage JavaScript (decoded) | 1,166 KB on this branch, 1,131 KB in production (+3%) |
-| Lighthouse | **Not run.** It isn't installed, and installing tools was out of scope. Run it on the deploy preview before merging |
+| Lighthouse 12.8 (mobile, simulated throttling), branch against the starting commit, both built and served the same way locally | Homepage, median of 3: performance 71 against 72, LCP 4.9s on both, CLS 0, TBT 130ms against 70ms (the branch ranged 60 to 200ms). Systems Integration 71 against 72; Buefy case 72 against 74 (LCP 5.0s against 4.7s); contact 76 on both. Accessibility 100 and SEO 100 on every page in both builds. Best practices is 96 in both only because the Cloudflare beacon refuses `localhost`. Absolute scores are lower than production (85 on the homepage) because the local server has no CDN or HTTP/2; compare the deploy preview before merging |
 
 ## Accessibility and performance notes
 
@@ -55,7 +55,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 ## Known issues and next steps
 
 - Imagine Land Works has no cover image or screenshots yet (`TODO(wesley)` in its content file). Its card and case page now render cleanly without them.
-- Run Lighthouse and `npm run check:preview <preview URL>` on a deploy preview.
+- Run Lighthouse and `npm run check:preview <preview URL>` on the deploy preview; the local comparison above controls for the server but not for the CDN.
 - Screen-reader testing with NVDA or VoiceOver was not done; only the semantics were checked.
 
 ## Skills used
