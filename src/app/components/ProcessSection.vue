@@ -3,7 +3,7 @@
     <div class="container is-max-desktop">
       <SectionHeader
         eyebrow="Process"
-        title="How a project runs"
+        title="How a Project Runs"
         subtitle="Six steps from the first conversation to handing you the keys."
       />
 
@@ -25,7 +25,7 @@ const steps = [
   {
     step: 1,
     title: 'Discovery',
-    body: 'We talk through the business, the problem, and what a good result looks like. I ask how the work happens today, and I tell you honestly if I am not the right fit or if an off-the-shelf tool would do the job.',
+    body: 'We talk through the business, the problem, and what a good result looks like. I ask how the work happens today, and I tell you if I am not the right fit or if an off-the-shelf tool would do the job.',
   },
   {
     step: 2,

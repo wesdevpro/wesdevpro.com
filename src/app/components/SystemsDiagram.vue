@@ -1,5 +1,5 @@
 <template>
-  <figure class="systems-diagram">
+  <figure class="systems-diagram" :class="{ 'has-highlight': highlight }">
     <svg
       viewBox="0 0 480 340"
       role="img"
@@ -14,29 +14,30 @@
 
       <!-- connectors: inputs to the automation node -->
       <g class="sd-connector">
-        <path d="M128 58 C 170 58, 170 150, 196 160" />
-        <path d="M128 170 L 196 170" />
-        <path d="M128 282 C 170 282, 170 190, 196 180" />
+        <path d="M128 58 C 170 58, 170 150, 196 160" :class="{ 'is-lit': lit('in', 0) }" />
+        <path d="M128 170 L 196 170" :class="{ 'is-lit': lit('in', 1) }" />
+        <path d="M128 282 C 170 282, 170 190, 196 180" :class="{ 'is-lit': lit('in', 2) }" />
       </g>
       <!-- connectors: automation node to outputs -->
       <g class="sd-connector sd-connector--out">
-        <path d="M284 160 C 310 150, 310 58, 352 58" />
-        <path d="M284 170 L 352 170" />
-        <path d="M284 180 C 310 190, 310 282, 352 282" />
+        <path d="M284 160 C 310 150, 310 58, 352 58" :class="{ 'is-lit': lit('out', 0) }" />
+        <path d="M284 170 L 352 170" :class="{ 'is-lit': lit('out', 1) }" />
+        <path d="M284 180 C 310 190, 310 282, 352 282" :class="{ 'is-lit': lit('out', 2) }" />
       </g>
 
-      <!-- inputs -->
-      <g class="sd-node">
-        <rect x="12" y="36" width="116" height="44" rx="6" />
-        <text x="70" y="63">Website form</text>
-      </g>
-      <g class="sd-node">
-        <rect x="12" y="148" width="116" height="44" rx="6" />
-        <text x="70" y="175">Email inbox</text>
-      </g>
-      <g class="sd-node">
-        <rect x="12" y="260" width="116" height="44" rx="6" />
-        <text x="70" y="287">Invoices</text>
+      <!-- inputs: also clickable with a mouse; the buttons below the
+           diagram are the keyboard and screen reader path. -->
+      <g
+        v-for="(input, i) in inputs"
+        :key="input.key"
+        class="sd-node sd-node--input"
+        :class="{ 'is-lit': highlight === input.key }"
+        @mouseenter="highlight = input.key"
+        @mouseleave="highlight = null"
+        @click="select(input)"
+      >
+        <rect x="12" :y="36 + i * 112" width="116" height="44" rx="6" />
+        <text x="70" :y="63 + i * 112">{{ input.label }}</text>
       </g>
 
       <!-- the automation step, with its human-review checkpoint -->
@@ -49,22 +50,69 @@
       </g>
 
       <!-- outputs -->
-      <g class="sd-node">
-        <rect x="352" y="36" width="116" height="44" rx="6" />
-        <text x="410" y="63">CRM record</text>
-      </g>
-      <g class="sd-node">
-        <rect x="352" y="148" width="116" height="44" rx="6" />
-        <text x="410" y="175">Accounting</text>
-      </g>
-      <g class="sd-node">
-        <rect x="352" y="260" width="116" height="44" rx="6" />
-        <text x="410" y="287">Team alert</text>
+      <g v-for="(output, i) in outputs" :key="output" class="sd-node" :class="{ 'is-lit': lit('out', i) }">
+        <rect x="352" :y="36 + i * 112" width="116" height="44" rx="6" />
+        <text x="410" :y="63 + i * 112">{{ output }}</text>
       </g>
     </svg>
     <figcaption class="systems-diagram__caption">Data entered once, reviewed by a person, then sent everywhere it is needed.</figcaption>
+
+    <div class="systems-diagram__follow" role="group" aria-labelledby="systems-diagram-follow">
+      <span id="systems-diagram-follow" class="label">Follow an input</span>
+      <button
+        v-for="input in inputs"
+        :key="input.key"
+        type="button"
+        class="systems-diagram__chip"
+        :aria-describedby="'systems-diagram-follow-hint'"
+        @mouseenter="highlight = input.key"
+        @mouseleave="highlight = null"
+        @focus="highlight = input.key"
+        @blur="highlight = null"
+        @click="select(input)"
+      >
+        {{ input.label }}
+      </button>
+      <span id="systems-diagram-follow-hint" class="is-sr-only">Opens the matching example further down the page.</span>
+    </div>
   </figure>
 </template>
+
+<script setup lang="ts">
+interface DiagramInput {
+  key: string
+  label: string
+  /** HomeAutomationDemos demo id this input opens. */
+  demo: string
+  /** Output node indexes this input flows to. */
+  outputs: number[]
+}
+
+const inputs: DiagramInput[] = [
+  { key: 'form', label: 'Website form', demo: 'crm', outputs: [0] },
+  { key: 'inbox', label: 'Email inbox', demo: 'inquiry', outputs: [0, 2] },
+  { key: 'invoices', label: 'Invoices', demo: 'invoice', outputs: [1] },
+]
+const outputs = ['CRM record', 'Accounting', 'Team alert']
+
+const highlight = ref<string | null>(null)
+const activeDemo = useState<string>('activeDemo')
+
+function lit(side: 'in' | 'out', index: number) {
+  const input = inputs.find((item) => item.key === highlight.value)
+  if (!input) return false
+  return side === 'in' ? inputs.indexOf(input) === index : input.outputs.includes(index)
+}
+
+// Selects the matching demo and moves focus to its tab. Focusing scrolls it
+// into view (with the navbar offset from styles.css), and keyboard users
+// land on the tab list, where arrow keys continue.
+async function select(input: DiagramInput) {
+  activeDemo.value = input.demo
+  await nextTick()
+  document.getElementById(`demo-tab-${input.demo}`)?.focus()
+}
+</script>
 
 <style scoped>
 .systems-diagram {
@@ -81,22 +129,45 @@
   fill: none;
   stroke: var(--color-border-strong);
   stroke-width: 1.5;
+  transition: stroke var(--dur-base) var(--ease-standard), stroke-width var(--dur-base) var(--ease-standard), opacity var(--dur-base) var(--ease-standard);
 }
 
 .sd-connector--out path {
   stroke: var(--color-accent);
 }
 
+/* While one input is highlighted, the other paths step back. */
+.has-highlight .sd-connector path {
+  opacity: 0.35;
+}
+
+.has-highlight .sd-connector path.is-lit {
+  opacity: 1;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
 .sd-node rect {
   fill: var(--surface-card);
   stroke: var(--color-border-strong);
   stroke-width: 1;
+  transition: stroke var(--dur-base) var(--ease-standard), fill var(--dur-base) var(--ease-standard);
+}
+
+.sd-node--input {
+  cursor: pointer;
+}
+
+.sd-node.is-lit rect {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  fill: var(--color-accent-soft);
 }
 
 .sd-node text {
   fill: var(--color-text);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-caption);
   text-anchor: middle;
 }
 
@@ -110,12 +181,12 @@
 }
 
 .sd-core-label {
-  font-weight: 700;
-  font-size: 14px;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-small);
 }
 
 .sd-core-sub {
-  font-size: 11px;
+  font-size: var(--text-caption);
 }
 
 .sd-divider {
@@ -125,9 +196,49 @@
 }
 
 .systems-diagram__caption {
-  margin-top: 0.6rem;
+  margin-top: var(--space-2xs);
   max-width: var(--measure-caption);
+  font-family: var(--font-mono);
   font-size: var(--text-caption);
   color: var(--color-text-muted);
+}
+
+.systems-diagram__follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-top: var(--space-sm);
+}
+
+.systems-diagram__follow .label {
+  margin: 0 var(--space-3xs) 0 0;
+}
+
+.systems-diagram__chip {
+  min-height: 2rem;
+  padding: 0.2em 0.7em;
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+.systems-diagram__chip:hover,
+.systems-diagram__chip:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-connector path,
+  .sd-node rect,
+  .systems-diagram__chip {
+    transition: none;
+  }
 }
 </style>

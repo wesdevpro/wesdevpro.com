@@ -6,7 +6,7 @@
           <div class="column is-7-desktop is-full-tablet">
             <p class="eyebrow">Software Engineering for Small Businesses</p>
             <h1 class="title">I build software that takes the <EmphasisWord>repetitive</EmphasisWord> work off your team's plate.</h1>
-            <p class="subtitle is-4">Custom tools, connections between the systems you already use, and websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy.</p>
+            <p class="subtitle is-4">I build custom tools, connect the systems you already use, and make websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy.</p>
             <div class="hero-actions">
               <NuxtLink to="/contact" class="button is-primary is-medium">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
               <NuxtLink to="/work" class="button is-light is-medium">Explore My Work <span aria-hidden="true">-&gt;</span></NuxtLink>

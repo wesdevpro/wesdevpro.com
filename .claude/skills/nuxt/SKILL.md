@@ -23,23 +23,31 @@ manifest (see `src/server/README.md`); there is no runtime backend.
 src/
 ├── nuxt.config.ts
 ├── content.config.ts        Zod schemas for content collections
-├── content/                 blog/*.md, projects/*.md, authors/**.json
+├── content/                 blog/*.md, work/*.md, services/*.md, authors/**.json
 ├── public/                  static assets served as-is (note: _robots.txt → /robots.txt)
 └── app/
     ├── app.vue               root: NuxtLayout + NuxtPage + global titleTemplate
     ├── layouts/default.vue    NavBar + <slot> + NavFooter, only layout in the project
     ├── pages/                 file-based routing; dynamic content routes are [slug].vue
-    ├── components/            + components/blog, components/buefy, components/tools subfolders
+    ├── components/            + components/blog subfolder
     ├── plugins/               e.g. buefy-plugin.ts — see registration pattern below
     └── assets/                sass/ (compiled separately, see the buefy skill) and images/
 ```
 
 Shared code (both auto-imported by Nuxt):
 
-- `app/utils/site.ts`: `SITE_URL`, `DEFAULT_OG_IMAGE`, `absoluteUrl(path)`, `formatDate(date, 'short' | 'long')`.
-  Use these instead of hardcoding the domain or re-declaring a date formatter.
+- `app/utils/site.ts`: `SITE_URL`, `DEFAULT_OG_IMAGE`, `absoluteUrl(path)`, `ogImageMeta(path?, alt?)`
+  (og:image plus alt and size, spread into `useSeoMeta`), `formatDate(date, 'short' | 'long')`,
+  `countWords(body)` and `readingMinutes(body)`. Use these instead of hardcoding the domain or
+  re-declaring a date formatter.
+- `app/utils/projectFit.ts`: the Project Fit Guide's paths and needs, shared with the contact
+  form's `?need=` prefill.
 - `app/composables/useContent.ts`: `useServices()` and `useVisibleWork()`. They hold the one
   definition of sort order and the `offline` rule; never re-query and re-sort a collection inline.
+- `app/composables/useTagFilter.ts`: `?tag=` filtering for listing pages (reads the query only
+  after mount, so prerendered markup and hydration agree).
+- `useState('activeDemo')`: the selected automation demo, shared by `SystemsDiagram.vue` and
+  `HomeAutomationDemos.vue`.
 
 Auto-imported utils are reliable in `<script setup>`. In templates, compute a value in the script
 (e.g. `const dateLabel = computed(() => formatDate(...))`) rather than calling the util inline.
@@ -52,9 +60,11 @@ From [nuxt.config.ts](../../../src/nuxt.config.ts):
 - `@nuxt/content` — collections defined in `content.config.ts` (see the `seo` skill for the SEO
   angle on this)
 - `@nuxtjs/color-mode` — `preference: "system"`, `fallback: "light"`, `dataValue: "theme"`
-  (drives `[data-theme]` selectors, see `colors.css` in the buefy skill)
-- `@nuxtjs/robots`, `@nuxtjs/sitemap` — both on defaults, no explicit `site.url` configured (see
-  the `seo` skill's Common Pitfalls)
+  (drives `[data-theme]` selectors in `tokens.css`; see the buefy skill)
+- `@nuxtjs/robots`, `@nuxtjs/sitemap` — on defaults, with `site.url` set to
+  `https://wesdevpro.com` in `nuxt.config.ts`
+- `experimental.viewTransition: true` — page crossfade on client-side navigation, styled in
+  `styles.css` and turned off under `prefers-reduced-motion`
 
 Buefy is **not** a Nuxt module — it's registered manually as a plugin (see below), because it's a
 plain Vue 3 plugin, not a Nuxt-aware one.
@@ -81,7 +91,7 @@ needs `app.use()`) goes in `app/plugins/` as a `defineNuxtPlugin` — don't call
 
 The `vite.build.rollupOptions.output.manualChunks` function in `nuxt.config.ts` hand-splits
 vendor code into named chunks (`fontawesome`, `ui-vendor` for buefy/bulma, `content-vendor`,
-`vue-vendor`, `motion-vendor` for kute.js, and a catch-all `vendor`). **If you add a new
+`vue-vendor`, and a catch-all `vendor`). **If you add a new
 substantial dependency**, add a matching `id.includes("your-package")` branch here — otherwise it
 silently falls into the generic `vendor` chunk instead of its own cacheable chunk. This only
 matters for larger libraries; small utility packages are fine falling through to `vendor`.

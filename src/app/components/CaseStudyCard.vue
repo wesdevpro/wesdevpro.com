@@ -31,10 +31,16 @@
         {{ description }}
       </p>
 
-      <div v-if="previewTags.length" class="content-card__tags" aria-label="Stack">
-        <span v-for="tag in previewTags" :key="`${path}-${tag}`" class="content-card__tag">
+      <div v-if="previewTags.length" class="content-card__tags" aria-label="Topics">
+        <NuxtLink
+          v-for="tag in previewTags"
+          :key="`${path}-${tag}`"
+          :to="{ path: '/work', query: { tag } }"
+          class="content-card__tag content-card__tag--link"
+          :aria-label="`More work tagged ${tag}`"
+        >
           {{ tag }}
-        </span>
+        </NuxtLink>
         <span v-if="overflowTagCount > 0" class="content-card__tag content-card__tag--muted">
           +{{ overflowTagCount }}
         </span>
@@ -42,7 +48,7 @@
 
       <div class="content-card__footer">
         <NuxtLink :to="path" class="content-card__cta">
-          View project <span aria-hidden="true">-&gt;</span>
+          Read the {{ name }} Case Study <span aria-hidden="true">-&gt;</span>
         </NuxtLink>
       </div>
     </div>

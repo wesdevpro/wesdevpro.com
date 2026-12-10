@@ -44,7 +44,7 @@ interface Props {
 withDefaults(defineProps<Props>(), {
   keyline: false,
   titleTag: 'h3',
-  ctaLabel: 'Discuss this service',
+  ctaLabel: 'Discuss This Service',
 })
 </script>
 
@@ -52,9 +52,9 @@ withDefaults(defineProps<Props>(), {
 .service-card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--space-xs);
   height: 100%;
-  padding: var(--space-md);
+  padding: var(--space-lg);
 }
 
 .service-card__title {

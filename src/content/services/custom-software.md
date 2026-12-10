@@ -1,6 +1,6 @@
 ---
 title: Custom Software
-headline: Software built around the way your business already works
+headline: Software Built Around the Way Your Business Already Works
 summary: "I build internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly, so your team stops working around the gaps."
 seoTitle: Custom Business Software for Small Businesses
 whoFor: "For businesses that have outgrown spreadsheets and email threads, or that pay for three tools when one built for the job would do. If your team keeps a process alive by copying data between screens, this is the service that replaces that work."
@@ -12,7 +12,7 @@ problems:
   - problem: "You want to use AI on routine work, but you don't want it sending anything without a person checking it first."
     solution: "I add AI where it saves real time, such as sorting requests or drafting replies, and keep a person approving the result before it goes anywhere."
   - problem: "An old custom system still runs part of the business, and nobody wants to touch it."
-    solution: "I map what it actually does, then rebuild or stabilize it in plain, documented code that another developer could take over."
+    solution: "I map what it does today, then rebuild or stabilize it in plain, documented code that another developer could take over."
 includes:
   - "A written scope that says what the software will do, what it won't do, and what it costs before I write any code"
   - "A web application your team can use from a browser, built on mainstream, well-supported technology"
@@ -45,7 +45,7 @@ relatedWork:
 order: 1
 ---
 
-Most small businesses don't need a large software platform. They need one piece of software that does a specific job the way their team actually works, and that someone can still maintain five years from now. That is the kind of software I build.
+Most small businesses don't need a large software platform. They need one piece of software that does a specific job the way their team works, and that someone can still maintain five years from now. That is the kind of software I build.
 
 I keep the technology mainstream and the scope written down. You know what is being built, what it costs, and who owns it before I start, and you own all of it when I hand it over.
 

@@ -23,19 +23,30 @@ a:hover {
   text-decoration-line: underline;
 }
 
-body,
+/* body is deliberately not here: transitioning its background on a theme
+   switch can leave Chromium painting the old theme (see tokens.css). */
 .navbar,
 .footer {
   transition: background-color var(--dur-slow) var(--ease-standard), color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
 }
 
-.title,
-.subtitle {
+.title {
   color: var(--text-strong);
   font-family: var(--font-display);
   font-weight: var(--weight-display);
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
+}
+
+/* Subtitles are body-length sentences, so they read in the body voice
+   (Inter), the same as SectionHeader's subtitle. */
+.subtitle {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+  line-height: var(--leading-prose);
+  text-wrap: pretty;
 }
 
 .is-size-7,
@@ -53,13 +64,13 @@ body,
 }
 
 .site-navbar {
-  min-height: 4.75rem;
+  min-height: var(--navbar-height);
 }
 
 /* Any fragment-link target (e.g. /services#<slug>) needs room under the
    sticky navbar above, or the destination heading lands hidden behind it. */
 [id] {
-  scroll-margin-top: calc(4.75rem + 1rem);
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-sm));
 }
 
 .site-navbar .navbar-brand {
@@ -131,7 +142,7 @@ body,
   left: 0.8rem;
   right: 0.8rem;
   bottom: 0.7rem;
-  height: 1.5px;
+  height: 2px;
   border-radius: var(--radius-sm);
   background: var(--color-accent);
   transform: scaleX(0);
@@ -146,38 +157,19 @@ body,
   transform: scaleX(1);
 }
 
-.theme-toggle {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-1);
-  color: var(--color-text);
-  min-width: 2.4rem;
-  min-height: 2.4rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard);
-}
-
-.theme-toggle:hover {
-  transform: translateY(var(--lift-hover));
-  border-color: var(--color-border-strong);
-  background: var(--color-surface-2);
-}
-
 .site-main {
   padding-top: 1.25rem;
   padding-bottom: 2.2rem;
 }
 
 .section {
-  padding-top: clamp(2.6rem, 2.1rem + 1.8vw, 4.8rem);
-  padding-bottom: clamp(2.6rem, 2.1rem + 1.8vw, 4.8rem);
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
 }
 
 .section-header,
 .listing-header {
-  margin-bottom: clamp(1.45rem, 1.2rem + 1.1vw, 2.5rem);
+  margin-bottom: var(--section-header-gap);
 }
 
 /* Matches the width of whatever content sits below it — these are listing
@@ -385,6 +377,18 @@ body,
   text-transform: uppercase;
 }
 
+/* Tags that link to the filtered listing (/work?tag=, /blog?tag=). */
+a.content-card__tag--link {
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+
+a.content-card__tag--link:hover,
+a.content-card__tag--link:focus-visible {
+  border-color: var(--color-border-strong);
+  color: var(--color-accent);
+}
+
 .content-card__tag--muted {
   background: transparent;
   border-color: var(--color-border);
@@ -457,8 +461,40 @@ body,
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
 }
 
-.button:active {
+/* Primary: the same -1px lift and hover shadow as cards. */
+.button.is-primary:hover,
+.button.is-primary:focus-visible {
+  transform: translateY(var(--lift-hover));
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Secondary (light) button recipe: raised paper fill, hairline border, ink
+   text. Bulma's stock .is-light is a flat grey that isn't in the palette. */
+.button.is-light {
+  border: var(--border-hairline);
+  background-color: var(--surface-card);
+  color: var(--color-text-strong);
+}
+
+.button.is-light:hover,
+.button.is-light:focus-visible {
+  border-color: var(--color-border-strong);
+  background-color: var(--surface-raised);
+  color: var(--color-text-strong);
+}
+
+.button:active,
+.button.is-primary:active {
   transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Page-to-page crossfade (experimental.viewTransition in nuxt.config.ts).
+   Short and only on navigation the visitor started. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-standard);
 }
 
 .hero-actions {
@@ -522,7 +558,7 @@ body,
 }
 
 .blog-index .container.is-max-widescreen {
-  max-width: 92rem;
+  max-width: var(--container-widescreen);
 }
 
 .author-card {
@@ -539,7 +575,7 @@ body,
 .author-card__avatar {
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   object-fit: cover;
 }
 
@@ -727,19 +763,26 @@ body,
      the navbar underline reveal, card hover/focus lift, button press, and
      the sitewide light/dark transition — is small (opacity/translateY-scale
      only) but still real motion, so it's neutralized here too. */
-  body,
   .navbar,
   .footer,
   .site-navbar .navbar-item.is-nav-link::after,
   .content-card,
-  .button {
+  .button,
+  a.content-card__tag--link {
     transition: none;
   }
 
   .content-card:hover,
   .content-card:focus-within,
-  .button:active {
+  .button:active,
+  .button.is-primary:hover,
+  .button.is-primary:focus-visible {
     transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
 
@@ -797,7 +840,7 @@ body,
   .navbar,
   .site-footer,
   .hero-actions,
-  .theme-toggle {
+  .site-search-trigger {
     display: none !important;
   }
 }

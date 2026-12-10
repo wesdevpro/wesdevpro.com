@@ -8,14 +8,16 @@
       />
 
       <div class="columns is-variable is-6">
-        <div v-for="service in services" :key="service.path" class="column is-one-third">
+        <!-- Keyline on the lead offer only: the signature belongs on a
+             minority of cards. -->
+        <div v-for="(service, index) in services" :key="service.path" class="column is-one-third">
           <ServiceCard
             :title="service.title"
             :who-for="service.summary"
             :includes="service.includes?.slice(0, 3)"
             :href="service.path"
             :cta-label="`Explore ${service.title}`"
-            keyline
+            :keyline="index === 0"
           />
         </div>
       </div>

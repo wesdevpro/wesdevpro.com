@@ -3,7 +3,7 @@
     <p class="label label--accent">Next Step</p>
     <h2 :id="titleId" class="title is-4 next-step__title">{{ title }}</h2>
     <p class="next-step__body">
-      <slot>Tell me what you need, and I'll tell you honestly whether I'm the right fit.</slot>
+      <slot>Tell me what you need, and I'll tell you whether I'm the right fit.</slot>
     </p>
     <p v-if="services?.length" class="next-step__related">
       <span class="label">Related {{ services.length === 1 ? 'Service' : 'Services' }}</span>

@@ -52,6 +52,11 @@ defineProps<{ items: FaqItem[] }>()
 .faq-item[open] summary::after {
   transform: rotate(0deg);
 }
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after {
+    transition: none;
+  }
+}
 .faq-item p {
   padding-bottom: var(--space-md);
   max-width: var(--measure-prose);

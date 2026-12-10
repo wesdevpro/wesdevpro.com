@@ -52,19 +52,52 @@
           <div class="demo-flow__col">
             <p class="label">What happens</p>
             <ol class="demo-flow__steps">
-              <li v-for="step in demo.steps" :key="step">{{ step }}</li>
+              <li
+                v-for="(step, stepIndex) in demo.steps"
+                :key="step"
+                :class="{ 'is-pending': index === active && stepIndex >= shownSteps }"
+                :aria-hidden="index === active && stepIndex >= shownSteps ? 'true' : undefined"
+              >
+                {{ step }}
+              </li>
             </ol>
           </div>
           <div class="demo-flow__col">
             <p class="label label--accent">After: ends up as</p>
-            <pre class="demo-flow__data demo-flow__data--out">{{ demo.output }}</pre>
+            <div class="demo-flow__out-wrap">
+              <pre
+                class="demo-flow__data demo-flow__data--out"
+                :class="{ 'is-pending': index === active && !outputShown }"
+                :aria-hidden="index === active && !outputShown ? 'true' : undefined"
+              >{{ demo.output }}</pre>
+              <p v-if="index === active && !outputShown" class="demo-flow__waiting">The result appears after the last step.</p>
+            </div>
           </div>
         </div>
+
+        <!-- Step-through controls. Every reveal happens on a click, never on
+             a timer, so the reader sets the pace. -->
+        <div v-if="index === active" class="demo-controls">
+          <template v-if="!stepping">
+            <button type="button" class="button is-light is-small" @click="startStepping">
+              Step Through It <span aria-hidden="true">-&gt;</span>
+            </button>
+          </template>
+          <template v-else>
+            <button v-if="!outputShown" ref="nextEl" type="button" class="button is-primary is-small" @click="nextStep">
+              {{ shownSteps < demo.steps.length ? `Next Step (${shownSteps + 1} of ${demo.steps.length})` : 'Show the Result' }}
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+            <button v-else type="button" class="button is-light is-small" @click="startStepping">Replay</button>
+            <button v-if="!outputShown" type="button" class="button is-light is-small" @click="showAll">Show All</button>
+          </template>
+        </div>
       </div>
+      <p class="is-sr-only" aria-live="polite">{{ announcement }}</p>
 
       <p class="home-demos__next">
         Recognize one of these from your own week?
-        <NuxtLink to="/contact?service=systems-integration">Tell me about it <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <NuxtLink to="/contact?service=systems-integration">Tell Me About It <span aria-hidden="true">-&gt;</span></NuxtLink>
         <span class="home-demos__or">or read more about <NuxtLink to="/services/systems-integration">systems integration</NuxtLink>.</span>
       </p>
     </div>
@@ -204,8 +237,66 @@ Time spent by staff: 0 minutes`,
   },
 ]
 
-const active = ref(0)
+// Shared with SystemsDiagram.vue in the hero, which selects a demo when one
+// of its input nodes is clicked.
+const activeId = useState<string>('activeDemo', () => demos[0]!.id)
+const active = computed({
+  get: () => Math.max(0, demos.findIndex((demo) => demo.id === activeId.value)),
+  set: (index: number) => {
+    activeId.value = demos[index]!.id
+  },
+})
 const tabEls = ref<HTMLButtonElement[]>([])
+
+// Step-through state for the active demo. By default everything is shown,
+// which is also what the prerendered page and no-JS visitors get.
+const stepping = ref(false)
+const shownSteps = ref(Number.POSITIVE_INFINITY)
+const outputShown = ref(true)
+const announcement = ref('')
+const nextEl = ref<HTMLButtonElement[] | HTMLButtonElement | null>(null)
+
+const activeDemo = computed(() => demos[active.value]!)
+
+function resetStepping() {
+  stepping.value = false
+  shownSteps.value = Number.POSITIVE_INFINITY
+  outputShown.value = true
+  announcement.value = ''
+}
+
+watch(activeId, resetStepping)
+
+async function focusNext() {
+  await nextTick()
+  const el = Array.isArray(nextEl.value) ? nextEl.value[0] : nextEl.value
+  el?.focus()
+}
+
+function startStepping() {
+  stepping.value = true
+  shownSteps.value = 0
+  outputShown.value = false
+  announcement.value = `${activeDemo.value.title}. ${activeDemo.value.steps.length} steps. Use Next Step to go through them.`
+  focusNext()
+}
+
+function nextStep() {
+  const steps = activeDemo.value.steps
+  if (shownSteps.value < steps.length) {
+    shownSteps.value += 1
+    announcement.value = `Step ${shownSteps.value} of ${steps.length}: ${steps[shownSteps.value - 1]}`
+  } else {
+    outputShown.value = true
+    announcement.value = 'Result shown.'
+  }
+}
+
+function showAll() {
+  shownSteps.value = Number.POSITIVE_INFINITY
+  outputShown.value = true
+  announcement.value = 'All steps and the result are shown.'
+}
 
 // WAI-ARIA tabs pattern: arrow keys move between tabs and activate them,
 // Home/End jump to the first and last tab.
@@ -235,7 +326,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
   margin-bottom: var(--space-md);
   padding: 0.75rem 1rem;
   border: var(--border-hairline);
-  border-left: var(--keyline-width) solid var(--color-ink-deep);
   border-radius: var(--radius-sm);
   background: var(--surface-card);
   font-size: var(--step--1);
@@ -344,9 +434,79 @@ function onKeydown(event: KeyboardEvent, index: number) {
   color: var(--color-text-muted);
 }
 
+/* Switching tabs: the newly shown panel fades in. Runs only on the
+   visitor's own tab change (display: none -> block restarts it). */
+.demo-panel:not([hidden]) {
+  animation: demo-panel-in var(--dur-base) var(--ease-standard);
+}
+
+@keyframes demo-panel-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Step-through: steps not reached yet keep their space (no layout jump)
+   but are invisible and out of the accessibility tree. */
+.demo-flow__steps li,
+.demo-flow__data--out {
+  transition: opacity var(--dur-slow) var(--ease-standard), transform var(--dur-slow) var(--ease-standard), visibility var(--dur-slow);
+}
+
+.demo-flow__steps li.is-pending,
+.demo-flow__data--out.is-pending {
+  opacity: 0;
+  transform: translateY(4px);
+  visibility: hidden;
+}
+
+.demo-flow__out-wrap {
+  position: relative;
+}
+
+.demo-flow__waiting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-sm);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  text-align: center;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
+}
+
 @media (max-width: 900px) {
   .demo-flow {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-tabs__tab,
+  .demo-flow__steps li,
+  .demo-flow__data--out {
+    transition: none;
+  }
+
+  .demo-panel:not([hidden]) {
+    animation: none;
+  }
+
+  .demo-flow__steps li.is-pending,
+  .demo-flow__data--out.is-pending {
+    transform: none;
   }
 }
 </style>

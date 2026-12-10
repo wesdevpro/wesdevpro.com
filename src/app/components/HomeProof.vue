@@ -9,7 +9,7 @@
             <ProofStat big :value="bigStat.value" :label="bigStat.label" />
             <ProofStat v-if="smallStat" :value="smallStat.value" :label="smallStat.label" />
             <p class="proof-caption">
-              Buefy, the Vue component library I maintain.<template v-if="statAsOf"> Measured {{ statAsOf }}<template v-if="bigStat.source"> from the {{ bigStat.source }}</template>.</template>
+              Buefy, the Vue component library I maintain. The all-time count includes the years before I joined.<template v-if="statAsOf"> Measured {{ statAsOf }}<template v-if="bigStat.source"> from the {{ bigStat.source }}</template>.</template>
             </p>
           </div>
         </div>

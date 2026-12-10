@@ -11,7 +11,7 @@
 
         <div class="columns is-variable is-6">
           <div
-            v-for="service in services"
+            v-for="(service, index) in services"
             :key="service.path"
             class="column is-one-third"
           >
@@ -23,12 +23,14 @@
               :href="service.path"
               :cta-label="`Explore ${service.title}`"
               title-tag="h2"
-              keyline
+              :keyline="index === 0"
             />
           </div>
         </div>
       </div>
     </section>
+
+    <ProjectFitGuide />
 
     <section class="section services-ai">
       <div class="container is-max-desktop">
@@ -41,8 +43,8 @@
           </div>
           <div class="column is-7 services-ai__body">
             <p>I don't sell AI as a separate service, because it is rarely the whole answer. I add it inside custom software and integrations when it saves real time, such as sorting a busy inbox, reading invoices into draft records, or drafting routine replies.</p>
-            <p>Every AI feature I build keeps a person in the loop. The AI produces a draft, and someone on your team approves it before anything is sent, saved, or charged. I also keep sensitive data out of AI services unless the task genuinely needs it.</p>
-            <NuxtLink to="/#automation-examples">See illustrative examples <span aria-hidden="true">-&gt;</span></NuxtLink>
+            <p>Every AI feature I build keeps a person in the loop. The AI produces a draft, and someone on your team approves it before anything is sent, saved, or charged. I also keep sensitive data out of AI services unless the task needs it.</p>
+            <NuxtLink to="/#automation-examples">See Illustrative Examples <span aria-hidden="true">-&gt;</span></NuxtLink>
           </div>
         </div>
       </div>
@@ -65,7 +67,7 @@ const { data: services } = await useServices()
 const faqItems = [
   {
     question: 'What happens if I\'m unavailable during the project?',
-    answer: 'I build in checkpoints, not one long silent stretch, so a slow week on your end doesn\'t stall things. I keep working on what I can and flag anything that\'s genuinely blocked. If you go quiet for an extended period, I pause the engagement rather than let it drift, and pick back up whenever you\'re ready.',
+    answer: 'I build in checkpoints, not one long silent stretch, so a slow week on your end doesn\'t stall things. I keep working on what I can and flag anything that\'s blocked. If you go quiet for an extended period, I pause the engagement rather than let it drift, and pick back up whenever you\'re ready.',
   },
   {
     question: 'Who owns the code and content?',
@@ -83,12 +85,48 @@ const faqItems = [
 
 useSeoMeta({
   title: 'Custom Software, Integration, and Web Services',
-  description: 'Custom business software, systems integration and workflow automation, and website development for small businesses, from an engineer based in South Carolina.',
-  ogTitle: 'Services · wesdevpro',
-  ogDescription: 'Custom business software, systems integration and workflow automation, and website development for small businesses.',
-  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
-  twitterCard: 'summary_large_image'
+  description: 'I offer custom business software, systems integration and workflow automation, and website development for small businesses, from South Carolina.',
+  ogTitle: 'Custom Software, Integration, and Web Services · wesdevpro',
+  ogDescription: 'I offer custom business software, systems integration and workflow automation, and website development for small businesses, each scoped in writing.',
+  ...ogImageMeta(),
 })
+
+useHead(() => ({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            '@id': absoluteUrl('/services#webpage'),
+            url: absoluteUrl('/services'),
+            name: 'Custom Software, Integration, and Web Services',
+            isPartOf: { '@id': absoluteUrl('/#website') },
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: (services.value ?? []).map((service, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                url: absoluteUrl(service.path),
+                name: service.title,
+              })),
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqItems.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ],
+      }),
+    },
+  ],
+}))
 </script>
 
 <style scoped>

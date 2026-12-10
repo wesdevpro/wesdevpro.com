@@ -25,6 +25,18 @@ export default defineNuxtConfig({
           type: "font/woff2",
           crossorigin: "anonymous",
         })),
+        // Brand icons. favicon.svg is the diamond mark with its own dark-mode
+        // palette; favicon.ico stays as the fallback for older browsers.
+        { rel: "icon", href: "/favicon.ico", sizes: "any" },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "apple-touch-icon", href: "/images/apple-touch-icon.png" },
+        { rel: "manifest", href: "/site.webmanifest" },
+        { rel: "alternate", type: "application/rss+xml", title: "wesdevpro blog", href: "/feed.xml" },
+      ],
+      meta: [
+        // Browser UI tint, matched to the --color-base paper in each theme.
+        { name: "theme-color", content: "#FAF8F4", media: "(prefers-color-scheme: light)" },
+        { name: "theme-color", content: "#26282A", media: "(prefers-color-scheme: dark)" },
       ],
     },
   },
@@ -65,6 +77,9 @@ export default defineNuxtConfig({
         "/services/systems-integration",
         "/services/web-development",
         "/privacy",
+        // RSS feed (server/routes/feed.xml.ts). Only linked from a <link
+        // rel="alternate"> in the head, which the crawler doesn't follow.
+        "/feed.xml",
       ],
     },
   },
@@ -114,6 +129,12 @@ export default defineNuxtConfig({
   sourcemap: {
     client: false,
     server: true,
+  },
+  experimental: {
+    // Same-document View Transitions on in-site navigation. Browsers without
+    // the API navigate as before. The crossfade itself is styled in
+    // styles.css and switched off under prefers-reduced-motion.
+    viewTransition: true,
   },
   features: {
     // Netlify prerender failed with a Rollup error resolving an internal

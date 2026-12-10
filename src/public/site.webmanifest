@@ -1,0 +1,14 @@
+{
+  "name": "wesdevpro",
+  "short_name": "wesdevpro",
+  "description": "Custom software, systems integration, and websites for small businesses.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/images/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/images/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

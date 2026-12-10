@@ -17,7 +17,7 @@ import type { ProblemItem } from '~/types/problem'
 const problems: ProblemItem[] = [
   {
     problem: 'Your team spends hours each week on repetitive admin work.',
-    solution: 'I automate the steps that follow the same pattern every time, and leave people the decisions that genuinely need judgment.',
+    solution: 'I automate the steps that follow the same pattern every time, and leave people the decisions that need judgment.',
     href: '/services/systems-integration',
     linkLabel: 'Systems integration',
   },
@@ -47,7 +47,7 @@ const problems: ProblemItem[] = [
   },
   {
     problem: 'Software your business depends on is poorly maintained.',
-    solution: 'I work out what the system actually does, then stabilize or rebuild it in documented code that another developer could take over.',
+    solution: 'I work out what the system does today, then stabilize or rebuild it in documented code that another developer could take over.',
     href: '/services/custom-software',
     linkLabel: 'Custom software',
   },

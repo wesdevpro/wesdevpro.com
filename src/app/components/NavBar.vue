@@ -15,6 +15,7 @@
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/blog'">Blog</b-navbar-item>
       </template>
       <template #end>
+         <SiteSearch />
          <b-navbar-item tag="div" class="site-navbar__cta-item is-hidden-touch">
             <NuxtLink to="/contact" class="button is-primary site-navbar__cta">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
          </b-navbar-item>

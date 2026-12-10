@@ -18,7 +18,7 @@
         <p>The contact form does not send or store anything on this site. When you submit it, it opens your own email app with the message filled in, including the page or site you arrived from, and you decide whether to send it. If you do, I receive it like any other email and use it only to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
 
         <h2>Services This Site Relies On</h2>
-        <p>The site is hosted on Netlify, which keeps standard server logs, such as IP addresses and requested pages, for security and operations. Fonts are served from this site, not from a third party. On blog posts, the author photo loads from GitHub, so your browser requests that image from GitHub's servers. Each of these providers handles that data under its own privacy policy.</p>
+        <p>The site is hosted on Netlify, which keeps standard server logs, such as IP addresses and requested pages, for security and operations. Fonts and images are served from this site, not from a third party. Each of these providers handles that data under its own privacy policy.</p>
 
         <h2>Questions</h2>
         <p>If you have a question about this notice or want something deleted, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
@@ -29,20 +29,19 @@
 
 <script setup lang="ts">
 // TODO(wesley): review this notice before launch. It describes the site as
-// built (Cloudflare Web Analytics, Netlify, GitHub avatar images, mailto contact;
-// fonts are self-hosted).
+// built (Cloudflare Web Analytics, Netlify, mailto contact; fonts and the
+// author image are self-hosted).
 // Update it whenever any of those change, and bump UPDATED.
 const appConfig = useAppConfig()
-const UPDATED = '2026-12-05'
+const UPDATED = '2026-12-08'
 const updatedLabel = formatDate(UPDATED)
 
 useSeoMeta({
   title: 'Privacy Notice',
   description: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that opens your own email app.',
   ogTitle: 'Privacy Notice · wesdevpro',
-  ogDescription: 'How wesdevpro.com handles data.',
-  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
-  twitterCard: 'summary_large_image'
+  ogDescription: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that opens your own email app.',
+  ...ogImageMeta(),
 })
 </script>
 

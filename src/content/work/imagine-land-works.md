@@ -3,6 +3,7 @@ name: Imagine Land Works
 description: "A public website for a licensed land-clearing and site-prep company, built to look credible and be findable by the customers searching for that work."
 client: "Imagine Land Works"
 sector: "Landscaping and land clearing"
+tags: ["client-work", "website", "small-business"]
 liveUrl: "https://imaginelandworks.com"
 date: "01-01-2026"
 dateVerified: false

@@ -1,17 +1,22 @@
 <template>
   <NuxtLayout name="default">
     <section class="empty-page">
-      <p class="eyebrow">{{ error?.statusCode === 404 ? '404' : 'Error' }}</p>
-      <h1>{{ error?.statusCode === 404 ? 'Page not found' : 'Something went wrong' }}</h1>
+      <p class="eyebrow">{{ isNotFound ? '404' : 'Error' }}</p>
+      <h1>{{ heading }}</h1>
       <p>
-        {{ error?.statusCode === 404
+        {{ isNotFound
           ? "The page you're looking for doesn't exist, or the link is out of date."
-          : "Sorry, something broke on this end." }}
+          : "Sorry, something broke on this end. Reloading the page usually fixes it." }}
       </p>
       <div class="empty-page__actions">
-        <NuxtLink to="/work" class="button is-primary is-medium" @click="handleClick">See the Work <span aria-hidden="true">-&gt;</span></NuxtLink>
-        <NuxtLink to="/contact" class="button is-light is-medium" @click="handleClick">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <NuxtLink to="/contact" class="button is-primary is-medium" @click="handleClick">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <NuxtLink to="/work" class="button is-light is-medium" @click="handleClick">See the Work <span aria-hidden="true">-&gt;</span></NuxtLink>
       </div>
+      <p class="empty-page__home">
+        <NuxtLink to="/" @click="handleClick">Back to the Home Page</NuxtLink>
+        <span aria-hidden="true"> · </span>
+        <NuxtLink to="/blog" @click="handleClick">Read the Blog</NuxtLink>
+      </p>
     </section>
   </NuxtLayout>
 </template>
@@ -19,13 +24,19 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
-defineProps<{
+const props = defineProps<{
   error: NuxtError
 }>()
 
+const isNotFound = computed(() => props.error?.statusCode === 404)
+const heading = computed(() => (isNotFound.value ? 'Page Not Found' : 'Something Went Wrong'))
+
 useSeoMeta({
-  title: 'Page Not Found',
-  description: "The page you're looking for doesn't exist, or the link is out of date.",
+  title: () => heading.value,
+  description: () => (isNotFound.value
+    ? "The page you're looking for doesn't exist, or the link is out of date."
+    : 'Something went wrong loading this page.'),
+  robots: 'noindex',
 })
 
 function handleClick() {
@@ -37,8 +48,13 @@ function handleClick() {
 .empty-page__actions {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
+  gap: var(--space-xs);
   flex-wrap: wrap;
-  margin-top: 1.5rem;
+  margin-top: var(--space-md);
+}
+
+.empty-page__home {
+  margin: var(--space-md) 0 0;
+  font-size: var(--text-small);
 }
 </style>

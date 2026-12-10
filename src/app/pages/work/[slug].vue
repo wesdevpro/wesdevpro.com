@@ -32,15 +32,10 @@
         Next: {{ nextWork.name }} <span aria-hidden="true">-&gt;</span>
       </NuxtLink>
       <NuxtLink to="/work" class="detail-page__more-link detail-page__more-link--secondary">
-        All work <span aria-hidden="true">-&gt;</span>
+        All Work <span aria-hidden="true">-&gt;</span>
       </NuxtLink>
     </nav>
   </article>
-  <section v-else class="empty-page">
-    <h1>Page Not Found</h1>
-    <p>The project you're looking for doesn't exist.</p>
-    <NuxtLink to="/work">Go back to work</NuxtLink>
-  </section>
 </template>
 
 <script setup lang="ts">
@@ -64,6 +59,12 @@ const { data: post } = await useAsyncData(`work-post:${route.path}`, () =>
 // yet) is treated exactly like a missing one — same "not found" state, no
 // separate messaging that would confirm the page exists but is hidden.
 const visiblePost = computed(() => (post.value && !post.value.offline ? post.value : null))
+
+// A real 404 (error.vue), like services/[slug].vue, instead of a "not found"
+// message served with a 200 that search engines could index.
+if (!visiblePost.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
+}
 
 // "Next work" — same sort as the Work index, offline entries excluded so
 // this can never link somewhere that 404s, wrapping around to the first
@@ -112,27 +113,77 @@ const articleMeta = computed(() => {
   return items
 })
 
+// One separator only: the title template in app.vue adds " · wesdevpro".
 function seoTitle(name?: string, concept?: boolean) {
-  if (!name) return 'Work'
-  return concept ? `${name} (Concept) · Work` : `${name} · Work`
+  if (!name) return 'Case Study'
+  return concept ? `${name} (Concept Project)` : `${name} Case Study`
 }
 
 function seoDescription(description?: string, concept?: boolean) {
-  const fallback = 'Project details and implementation notes by wesdevpro.'
+  const fallback = 'A case study of a project I built.'
   const text = description ?? fallback
   return concept ? `Concept site: ${text}` : text
 }
 
+const ogImage = computed(() => ogImageMeta(
+  visiblePost.value?.coverImage || DEFAULT_OG_IMAGE,
+  visiblePost.value?.coverImage ? `${visiblePost.value.name} cover image` : undefined,
+))
+
 useSeoMeta({
   title: () => seoTitle(visiblePost.value?.name, visiblePost.value?.concept),
   description: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
-  ogTitle: () => (visiblePost.value?.name ? seoTitle(visiblePost.value.name, visiblePost.value.concept) : 'Work · wesdevpro'),
+  ogTitle: () => `${seoTitle(visiblePost.value?.name, visiblePost.value?.concept)} · wesdevpro`,
   ogDescription: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
-  ogImage: () => absoluteUrl(visiblePost.value?.coverImage || DEFAULT_OG_IMAGE),
-  twitterCard: 'summary_large_image'
+  ogImage: () => ogImage.value.ogImage,
+  ogImageAlt: () => ogImage.value.ogImageAlt,
+  ogImageWidth: () => ogImage.value.ogImageWidth,
+  ogImageHeight: () => ogImage.value.ogImageHeight,
+  twitterCard: 'summary_large_image',
 })
 
 // BreadcrumbList schema is emitted by <SiteBreadcrumbs> in the template.
+// The case study itself is an Article about the work; an open source entry
+// with a repository also gets a SoftwareSourceCode node it is "about".
+useHead(() => {
+  const work = visiblePost.value
+  if (!work) return {}
+  const url = absoluteUrl(route.path)
+  const about = work.repoUrl
+    ? {
+        '@type': 'SoftwareSourceCode',
+        name: work.name,
+        codeRepository: work.repoUrl,
+        ...(work.stack?.length ? { programmingLanguage: work.stack } : {}),
+      }
+    : work.liveUrl
+      ? { '@type': 'WebSite', name: work.name, url: work.liveUrl }
+      : undefined
+  return {
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          '@id': `${url}#article`,
+          headline: seoTitle(work.name, work.concept),
+          description: work.description,
+          url,
+          mainEntityOfPage: url,
+          image: ogImage.value.ogImage,
+          ...(work.date && work.dateVerified !== false ? { datePublished: new Date(work.date).toISOString() } : {}),
+          author: { '@id': absoluteUrl('/about#person') },
+          publisher: { '@id': absoluteUrl('/#organization') },
+          isPartOf: { '@id': absoluteUrl('/#website') },
+          inLanguage: 'en-US',
+          ...(work.tags?.length ? { keywords: work.tags.join(', ') } : {}),
+          ...(about ? { about } : {}),
+        }),
+      },
+    ],
+  }
+})
 </script>
 
 <style scoped>

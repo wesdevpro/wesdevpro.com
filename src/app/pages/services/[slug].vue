@@ -131,13 +131,19 @@ const relatedWork = computed(() => {
   return (visibleWork.value ?? []).filter((item) => paths.includes(item.path))
 })
 
+// Each service has its own 1200x630 share card (public/images/og-<slug>.png).
+const ogImage = computed(() => ogImageMeta(`/images/og-${slug.value}.png`))
+
 useSeoMeta({
   title: () => service.value?.seoTitle || service.value?.title || 'Service',
-  description: () => service.value?.summary || 'A service offered by wesdevpro.',
-  ogTitle: () => `${service.value?.title ?? 'Service'} · wesdevpro`,
-  ogDescription: () => service.value?.summary || 'A service offered by wesdevpro.',
-  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
-  twitterCard: 'summary_large_image'
+  description: () => service.value?.summary || 'A service I offer.',
+  ogTitle: () => `${service.value?.seoTitle || service.value?.title || 'Service'} · wesdevpro`,
+  ogDescription: () => service.value?.summary || 'A service I offer.',
+  ogImage: () => ogImage.value.ogImage,
+  ogImageAlt: () => ogImage.value.ogImageAlt,
+  ogImageWidth: () => ogImage.value.ogImageWidth,
+  ogImageHeight: () => ogImage.value.ogImageHeight,
+  twitterCard: 'summary_large_image',
 })
 
 useHead(() => {
@@ -150,7 +156,9 @@ useHead(() => {
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Service',
+          '@id': `${url}#service`,
           name: service.value.title,
+          image: ogImage.value.ogImage,
           serviceType: service.value.title,
           description: service.value.summary,
           url,
@@ -197,7 +205,7 @@ useHead(() => {
 }
 
 .service-who {
-  padding: var(--space-md);
+  padding: var(--space-lg);
 }
 
 .service-who p:last-child {
@@ -248,9 +256,11 @@ useHead(() => {
   gap: var(--space-lg) var(--space-xl);
 }
 
+/* A hairline rule above each use case. A left-side keyline here read as a
+   third signature next to the eyebrow slash and the top keyline. */
 .use-case {
-  border-left: 2px solid var(--color-border-strong);
-  padding-left: var(--space-sm);
+  border-top: var(--border-hairline);
+  padding-top: var(--space-sm);
 }
 
 .use-case__title {

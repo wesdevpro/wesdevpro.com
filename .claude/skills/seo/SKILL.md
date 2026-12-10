@@ -17,37 +17,45 @@ a new one.
 
 ## The per-page pattern
 
-Every page in `app/pages/` calls `useSeoMeta()` in `<script setup>` with the same six keys, e.g.
+Every page in `app/pages/` calls `useSeoMeta()` in `<script setup>` with a title, description,
+og title and description, and the image fields from `ogImageMeta()` (`app/utils/site.ts`), e.g.
 [about.vue](../../../src/app/pages/about.vue):
 
 ```ts
 useSeoMeta({
-  title: 'About',
-  description: '...',
-  ogTitle: 'About · wesdevpro',
+  title: 'Wesley Ford, Software Engineer in South Carolina',
+  description: "I'm Wesley Ford, ...",
+  ogTitle: 'Wesley Ford, Software Engineer · wesdevpro',
   ogDescription: '...',
-  ogImage: 'https://wesdevpro.com/images/wesdevpro-banner.jpg',
-  twitterCard: 'summary_large_image'
+  ...ogImageMeta('/images/og-about.png'),
 })
 ```
 
-`ogImage` must be an **absolute** URL. Social scrapers don't resolve
-site-relative paths. On content pages, prefix the frontmatter path:
-`` ogImage: () => `https://wesdevpro.com${post.value?.coverImage || '/images/wesdevpro-banner.jpg'}` ``.
+`ogImageMeta(path?, alt?)` returns an **absolute** `ogImage` (social scrapers don't resolve
+site-relative paths), `ogImageAlt`, `twitterCard: 'summary_large_image'`, and, for the 1200x630
+share cards in `public/images/og-*.png`, `ogImageWidth`/`ogImageHeight`. With no argument it uses
+`DEFAULT_OG_IMAGE` (`/images/og-default.png`).
 
 - `title` is plain (no site name) — [app.vue](../../../src/app/app.vue) sets
   `useHead({ titleTemplate: '%s · wesdevpro' })` globally, so every page's `<title>` gets the
-  suffix automatically. Never hardcode "· wesdevpro" into a page's `title`, only into `ogTitle`
-  (OG doesn't use the title template).
-- `ogImage` falls back to the site-wide `/images/wesdevpro-banner.jpg`
-  (`public/images/wesdevpro-banner.jpg`) on every page that doesn't have its own cover image.
-- `twitterCard: 'summary_large_image'` is used everywhere — keep it consistent unless a page has a
-  specific reason not to (e.g. no image).
-- On dynamic/content-backed pages ([blog/[slug].vue](../../../src/app/pages/blog/[slug].vue)),
-  every field is a getter (`title: () => post.value?.title || 'Blog Post'`) with a static fallback
-  string, not a plain value — required so meta updates reactively once `useAsyncData` resolves, and
-  so the tags aren't empty during the loading/not-found state. Copy this pattern for any new
-  content-backed dynamic route (e.g. a `projects/[slug].vue` equivalent already does this too).
+  suffix automatically. Never hardcode "· wesdevpro" into a page's `title`; always write it into
+  `ogTitle` (OG doesn't use the title template), including on content-backed pages.
+- Keep `title` a **literal string** on static pages: `server/utils/mcp.ts` scans page files for
+  `useSeoMeta({ title: '...' })` to build the agent manifest and site search index.
+- Write descriptions in first person ("I build..."), 120 to 160 characters.
+- On dynamic/content-backed pages ([blog/[slug].vue](../../../src/app/pages/blog/[slug].vue),
+  `work/[slug].vue`, `services/[slug].vue`), every field is a getter
+  (`title: () => post.value?.title || 'Blog Post'`) with a static fallback string, so meta updates
+  reactively once `useAsyncData` resolves. A missing entry throws
+  `createError({ statusCode: 404 })` so it renders `error.vue` with a real 404, never a "not found"
+  message served with a 200.
+- Blog posts also set `articleModifiedTime` from `updated` (falling back to `date`); the sitemap
+  reads it for `<lastmod>`.
+
+Share cards are rendered from HTML with headless Chrome by
+`docs/brand/render-share-cards.py` (stdlib Python; run `python -I docs/brand/render-share-cards.py src`).
+Change a card's text there and re-render rather than editing the PNGs by hand. A new card also
+needs an entry in `OG_CARDS` in `app/utils/site.ts` so it gets its size and alt text.
 
 ## Content frontmatter → SEO
 
@@ -55,13 +63,16 @@ site-relative paths. On content pages, prefix the frontmatter path:
 SEO-relevant fields:
 
 - `blog`: `title` (required), `description` (optional — pages fall back to a canned description
-  when absent, don't rely on it being there), `coverImage` (optional, falls back to the banner),
+  when absent, don't rely on it being there), `coverImage` (optional, falls back to
+  `og-default.png`), `tags` (feed the `/blog?tag=` filter, `article:tag`, and RSS categories),
+  `updated` (shown on the page as "Updated", and the sitemap lastmod),
   `author` (required, must match a `github` key in the `authors` collection — see
   `blog/[slug].vue`'s `queryCollection('authors').where('github', '=', post.value?.author)`).
-- `work`: `name` (not `title`), `description` (optional), `coverImage` (optional).
+- `work`: `name` (not `title`), `description` (optional), `coverImage` (optional), `tags` (feed
+  the `/work?tag=` filter).
 - `services`: `title`, `seoTitle` (the page `<title>`), `summary` (the meta description).
 
-When adding a new markdown file under `content/blog/` or `content/projects/`, fill in
+When adding a new markdown file under `content/blog/` or `content/work/`, fill in
 `description` and `coverImage` even though the schema allows omitting them — omitting them is
 what triggers the generic fallback copy/image, which is worse for SEO/social sharing than a
 specific one.
@@ -75,18 +86,28 @@ via `public/_robots.txt`, which is served as `/robots.txt` — the leading under
 public-asset convention, not a typo).
 
 `site.url` (`https://wesdevpro.com`), `site.name`, and `site.description` are set in
-`nuxt.config.ts`. Canonical and `og:url` tags are emitted once, globally, in `app.vue`.
+`nuxt.config.ts`. Canonical and `og:url` tags are emitted once, globally, in `app.vue`, along with
+the icon links, web manifest, `theme-color`, and the RSS `<link rel="alternate">`.
+
+The blog's RSS feed is `server/routes/feed.xml.ts`, prerendered to `/feed.xml` (listed in
+`nitro.prerender.routes` because only the head link points at it).
 
 ## Structured data
 
-- `app.vue` emits a global `@graph` with `WebSite` (`/#website`) and
-  `Organization` + `ProfessionalService` (`/#organization`). Page-level schema
-  references these by `@id` instead of repeating them.
-- `about.vue`: `Person` (`/about#person`).
+- `app.vue` emits a global `@graph` with `WebSite` (`/#website`),
+  `Organization` + `ProfessionalService` (`/#organization`) and `Person`
+  (`/about#person`). Page-level schema references these by `@id` instead of
+  repeating them. Fintech appears in the Person node as a credential only; the
+  site targets small businesses (owner decision, 2026-12-07).
+- `about.vue`: `ProfilePage` whose `mainEntity` is the Person.
+- `services/index.vue`: `CollectionPage` + `ItemList`, `FAQPage`.
 - `services/[slug].vue`: `Service`, `BreadcrumbList`, `FAQPage`.
+- `work/index.vue`: `CollectionPage` + `ItemList`. `blog/index.vue`: `CollectionPage` + `Blog`.
 - `blog/[slug].vue`: `BlogPosting` (absolute image, `dateModified` from the
-  optional `updated` frontmatter, publisher by `@id`) plus `BreadcrumbList`.
-- `work/[slug].vue`: `BreadcrumbList`.
+  optional `updated` frontmatter, `wordCount`, publisher by `@id`) plus `BreadcrumbList`.
+- `work/[slug].vue`: `Article` about the work (`SoftwareSourceCode` with
+  `codeRepository` when there's a repo, else `WebSite` for a live site) plus
+  `BreadcrumbList` from `SiteBreadcrumbs.vue`.
 
 Only facts the site states elsewhere go into schema: no street address, no
 invented service area, no ratings.
@@ -95,10 +116,10 @@ invented service area, no ratings.
 
 | Pitfall | Fix |
 |---|---|
-| New page has no `useSeoMeta()` call | Every page needs one — copy the six-key shape from an existing page |
+| New page has no `useSeoMeta()` call | Every page needs one — copy the shape from an existing page, with `...ogImageMeta()` |
 | `title` includes "· wesdevpro" | Don't — `app.vue`'s `titleTemplate` already appends it; only `ogTitle` needs it written out |
 | Content-backed page's SEO tags are empty on first render | Use getter functions (`() => post.value?.x || fallback`), not plain values, so meta reacts to `useAsyncData` resolving |
 | New content markdown file omits `description`/`coverImage` | Fill them in — omission silently falls back to generic site-wide copy/image |
 | Sitemap/canonical URLs look wrong | Check `site.url` in `nuxt.config.ts` |
-| `ogImage` is a relative path | Make it absolute (`https://wesdevpro.com/...`) |
+| `ogImage` is a relative path | Use `ogImageMeta()`, which makes it absolute |
 | New page breaks `npm run check` | Every page needs a title, a description of 170 characters or fewer, one `<h1>`, and alt text on every image |

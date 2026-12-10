@@ -148,7 +148,7 @@
 
           <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
 
-          <button type="submit" class="button is-primary is-medium">Write the email <span aria-hidden="true">-&gt;</span></button>
+          <button type="submit" class="button is-primary is-medium">Write the Email <span aria-hidden="true">-&gt;</span></button>
           <p class="contact-field-hint contact-submit-hint">This opens your email app with your message filled in, ready to send to me. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
         </form>
 
@@ -159,8 +159,8 @@
           <textarea id="contact-composed" class="textarea contact-copy__text" readonly :value="composed.body" rows="10" />
           <div class="contact-copy__actions">
             <button type="button" class="button is-primary" @click="copyMessage">{{ copyLabel }}</button>
-            <button type="button" class="button is-light" @click="openMail">Open email app again</button>
-            <button type="button" class="button is-light" @click="editMessage">Edit message</button>
+            <button type="button" class="button is-light" @click="openMail">Open Email App Again</button>
+            <button type="button" class="button is-light" @click="editMessage">Edit Message</button>
           </div>
           <p class="contact-copy__status" aria-live="polite">{{ copyStatus }}</p>
         </div>
@@ -279,11 +279,21 @@ onMounted(() => {
   if (typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
     form.service = requested
   }
+
+  // The Project Fit Guide links here with ?need=<key>. Start the message
+  // with the matching sentence, which the visitor can edit or delete. Never
+  // overwrite something they already typed.
+  const needKey = route.query.need
+  const fit = typeof needKey === 'string' ? findFitNeed(needKey) : null
+  if (fit && !form.needs.trim()) {
+    form.needs = `${fit.need.starter}\n\n`
+    if (!form.service && fit.path.service) form.service = fit.path.service
+  }
 })
 
 const successEl = ref<HTMLElement | null>(null)
 const copyStatus = ref('')
-const copyLabel = ref('Copy message')
+const copyLabel = ref('Copy Message')
 
 // Deliberately loose: catches typos like a missing @ or domain without
 // rejecting unusual but valid addresses. The mail client is the real check.
@@ -366,16 +376,15 @@ async function copyMessage() {
 function editMessage() {
   submitted.value = false
   copyStatus.value = ''
-  copyLabel.value = 'Copy message'
+  copyLabel.value = 'Copy Message'
 }
 
 useSeoMeta({
   title: 'Contact: Start a Project',
   description: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. I read every message myself.',
-  ogTitle: 'Contact · wesdevpro',
-  ogDescription: 'Tell me about your business and what you need built.',
-  ogImage: absoluteUrl(DEFAULT_OG_IMAGE),
-  twitterCard: 'summary_large_image'
+  ogTitle: 'Contact: Start a Project · wesdevpro',
+  ogDescription: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. I read every message myself.',
+  ...ogImageMeta(),
 })
 </script>
 
@@ -384,7 +393,7 @@ useSeoMeta({
   max-width: 44rem;
   margin-left: auto;
   margin-right: auto;
-  border: 1px solid var(--color-border);
+  border: var(--border-hairline);
 }
 
 .contact-optional {

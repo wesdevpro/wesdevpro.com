@@ -33,7 +33,7 @@ const points = [
   },
   {
     title: 'Built to Be Handed Over',
-    body: 'I write plain, documented code on mainstream technology, the same discipline I use maintaining an open-source library. Another developer can pick it up later without calling me first.',
+    body: 'I write plain, documented code on mainstream technology, the same discipline I use maintaining an open source library. Another developer can pick it up later without calling me first.',
   },
 ]
 </script>
@@ -45,9 +45,11 @@ const points = [
   gap: var(--space-lg) var(--space-xl);
 }
 
+/* Hairline, not the 2px keyline: that signature is reserved for a minority
+   of cards, and four in a row diluted it. */
 .why-point {
   padding-top: var(--space-sm);
-  border-top: var(--keyline-width) solid var(--color-ink-deep);
+  border-top: var(--border-hairline);
 }
 
 .why-point__title {
