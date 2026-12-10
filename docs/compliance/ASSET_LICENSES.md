@@ -12,7 +12,7 @@
 | `public/favicon.ico`, `favicon.svg` | Yes | Site icon | Owner's brand | Owner (presumed) | n/a | Confirm |
 | `public/NoAvatar.svg`, `app/assets/images/NoAvatar.svg` | Yes | Author fallback | UNKNOWN | UNKNOWN | UNKNOWN | Low (generic glyph); confirm or replace |
 | `app/assets/images/wesdevpro-profile-logo.svg`, `wesdevpro-text.svg` | Yes | `NavBrand.vue` | Owner's brand | Owner (presumed) | n/a | Confirm |
-| GitHub avatar (`avatars.githubusercontent.com/u/11604664`) | Yes (hotlinked) | Blog author card | Owner's GitHub profile photo | Owner | n/a | OK |
+| `public/images/author-wesdevpro.png` (copy of GitHub avatar `u/11604664`, the diamond mark) | Yes (self-hosted since 2026-12-08) | Blog author card | Owner's brand mark | Owner | n/a | OK |
 | `app/assets/images/hero-image.jpg` (3.4 MB) | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** (LC-06) |
 | `app/assets/images/future.jpg` | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** |
 | `app/assets/images/tower.png` | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** |

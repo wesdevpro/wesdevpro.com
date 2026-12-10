@@ -1,9 +1,9 @@
 <template>
-  <article class="card content-card content-card--case-study is-fullheight" :class="{ 'has-keyline': keyline }">
+  <article class="card content-card content-card--case-study is-fullheight" :class="{ 'has-keyline': keyline, 'content-card--no-media': !coverImage }">
     <!-- Mouse-only shortcut: the title link below is the accessible path to
          the same page, so this one is kept out of the tab order and the
          accessibility tree instead of announcing a second, duplicate link. -->
-    <NuxtLink :to="path" class="content-card__media-link" tabindex="-1" aria-hidden="true">
+    <NuxtLink v-if="coverImage" :to="path" class="content-card__media-link" tabindex="-1" aria-hidden="true">
       <MediaFrame :src="coverImage" alt="" />
     </NuxtLink>
 
@@ -31,10 +31,16 @@
         {{ description }}
       </p>
 
-      <div v-if="previewTags.length" class="content-card__tags" aria-label="Stack">
-        <span v-for="tag in previewTags" :key="`${path}-${tag}`" class="content-card__tag">
+      <div v-if="previewTags.length" class="content-card__tags" aria-label="Topics">
+        <NuxtLink
+          v-for="tag in previewTags"
+          :key="`${path}-${tag}`"
+          :to="{ path: '/work', query: { tag } }"
+          class="content-card__tag content-card__tag--link"
+          :aria-label="`More work tagged ${tag}`"
+        >
           {{ tag }}
-        </span>
+        </NuxtLink>
         <span v-if="overflowTagCount > 0" class="content-card__tag content-card__tag--muted">
           +{{ overflowTagCount }}
         </span>
@@ -42,7 +48,7 @@
 
       <div class="content-card__footer">
         <NuxtLink :to="path" class="content-card__cta">
-          View project <span aria-hidden="true">-&gt;</span>
+          Read the {{ name }} Case Study <span aria-hidden="true">-&gt;</span>
         </NuxtLink>
       </div>
     </div>

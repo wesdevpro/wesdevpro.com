@@ -5,7 +5,17 @@
       <span class="media-frame__dot" />
       <span class="media-frame__dot" />
     </div>
-    <img class="media-frame__image" :src="src" :alt="alt || ''">
+    <!-- width/height give the browser an aspect ratio before the file
+         loads; CSS sets the rendered size. -->
+    <img
+      class="media-frame__image"
+      :src="src"
+      :alt="alt || ''"
+      width="1600"
+      height="900"
+      :loading="eager ? 'eager' : 'lazy'"
+      decoding="async"
+    >
   </div>
   <div v-else class="media-placeholder" aria-hidden="true" />
 </template>
@@ -15,10 +25,13 @@ interface Props {
   src?: string
   alt?: string
   framed?: boolean
+  /** Load immediately, for an image that is in view on page load. */
+  eager?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
   framed: false,
+  eager: false,
 })
 </script>
 
@@ -34,6 +47,7 @@ withDefaults(defineProps<Props>(), {
 .media-frame__image {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }

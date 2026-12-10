@@ -1,15 +1,15 @@
 <template>
-  <section class="section process-section">
-    <div class="container is-max-desktop">
+  <section id="process" class="section process-section">
+    <div class="wrap">
       <SectionHeader
         eyebrow="Process"
-        title="How a project runs"
+        title="How a Project Runs"
         subtitle="Six steps from the first conversation to handing you the keys."
       />
 
       <ol class="process-section__list">
         <li v-for="step in steps" :key="step.step" class="process-section__step">
-          <span class="process-section__number">{{ step.step }}</span>
+          <span class="process-section__number" aria-hidden="true">{{ String(step.step).padStart(2, '0') }}</span>
           <div>
             <h3 class="title is-5 process-section__title">{{ step.title }}</h3>
             <p class="process-section__body">{{ step.body }}</p>
@@ -25,7 +25,7 @@ const steps = [
   {
     step: 1,
     title: 'Discovery',
-    body: 'We talk through the business, the problem, and what a good result looks like. I ask how the work happens today, and I tell you honestly if I am not the right fit or if an off-the-shelf tool would do the job.',
+    body: 'We talk through the business, the problem, and what a good result looks like. I ask how the work happens today, and I tell you if I am not the right fit or if an off-the-shelf tool would do the job.',
   },
   {
     step: 2,
@@ -59,7 +59,7 @@ const steps = [
 .process-section__list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-xl) var(--grid-gutter);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -69,19 +69,15 @@ const steps = [
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  padding-top: var(--space-sm);
+  border-top: var(--border-hairline);
 }
 
 .process-section__number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: var(--border-hairline);
-  border-radius: var(--radius-md);
   font-family: var(--font-mono);
+  font-size: var(--text-small);
   font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
+  color: var(--color-accent);
 }
 
 .process-section__title {

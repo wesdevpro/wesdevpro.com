@@ -1,26 +1,13 @@
 <template>
-  <section class="section home-services">
-    <div class="container is-max-desktop">
-      <SectionHeader
-        eyebrow="Services"
-        title="What I Build"
-        subtitle="Three kinds of work, each scoped and priced in writing before anything starts."
-      />
-
-      <div class="columns is-variable is-6">
-        <div v-for="service in services" :key="service.path" class="column is-one-third">
-          <ServiceCard
-            :title="service.title"
-            :who-for="service.summary"
-            :includes="service.includes?.slice(0, 3)"
-            :href="service.path"
-            :cta-label="`Explore ${service.title}`"
-            keyline
-          />
-        </div>
-      </div>
-    </div>
-  </section>
+  <SplitSection
+    eyebrow="Services"
+    title="What I Build"
+    subtitle="Three kinds of work, each scoped and priced in writing before anything starts."
+    title-id="home-services-title"
+    class="home-services"
+  >
+    <ServiceRows v-if="services" :services="services" />
+  </SplitSection>
 </template>
 
 <script setup lang="ts">

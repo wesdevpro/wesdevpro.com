@@ -14,7 +14,8 @@
   position: absolute;
   top: -3rem;
   left: var(--space-md, 1rem);
-  z-index: 100;
+  /* Above the sticky navbar (z-index 100). */
+  z-index: 110;
   padding: 0.6em 1em;
   background: var(--surface-card);
   color: var(--color-text-strong);
@@ -27,5 +28,11 @@
   top: var(--space-md, 1rem);
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
 }
 </style>

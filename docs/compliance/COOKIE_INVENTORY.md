@@ -15,7 +15,6 @@
 | `content_checksum_*`, `content_*` (compressed dump) | localStorage | First party (`@nuxt/content`) | Cache the site's own public content database so client-side navigation works without refetching | Strictly necessary | wesdevpro.com | Until cleared or the checksum changes | Client-side navigation that queries content | Public site content only; **no personal data** | None | No | `node_modules/@nuxt/content/dist/runtime/internal/database.client.js:87-97` | Code read |
 | SQLite WASM worker (OPFS) | Origin Private File System (possible) | First party (`@sqlite.org/sqlite-wasm`) | Ships with the content database. Whether Nuxt Content uses OPFS persistence or in-memory only is UNVERIFIED. | Strictly necessary | wesdevpro.com | n/a | Content queries | Public site content only | None | No | `dist/_nuxt/sqlite3-opfs-async-proxy.*.js` | **Pending**: confirm in DevTools > Application |
 | Cloudflare Web Analytics beacon | Script, no storage (per Cloudflare) | Cloudflare | Aggregate page-view counts | Analytics (cookieless) | static.cloudflareinsights.com, cloudflareinsights.com | n/a | Page load, **only if `NUXT_PUBLIC_CF_BEACON_TOKEN` is set** | See DATA_INVENTORY D4 | Cloudflare (US) | Not under US law. Debatable under the EU's broad Art. 5(3) reading (LEGAL_REQUIREMENTS.md). | `src/app/app.vue:99-110` | **Absent from the local build**; production UNKNOWN |
-| GitHub avatar | Image request, no storage | GitHub | Author photo on blog posts | Functional (third-party content) | avatars.githubusercontent.com | n/a | Blog post view | IP and user agent sent to GitHub | GitHub (US) | No | `AuthorCard.vue:3` | Seen in the build |
 
 **Cookies:** none set by the site. Netlify doesn't set cookies on static responses (UNVERIFIED; confirm in production response headers).
 
@@ -54,4 +53,4 @@ On https://wesdevpro.com, in a fresh private window:
 1. DevTools > Application > Cookies: expect none for wesdevpro.com.
 2. Application > Local Storage: expect only `nuxt-color-mode` and `content_*`.
 3. Application > Storage > OPFS: note whether anything appears, and update the SQLite row above.
-4. Network tab, filter "third-party": expect `static.cloudflareinsights.com` and `cloudflareinsights.com` only if the token is set, plus `avatars.githubusercontent.com` on blog posts. Nothing else.
+4. Network tab, filter "third-party": expect `static.cloudflareinsights.com` and `cloudflareinsights.com` only if the token is set. Nothing else. (The GitHub author avatar was self-hosted on 2026-12-08 as `public/images/author-wesdevpro.png`.)

@@ -1,5 +1,91 @@
 # Changelog
 
+## Unreleased: site redesign on the 12-column grid (2026-12-10)
+
+Branch `feature/wesdevpro-full-site-transformation`. Only dependency change: Buefy 3.1.0 to 3.1.1. Not deployed. Details in `docs/overnight/HANDOFF.md`.
+
+- **Layout:** pages use the 1280px, 12-column grid from `tokens.css` (`.wrap`, `.split`, `SplitSection`) instead of a 960px column. Reading sections put the heading on the left and the content on the right.
+- **Homepage:** seven sections instead of eleven. Problems, the project fit guide, founder and process fold into other sections.
+- **Workflow bench** (homepage, and filtered to each service on Custom Software and Systems Integration): pick a job your team does by hand, step through what automation changes, and enter your own numbers to see the weekly and yearly time. Assumptions and arithmetic are visible, invalid input is handled, and everything is labelled illustrative.
+- **Case studies:** a facts column, cover image, and dated figures beside the prose. The Buefy case study and post gain an interactive comparison of three documented Vue 3 breaking changes.
+- **Services:** numbered service rows (`ServiceRows`) replace the three identical cards. Service pages are recomposed.
+- **Contact:** two columns, with next steps beside the form and optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
+- **Header and footer:** aligned to the same left and right edges as page content at every width. The nav gains a Home link, marked only on the homepage.
+- **Hero word:** the highlighted word in the headline cycles slowly through repetitive, manual, copy-paste, spreadsheet, data-entry and follow-up, alternating teal and link blue. The slot keeps the longest word's width so the headline never reflows; a Pause control meets WCAG 2.2.2; screen readers and reduced-motion visitors get "repetitive" only.
+- **Fixes:** the space before button and link arrows, paragraph spacing on /about, the empty image placeholder on case cards, hero spacing, the hero diagram controls, a readable hero diagram on phones, /about alignment, article heading colour, the navbar arrow, blog and privacy on the grid, a 24px phone gutter, empty case cards, band depth in dark mode, heading weights, card title spacing, the "Next Step" panel spacing, the gap under the contact band heading, and the 404 page layout.
+
+## Unreleased: brand, SEO and interactivity pass (2026-12-07)
+
+Branch `feat/interactive-audit`. No new dependencies. Not yet built or deployed: see "To verify" below.
+
+- **Claims:**
+  - Removed the unsourced "about 30%" load-time figure, and stopped calling the table below it "Verified Outcomes" (`content/work/buefy.md`).
+  - Replaced "more than a million installs a year" with a statement the page can support.
+  - The home proof caption now says the 19.7M all-time downloads include the years before Wesley maintained Buefy.
+- **Brand assets:**
+  - `favicon.svg` was the Astro logo. It's now the diamond mark, with a dark-mode palette.
+  - New icon links: `apple-touch-icon` and a 512px icon, `site.webmanifest`, and a light and dark `theme-color`.
+  - New 1200x630 share cards (`og-default`, `og-about`, and one per service). They replace the 4:1 LinkedIn banner, which carried the retired tagline.
+  - The cards are rendered by `docs/brand/render-share-cards.py`.
+  - The blog author avatar is self-hosted (`/images/author-wesdevpro.png`). It's the diamond mark, not a photo.
+  - With no GitHub image left on the site, `avatars.githubusercontent.com` is gone from the CSP `img-src` (`netlify.toml`) and from the `check-dist.mjs` host allowlist. `/privacy` no longer mentions GitHub (updated date 2026-12-08), and the cookie inventory and asset list match.
+  - Sitemap `lastmod` follows a post's `updated` date: `@nuxtjs/sitemap` 8.6.2 reads the `article:modified_time` tag the post page now emits.
+- **SEO:**
+  - The Person node now sits in the global JSON-LD graph. Fintech and payments appear there as a credential only.
+  - About is a `ProfilePage`.
+  - `CollectionPage`/`ItemList` on `/services`, `/work` and `/blog`, plus FAQPage on `/services`.
+  - Case studies are an `Article` about a `SoftwareSourceCode` (Buefy) or `WebSite` node.
+  - New titles for `/about` ("Wesley Ford, Software Engineer in South Carolina"), `/work` and `/blog`. Descriptions are in first person.
+  - og:title follows one pattern site-wide.
+  - Work page titles no longer carry a double separator.
+  - Every page sends `og:image:width`, `og:image:height` and `og:image:alt` through `ogImageMeta()`.
+  - Blog posts send `article:modified_time`, `article:tag` and `article:author`, and show an "Updated" date.
+  - Unknown blog and work slugs now return a real 404 through `error.vue`, instead of a "not found" message with a 200.
+  - `error.vue` gives each status its own title and sets `noindex`.
+  - RSS feed at `/feed.xml`, linked from the head and the footer.
+- **Interactivity** (all no-dependency and CSP-safe, all turned off under `prefers-reduced-motion`):
+  - **Project Fit Guide** (home and `/services`): two questions recommend a service and open `/contact?service=&need=`, which pre-fills an editable first sentence. In step one, each choice is a real link to its service page, so it works before JavaScript loads.
+  - **Automation demos:** "Step Through It" reveals each step on a click, then the result. Nothing runs on a timer.
+  - **Hero diagram:** hovering or focusing an input highlights its path. Clicking it opens the matching demo.
+  - **Navigation:** a view-transition crossfade, a loading bar, and a Light / Dark / System theme switch that renders on the server without layout shift.
+  - **Blog posts:** reading time and a table of contents that tracks the current section.
+  - **Filters and search:** tag filters on `/work` and `/blog`, kept in `?tag=`, and card tags link to them. Site search opens from the navbar, `/` or Ctrl/Cmd+K, and uses the prerendered `/api/mcp/search` index.
+- **Style rules:**
+  - `body` no longer transitions its background.
+  - `.subtitle` uses the body face.
+  - The keyline only appears on the lead service card and on featured work.
+  - Left-edge keylines are now hairlines.
+  - `.button.is-light` follows the secondary-button recipe, and primary buttons lift on hover.
+  - Hard-coded sizes were replaced with tokens.
+  - `buefy.scss` defaults match the tokens; run `npm run build:bulma`.
+- **Copy:**
+  - Title Case on headings and CTAs.
+  - Verbless sentences rewritten.
+  - "genuinely", "honestly" and "actually" trimmed.
+  - About's facts are now sentences, and it links to the Buefy case study, the blog post and all three services.
+  - The duplicate "I'm Wesley Ford." heading is gone.
+  - Featured work now appears before the illustrative demos.
+- **Footer:** links are grouped into Services, Site and Elsewhere, and GitHub, LinkedIn, Buefy and the RSS feed were added.
+- **Docs:** the seo, nuxt, buefy and wesdevpro-style skills, and `references/voice.md`, no longer point at `colors.css`, `content/projects`, kute.js, the Font Awesome CDN, Nuxt 3 or the "Let's Connect" framing.
+- **Verified locally (2026-12-09):**
+  - `build:bulma`, `lint` (0 errors), `generate` and `check` (13 pages, 0 problems) all pass.
+  - `dist/feed.xml` is valid RSS, and the sitemap `lastmod` for `/blog/buefy-migration` is 2026-12-07.
+  - Headless Chrome against `dist`, served with the production CSP: no CSP violations or console errors on 10 pages in light and dark (the only errors were the Cloudflare beacon being refused from localhost, which is expected).
+  - Interactions that passed:
+    - search: `/`, Ctrl+K, arrow keys, Enter, Escape, focus return, mobile menu;
+    - the fit guide: focus moves to each new step, and its result fills in the contact form;
+    - the diagram: a chip opens the matching demo;
+    - the demo step-through, including its announcements;
+    - theme arrow keys;
+    - the work tag filter and `?tag=`;
+    - the post ToC, its active state and the anchor offset.
+  - `/blog/nope` returns a 404, every page's JSON-LD parses and includes the Person node, transitions are off under reduced motion, and the tab order starts at the skip link.
+  - Two fixes came out of this run:
+    - the fit guide now moves focus after its transition ends, instead of on a timer;
+    - search closes on the first Escape, even when the field has text.
+- **Still to verify** (owner): a deploy preview and `npm run check:preview -- <url>`, then the share cards in LinkedIn Post Inspector and the Rich Results Test.
+  - `public/images/wesdevpro-banner.jpg` is no longer referenced. Delete it along with the other unused images (LC-06) once old shares have aged out.
+
 ## Unreleased: final production audit (2026-12-07)
 
 Results are in `docs/QA_REPORT.md`, sections 4 (run 3) and 4a.

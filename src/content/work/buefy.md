@@ -29,7 +29,7 @@ This isn't client work, but it is the clearest public evidence of how I handle s
 
 ## The Problem
 
-Vue 2 reached the end of its official support at the end of 2023, and Vue 3 changed enough of the framework's internals that libraries built for Vue 2 stopped working. Buefy was being installed more than a million times a year at that point, and the teams behind those installs needed a path forward that didn't mean rewriting their own interfaces from scratch.
+Vue 2 reached the end of its official support at the end of 2023, and Vue 3 changed enough of the framework's internals that libraries built for Vue 2 stopped working. Buefy was already widely installed by then, and the teams behind those installs needed a path forward that didn't mean rewriting their own interfaces from scratch.
 
 Staying on Vue 2 would have left those projects stuck on an unsupported framework, so the library had to move. The hard part was moving it without breaking the applications already in production.
 
@@ -47,7 +47,10 @@ I used automated component tests throughout, so each refactor could be checked a
 
 ## Technical Challenges
 
-Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns simply had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
+Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
+
+::migration-changes
+::
 
 Backward compatibility was the constant constraint. Every change had to be weighed against the applications already using the library, because a careless update to a shared library breaks other people's software, not just your own.
 
@@ -55,9 +58,9 @@ Backward compatibility was the constant constraint. Every change had to be weigh
 
 For a business, the relevant part isn't Vue. It is the habit of changing software that is already in use without breaking the people who depend on it. That is the same problem a business faces when it modernizes a system its staff rely on every day, and I approach client work the same way: audit first, change in small tested steps, and keep the parts that work.
 
-## Verified Outcomes
+## Outcomes
 
-Buefy now runs natively on Vue 3, without the Vue 2 compatibility shims the project relied on before. When I wrote up the migration, initial load times had dropped by about 30% compared with the Vue 2 version.
+Buefy now runs natively on Vue 3, without the Vue 2 compatibility shims the project relied on before. The figures below are the ones I can point to a public source for.
 
 | Metric                        | Value                                         |
 | ----------------------------- | --------------------------------------------- |

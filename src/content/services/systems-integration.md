@@ -1,6 +1,6 @@
 ---
 title: Systems Integration
-headline: Get the tools you already pay for talking to each other
+headline: Get the Tools You Already Pay For Talking to Each Other
 summary: "I connect your website, CRM, accounting, email, and other cloud tools so data moves on its own instead of being copied by hand."
 seoTitle: Systems Integration and Workflow Automation
 whoFor: "For businesses that already run several tools, such as a website, a CRM, an accounting package, and a scheduling app, but where people still move data between them by hand. If someone on your team spends part of every day copying and pasting, this is where I would start."
@@ -8,7 +8,7 @@ problems:
   - problem: "Website inquiries land in an inbox and someone has to retype them into the CRM."
     solution: "I send each inquiry straight into the CRM with the right fields filled in, and notify the right person when it arrives."
   - problem: "Your accounting software and your sales or job system disagree, and month-end means reconciling them by hand."
-    solution: "I sync the records between them automatically and flag the exceptions that genuinely need a person to look at."
+    solution: "I sync the records between them automatically and flag the exceptions that need a person to look at."
   - problem: "Reports are built by exporting from three places and stitching the data together in a spreadsheet."
     solution: "I automate the collection so the report builds itself on a schedule and lands in your inbox."
   - problem: "A support or sales inbox is busy enough that requests get missed."
@@ -33,7 +33,7 @@ useCases:
     body: "Incoming messages are sorted by type and urgency, and routine questions get a drafted reply waiting for review."
 faq:
   - question: "Do I need to switch tools for this to work?"
-    answer: "Usually not. Most modern business software has an API or an automation integration, and I work with what you already use. If one of your tools genuinely can't be connected, I tell you that up front, along with the realistic options, instead of building a fragile workaround that breaks the next time the vendor changes something."
+    answer: "Usually not. Most modern business software has an API or an automation integration, and I work with what you already use. If one of your tools can't be connected, I tell you that up front, along with the realistic options, instead of building a fragile workaround that breaks the next time the vendor changes something."
   - question: "How long does an integration take?"
     answer: "Most integration work takes a few days to two weeks, depending on how many systems are involved and how messy the existing data is. You get a specific estimate in the written scope before anything starts. If cleaning up the data turns out to be a bigger job than expected, I tell you before doing the extra work."
   - question: "What happens when one of the connected tools changes?"

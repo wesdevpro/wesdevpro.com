@@ -1,4 +1,8 @@
 <template>
+  <!-- Thin accent bar during client-side navigation. The first visit to a
+       content page loads Nuxt Content's in-browser database, which can take a
+       moment, so this shows that something is happening. -->
+  <NuxtLoadingIndicator color="var(--color-accent)" :height="2" :throttle="150" />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
@@ -77,6 +81,39 @@ useHead({
               'https://www.linkedin.com/in/wesdevpro',
             ],
           },
+          // Defined here, not only on /about, so the Organization's founder
+          // and every BlogPosting author resolve on the page that cites them.
+          // Fintech is a credential here, not the target market: the site
+          // still targets small businesses (owner decision, 2026-12-07).
+          {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/about#person`,
+            name: 'Wesley Ford',
+            url: absoluteUrl('/about'),
+            jobTitle: 'Software Engineer',
+            description: 'Software engineer in financial technology and lead maintainer of Buefy, an open source Vue component library. Builds custom software, systems integrations, and websites for small businesses.',
+            knowsAbout: [
+              'Software engineering',
+              'Financial technology',
+              'Payment integrations',
+              'Systems integration',
+              'Workflow automation',
+              'Web development',
+              'Vue.js',
+              'Buefy',
+              'Open source software',
+            ],
+            address: {
+              '@type': 'PostalAddress',
+              addressRegion: 'SC',
+              addressCountry: 'US',
+            },
+            sameAs: [
+              'https://github.com/wesdevpro',
+              'https://www.linkedin.com/in/wesdevpro',
+              'https://github.com/buefy/buefy',
+            ],
+          },
         ],
       }),
     },
@@ -84,9 +121,10 @@ useHead({
 })
 
 // Cloudflare Web Analytics: cookieless, so no consent banner is needed.
-// It only renders when NUXT_PUBLIC_CF_BEACON_TOKEN is set at build time,
-// so local and preview builds send nothing. See docs/SEO_STRATEGY.md
-// (measurement plan) and the CSP in netlify.toml.
+// It renders whenever cfBeaconToken is non-empty. The token has a default
+// in nuxt.config.ts, so every build sends it unless
+// NUXT_PUBLIC_CF_BEACON_TOKEN is set to an empty string. See
+// docs/SEO_STRATEGY.md (measurement plan) and the CSP in netlify.toml.
 // Google Search Console HTML-tag verification. DNS verification is
 // preferred (it covers every subdomain and survives redesigns); this is the
 // fallback when DNS access is inconvenient. Set NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION

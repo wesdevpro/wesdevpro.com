@@ -1,6 +1,6 @@
 <template>
   <section class="section band" :class="{ 'band--tight': tight }">
-    <div class="container is-max-desktop">
+    <div class="wrap">
       <slot />
     </div>
   </section>

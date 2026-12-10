@@ -1,24 +1,43 @@
 <template>
    <footer class="site-footer">
-      <div class="level container">
-         <div class="level-left">
-            <NavBrand compact />
+      <div class="wrap">
+         <div class="columns is-multiline is-variable is-6 site-footer__grid">
+            <div class="column is-12-tablet is-4-desktop">
+               <NavBrand compact />
+               <p class="site-footer__blurb">Custom software, systems integration, and websites for small businesses, built by one engineer in South Carolina.</p>
+               <a :href="`mailto:${appConfig.contactEmail}`" class="site-footer__email">{{ appConfig.contactEmail }}</a>
+            </div>
+            <nav class="column" aria-labelledby="footer-services">
+               <p id="footer-services" class="label">Services</p>
+               <ul class="site-footer__list">
+                  <li><NuxtLink to="/services/custom-software">Custom Software</NuxtLink></li>
+                  <li><NuxtLink to="/services/systems-integration">Systems Integration</NuxtLink></li>
+                  <li><NuxtLink to="/services/web-development">Web Development</NuxtLink></li>
+                  <li><NuxtLink to="/services">All Services</NuxtLink></li>
+               </ul>
+            </nav>
+            <nav class="column" aria-labelledby="footer-site">
+               <p id="footer-site" class="label">Site</p>
+               <ul class="site-footer__list">
+                  <li><NuxtLink to="/work">Work</NuxtLink></li>
+                  <li><NuxtLink to="/about">About</NuxtLink></li>
+                  <li><NuxtLink to="/blog">Blog</NuxtLink></li>
+                  <li><NuxtLink to="/contact">Contact</NuxtLink></li>
+               </ul>
+            </nav>
+            <nav class="column" aria-labelledby="footer-elsewhere">
+               <p id="footer-elsewhere" class="label">Elsewhere</p>
+               <ul class="site-footer__list">
+                  <li><a href="https://github.com/wesdevpro" rel="me noopener">GitHub</a></li>
+                  <li><a href="https://www.linkedin.com/in/wesdevpro" rel="me noopener">LinkedIn</a></li>
+                  <li><a href="https://github.com/buefy/buefy" rel="noopener">Buefy</a></li>
+                  <li><a href="/feed.xml">RSS Feed</a></li>
+               </ul>
+            </nav>
          </div>
-         <div class="level-right">
-            <NuxtLink to="/" class="level-item">Home</NuxtLink>
-            <NuxtLink to="/services" class="level-item">Services</NuxtLink>
-            <NuxtLink to="/services/custom-software" class="level-item">Custom Software</NuxtLink>
-            <NuxtLink to="/services/systems-integration" class="level-item">Systems Integration</NuxtLink>
-            <NuxtLink to="/services/web-development" class="level-item">Web Development</NuxtLink>
-            <NuxtLink to="/work" class="level-item">Work</NuxtLink>
-            <NuxtLink to="/about" class="level-item">About</NuxtLink>
-            <NuxtLink to="/blog" class="level-item">Blog</NuxtLink>
-            <NuxtLink to="/contact" class="level-item">Contact</NuxtLink>
-            <a :href="`mailto:${appConfig.contactEmail}`" class="level-item"><strong>{{ appConfig.contactEmail }}</strong></a>
+         <div class="site-footer__legal">
+            <p class="is-size-7">&copy; {{ new Date().getFullYear() }} {{ appConfig.legalName }} · <NuxtLink to="/privacy">Privacy</NuxtLink></p>
          </div>
-      </div>
-      <div class="container site-footer__legal">
-         <p class="is-size-7">&copy; {{ new Date().getFullYear() }} {{ appConfig.legalName }} · <NuxtLink to="/privacy">Privacy</NuxtLink></p>
       </div>
    </footer>
 </template>
@@ -26,3 +45,57 @@
 <script setup lang="ts">
 const appConfig = useAppConfig()
 </script>
+
+<style scoped>
+.site-footer__grid {
+   margin-bottom: 0;
+}
+
+.site-footer__blurb {
+   max-width: 34ch;
+   margin: var(--space-2xs) 0 var(--space-xs);
+   color: var(--color-text-muted);
+   font-size: var(--text-small);
+}
+
+.site-footer__email {
+   /* A 24px target (WCAG 2.5.8) without changing the text size. */
+   display: inline-flex;
+   align-items: center;
+   min-height: 1.5rem;
+   font-weight: var(--weight-semibold);
+   font-size: var(--text-small);
+}
+
+.site-footer__list {
+   list-style: none;
+   margin: var(--space-2xs) 0 0;
+   padding: 0;
+}
+
+.site-footer__list li + li {
+   margin-top: var(--space-3xs);
+}
+
+/* 24px minimum target height (WCAG 2.5.8) for stacked links. */
+.site-footer__list a {
+   display: inline-flex;
+   align-items: center;
+   min-height: 24px;
+   color: var(--color-text);
+   font-size: var(--text-small);
+   text-decoration: none;
+}
+
+.site-footer__list a:hover,
+.site-footer__list a:focus-visible {
+   color: var(--color-accent);
+}
+
+.site-footer__legal {
+   margin-top: var(--space-sm);
+   padding-top: var(--space-sm);
+   border-top: var(--border-hairline);
+   text-align: left;
+}
+</style>

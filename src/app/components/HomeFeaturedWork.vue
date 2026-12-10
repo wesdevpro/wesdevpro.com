@@ -1,6 +1,6 @@
 <template>
   <section v-if="work?.length" class="section home-featured-work">
-    <div class="container is-max-desktop">
+    <div class="wrap">
       <SectionHeader
         eyebrow="Featured Work"
         title="Client Work and Open Source"
@@ -8,15 +8,12 @@
       />
 
       <div class="featured-list">
-        <article v-for="item in work" :key="item.path" class="featured-item" :class="{ 'featured-item--with-media': item.coverImage }">
-          <div v-if="item.coverImage" class="featured-item__media">
-            <MediaFrame :src="item.coverImage" :alt="`${item.name} cover image`" />
-          </div>
+        <article v-for="item in work" :key="item.path" class="featured-item">
           <div class="featured-item__body">
             <p class="label label--accent">{{ labelFor(item) }}</p>
             <h3 class="title is-3 featured-item__title">{{ item.name }}</h3>
             <p v-if="item.description" class="featured-item__summary">{{ item.description }}</p>
-            <NuxtLink :to="item.path" class="button is-primary">
+            <NuxtLink :to="item.path" class="featured-item__link">
               Read the Case Study <span aria-hidden="true">-&gt;</span>
             </NuxtLink>
           </div>
@@ -41,19 +38,12 @@ function labelFor(item: { client?: string; repoUrl?: string; sector?: string }) 
 <style scoped>
 .featured-list {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-xl) var(--grid-gutter);
 }
 
 .featured-item {
-  display: grid;
-  gap: var(--space-lg);
-  padding-top: var(--space-lg);
-  border-top: var(--border-hairline);
-}
-
-.featured-item--with-media {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
+  padding-top: var(--space-md);
+  border-top: var(--keyline-width) solid var(--color-ink-deep);
 }
 
 .featured-item__title {
@@ -61,12 +51,20 @@ function labelFor(item: { client?: string; repoUrl?: string; sector?: string }) 
 }
 
 .featured-item__summary {
-  max-width: var(--measure-prose);
+  max-width: var(--measure-lede);
 }
 
-@media (max-width: 768px) {
-  .featured-item--with-media {
-    grid-template-columns: 1fr;
+.featured-item__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.3em;
+  font-weight: var(--weight-semibold);
+}
+
+@media (min-width: 769px) {
+  .featured-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

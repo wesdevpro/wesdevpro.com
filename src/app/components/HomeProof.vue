@@ -1,20 +1,20 @@
 <template>
-  <section class="section home-proof" aria-labelledby="home-proof-title">
-    <div class="container is-max-desktop">
+  <section class="section section--quiet home-proof" aria-labelledby="home-proof-title">
+    <div class="wrap">
       <SectionHeader eyebrow="Credentials" title="Experience You Can Check" title-id="home-proof-title" />
 
-      <div class="columns is-variable is-8">
-        <div v-if="bigStat" class="column is-5">
+      <div class="proof-grid">
+        <div v-if="bigStat" class="proof-grid__stats">
           <div class="proof">
             <ProofStat big :value="bigStat.value" :label="bigStat.label" />
             <ProofStat v-if="smallStat" :value="smallStat.value" :label="smallStat.label" />
             <p class="proof-caption">
-              Buefy, the Vue component library I maintain.<template v-if="statAsOf"> Measured {{ statAsOf }}<template v-if="bigStat.source"> from the {{ bigStat.source }}</template>.</template>
+              Buefy, the Vue component library I maintain. The all-time count includes the years before I joined.<template v-if="statAsOf"> Measured {{ statAsOf }}<template v-if="bigStat.source"> from the {{ bigStat.source }}</template>.</template>
             </p>
           </div>
         </div>
 
-        <div class="column">
+        <div class="proof-grid__credentials">
           <ul class="credentials">
             <li>
               <p class="label">Open Source</p>
@@ -73,20 +73,40 @@ const statAsOf = computed(() => {
   color: var(--color-text-muted);
 }
 
+.proof-grid {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gutter);
+}
+
 .credentials {
+  display: grid;
+  gap: var(--space-lg) var(--grid-gutter);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .credentials li {
-  padding-block: var(--space-sm);
-  border-top: var(--border-hairline);
+  padding-top: var(--space-sm);
+  border-top: var(--keyline-width) solid var(--color-ink-deep);
 }
 
-.credentials li:first-child {
-  border-top: 0;
-  padding-top: 0;
+@media (min-width: 1024px) {
+  .proof-grid {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .proof-grid__stats {
+    grid-column: 1 / span 4;
+  }
+
+  .proof-grid__credentials {
+    grid-column: 5 / span 8;
+  }
+
+  .credentials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .credentials li p:last-child {

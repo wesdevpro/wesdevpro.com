@@ -1,15 +1,12 @@
 <template>
-  <section class="section faq-section">
-    <div class="container is-max-desktop">
-      <SectionHeader eyebrow="Common Questions" title="Frequently Asked Questions" />
-      <div class="faq-list">
-        <details v-for="item in items" :key="item.question" class="faq-item">
-          <summary>{{ item.question }}</summary>
-          <p>{{ item.answer }}</p>
-        </details>
-      </div>
+  <SplitSection eyebrow="Common Questions" title="Frequently Asked Questions" title-id="faq-title" class="faq-section">
+    <div class="faq-list">
+      <details v-for="item in items" :key="item.question" class="faq-item">
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
     </div>
-  </section>
+  </SplitSection>
 </template>
 
 <script setup lang="ts">
@@ -23,6 +20,9 @@ defineProps<{ items: FaqItem[] }>()
 
 <style scoped>
 /* /services only, not Home — see the Density minimums for answer length (40-80 words). */
+.faq-list {
+  border-top: var(--border-hairline);
+}
 .faq-item {
   border-bottom: var(--border-hairline);
 }
@@ -33,7 +33,7 @@ defineProps<{ items: FaqItem[] }>()
   gap: var(--space-sm);
   padding-block: var(--space-sm);
   font-family: var(--font-display);
-  font-size: var(--text-h3);
+  font-size: var(--step-1);
   font-weight: var(--weight-display);
   color: var(--color-text-strong);
   cursor: pointer;
@@ -51,6 +51,11 @@ defineProps<{ items: FaqItem[] }>()
 }
 .faq-item[open] summary::after {
   transform: rotate(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after {
+    transition: none;
+  }
 }
 .faq-item p {
   padding-bottom: var(--space-md);
