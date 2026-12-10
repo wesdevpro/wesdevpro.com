@@ -1,6 +1,6 @@
 <template>
   <section class="section page-privacy">
-    <div class="container is-max-desktop">
+    <div class="wrap">
       <header class="section-header">
         <p class="section-header__eyebrow">Privacy</p>
         <h1 class="title section-header__title">Privacy Notice</h1>
