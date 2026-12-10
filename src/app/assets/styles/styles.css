@@ -443,7 +443,8 @@ a:hover {
   text-transform: uppercase;
 }
 
-.content-card__title {
+/* Two classes, to beat Bulma's .title:not(:last-child) margin. */
+.content-card .content-card__title {
   margin: 0;
   font-size: var(--step-2);
   line-height: 1.2;
