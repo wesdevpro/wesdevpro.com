@@ -36,7 +36,7 @@
 <script setup lang="ts">
 // Each word names work the bench below automates; the first is the one
 // screen readers hear and the one shown without motion.
-const HERO_WORDS = ["repetitive", "manual", "copy-paste", "spreadsheet", "data-entry", "follow-up"]
+const HERO_WORDS = ["repetitive", "copy-paste", "data-entry", "reporting", "spreadsheet", "follow-up"]
 
 const wordPaused = ref(false)
 </script>
