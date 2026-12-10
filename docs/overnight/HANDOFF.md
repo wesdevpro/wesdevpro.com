@@ -19,6 +19,7 @@ Every route moved from a 960px centered column onto the 1280px, 12-column grid t
   - Every link and button arrow is drawn the same way, as Inter's arrow.
   - A case card without an image keeps its own height instead of stretching into an empty block.
   - The footer email link has a 24px target.
+  - Every heading renders at the display weight. Bulma's reset loads after `tokens.css` and had set every heading without its own weight rule to 400, including the case study and post titles.
 - **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, and dead CSS removed.
 
 ## Run it
@@ -77,6 +78,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 ## Proposals, not done
 
 - **Contact on phones:** the form sits below the "What Happens Next" list, about one screen down. Putting the form first on phones may help, or may lose the reassurance the list gives. Judge it by inquiries over a few weeks, not by guesswork.
+- **Type scale:** the style checklist allows five type sizes per page. The homepage renders 16 at 1440px, Systems Integration 11 and the Buefy case 10; contact (5) and `/about` (6) are close. Most of the spread is near-duplicates from mixing Bulma's size classes with the tokens: `.title.is-2` at 40px beside the 42px section titles, `.is-3` at 32 beside 33, `.subtitle.is-4` at 24 beside the 25px bench titles, 17px beside 16px body, and labels at 12, 13, 14 and 15. Collapsing them touches nearly every component, so it is a deliberate type pass of its own, not part of this branch.
 - **Shared tab keys:** `WorkflowBench` and `MigrationChanges` each carry the same WAI-ARIA arrow-key handler. A small composable would remove the duplicate.
 
 ## Skills used
