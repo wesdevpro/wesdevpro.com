@@ -1,0 +1,61 @@
+# Handoff: Site Redesign
+
+## Summary
+
+Every route moved from a 960px centered column onto the 1280px, 12-column grid that `tokens.css` already defined. The brand system is unchanged: same logo, palette, three typefaces, eyebrow and keyline signatures, and both themes. The direction is in [DESIGN_STRATEGY.md](DESIGN_STRATEGY.md), and route status is in [PLAN.md](PLAN.md).
+
+- **Homepage:** eleven sections down to seven. Offer, verifiable proof, the workflow bench, services, work, how an engagement runs, contact.
+- **Workflow bench** (`WorkflowBench.vue`, data in `utils/workflows.ts`): pick one of five jobs done by hand and step through what automation changes. Then enter your own volume and minutes to see the weekly and yearly time, with the assumptions and the arithmetic visible. It handles invalid input and reset, and says plainly when automating would not save time. Everything is labelled illustrative. The hero diagram's nodes still open the matching workflow.
+- **Case studies:** title and facts across the top, cover image, prose with dated figures beside it on desktop. The Buefy case study and the migration post embed `MigrationChanges`, a tabbed comparison of three documented Vue 3 breaking changes linked to the official migration guide.
+- **Services:** `ServiceRows` (numbered, ruled) replaces three identical `ServiceCard`s on home and `/services`. Service pages are recomposed: offer beside "who it's for", split sections, a full-width deliverables band.
+- **Contact:** two columns with next steps beside the form; optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
+- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, and dead CSS removed.
+
+## Run it
+
+```bash
+cd src
+npm ci
+npm run dev          # or: npm run generate && npm run preview
+```
+
+Look at, in this order: `/` (try the workflow bench, including a bad number and Reset), `/work/buefy` (the Vue 3 tabs), `/services/systems-integration`, `/contact?service=custom-software`, `/services`, then any URL that 404s.
+
+## Dependencies
+
+Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). It is in its own commit. The lockfile diff is 8 lines; it was written with npm 12 so the existing `libc` fields were kept. `buefy.css` was regenerated with `npm run build:bulma`; the diff is formatting from the upstream SCSS. Nothing else changed.
+
+## Tests run
+
+| Check | Result |
+|---|---|
+| `npm run lint` | Pass: 0 errors, 11 warnings (baseline: 15 warnings) |
+| `npm run build` | Pass |
+| `npm run generate` | Pass |
+| `npm run check` | Pass: 13 pages, 0 problems |
+| `npm run check:preview` | Baseline against production: 41 checks, 0 failed. Not run against this branch, which has no deploy preview |
+| Render sweep: 14 routes × 375/390/768/1024/1440/1920 × light/dark | 168 renders, 0 horizontal overflow, 0 console errors (headless Chromium) |
+| Workflow bench, scripted | Arrow, Home and End keys between tabs; invalid input (`abc`, `-3`, `9999`) flagged with `aria-invalid` and a message; `1,000` accepted; the "no saving" case; values kept per tab; Reset; step-through to the result; hero diagram selects a workflow. All passed |
+| Contact form, scripted | Preselected service from `?service=`; an empty submit shows three errors and focuses the alert; a bad email is rejected; a valid submit shows the success state with the composed message; Edit returns with values kept. The `mailto:` hand-off is inert in headless Chromium, so nothing was sent |
+| Focus and headings (home, contact, Buefy case, a service page, 375px, reduced motion) | Every focusable element shows a visible focus style; one `h1` per page; no looping animations |
+| Lab LCP / CLS, homepage at 375px, local static server | About 124 to 204ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
+| Homepage JavaScript (decoded) | 1,166 KB on this branch, 1,131 KB in production (+3%) |
+| Lighthouse | **Not run.** It isn't installed, and installing tools was out of scope. Run it on the deploy preview before merging |
+
+## Accessibility and performance notes
+
+- The bench and comparison follow the WAI-ARIA tabs pattern. Calculator errors use `aria-invalid` with `aria-describedby`, and the result sentence is a polite live region.
+- Reduced motion removes the tab fade, step reveals and bar transitions.
+- The footer email link is 19px tall. That predates this branch and should meet WCAG 2.5.8 through its spacing exception.
+- No new fonts, images, third-party requests or CSP changes.
+
+## Known issues and next steps
+
+- Imagine Land Works has no cover image or screenshots yet (`TODO(wesley)` in its content file). Its card and case page now render cleanly without them.
+- Run Lighthouse and `npm run check:preview <preview URL>` on a deploy preview.
+- Screen-reader testing with NVDA or VoiceOver was not done; only the semantics were checked.
+- Content edges on wide screens sit 32px inside the header and footer edges, because the header and footer keep their full-width layout. Worth aligning in a later pass.
+
+## Skills used
+
+To keep the run's cost bounded, the skill files themselves were not opened. The work followed `AGENTS.md`, `docs/BRAND_GUIDELINES.md` (voice, banned vocabulary, component inventory) and the tokens in `tokens.css` directly, and verification used the gates `wesdevpro-production-readiness` names (lint, build, generate, check, browser render checks). A pass with `wesdevpro-design-deslop` and `wesdevpro-visual-qa` loaded in full is a sensible review step.

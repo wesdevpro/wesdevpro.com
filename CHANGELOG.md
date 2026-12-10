@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased: site redesign on the 12-column grid (2026-12-10)
+
+Branch `feature/wesdevpro-full-site-transformation`. Only dependency change: Buefy 3.1.0 to 3.1.1. Not deployed. Details in `docs/overnight/HANDOFF.md`.
+
+- **Layout:** pages use the 1280px, 12-column grid from `tokens.css` (`.wrap`, `.split`, `SplitSection`) instead of a 960px column. Reading sections put the heading on the left and the content on the right.
+- **Homepage:** seven sections instead of eleven. Problems, the project fit guide, founder and process fold into other sections.
+- **Workflow bench** (homepage): pick a job your team does by hand, step through what automation changes, and enter your own numbers to see the weekly and yearly time. Assumptions and arithmetic are visible, invalid input is handled, and everything is labelled illustrative.
+- **Case studies:** a facts column, cover image, and dated figures beside the prose. The Buefy case study and post gain an interactive comparison of three documented Vue 3 breaking changes.
+- **Services:** numbered service rows (`ServiceRows`) replace the three identical cards. Service pages are recomposed.
+- **Contact:** two columns, with next steps beside the form and optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
+- **Fixes:** the space before button and link arrows, paragraph spacing on /about, the empty image placeholder on case cards, and the 404 page layout.
+
 ## Unreleased: brand, SEO and interactivity pass (2026-12-07)
 
 Branch `feat/interactive-audit`. No new dependencies. Not yet built or deployed: see "To verify" below.
