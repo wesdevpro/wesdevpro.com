@@ -457,6 +457,14 @@ useSeoMeta({
   margin-bottom: 0;
 }
 
+/* Stacked on phones, each column's own padding would double the gap
+   between the two fields of a pair. */
+@media (max-width: 768px) {
+  .contact-optional > .column + .column {
+    padding-top: 0;
+  }
+}
+
 .contact-panel__secondary {
   margin-top: 1rem;
   color: var(--color-text-muted);
