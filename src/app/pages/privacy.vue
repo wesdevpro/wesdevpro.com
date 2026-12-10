@@ -1,5 +1,5 @@
 <template>
-  <section class="section is-medium page-privacy">
+  <section class="section page-privacy">
     <div class="container is-max-desktop">
       <header class="section-header">
         <p class="section-header__eyebrow">Privacy</p>

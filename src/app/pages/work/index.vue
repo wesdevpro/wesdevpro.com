@@ -1,7 +1,7 @@
 <template>
   <div>
     <section class="section is-fullheight-navbar">
-      <div class="container is-max-desktop">
+      <div class="wrap">
         <SectionHeader
           eyebrow="Selected Work"
           title="Client Work and Case Studies"

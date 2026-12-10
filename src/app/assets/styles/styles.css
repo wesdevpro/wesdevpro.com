@@ -619,10 +619,6 @@ a.content-card__tag--link:focus-visible {
   }
 }
 
-.blog-index .container.is-max-widescreen {
-  max-width: var(--container-widescreen);
-}
-
 .author-card {
   display: flex;
   align-items: center;
@@ -669,7 +665,8 @@ a.content-card__tag--link:focus-visible {
 
 .detail-page__header {
   margin-bottom: 2rem;
-  padding: 1.35rem;
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--border-hairline);
 }
 
 .detail-page__title {
@@ -768,16 +765,6 @@ a.content-card__tag--link:focus-visible {
 .detail-page__prose .content tbody tr:last-child th,
 .detail-page__prose .content tbody tr:last-child td {
   border-bottom: none;
-}
-
-.empty-page {
-  max-width: 56ch;
-  margin: 4rem auto;
-  padding: 1.5rem;
-  text-align: center;
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
 }
 
 /* Buefy-generated form fields: mono uppercase labels, tight radius, teal focus */

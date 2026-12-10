@@ -1,7 +1,7 @@
 <template>
-  <article v-if="post" class="detail-page detail-page--post section is-medium">
+  <article v-if="post" class="detail-page detail-page--post section">
     <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
-    <header class="detail-page__header surface-panel">
+    <header class="detail-page__header">
       <p class="eyebrow">{{ post.category || 'Writing' }}</p>
       <h1 class="detail-page__title">{{ post.title }}</h1>
       <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>

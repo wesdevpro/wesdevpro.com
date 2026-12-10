@@ -3,7 +3,7 @@
     <!-- Mouse-only shortcut: the title link below is the accessible path to
          the same page, so this one is kept out of the tab order and the
          accessibility tree instead of announcing a second, duplicate link. -->
-    <NuxtLink :to="path" class="content-card__media-link" tabindex="-1" aria-hidden="true">
+    <NuxtLink v-if="coverImage" :to="path" class="content-card__media-link" tabindex="-1" aria-hidden="true">
       <MediaFrame :src="coverImage" alt="" />
     </NuxtLink>
 

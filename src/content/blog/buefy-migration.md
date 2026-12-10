@@ -26,6 +26,9 @@ Buefy's components still use the Options API, wrapped in `defineComponent`, so e
 
 Most of the real work came from Vue 3's breaking changes. Vue 3 folded `$listeners` into `$attrs` and changed how `v-model` works on components, so any component that forwarded events or bound a value needed its wiring rewritten, not just renamed. Several community plugins Buefy relied on had stopped being maintained and never got Vue 3 versions, so I forked some of them and replaced others.
 
+::migration-changes
+::
+
 The Vue 3 codebase is written in TypeScript, type-checked with `vue-tsc`, and covered by unit tests in [Vitest](https://vitest.dev/). Those tests are what make a change like this safe to ship, because when a refactor changes how a component behaves, a test fails before someone's app does.
 
 ## Where It Stands

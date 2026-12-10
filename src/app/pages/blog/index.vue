@@ -1,7 +1,7 @@
 <template>
   <div>
     <section class="blog-index section is-fullheight-navbar">
-      <div class="container is-max-widescreen">
+      <div class="wrap">
         <SectionHeader
           eyebrow="Writing"
           title="Notes on Software, Automation, and Open Source"

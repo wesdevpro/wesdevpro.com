@@ -1,6 +1,6 @@
 <template>
   <section class="section is-medium page-about">
-    <div class="container is-max-widescreen">
+    <div class="wrap">
       <SectionHeader
         eyebrow="About"
         title="I'm Wesley Ford."
@@ -87,6 +87,7 @@ useHead({
 <style scoped>
 .about-prose p {
   max-width: var(--measure-prose);
+  margin-bottom: var(--space-sm);
 }
 
 .about-prose__heading {
