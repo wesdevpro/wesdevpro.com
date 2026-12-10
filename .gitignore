@@ -124,3 +124,14 @@ web_modules/
 
 # Private overnight working notes and screenshots
 .overnight/
+
+# Lighthouse: run it from inside .lighthouse/ (cd .lighthouse && npx lighthouse
+# <url> --output-path=<name>.json), so its reports and the temporary Chrome
+# profile it leaves under WSL (a folder literally named
+# C:\Users\<you>\AppData\Local\lighthouse.XXXXXX, created in the current
+# folder) both land here. The patterns after it catch a run started anywhere
+# else: the CLI's default <host>_<date>.report.* files and those profiles.
+.lighthouse/
+*.report.html
+*.report.json
+*lighthouse.*/
