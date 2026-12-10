@@ -640,6 +640,16 @@ a.content-card__tag--link:focus-visible {
     padding-inline: 0;
   }
 
+  /* Columns stack here, so they need no gutter; their negative side margins
+     would otherwise reach past the 24px page padding. */
+  .site-main .columns:not(.is-mobile) {
+    margin-inline: 0;
+  }
+
+  .site-main .columns:not(.is-mobile) > .column {
+    padding-inline: 0;
+  }
+
   .site-navbar {
     padding-inline: 0.5rem;
   }
