@@ -9,8 +9,17 @@ Every route moved from a 960px centered column onto the 1280px, 12-column grid t
 - **Case studies:** title and facts across the top, cover image, prose with dated figures beside it on desktop. The Buefy case study and the migration post embed `MigrationChanges`, a tabbed comparison of three documented Vue 3 breaking changes linked to the official migration guide.
 - **Services:** `ServiceRows` (numbered, ruled) replaces three identical `ServiceCard`s on home and `/services`. Service pages are recomposed: offer beside "who it's for", split sections, a full-width deliverables band.
 - **Contact:** two columns with next steps beside the form; optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
-- **Header and footer:** now share the content edge, so the logo, page text and footer line up at every width.
-- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, a top-to-bottom drawing of the hero diagram on phones (the wide one shrank its labels to about 8px), section padding that varies by weight, `/about` aligned with the grid, article headings in ink rather than link colour, the navbar arrow drawn like the others, blog posts and the privacy notice on the grid, a 24px page gutter on phones (it was 56px, leaving a 263px text column at 375px), case cards without an image no longer stretched to an empty block, a 24px target on the footer email link, and dead CSS removed.
+- **Header and footer:** share the content edge, so the logo, page text and footer line up at every width.
+- **Phones:** a 24px page gutter instead of 56px, which had left a 263px text column at 375px. The hero diagram has a top-to-bottom drawing on phones, because the wide one shrank its labels to about 8px. The header fits at 320px.
+- **Review pass** (after the main build, against the style, content, visual QA and code checklists):
+  - Blog posts, the privacy notice and `/about` now sit on the grid; all three had been inset from the content edge.
+  - Article headings are ink, not link colour. Nuxt Content wraps each heading in its anchor, so they had looked like links.
+  - Section padding varies by weight.
+  - Full-width bands use the raised surface. The sunken one is lighter than the page in dark mode, which inverted the depth.
+  - Every link and button arrow is drawn the same way, as Inter's arrow.
+  - A case card without an image keeps its own height instead of stretching into an empty block.
+  - The footer email link has a 24px target.
+- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, and dead CSS removed.
 
 ## Run it
 
@@ -38,7 +47,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | Render sweep: 14 routes × 375/390/768/1024/1440/1920 × light/dark | 168 renders, 0 horizontal overflow, 0 console errors (headless Chromium) |
 | Workflow bench, scripted | Arrow, Home and End keys between tabs; invalid input (`abc`, `-3`, `9999`) flagged with `aria-invalid` and a message; `1,000` accepted; the "no saving" case; values kept per tab; Reset; step-through to the result; hero diagram selects a workflow. All passed |
 | Service-page bench, scripted | Systems Integration shows inquiry, CRM and report; Custom Software shows invoice and knowledge; Web Development shows no bench; End key and invalid input behave as on the homepage; homepage bench unaffected |
-| Header and footer alignment | Logo and page text start within 1px of each other at 375, 1440 and 1920px; mobile menu opens and closes; the 1024px nav fits on one row |
+| Header | Mobile menu opens, closes, and closes on navigation, at 320 and 375; the 1024px nav fits on one row |
 | Contact form, scripted | Preselected service from `?service=`; an empty submit shows three errors and focuses the alert; a bad email is rejected; a valid submit shows the success state with the composed message; Edit returns with values kept. The `mailto:` hand-off is inert in headless Chromium, so nothing was sent |
 | Focus and headings (home, contact, Buefy case, a service page, 375px, reduced motion) | Every focusable element shows a visible focus style; one `h1` per page; no looping animations |
 | axe-core 4 (WCAG 2.2 AA and best-practice rules), 14 routes, light and dark, at 1440 and 390 | No violations |
@@ -62,7 +71,14 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 - Imagine Land Works has no cover image or screenshots yet (`TODO(wesley)` in its content file). Its card and case page now render cleanly without them.
 - Run Lighthouse and `npm run check:preview <preview URL>` on the deploy preview; the local comparison above controls for the server but not for the CDN.
 - Screen-reader testing with NVDA or VoiceOver was not done; only the semantics were checked.
+- Type checking was not run: `vue-tsc` is not installed, and `nuxi typecheck` would install it. `npm run build` compiles every file but does not type-check templates.
+- WebKit was not run (see Tests run).
+
+## Proposals, not done
+
+- **Contact on phones:** the form sits below the "What Happens Next" list, about one screen down. Putting the form first on phones may help, or may lose the reassurance the list gives. Judge it by inquiries over a few weeks, not by guesswork.
+- **Shared tab keys:** `WorkflowBench` and `MigrationChanges` each carry the same WAI-ARIA arrow-key handler. A small composable would remove the duplicate.
 
 ## Skills used
 
-To keep the run's cost bounded, the skill files themselves were not opened. The work followed `AGENTS.md`, `docs/BRAND_GUIDELINES.md` (voice, banned vocabulary, component inventory) and the tokens in `tokens.css` directly, and verification used the gates `wesdevpro-production-readiness` names (lint, build, generate, check, browser render checks). A pass with `wesdevpro-design-deslop` and `wesdevpro-visual-qa` loaded in full is a sensible review step.
+The main build followed `AGENTS.md`, `docs/BRAND_GUIDELINES.md` and the tokens in `tokens.css` without opening the skill files. The review pass then loaded `wesdevpro-design-deslop` (with the `wesdevpro-style` checklist), `wesdevpro-content-deslop`, `wesdevpro-visual-qa`, `wesdevpro-code-deslop` and `wesdevpro-conversion-optimization`, and each finding above that starts "Review pass" came from them. Verification used the gates `wesdevpro-production-readiness` names.
