@@ -40,4 +40,12 @@
     padding-top: 0;
   }
 }
+
+/* Bulma gives .hero-body 3rem side padding on tablets but .section only
+   1.5rem there; match the section so the headline sits on the content edge. */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .home-hero .hero-body {
+    padding-inline: 1.5rem;
+  }
+}
 </style>

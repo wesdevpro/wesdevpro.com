@@ -625,6 +625,23 @@ a.content-card__tag--link:focus-visible {
   background: var(--color-surface-2); /* flat hex, not a color-mix soft fill — D6 */
 }
 
+/* Phones: main drops its 2rem side padding, so text runs 24px from the
+   edge (.section's own padding) instead of 56px. Header and footer drop
+   the same 2rem to stay on the content edge. */
+@media (max-width: 768px) {
+  .site-main.container.is-fluid {
+    padding-inline: 0;
+  }
+
+  .site-navbar {
+    padding-inline: 0.5rem;
+  }
+
+  .site-footer {
+    padding-inline: 1.5rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .site-footer {
     padding-inline: 5rem;
