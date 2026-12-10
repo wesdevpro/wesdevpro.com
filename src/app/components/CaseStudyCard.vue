@@ -1,5 +1,5 @@
 <template>
-  <article class="card content-card content-card--case-study is-fullheight" :class="{ 'has-keyline': keyline }">
+  <article class="card content-card content-card--case-study is-fullheight" :class="{ 'has-keyline': keyline, 'content-card--no-media': !coverImage }">
     <!-- Mouse-only shortcut: the title link below is the accessible path to
          the same page, so this one is kept out of the tab order and the
          accessibility tree instead of announcing a second, duplicate link. -->

@@ -150,9 +150,10 @@ a:hover {
   letter-spacing: var(--tracking-nav);
 }
 
-/* Tracking switches off Inter's contextual alternates, which draw "->" as
-   the arrow every other button shows. The arrow is set without it. */
-.site-navbar__cta [aria-hidden="true"] {
+/* Letter-spacing switches off Inter's contextual alternates, which draw "->"
+   as an arrow. Tracked links and buttons (the nav CTA, card links) set
+   their arrow without it so every arrow looks the same. */
+:is(a, button) > span[aria-hidden="true"] {
   letter-spacing: normal;
 }
 
@@ -373,6 +374,12 @@ a:hover {
   background: var(--surface-card);
   box-shadow: var(--shadow-card);
   transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard);
+}
+
+/* Without a cover image a card would stretch to its neighbour's height and
+   leave an empty block; it keeps its own height instead. */
+.content-card.content-card--no-media {
+  height: auto;
 }
 
 .content-card:hover,
