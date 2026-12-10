@@ -59,6 +59,10 @@ const appConfig = useAppConfig()
 }
 
 .site-footer__email {
+   /* A 24px target (WCAG 2.5.8) without changing the text size. */
+   display: inline-flex;
+   align-items: center;
+   min-height: 1.5rem;
    font-weight: var(--weight-semibold);
    font-size: var(--text-small);
 }
