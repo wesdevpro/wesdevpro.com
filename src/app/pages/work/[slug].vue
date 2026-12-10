@@ -1,40 +1,61 @@
 <template>
-  <article v-if="visiblePost" class="detail-page section is-medium">
-    <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
-    <ArticleHeader
-      :title="visiblePost.name"
-      :standfirst="visiblePost.description"
-      :meta="articleMeta"
-    />
+  <article v-if="visiblePost" class="detail-page case section">
+    <div class="wrap">
+      <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
+      <ArticleHeader
+        :title="visiblePost.name"
+        :standfirst="visiblePost.description"
+        :meta="articleMeta"
+      />
 
-    <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
-      <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
-    </div>
+      <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="`${visiblePost.name} banner`" eager />
 
-    <section class="detail-page__prose">
-      <div class="content">
-        <ContentRenderer :value="visiblePost" />
+      <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
+        <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
       </div>
-    </section>
 
-    <PullQuote
-      v-if="visiblePost.testimonial"
-      class="detail-page__testimonial"
-      :attribution="[visiblePost.testimonial.author, visiblePost.testimonial.business].filter(Boolean).join(', ')"
-    >
-      {{ visiblePost.testimonial.quote }}
-    </PullQuote>
+      <div class="case__body">
+        <section class="detail-page__prose case__prose">
+          <div class="content">
+            <ContentRenderer :value="visiblePost" />
+          </div>
+        </section>
 
-    <NextStepPanel :services="relatedServices" />
+        <!-- Figures stay beside the prose on desktop, always with their date
+             and source. -->
+        <aside v-if="visiblePost.stat" class="case__aside" aria-label="In numbers">
+          <div class="case__aside-inner">
+            <p class="label">In Numbers</p>
+            <ProofStat big :value="visiblePost.stat.value" :label="visiblePost.stat.label" />
+            <ProofStat v-if="visiblePost.secondaryStat" :value="visiblePost.secondaryStat.value" :label="visiblePost.secondaryStat.label" />
+            <p v-if="visiblePost.stat.asOf" class="case__aside-note">
+              Measured {{ formatDate(visiblePost.stat.asOf, 'short') }}<template v-if="visiblePost.stat.source"> from the {{ visiblePost.stat.source }}</template>.
+            </p>
+          </div>
+        </aside>
+      </div>
 
-    <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
-      <NuxtLink :to="nextWork.path" class="detail-page__more-link">
-        Next: {{ nextWork.name }} <span aria-hidden="true">-&gt;</span>
-      </NuxtLink>
-      <NuxtLink to="/work" class="detail-page__more-link detail-page__more-link--secondary">
-        All Work <span aria-hidden="true">-&gt;</span>
-      </NuxtLink>
-    </nav>
+      <div class="case__end">
+        <PullQuote
+          v-if="visiblePost.testimonial"
+          class="detail-page__testimonial"
+          :attribution="[visiblePost.testimonial.author, visiblePost.testimonial.business].filter(Boolean).join(', ')"
+        >
+          {{ visiblePost.testimonial.quote }}
+        </PullQuote>
+
+        <NextStepPanel :services="relatedServices" />
+
+        <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
+          <NuxtLink :to="nextWork.path" class="detail-page__more-link">
+            Next: {{ nextWork.name }} <span aria-hidden="true">-&gt;</span>
+          </NuxtLink>
+          <NuxtLink to="/work" class="detail-page__more-link detail-page__more-link--secondary">
+            All Work <span aria-hidden="true">-&gt;</span>
+          </NuxtLink>
+        </nav>
+      </div>
+    </div>
   </article>
 </template>
 
@@ -187,6 +208,59 @@ useHead(() => {
 </script>
 
 <style scoped>
+.case {
+  max-width: none;
+}
+
+.case__cover {
+  max-width: 52rem;
+  margin-top: var(--space-xl);
+}
+
+.case__body {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gutter);
+  margin-top: var(--space-xl);
+}
+
+.case__aside-inner {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--keyline-width) solid var(--color-accent);
+}
+
+.case__aside-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.case__end {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .case__body {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .case__prose {
+    grid-column: 1 / span 8;
+  }
+
+  .case__aside {
+    grid-column: 10 / span 3;
+  }
+
+  .case__aside-inner {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-lg));
+  }
+}
+
 .detail-page__screenshots {
   display: grid;
   gap: var(--space-md);

@@ -49,6 +49,9 @@ I used automated component tests throughout, so each refactor could be checked a
 
 Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns simply had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
 
+::migration-changes
+::
+
 Backward compatibility was the constant constraint. Every change had to be weighed against the applications already using the library, because a careless update to a shared library breaks other people's software, not just your own.
 
 ## What It Shows
