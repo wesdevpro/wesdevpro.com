@@ -150,10 +150,12 @@ a:hover {
   letter-spacing: var(--tracking-nav);
 }
 
-/* Letter-spacing switches off Inter's contextual alternates, which draw "->"
-   as an arrow. Tracked links and buttons (the nav CTA, card links) set
-   their arrow without it so every arrow looks the same. */
+/* Inter draws "->" as an arrow through its contextual alternates, which
+   letter-spacing switches off and the display and mono faces lack. The
+   arrow in every link and button is set in Inter without tracking, so they
+   all look the same. */
 :is(a, button) > span[aria-hidden="true"] {
+  font-family: var(--font-ui);
   letter-spacing: normal;
 }
 
