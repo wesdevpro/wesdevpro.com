@@ -50,7 +50,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | `npm run generate` | Pass |
 | `npm run check` | Pass: 13 pages, 0 problems |
 | `npm run check:preview` | Baseline against production: 41 checks, 0 failed. Not run against this branch, which has no deploy preview |
-| Element-level render sweep, final build: 14 routes × 320/375/390/768/1024/1440/1920 light, plus 390 and 1440 dark | 126 renders, no element past the viewport, 0 console errors other than the Cloudflare beacon (headless Chromium) |
+| Element-level render sweep, final build: 14 routes × 320/375/390/768/800/900/1023/1024/1440/1920 light, plus 390, 900 and 1440 dark | 182 renders, no element past the viewport, 0 console errors other than the Cloudflare beacon (headless Chromium) |
 | Workflow bench, scripted | Arrow, Home and End keys between tabs; invalid input (`abc`, `-3`, `9999`) flagged with `aria-invalid` and a message; `1,000` accepted; the "no saving" case; values kept per tab; Reset; step-through to the result; hero diagram selects a workflow. All passed |
 | Service-page bench, scripted | Systems Integration shows inquiry, CRM and report; Custom Software shows invoice and knowledge; Web Development shows no bench; End key and invalid input behave as on the homepage; homepage bench unaffected |
 | Header | Mobile menu opens, closes, and closes on navigation, at 320 and 375; the 1024px nav fits on one row |
