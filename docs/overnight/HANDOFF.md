@@ -49,7 +49,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | `npm run build` | Pass |
 | `npm run generate` | Pass |
 | `npm run check` | Pass: 13 pages, 0 problems |
-| `npm run check:preview` | Baseline against production: 41 checks, 0 failed. Not run against this branch, which has no deploy preview |
+| `npm run check:preview` | Deploy preview for PR 40: 41 checks, 0 failed (headers, enforced CSP, redirects, 200s and 404s, sitemap, robots, fonts, immutable caching). Production: also 41 checks, 0 failed |
 | Element-level render sweep, final build: 14 routes × 320/375/390/768/800/900/1023/1024/1440/1920 light, plus 390, 900 and 1440 dark | 182 renders, no element past the viewport, 0 console errors other than the Cloudflare beacon (headless Chromium) |
 | Workflow bench, scripted | Arrow, Home and End keys between tabs; invalid input (`abc`, `-3`, `9999`) flagged with `aria-invalid` and a message; `1,000` accepted; the "no saving" case; values kept per tab; Reset; step-through to the result; hero diagram selects a workflow. All passed |
 | Service-page bench, scripted | Systems Integration shows inquiry, CRM and report; Custom Software shows invoice and knowledge; Web Development shows no bench; End key and invalid input behave as on the homepage; homepage bench unaffected |
@@ -64,7 +64,8 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | Interactions, Chromium | An explicit theme choice beats the OS setting and is applied before first paint after a reload; search opens with `/`, finds Buefy content and closes with Escape; the fit guide reaches `/contact` with the need and service prefilled; `/work?tag=website` filters; FAQ opens; client-side navigation from a post to a case study to a service page updates the title, `h1` and breadcrumbs. Only console errors: the Cloudflare beacon refusing `localhost` |
 | Lab LCP / CLS, homepage at 375px, local static server | About 110ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
 | Homepage JavaScript (decoded) | 1,168 KB on this branch, 1,131 KB in production (+3%) |
-| Lighthouse 12.8 (mobile, simulated throttling), branch against the starting commit, both built and served the same way locally | Homepage, median of 3 on the final build: performance 73 against 72, LCP 4.9s on both, CLS 0, TBT 50ms against 70ms (the branch ranged 50 to 90ms). Systems Integration 72 against 72; Buefy case 72 against 74 (LCP 5.0s against 4.7s); contact 76 on both. Accessibility 100 and SEO 100 on every page in both builds. Best practices is 96 in both only because the Cloudflare beacon refuses `localhost`. Absolute scores are lower than production (85 on the homepage) because the local server has no CDN or HTTP/2; compare the deploy preview before merging |
+| Lighthouse 12.8 (mobile, simulated throttling), branch against the starting commit, both built and served the same way locally | Homepage, median of 3 on the final build: performance 73 against 72, LCP 4.9s on both, CLS 0, TBT 50ms against 70ms (the branch ranged 50 to 90ms). Systems Integration 72 against 72; Buefy case 72 against 74 (LCP 5.0s against 4.7s); contact 76 on both. Accessibility 100 and SEO 100 on every page in both builds. Best practices is 96 in both only because the Cloudflare beacon refuses `localhost`. Absolute scores are lower than production (85 on the homepage) because the local server has no CDN or HTTP/2 |
+| Lighthouse 12.8 (mobile, simulated throttling), PR 40 deploy preview against production, run back to back | Homepage: 79 and 81 on two runs against 83, LCP 4.0s and 3.9s against 3.7s, TBT 100 and 70ms against 110ms. Contact: 86 against 85. Systems Integration 96; Buefy case 81; homepage on desktop 97 (LCP 1.1s). Accessibility 100 on every page. The preview scores 93 for best practices and 69 for SEO only because Netlify sends previews with `x-robots-tag: noindex` and the CSP blocks Netlify's review-drawer frame; production scores 100 on both. On the homepage the only structural difference is a second render-blocking stylesheet, `WorkflowBench.css` (1.7 KB, about 190ms estimated), which Nuxt splits out for the bench |
 
 ## Accessibility and performance notes
 
@@ -75,7 +76,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 ## Known issues and next steps
 
 - Imagine Land Works has no cover image or screenshots yet (`TODO(wesley)` in its content file). Its card and case page now render cleanly without them.
-- Run Lighthouse and `npm run check:preview <preview URL>` on the deploy preview; the local comparison above controls for the server but not for the CDN.
+- On the deploy preview the homepage's mobile LCP is about 0.2s behind production. That is within run-to-run noise, but it has one identifiable cause: `WorkflowBench.css` is a separate render-blocking request. Folding its 1.7 KB into the entry stylesheet would remove that request. It would mean changing the deliberate `inlineStyles: false` setup, so it is left as a proposal.
 - Screen-reader testing with NVDA or VoiceOver was not done; only the semantics were checked.
 - Type checking was not run: `vue-tsc` is not installed, and `nuxi typecheck` would install it. `npm run build` compiles every file but does not type-check templates.
 - WebKit was not run (see Tests run).
