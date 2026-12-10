@@ -189,6 +189,20 @@ a:hover {
   transition: transform var(--dur-base) var(--ease-standard);
 }
 
+/* Five links, search, the CTA and the theme toggle need about 24px more
+   than a 1024px screen has; narrower link padding gives it back until
+   Bulma's widescreen step. */
+@media (min-width: 1024px) and (max-width: 1215px) {
+  .site-navbar .navbar-item.is-nav-link {
+    padding-inline: 0.55rem;
+  }
+
+  .site-navbar .navbar-item.is-nav-link::after {
+    left: 0.55rem;
+    right: 0.55rem;
+  }
+}
+
 .site-navbar .navbar-item.is-nav-link:hover::after,
 .site-navbar .navbar-item.is-nav-link:focus-visible::after,
 .site-navbar .navbar-item.router-link-active::after,

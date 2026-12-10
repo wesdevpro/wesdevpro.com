@@ -9,6 +9,9 @@
          </div>
       </template>
       <template #start>
+         <!-- Every path starts with "/", so the default active class would
+              mark Home on every page; only the exact match counts here. -->
+         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/'" active-class="site-navbar__home-prefix">Home</b-navbar-item>
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/services'">Services</b-navbar-item>
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/work'">Work</b-navbar-item>
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/about'">About</b-navbar-item>
