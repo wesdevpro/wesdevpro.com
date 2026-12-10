@@ -46,6 +46,11 @@ const contactHref = computed(() => {
   margin-bottom: 0.5rem;
 }
 
+.next-step__body,
+.next-step__related {
+  margin-bottom: var(--space-sm);
+}
+
 .next-step__related {
   display: flex;
   flex-wrap: wrap;

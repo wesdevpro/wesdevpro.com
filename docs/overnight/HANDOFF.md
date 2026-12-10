@@ -21,6 +21,7 @@ Every route moved from a 960px centered column onto the 1280px, 12-column grid t
   - The footer email link has a 24px target.
   - The contact band heading no longer touches its paragraph. Bulma pulls a subtitle up under a title, which left no gap.
   - Card titles sit 16px above their summary, as the card CSS intended; Bulma's title margin had been winning and left 40px.
+  - The "Next Step" panel on case studies and posts spaces its text, related service and button 16px apart; they had touched.
   - Every heading renders at the display weight. Bulma's reset loads after `tokens.css` and had set every heading without its own weight rule to 400, including the case study and post titles.
 - **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, dead CSS removed, and one shared arrow-key helper (`utils/tabs.ts`) for the bench and the Vue 3 comparison tabs.
 
