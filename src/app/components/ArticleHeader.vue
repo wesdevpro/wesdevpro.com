@@ -39,6 +39,7 @@ defineProps<{
 .article-header__title {
   grid-column: 1 / span 8;
   font-size: var(--text-h1);
+  font-weight: var(--weight-display);
   line-height: var(--leading-heading);
   margin: 0;
 }

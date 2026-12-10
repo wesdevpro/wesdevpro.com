@@ -3,6 +3,13 @@
    also covered by tokens.css's base layer — only Bulma-specific classes not reached
    by that framework-agnostic layer are extended here. */
 
+/* Heading weight, restated after buefy.css: Bulma's reset sets headings to
+   normal weight and, loading after tokens.css, won for every heading
+   without its own weight rule. */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--weight-display);
+}
+
 /* Base links. Declared here, after buefy.css, so Bulma's `a` rule (its
    default blue) doesn't override the brand link token. */
 a {
@@ -759,6 +766,7 @@ a.content-card__tag--link:focus-visible {
 .detail-page__title {
   margin-bottom: 0.7rem;
   font-size: var(--step-4);
+  font-weight: var(--weight-display);
   line-height: 1.08;
 }
 
