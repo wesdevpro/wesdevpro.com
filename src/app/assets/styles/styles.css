@@ -773,6 +773,17 @@ a.content-card__tag--link:focus-visible {
   line-height: 1.2;
 }
 
+/* Nuxt Content wraps each heading in its own anchor link. The heading keeps
+   ink; the link colour shows only when the anchor is pointed at. */
+.detail-page__prose .content :is(h2, h3, h4) > a {
+  color: inherit;
+}
+
+.detail-page__prose .content :is(h2, h3, h4) > a:hover,
+.detail-page__prose .content :is(h2, h3, h4) > a:focus-visible {
+  color: var(--color-link);
+}
+
 .detail-page__prose .content img {
   border-radius: var(--radius-lg);
   border: var(--border-hairline);
