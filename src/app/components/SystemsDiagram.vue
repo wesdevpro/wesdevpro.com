@@ -215,22 +215,24 @@ async function select(input: DiagramInput) {
   margin: 0 var(--space-3xs) 0 0;
 }
 
+/* Plain text controls, not chips: they read as links into the workflow
+   bench below, which is what they are. */
 .systems-diagram__chip {
-  min-height: 2rem;
-  padding: 0.2em 0.7em;
-  border: var(--border-hairline);
-  border-radius: var(--radius-sm);
-  background: var(--surface-card);
-  color: var(--color-text);
+  min-height: 44px;
+  padding: 0 0.15em;
+  border: 0;
+  background: none;
+  color: var(--color-link);
   font-family: var(--font-mono);
-  font-size: var(--text-caption);
+  font-size: var(--text-small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  transition: color var(--dur-fast) var(--ease-standard);
 }
 
 .systems-diagram__chip:hover,
 .systems-diagram__chip:focus-visible {
-  border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
