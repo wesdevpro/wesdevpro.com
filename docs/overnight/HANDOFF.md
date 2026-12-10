@@ -47,7 +47,7 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | `npm run generate` | Pass |
 | `npm run check` | Pass: 13 pages, 0 problems |
 | `npm run check:preview` | Baseline against production: 41 checks, 0 failed. Not run against this branch, which has no deploy preview |
-| Render sweep: 14 routes × 375/390/768/1024/1440/1920 × light/dark | 168 renders, 0 horizontal overflow, 0 console errors (headless Chromium) |
+| Element-level render sweep, final build: 14 routes × 320/375/390/768/1024/1440/1920 light, plus 390 and 1440 dark | 126 renders, no element past the viewport, 0 console errors other than the Cloudflare beacon (headless Chromium) |
 | Workflow bench, scripted | Arrow, Home and End keys between tabs; invalid input (`abc`, `-3`, `9999`) flagged with `aria-invalid` and a message; `1,000` accepted; the "no saving" case; values kept per tab; Reset; step-through to the result; hero diagram selects a workflow. All passed |
 | Service-page bench, scripted | Systems Integration shows inquiry, CRM and report; Custom Software shows invoice and knowledge; Web Development shows no bench; End key and invalid input behave as on the homepage; homepage bench unaffected |
 | Header | Mobile menu opens, closes, and closes on navigation, at 320 and 375; the 1024px nav fits on one row |
@@ -59,9 +59,9 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | WebKit | **Not run.** The cached WebKit build needs system libraries that are not installed here; installing them was out of scope |
 | 320px, 14 routes, light and dark | No overflow after fixing the header: at 320 the menu button sat 13px past the edge (the starting commit overflowed further) |
 | Interactions, Chromium | An explicit theme choice beats the OS setting and is applied before first paint after a reload; search opens with `/`, finds Buefy content and closes with Escape; the fit guide reaches `/contact` with the need and service prefilled; `/work?tag=website` filters; FAQ opens; client-side navigation from a post to a case study to a service page updates the title, `h1` and breadcrumbs. Only console errors: the Cloudflare beacon refusing `localhost` |
-| Lab LCP / CLS, homepage at 375px, local static server | About 124 to 204ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
-| Homepage JavaScript (decoded) | 1,166 KB on this branch, 1,131 KB in production (+3%) |
-| Lighthouse 12.8 (mobile, simulated throttling), branch against the starting commit, both built and served the same way locally | Homepage, median of 3: performance 71 against 72, LCP 4.9s on both, CLS 0, TBT 130ms against 70ms (the branch ranged 60 to 200ms). Systems Integration 71 against 72; Buefy case 72 against 74 (LCP 5.0s against 4.7s); contact 76 on both. Accessibility 100 and SEO 100 on every page in both builds. Best practices is 96 in both only because the Cloudflare beacon refuses `localhost`. Absolute scores are lower than production (85 on the homepage) because the local server has no CDN or HTTP/2; compare the deploy preview before merging |
+| Lab LCP / CLS, homepage at 375px, local static server | About 110ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
+| Homepage JavaScript (decoded) | 1,168 KB on this branch, 1,131 KB in production (+3%) |
+| Lighthouse 12.8 (mobile, simulated throttling), branch against the starting commit, both built and served the same way locally | Homepage, median of 3 on the final build: performance 73 against 72, LCP 4.9s on both, CLS 0, TBT 50ms against 70ms (the branch ranged 50 to 90ms). Systems Integration 72 against 72; Buefy case 72 against 74 (LCP 5.0s against 4.7s); contact 76 on both. Accessibility 100 and SEO 100 on every page in both builds. Best practices is 96 in both only because the Cloudflare beacon refuses `localhost`. Absolute scores are lower than production (85 on the homepage) because the local server has no CDN or HTTP/2; compare the deploy preview before merging |
 
 ## Accessibility and performance notes
 
