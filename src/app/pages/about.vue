@@ -1,5 +1,5 @@
 <template>
-  <section class="section is-medium page-about">
+  <section class="section page-about">
     <div class="wrap">
       <SectionHeader
         eyebrow="About"
@@ -128,7 +128,7 @@ useHead({
   border-top: var(--border-hairline);
 }
 
-.about-pull-quote {
+.about-prose .about-pull-quote {
   margin: var(--space-lg) 0;
 }
 </style>
