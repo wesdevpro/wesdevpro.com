@@ -1,5 +1,5 @@
 <template>
-   <b-navbar class="site-navbar" :close-on-click="true" :mobile-burger="true" centered>
+   <b-navbar class="site-navbar" wrapper-class="wrap site-navbar__inner" :close-on-click="true" :mobile-burger="true" centered>
       <template #brand>
          <NavBrand />
          <!-- Phones and tablets: the menu collapses behind the burger, so the

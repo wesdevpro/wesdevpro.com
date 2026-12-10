@@ -1,6 +1,6 @@
 <template>
    <footer class="site-footer">
-      <div class="container">
+      <div class="wrap">
          <div class="columns is-variable is-6 site-footer__grid">
             <div class="column is-4">
                <NavBrand compact />
