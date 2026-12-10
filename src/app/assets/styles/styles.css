@@ -150,6 +150,12 @@ a:hover {
   letter-spacing: var(--tracking-nav);
 }
 
+/* Tracking switches off Inter's contextual alternates, which draw "->" as
+   the arrow every other button shows. The arrow is set without it. */
+.site-navbar__cta [aria-hidden="true"] {
+  letter-spacing: normal;
+}
+
 .site-navbar .navbar-item.router-link-active,
 .site-navbar .navbar-item.router-link-exact-active {
   color: var(--color-accent);
