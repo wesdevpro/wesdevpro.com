@@ -1,5 +1,5 @@
 <template>
-  <section :id="service ? 'workflow-examples' : 'automation-examples'" class="section bench" aria-labelledby="bench-title">
+  <section :id="service ? 'workflow-examples' : 'automation-examples'" class="section bench" :class="{ 'section--lead': !service }" aria-labelledby="bench-title">
     <div class="wrap">
       <div class="bench__head">
         <SectionHeader

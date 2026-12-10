@@ -190,6 +190,15 @@ a:hover {
   padding-bottom: var(--section-y);
 }
 
+/* Padding follows weight: the flagship gets more room, a ruled band less. */
+.section--lead {
+  padding-block: calc(var(--section-y) * 1.4);
+}
+
+.section--quiet {
+  padding-block: calc(var(--section-y) * 0.7);
+}
+
 .section-header,
 .listing-header {
   margin-bottom: var(--section-header-gap);

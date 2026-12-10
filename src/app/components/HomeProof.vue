@@ -1,5 +1,5 @@
 <template>
-  <section class="section home-proof" aria-labelledby="home-proof-title">
+  <section class="section section--quiet home-proof" aria-labelledby="home-proof-title">
     <div class="wrap">
       <SectionHeader eyebrow="Credentials" title="Experience You Can Check" title-id="home-proof-title" />
 
