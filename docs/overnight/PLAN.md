@@ -19,9 +19,9 @@ Status: not started · in progress · implemented · verified · blocked. "Verif
 |---|---|---|
 | `/` | verified | Seven sections on the wide grid; workflow bench; proof band; service rows; keyboard, validation and reset tested |
 | `/services` | verified | Service rows with deliverables; fit guide, AI section and FAQ on the grid |
-| `/services/custom-software` | verified | Recomposed template (shared) |
-| `/services/systems-integration` | verified | Recomposed template (shared) |
-| `/services/web-development` | verified | Recomposed template (shared) |
+| `/services/custom-software` | verified | Recomposed template (shared); bench filtered to its workflows |
+| `/services/systems-integration` | verified | Recomposed template (shared); bench filtered to its workflows |
+| `/services/web-development` | verified | Recomposed template (shared); no bench (no workflows) |
 | `/work` | verified | Wide grid; empty image placeholder removed |
 | `/work/buefy` | verified | Case layout with facts column and dated figures; Vue 3 comparison |
 | `/work/imagine-land-works` | verified | Case layout (shared). Screenshots still TODO(wesley) |

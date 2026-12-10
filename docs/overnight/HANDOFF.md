@@ -5,11 +5,12 @@
 Every route moved from a 960px centered column onto the 1280px, 12-column grid that `tokens.css` already defined. The brand system is unchanged: same logo, palette, three typefaces, eyebrow and keyline signatures, and both themes. The direction is in [DESIGN_STRATEGY.md](DESIGN_STRATEGY.md), and route status is in [PLAN.md](PLAN.md).
 
 - **Homepage:** eleven sections down to seven. Offer, verifiable proof, the workflow bench, services, work, how an engagement runs, contact.
-- **Workflow bench** (`WorkflowBench.vue`, data in `utils/workflows.ts`): pick one of five jobs done by hand and step through what automation changes. Then enter your own volume and minutes to see the weekly and yearly time, with the assumptions and the arithmetic visible. It handles invalid input and reset, and says plainly when automating would not save time. Everything is labelled illustrative. The hero diagram's nodes still open the matching workflow.
+- **Workflow bench** (`WorkflowBench.vue`, data in `utils/workflows.ts`): pick one of five jobs done by hand and step through what automation changes. Then enter your own volume and minutes to see the weekly and yearly time, with the assumptions and the arithmetic visible. It handles invalid input and reset, and says plainly when automating would not save time. Everything is labelled illustrative. The hero diagram's nodes still open the matching workflow. Custom Software and Systems Integration show the same bench filtered to their own workflows; Web Development has none and shows none.
 - **Case studies:** title and facts across the top, cover image, prose with dated figures beside it on desktop. The Buefy case study and the migration post embed `MigrationChanges`, a tabbed comparison of three documented Vue 3 breaking changes linked to the official migration guide.
 - **Services:** `ServiceRows` (numbered, ruled) replaces three identical `ServiceCard`s on home and `/services`. Service pages are recomposed: offer beside "who it's for", split sections, a full-width deliverables band.
 - **Contact:** two columns with next steps beside the form; optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
-- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, and dead CSS removed.
+- **Header and footer:** now share the content edge, so the logo, page text and footer line up at every width.
+- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, and dead CSS removed.
 
 ## Run it
 
@@ -36,6 +37,8 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | `npm run check:preview` | Baseline against production: 41 checks, 0 failed. Not run against this branch, which has no deploy preview |
 | Render sweep: 14 routes × 375/390/768/1024/1440/1920 × light/dark | 168 renders, 0 horizontal overflow, 0 console errors (headless Chromium) |
 | Workflow bench, scripted | Arrow, Home and End keys between tabs; invalid input (`abc`, `-3`, `9999`) flagged with `aria-invalid` and a message; `1,000` accepted; the "no saving" case; values kept per tab; Reset; step-through to the result; hero diagram selects a workflow. All passed |
+| Service-page bench, scripted | Systems Integration shows inquiry, CRM and report; Custom Software shows invoice and knowledge; Web Development shows no bench; End key and invalid input behave as on the homepage; homepage bench unaffected |
+| Header and footer alignment | Logo and page text start within 1px of each other at 375, 1440 and 1920px; mobile menu opens and closes; the 1024px nav fits on one row |
 | Contact form, scripted | Preselected service from `?service=`; an empty submit shows three errors and focuses the alert; a bad email is rejected; a valid submit shows the success state with the composed message; Edit returns with values kept. The `mailto:` hand-off is inert in headless Chromium, so nothing was sent |
 | Focus and headings (home, contact, Buefy case, a service page, 375px, reduced motion) | Every focusable element shows a visible focus style; one `h1` per page; no looping animations |
 | Lab LCP / CLS, homepage at 375px, local static server | About 124 to 204ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
@@ -54,7 +57,6 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 - Imagine Land Works has no cover image or screenshots yet (`TODO(wesley)` in its content file). Its card and case page now render cleanly without them.
 - Run Lighthouse and `npm run check:preview <preview URL>` on a deploy preview.
 - Screen-reader testing with NVDA or VoiceOver was not done; only the semantics were checked.
-- Content edges on wide screens sit 32px inside the header and footer edges, because the header and footer keep their full-width layout. Worth aligning in a later pass.
 
 ## Skills used
 
