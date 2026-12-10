@@ -643,7 +643,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 }
 
 .calc__caveat {
-  margin: 0;
+  margin: var(--space-2xs) 0 0;
   font-size: var(--step--1);
   color: var(--color-text-muted);
 }
