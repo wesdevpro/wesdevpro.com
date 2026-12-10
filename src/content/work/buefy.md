@@ -47,7 +47,7 @@ I used automated component tests throughout, so each refactor could be checked a
 
 ## Technical Challenges
 
-Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns simply had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
+Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
 
 ::migration-changes
 ::
