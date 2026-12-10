@@ -1,13 +1,17 @@
 <template>
     <AccentBand>
-        <div class="home-contact has-text-centered">
-            <p class="eyebrow">Contact</p>
-            <h2 class="title is-2">{{ title }}</h2>
-            <p class="subtitle is-5">{{ subtitle }}</p>
-            <NuxtLink :to="href" class="button is-primary is-medium home-contact__cta">{{ ctaLabel }} <span aria-hidden="true">-&gt;</span></NuxtLink>
-            <p class="home-contact__secondary">
-              Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
-            </p>
+        <div class="home-contact">
+            <div class="home-contact__message">
+              <p class="eyebrow">Contact</p>
+              <h2 class="title is-2">{{ title }}</h2>
+              <p class="subtitle is-5">{{ subtitle }}</p>
+            </div>
+            <div class="home-contact__action">
+              <NuxtLink :to="href" class="button is-primary is-medium home-contact__cta">{{ ctaLabel }} <span aria-hidden="true">-&gt;</span></NuxtLink>
+              <p class="home-contact__secondary">
+                Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
+              </p>
+            </div>
         </div>
     </AccentBand>
 </template>
@@ -32,8 +36,32 @@ withDefaults(defineProps<{
 
 <style scoped>
 .home-contact {
-  max-width: 40rem;
-  margin-inline: auto;
+  display: grid;
+  gap: var(--space-lg) var(--grid-gutter);
+  align-items: end;
+}
+
+.home-contact .title {
+  max-width: 20ch;
+}
+
+.home-contact .subtitle {
+  max-width: var(--measure-lede);
+  margin-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .home-contact {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .home-contact__message {
+    grid-column: 1 / span 8;
+  }
+
+  .home-contact__action {
+    grid-column: 9 / span 4;
+  }
 }
 
 /* Bulma's .is-primary now resolves to the same teal as the band background —

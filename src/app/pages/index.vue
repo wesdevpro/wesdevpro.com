@@ -2,15 +2,11 @@
   <div class="home-page">
     <HomeHero />
     <HomeProof />
-    <HomeProblems />
-    <ProjectFitGuide />
+    <!-- The problem made concrete: pick a job and do the arithmetic. -->
+    <WorkflowBench />
     <HomeServices />
-    <!-- Real work before the illustrative demos, so proof comes first. -->
     <HomeFeaturedWork />
-    <HomeAutomationDemos />
     <HomeWhyMe />
-    <HomeFounder />
-    <ProcessSection />
     <ContactHero />
   </div>
 </template>

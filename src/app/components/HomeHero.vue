@@ -1,7 +1,7 @@
 <template>
   <section class="hero home-hero">
     <div class="hero-body">
-      <div class="container is-max-widescreen">
+      <div class="wrap">
         <div class="columns is-vcentered is-variable is-8">
           <div class="column is-7-desktop is-full-tablet">
             <p class="eyebrow">Software Engineering for Small Businesses</p>

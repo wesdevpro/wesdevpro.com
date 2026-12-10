@@ -82,7 +82,7 @@
 interface DiagramInput {
   key: string
   label: string
-  /** HomeAutomationDemos demo id this input opens. */
+  /** WorkflowBench workflow id this input opens. */
   demo: string
   /** Output node indexes this input flows to. */
   outputs: number[]

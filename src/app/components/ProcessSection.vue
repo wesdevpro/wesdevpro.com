@@ -1,5 +1,5 @@
 <template>
-  <section class="section process-section">
+  <section id="process" class="section process-section">
     <div class="container is-max-desktop">
       <SectionHeader
         eyebrow="Process"

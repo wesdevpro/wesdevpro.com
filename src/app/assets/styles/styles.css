@@ -172,6 +172,65 @@ a:hover {
   margin-bottom: var(--section-header-gap);
 }
 
+/* Page width: the 12-column grid's 1280px (tokens.css), wider than Bulma's
+   is-max-desktop. Prose inside keeps its own measure. */
+.wrap {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+}
+
+/* Split section: heading in the left four columns, content in the right
+   eight. On desktop the heading stays in view while its content scrolls. */
+.split {
+  display: grid;
+  gap: 0 var(--grid-gutter);
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .split__aside {
+    grid-column: 1 / span 4;
+  }
+
+  .split__body {
+    grid-column: 5 / span 8;
+  }
+
+  .split__aside-inner {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-lg));
+  }
+
+  .split__aside .section-header__title {
+    font-size: var(--step-3);
+  }
+}
+
+/* Ruled list: rows separated by hairlines, the default for lists of
+   problems, services and steps instead of a grid of cards. */
+.ruled {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ruled > li {
+  padding-block: var(--space-md);
+  border-top: var(--border-hairline);
+}
+
+.ruled > li:last-child {
+  border-bottom: var(--border-hairline);
+}
+
+.ruled > li > :last-child {
+  margin-bottom: 0;
+}
+
 /* Matches the width of whatever content sits below it — these are listing
    pages (card grids, two-column bio) that span the full container, not
    narrow article prose, so constraining the header to a narrow editorial
@@ -454,7 +513,10 @@ a.content-card__tag--link:focus-visible {
   color: var(--color-text-muted);
 }
 
+/* Bulma buttons are flex containers, which drop the space between a label
+   and its trailing "->" span; the gap puts it back. */
 .button {
+  gap: 0.3em;
   border-radius: var(--radius-md);
   font-family: var(--font-ui);
   font-weight: var(--weight-semibold);
