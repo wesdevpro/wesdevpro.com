@@ -58,13 +58,15 @@ const changes = [
   {
     id: 'listeners',
     tab: 'Listeners and attributes',
-    before: `<!-- A wrapper passes everything through -->
+    before: `<!-- A wrapper passes
+     everything through -->
 <input
   v-bind="$attrs"
   v-on="$listeners"
 >`,
-    after: `<!-- $listeners is gone; listeners
-     now arrive inside $attrs -->
+    after: `<!-- $listeners is gone;
+     listeners now arrive
+     inside $attrs -->
 <input v-bind="$attrs">`,
     why: 'Components that forwarded clicks and keypresses to an inner element had to be rewritten, and every one needed a test to prove events still reached the application.',
     source: 'https://v3-migration.vuejs.org/breaking-changes/listeners-removed.html',
