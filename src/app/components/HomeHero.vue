@@ -32,4 +32,12 @@
   padding-top: clamp(2.5rem, 6vw, 4rem);
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
+
+/* Stacked on phones: the column gap already separates the diagram from
+   the buttons, so its own top padding would double the space. */
+@media (max-width: 768px) {
+  .home-hero .column + .column {
+    padding-top: 0;
+  }
+}
 </style>
