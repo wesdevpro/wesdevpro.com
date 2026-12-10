@@ -44,4 +44,16 @@ import { BNavbar, BNavbarItem } from "buefy";
   margin-left: auto;
   padding-right: 0;
 }
+
+/* Under 360px the logo, button and burger need about 14px more than the
+   bar has; the button gives it up so the logo stays on the content edge. */
+@media (max-width: 359px) {
+  .site-navbar__cta-item--touch {
+    padding-left: 0.25rem;
+  }
+
+  .site-navbar__cta-item--touch .site-navbar__cta {
+    padding-inline: 0.75em;
+  }
+}
 </style>
