@@ -10,7 +10,7 @@ Every route moved from a 960px centered column onto the 1280px, 12-column grid t
 - **Services:** `ServiceRows` (numbered, ruled) replaces three identical `ServiceCard`s on home and `/services`. Service pages are recomposed: offer beside "who it's for", split sections, a full-width deliverables band.
 - **Contact:** two columns with next steps beside the form; optional fields grouped. Fields, validation and the mailto hand-off are unchanged.
 - **Header and footer:** now share the content edge, so the logo, page text and footer line up at every width.
-- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, a top-to-bottom drawing of the hero diagram on phones (the wide one shrank its labels to about 8px), section padding that varies by weight, `/about` aligned with the grid, article headings in ink rather than link colour, the navbar arrow drawn like the others, and dead CSS removed.
+- **Smaller fixes:** the space before arrows in buttons and links, paragraph spacing on `/about`, no empty placeholder on case cards without an image, a rebuilt 404 page, more space under the hero headline, plain link-style controls on the hero diagram, a top-to-bottom drawing of the hero diagram on phones (the wide one shrank its labels to about 8px), section padding that varies by weight, `/about` aligned with the grid, article headings in ink rather than link colour, the navbar arrow drawn like the others, blog posts and the privacy notice on the grid, a 24px page gutter on phones (it was 56px, leaving a 263px text column at 375px), case cards without an image no longer stretched to an empty block, a 24px target on the footer email link, and dead CSS removed.
 
 ## Run it
 
@@ -41,6 +41,8 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 | Header and footer alignment | Logo and page text start within 1px of each other at 375, 1440 and 1920px; mobile menu opens and closes; the 1024px nav fits on one row |
 | Contact form, scripted | Preselected service from `?service=`; an empty submit shows three errors and focuses the alert; a bad email is rejected; a valid submit shows the success state with the composed message; Edit returns with values kept. The `mailto:` hand-off is inert in headless Chromium, so nothing was sent |
 | Focus and headings (home, contact, Buefy case, a service page, 375px, reduced motion) | Every focusable element shows a visible focus style; one `h1` per page; no looping animations |
+| axe-core 4 (WCAG 2.2 AA and best-practice rules), 14 routes, light and dark, at 1440 and 390 | No violations |
+| Content edge, every route at 375, 768, 769, 1023 and 1440 | The `h1` and the logo start at the same x on every route: 24px on phones, 56px on tablets, 80px on desktop |
 | Lab LCP / CLS, homepage at 375px, local static server | About 124 to 204ms, CLS 0.000. A local server without throttling: not comparable to Lighthouse or field data |
 | Homepage JavaScript (decoded) | 1,166 KB on this branch, 1,131 KB in production (+3%) |
 | Lighthouse 12.8 (mobile, simulated throttling), branch against the starting commit, both built and served the same way locally | Homepage, median of 3: performance 71 against 72, LCP 4.9s on both, CLS 0, TBT 130ms against 70ms (the branch ranged 60 to 200ms). Systems Integration 71 against 72; Buefy case 72 against 74 (LCP 5.0s against 4.7s); contact 76 on both. Accessibility 100 and SEO 100 on every page in both builds. Best practices is 96 in both only because the Cloudflare beacon refuses `localhost`. Absolute scores are lower than production (85 on the homepage) because the local server has no CDN or HTTP/2; compare the deploy preview before merging |
@@ -49,7 +51,6 @@ Buefy **3.1.0 to 3.1.1** (patch release, fixes only, same `vue ^3` peer range). 
 
 - The bench and comparison follow the WAI-ARIA tabs pattern. Calculator errors use `aria-invalid` with `aria-describedby`, and the result sentence is a polite live region.
 - Reduced motion removes the tab fade, step reveals and bar transitions.
-- The footer email link is 19px tall. That predates this branch and should meet WCAG 2.5.8 through its spacing exception.
 - No new fonts, images, third-party requests or CSP changes.
 
 ## Known issues and next steps
