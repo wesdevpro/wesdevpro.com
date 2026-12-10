@@ -1,46 +1,50 @@
 <template>
   <article v-if="post" class="detail-page detail-page--post section">
-    <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
-    <header class="detail-page__header">
-      <p class="eyebrow">{{ post.category || 'Writing' }}</p>
-      <h1 class="detail-page__title">{{ post.title }}</h1>
-      <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
-      <div class="detail-page__meta">
-        <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
-        <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
-        <span class="detail-page__meta-item">{{ minutes }} min read</span>
-      </div>
-      <AuthorCard
-        v-if="author?.name && author?.github"
-        :name="author.name"
-        :github="author.github"
-        :avatar="author.avatar"
-        :url="author.url"
-      />
-    </header>
-
-    <div class="post-layout" :class="{ 'post-layout--with-toc': tocLinks.length >= 3 }">
-      <PostToc v-if="tocLinks.length >= 3" :links="tocLinks" class="post-layout__toc" />
-
-      <section class="detail-page__prose post-layout__body">
-        <div class="content">
-          <ContentRenderer :value="post" />
+    <div class="wrap">
+      <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
+      <header class="detail-page__header">
+        <p class="eyebrow">{{ post.category || 'Writing' }}</p>
+        <h1 class="detail-page__title">{{ post.title }}</h1>
+        <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
+        <div class="detail-page__meta">
+          <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
+          <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
+          <span class="detail-page__meta-item">{{ minutes }} min read</span>
         </div>
-      </section>
+        <AuthorCard
+          v-if="author?.name && author?.github"
+          :name="author.name"
+          :github="author.github"
+          :avatar="author.avatar"
+          :url="author.url"
+        />
+      </header>
+
+      <div class="post-layout" :class="{ 'post-layout--with-toc': tocLinks.length >= 3 }">
+        <PostToc v-if="tocLinks.length >= 3" :links="tocLinks" class="post-layout__toc" />
+
+        <div class="post-layout__body">
+          <section class="detail-page__prose">
+            <div class="content">
+              <ContentRenderer :value="post" />
+            </div>
+          </section>
+
+          <NextStepPanel title="Dealing with Something Like This in Your Business?" :services="relatedServices">
+            I build software, integrations, and websites for small businesses. Tell me what you're working on, and I'll tell you straight whether I can help.
+          </NextStepPanel>
+
+          <nav v-if="nextPost" class="detail-page__more" aria-label="More posts">
+            <NuxtLink :to="nextPost.path" class="detail-page__more-link">
+              Next: {{ nextPost.title }} <span aria-hidden="true">-&gt;</span>
+            </NuxtLink>
+            <NuxtLink to="/blog" class="detail-page__more-link detail-page__more-link--secondary">
+              All Posts <span aria-hidden="true">-&gt;</span>
+            </NuxtLink>
+          </nav>
+        </div>
+      </div>
     </div>
-
-    <NextStepPanel title="Dealing with Something Like This in Your Business?" :services="relatedServices">
-      I build software, integrations, and websites for small businesses. Tell me what you're working on, and I'll tell you straight whether I can help.
-    </NextStepPanel>
-
-    <nav v-if="nextPost" class="detail-page__more" aria-label="More posts">
-      <NuxtLink :to="nextPost.path" class="detail-page__more-link">
-        Next: {{ nextPost.title }} <span aria-hidden="true">-&gt;</span>
-      </NuxtLink>
-      <NuxtLink to="/blog" class="detail-page__more-link detail-page__more-link--secondary">
-        All Posts <span aria-hidden="true">-&gt;</span>
-      </NuxtLink>
-    </nav>
   </article>
 </template>
 
@@ -220,23 +224,40 @@ useHead(() => {
   color: var(--color-text-muted);
 }
 
-/* With a table of contents, the post widens to a two-column layout on
-   desktop: contents on the left, prose at its normal measure. */
-.detail-page--post:has(.post-layout--with-toc) {
-  max-width: var(--container-desktop);
+/* On the 12-column grid like the case studies: contents in the margin
+   column when the post has enough headings, prose at its measure beside it. */
+.detail-page--post {
+  max-width: none;
 }
 
-.post-layout--with-toc {
-  display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr);
-  gap: var(--space-xl);
-  align-items: start;
+.detail-page--post .detail-page__header > * {
+  max-width: 52rem;
+}
+
+@media (min-width: 1024px) {
+  .post-layout {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    align-items: start;
+  }
+
+  .post-layout__body {
+    grid-column: 1 / span 8;
+  }
+
+  .post-layout--with-toc .post-layout__toc {
+    grid-column: 1 / span 3;
+  }
+
+  .post-layout--with-toc .post-layout__body {
+    grid-column: 4 / span 7;
+  }
 }
 
 @media (max-width: 1023px) {
-  .post-layout--with-toc {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-md);
+  .post-layout__toc {
+    margin-bottom: var(--space-md);
   }
 }
 </style>
