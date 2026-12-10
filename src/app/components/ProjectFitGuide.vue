@@ -1,6 +1,6 @@
 <template>
   <section class="section fit-guide" aria-labelledby="fit-guide-title">
-    <div class="container is-max-desktop">
+    <div class="wrap">
       <div class="columns is-variable is-8">
         <div class="column is-5">
           <SectionHeader

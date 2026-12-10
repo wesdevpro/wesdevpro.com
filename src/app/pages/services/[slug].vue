@@ -1,102 +1,89 @@
 <template>
   <div v-if="service" class="service-page">
     <section class="section service-hero">
-      <div class="container is-max-desktop">
-        <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
-        <SectionHeader
-          :eyebrow="service.title"
-          :title="service.headline || service.title"
-          :subtitle="service.summary"
-          level="h1"
-        />
-        <div class="service-hero__actions">
-          <NuxtLink :to="contactHref" class="button is-primary is-medium">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
-          <NuxtLink to="/work" class="button is-light is-medium">Explore My Work <span aria-hidden="true">-&gt;</span></NuxtLink>
-        </div>
-      </div>
-    </section>
-
-    <section class="section service-intro">
-      <div class="container is-max-desktop">
-        <div class="columns is-variable is-8">
-          <div class="column is-7 content service-intro__prose">
-            <ContentRenderer :value="service" />
-          </div>
-          <aside v-if="service.whoFor" class="column is-5">
-            <div class="card has-keyline-primary service-who">
-              <p class="eyebrow">Who It's For</p>
-              <p>{{ service.whoFor }}</p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section v-if="service.problems?.length" class="section">
-      <div class="container is-max-desktop">
-        <SectionHeader eyebrow="Problems I Solve" title="What This Fixes" />
-        <ProblemSolutionList :items="service.problems" />
-      </div>
-    </section>
-
-    <section v-if="service.includes?.length" class="section service-deliverables">
-      <div class="container is-max-desktop">
-        <div class="columns is-variable is-8">
-          <div class="column is-7">
-            <SectionHeader eyebrow="Deliverables" title="What You Get" />
-            <ul class="service-list">
-              <li v-for="item in service.includes" :key="item">{{ item }}</li>
-            </ul>
-          </div>
-          <div v-if="service.excludes?.length" class="column is-5">
-            <p class="eyebrow service-deliverables__aside-label">Scoped Separately</p>
-            <ul class="service-list service-list--muted">
-              <li v-for="item in service.excludes" :key="item">{{ item }}</li>
-            </ul>
+      <div class="wrap service-hero__grid">
+        <div class="service-hero__main">
+          <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
+          <SectionHeader
+            :eyebrow="service.title"
+            :title="service.headline || service.title"
+            :subtitle="service.summary"
+            level="h1"
+          />
+          <div class="service-hero__actions">
+            <NuxtLink :to="contactHref" class="button is-primary is-medium">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
+            <NuxtLink to="/work" class="button is-light is-medium">Explore My Work <span aria-hidden="true">-&gt;</span></NuxtLink>
           </div>
         </div>
+        <aside v-if="service.whoFor" class="service-who">
+          <p class="label label--accent">Who It's For</p>
+          <p>{{ service.whoFor }}</p>
+        </aside>
       </div>
     </section>
 
-    <section v-if="service.useCases?.length" class="section">
-      <div class="container is-max-desktop">
-        <SectionHeader
-          eyebrow="Use Cases"
-          title="Typical Projects"
-          subtitle="These are typical examples of the work, not descriptions of specific client engagements."
-        />
-        <div class="use-cases">
-          <article v-for="useCase in service.useCases" :key="useCase.title" class="use-case">
-            <h3 class="title is-5 use-case__title">{{ useCase.title }}</h3>
-            <p class="use-case__body">{{ useCase.body }}</p>
-          </article>
+    <SplitSection eyebrow="Problems I Solve" title="What This Fixes" title-id="service-fixes-title" class="service-fixes">
+      <div class="content service-intro__prose">
+        <ContentRenderer :value="service" />
+      </div>
+      <ProblemSolutionList v-if="service.problems?.length" :items="service.problems" />
+    </SplitSection>
+
+    <section v-if="service.includes?.length" class="section service-deliverables" aria-labelledby="service-deliverables-title">
+      <div class="wrap service-deliverables__grid">
+        <div class="service-deliverables__main">
+          <SectionHeader eyebrow="Deliverables" title="What You Get" title-id="service-deliverables-title" />
+          <ul class="service-list">
+            <li v-for="item in service.includes" :key="item">{{ item }}</li>
+          </ul>
+        </div>
+        <div v-if="service.excludes?.length" class="service-deliverables__aside">
+          <p class="label">Scoped Separately</p>
+          <ul class="service-list service-list--muted">
+            <li v-for="item in service.excludes" :key="item">{{ item }}</li>
+          </ul>
         </div>
       </div>
     </section>
+
+    <SplitSection
+      v-if="service.useCases?.length"
+      eyebrow="Use Cases"
+      title="Typical Projects"
+      subtitle="These are typical examples of the work, not descriptions of specific client engagements."
+      title-id="service-use-cases-title"
+    >
+      <div class="use-cases">
+        <article v-for="useCase in service.useCases" :key="useCase.title" class="use-case">
+          <h3 class="use-case__title">{{ useCase.title }}</h3>
+          <p class="use-case__body">{{ useCase.body }}</p>
+        </article>
+      </div>
+    </SplitSection>
 
     <ProcessSection />
 
     <FaqSection v-if="faqItems.length" :items="faqItems" />
 
-    <section v-if="relatedWork?.length" class="section">
-      <div class="container is-max-desktop">
-        <SectionHeader eyebrow="Related Work" title="Projects Like This" />
-        <div class="columns is-multiline is-variable is-6">
-          <div v-for="project in relatedWork" :key="project.path" class="column is-half-desktop is-full-tablet">
-            <CaseStudyCard
-              :name="project.name"
-              :description="project.description"
-              :cover-image="project.coverImage"
-              :path="project.path"
-              :date="project.date"
-              :date-verified="project.dateVerified !== false"
-              :client="project.client"
-              :tags="project.tags"
-              :repo-url="project.repoUrl"
-              :concept="!!project.concept"
-              title-tag="h3"
-            />
-          </div>
+    <section v-if="relatedWork?.length" class="section" aria-labelledby="service-related-title">
+      <div class="wrap">
+        <SectionHeader eyebrow="Related Work" title="Projects Like This" title-id="service-related-title" />
+        <div class="related-work">
+          <CaseStudyCard
+            v-for="project in relatedWork"
+            :key="project.path"
+            :name="project.name"
+            :description="project.description"
+            :cover-image="project.coverImage"
+            :path="project.path"
+            :date="project.date"
+            :date-verified="project.dateVerified !== false"
+            :client="project.client"
+            :tags="project.tags"
+            :repo-url="project.repoUrl"
+            :concept="!!project.concept"
+            title-tag="h3"
+          />
         </div>
       </div>
     </section>
@@ -189,6 +176,12 @@ useHead(() => {
 </script>
 
 <style scoped>
+.service-hero__grid {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gutter);
+  align-items: end;
+}
+
 .service-hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -196,20 +189,22 @@ useHead(() => {
   margin-top: var(--space-md);
 }
 
-.service-intro {
+.service-who {
+  padding-top: var(--space-sm);
+  border-top: var(--keyline-width) solid var(--color-ink-deep);
+}
+
+.service-who p:last-child {
+  margin: 0.35rem 0 0;
+}
+
+.service-fixes {
   padding-top: 0;
 }
 
 .service-intro__prose {
   max-width: var(--measure-prose);
-}
-
-.service-who {
-  padding: var(--space-lg);
-}
-
-.service-who p:last-child {
-  margin: 0.5rem 0 0;
+  margin-bottom: var(--space-lg);
 }
 
 .service-deliverables {
@@ -218,8 +213,9 @@ useHead(() => {
   background: var(--surface-sunken);
 }
 
-.service-deliverables__aside-label {
-  margin-top: 0.4rem;
+.service-deliverables__grid {
+  display: grid;
+  gap: var(--space-xl) var(--grid-gutter);
 }
 
 .service-list {
@@ -265,11 +261,42 @@ useHead(() => {
 
 .use-case__title {
   margin-bottom: 0.4rem;
+  font-size: var(--step-1);
 }
 
 .use-case__body {
   margin: 0;
   color: var(--color-text-muted);
+}
+
+.related-work {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .service-hero__grid,
+  .service-deliverables__grid {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .service-hero__main {
+    grid-column: 1 / span 8;
+  }
+
+  .service-who {
+    grid-column: 9 / span 4;
+  }
+
+  .service-deliverables__main {
+    grid-column: 1 / span 7;
+  }
+
+  .service-deliverables__aside {
+    grid-column: 9 / span 4;
+    padding-top: calc(var(--step-4) * 2.6);
+  }
 }
 
 @media (max-width: 768px) {

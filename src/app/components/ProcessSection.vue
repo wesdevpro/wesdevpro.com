@@ -1,6 +1,6 @@
 <template>
   <section id="process" class="section process-section">
-    <div class="container is-max-desktop">
+    <div class="wrap">
       <SectionHeader
         eyebrow="Process"
         title="How a Project Runs"
@@ -9,7 +9,7 @@
 
       <ol class="process-section__list">
         <li v-for="step in steps" :key="step.step" class="process-section__step">
-          <span class="process-section__number">{{ step.step }}</span>
+          <span class="process-section__number" aria-hidden="true">{{ String(step.step).padStart(2, '0') }}</span>
           <div>
             <h3 class="title is-5 process-section__title">{{ step.title }}</h3>
             <p class="process-section__body">{{ step.body }}</p>
@@ -59,7 +59,7 @@ const steps = [
 .process-section__list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-xl) var(--grid-gutter);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -69,19 +69,15 @@ const steps = [
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  padding-top: var(--space-sm);
+  border-top: var(--border-hairline);
 }
 
 .process-section__number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: var(--border-hairline);
-  border-radius: var(--radius-md);
   font-family: var(--font-mono);
+  font-size: var(--text-small);
   font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
+  color: var(--color-accent);
 }
 
 .process-section__title {

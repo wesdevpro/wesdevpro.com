@@ -74,6 +74,7 @@ const steps = ['Discovery', 'Scope and Price', 'Build', 'Testing', 'Launch', 'Ha
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  gap: 0.3em;
   font-weight: var(--weight-semibold);
 }
 

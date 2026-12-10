@@ -1,54 +1,37 @@
 <template>
   <div class="services-page">
     <section class="section">
-      <div class="container is-max-desktop">
-        <SectionHeader
-          eyebrow="Services"
-          title="Software, Integrations, and Websites for Small Businesses"
-          subtitle="Three kinds of work, each scoped and priced in writing before anything starts. You work directly with me, the engineer who builds it."
-          level="h1"
-        />
-
-        <div class="columns is-variable is-6">
-          <div
-            v-for="(service, index) in services"
-            :key="service.path"
-            class="column is-one-third"
-          >
-            <ServiceCard
-              :title="service.title"
-              :who-for="service.summary || service.whoFor"
-              :includes="service.includes?.slice(0, 3)"
-              :starting-price="service.startingPrice"
-              :href="service.path"
-              :cta-label="`Explore ${service.title}`"
-              title-tag="h2"
-              :keyline="index === 0"
+      <div class="wrap split">
+        <div class="split__aside">
+          <div class="split__aside-inner">
+            <SectionHeader
+              eyebrow="Services"
+              title="Software, Integrations, and Websites for Small Businesses"
+              subtitle="Three kinds of work, each scoped and priced in writing before anything starts. You work directly with me, the engineer who builds it."
+              level="h1"
             />
           </div>
+        </div>
+        <div class="split__body">
+          <ServiceRows v-if="services" :services="services" heading-level="h2" detailed />
         </div>
       </div>
     </section>
 
     <ProjectFitGuide />
 
-    <section class="section services-ai">
-      <div class="container is-max-desktop">
-        <div class="columns is-variable is-8">
-          <div class="column is-5">
-            <SectionHeader
-              eyebrow="Where AI Fits"
-              title="AI Is a Tool I Use, Not a Product I Sell"
-            />
-          </div>
-          <div class="column is-7 services-ai__body">
-            <p>I don't sell AI as a separate service, because it is rarely the whole answer. I add it inside custom software and integrations when it saves real time, such as sorting a busy inbox, reading invoices into draft records, or drafting routine replies.</p>
-            <p>Every AI feature I build keeps a person in the loop. The AI produces a draft, and someone on your team approves it before anything is sent, saved, or charged. I also keep sensitive data out of AI services unless the task needs it.</p>
-            <NuxtLink to="/#automation-examples">See Illustrative Examples <span aria-hidden="true">-&gt;</span></NuxtLink>
-          </div>
-        </div>
+    <SplitSection
+      eyebrow="Where AI Fits"
+      title="AI Is a Tool I Use, Not a Product I Sell"
+      title-id="services-ai-title"
+      class="services-ai"
+    >
+      <div class="services-ai__body">
+        <p>I don't sell AI as a separate service, because it is rarely the whole answer. I add it inside custom software and integrations when it saves real time, such as sorting a busy inbox, reading invoices into draft records, or drafting routine replies.</p>
+        <p>Every AI feature I build keeps a person in the loop. The AI produces a draft, and someone on your team approves it before anything is sent, saved, or charged. I also keep sensitive data out of AI services unless the task needs it.</p>
+        <NuxtLink to="/#automation-examples">Try the Workflow Examples <span aria-hidden="true">-&gt;</span></NuxtLink>
       </div>
-    </section>
+    </SplitSection>
 
     <ProcessSection />
     <FaqSection :items="faqItems" />
@@ -136,5 +119,6 @@ useHead(() => ({
 
 .services-ai__body p {
   max-width: var(--measure-prose);
+  margin-bottom: var(--space-sm);
 }
 </style>

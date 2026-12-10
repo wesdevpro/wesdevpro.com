@@ -58,6 +58,7 @@ function labelFor(item: { client?: string; repoUrl?: string; sector?: string }) 
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  gap: 0.3em;
   font-weight: var(--weight-semibold);
 }
 
