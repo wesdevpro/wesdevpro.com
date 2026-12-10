@@ -2,7 +2,7 @@
   <section class="hero home-hero">
     <div class="hero-body">
       <div class="wrap">
-        <div class="columns is-vcentered is-variable is-8">
+        <div class="columns is-multiline is-vcentered is-variable is-8">
           <div class="column is-7-desktop is-full-tablet">
             <p class="eyebrow">Software Engineering for Small Businesses</p>
             <h1 class="title">I build software that takes the <EmphasisWord>repetitive</EmphasisWord> work off your team's plate.</h1>
@@ -33,9 +33,9 @@
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-/* Stacked on phones: the column gap already separates the diagram from
+/* Stacked below desktop: the column gap already separates the diagram from
    the buttons, so its own top padding would double the space. */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .home-hero .column + .column {
     padding-top: 0;
   }
