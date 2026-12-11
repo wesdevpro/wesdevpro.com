@@ -8,9 +8,10 @@
       />
 
       <!-- Every step stays on the page. Pressing a step's title marks it, so a
-           visitor can hold their place while talking it through, and the arrow
-           keys walk the steps in order. Before hydration, and without
-           JavaScript, the titles are plain text: no control that does nothing. -->
+           visitor can hold their place while talking it through. They are plain
+           toggle buttons, one Tab stop each; arrow keys are left to scroll the
+           page. Before hydration, and without JavaScript, the titles are plain
+           text: no control that does nothing. -->
       <ol class="process-section__list">
         <li
           v-for="(step, index) in steps"
@@ -27,7 +28,6 @@
                 class="process-section__toggle"
                 :aria-pressed="index === marked ? 'true' : 'false'"
                 @click="marked = index === marked ? null : index"
-                @keydown="onKeydown($event, index)"
               >{{ step.title }}</button>
               <template v-else>{{ step.title }}</template>
             </h3>
@@ -77,16 +77,6 @@ const interactive = ref(false)
 onMounted(() => (interactive.value = true))
 
 const marked = ref<number | null>(null)
-
-// Arrow keys, Home and End move to a step and mark it.
-function onKeydown(event: KeyboardEvent, index: number) {
-  const target = tabKeyTarget(event.key, index, steps.length, true)
-  if (target === null) return
-  event.preventDefault()
-  marked.value = target
-  const list = (event.currentTarget as HTMLElement).closest('ol')
-  list?.querySelectorAll<HTMLButtonElement>('.process-section__toggle')[target]?.focus()
-}
 </script>
 
 <style scoped>
