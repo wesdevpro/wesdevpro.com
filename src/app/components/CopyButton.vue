@@ -2,7 +2,9 @@
   <!-- Rendered only once the Clipboard API is known to work, so the
        prerendered page and browsers without it show no dead control. The
        parent positions it out of the flow, so its arrival moves nothing. -->
-  <span v-if="supported" class="copy-control" :class="{ 'is-overlay': overlay }">
+  <!-- Not Bulma's `is-overlay` helper, which stretches an element over its
+       whole parent. -->
+  <span v-if="supported" class="copy-control" :class="{ 'copy-control--overlay': overlay }">
     <button
       type="button"
       class="copy-button"
@@ -10,8 +12,8 @@
       :aria-label="label"
       @click="copy(typeof text === 'function' ? text() : text)"
     >
-      <span class="icon is-small" aria-hidden="true"><i class="fas" :class="status === 'copied' ? 'fa-check' : icon" /></span>
-      <span v-if="!iconOnly || status !== 'idle'" aria-hidden="true">{{ visibleText }}</span>
+      <span class="icon is-small" aria-hidden="true"><i class="fas" :class="statusIcon" /></span>
+      <span v-if="!iconOnly" aria-hidden="true">{{ visibleText }}</span>
     </button>
     <span class="is-sr-only" role="status">{{ announcement }}</span>
   </span>
@@ -25,7 +27,8 @@ const props = withDefaults(
     /** The button's accessible name. */
     label: string
     icon?: string
-    /** Shows only the icon until something happens. */
+    /** Shows only the icon, which turns to a check or a warning; the
+        result is still announced. The button never changes size. */
     iconOnly?: boolean
     copiedText?: string
     /** Sits over the top-right corner of a positioned parent. */
@@ -62,6 +65,12 @@ async function copy(value: string) {
   }
   timer = setTimeout(() => (status.value = 'idle'), RESET_MS)
 }
+
+const statusIcon = computed(() => {
+  if (status.value === 'copied') return 'fa-check'
+  if (status.value === 'failed') return 'fa-triangle-exclamation'
+  return props.icon
+})
 
 const visibleText = computed(() => {
   if (status.value === 'copied') return props.copiedText
@@ -113,20 +122,20 @@ const announcement = computed(() => {
 /* Over the parent's top-right corner (the parent sets `--copy-inset` to
    move it), shown while the pointer or focus is in the parent or a result
    is showing, and always on touch screens, which have no hover. */
-.copy-control.is-overlay {
+.copy-control--overlay {
   position: absolute;
   top: var(--copy-inset, var(--space-2xs));
   right: var(--copy-inset, var(--space-2xs));
   opacity: 0;
 }
 
-:is(:hover, :focus-within) > .copy-control.is-overlay,
-.copy-control.is-overlay:has(.is-copied, .is-failed) {
+:is(:hover, :focus-within) > .copy-control--overlay,
+.copy-control--overlay:has(.is-copied, .is-failed) {
   opacity: 1;
 }
 
 @media (pointer: coarse) {
-  .copy-control.is-overlay {
+  .copy-control--overlay {
     opacity: 1;
   }
 }

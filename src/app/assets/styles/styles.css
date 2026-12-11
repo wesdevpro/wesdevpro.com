@@ -826,10 +826,17 @@ a.content-card__tag--link:focus-visible {
 
 .detail-page__prose .content h2,
 .detail-page__prose .content h3,
-.detail-page__prose .content h4 {
+.detail-page__prose .content h4,
+.detail-page__prose .content .prose-heading {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   line-height: 1.2;
+}
+
+/* ProseHeading.vue lays a heading and its copy-link button out in a row,
+   where margins no longer collapse, so the wrapper carries the spacing. */
+.detail-page__prose .content .prose-heading > :is(h2, h3) {
+  margin: 0;
 }
 
 /* Nuxt Content wraps each heading in its own anchor link. The heading keeps
