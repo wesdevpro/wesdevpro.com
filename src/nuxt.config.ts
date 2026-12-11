@@ -183,6 +183,13 @@ export default defineNuxtConfig({
               return;
             }
 
+            // Nuxt Content imports its in-browser SQLite on demand. Named
+            // into "vendor", it landed in the entry chunk, so every page
+            // downloaded and preloaded the database worker on load.
+            if (id.includes("@sqlite.org/sqlite-wasm")) {
+              return;
+            }
+
             if (id.includes("@fortawesome")) {
               return "fontawesome";
             }

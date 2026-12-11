@@ -2,7 +2,7 @@
 
 ## Unreleased: interactions and content manager (2026-12-11)
 
-Branch `overnight/production-readiness-cms`, cut from `ccabce8`. Local, unsigned commits; not pushed or deployed. No dependency changes. Details in `docs/overnight/2026-12-11/HANDOFF.md`.
+Branch `overnight/production-readiness-cms`, cut from `ccabce8`. Local, signed commits; not pushed or deployed. No dependency changes. Details in `docs/overnight/2026-12-11/HANDOFF.md`.
 
 - **Hero word:** the highlighted word now opens the matching example in the workflow bench (copy-paste and follow-up open the CRM example, data-entry the invoice one, reporting and spreadsheet the report one; repetitive scrolls to the bench without choosing). A "See the examples" link beside Pause takes keyboard and screen-reader visitors to the bench; its text stays fixed so it never changes under a screen reader. The word holds still while a mouse is over it.
 - **Copy buttons:** code samples and Markdown code blocks get a Copy button, shown only where the browser allows clipboard access, with a visible and announced "Copied" or "Copy failed".
@@ -11,6 +11,7 @@ Branch `overnight/production-readiness-cms`, cut from `ccabce8`. Local, unsigned
 - **Buefy case study:** a live demo of real Buefy form components with size, type and disabled controls, and the template code that produces what you see.
 - **Content manager:** Decap CMS 3.19.0, vendored and integrity-checked, at `/admin/`, with collections mirroring `content.config.ts`. Not usable in production yet: login needs an OAuth app, a Netlify provider, and an approved `/admin` header policy (`docs/CMS.md`). `/admin/*` is sent `X-Robots-Tag: noindex, nofollow`; the public CSP is unchanged. `third-party-notices.txt` lists Decap.
 - **Build check:** `check-dist.mjs` skips the description, canonical and H1 rules for `/admin/` only; every other rule still applies to every page.
+- **Page weight:** Nuxt Content's in-browser SQLite is no longer bundled into the entry script. Every page now preloads about 455 KB less JavaScript and no longer downloads the 393 KB database wasm on load; it loads only if a client-side navigation has to query content.
 
 ## Unreleased: site redesign on the 12-column grid (2026-12-10)
 
