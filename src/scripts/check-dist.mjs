@@ -72,15 +72,21 @@ function check(html) {
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim()
   if (!title) problems.push('missing or empty <title>')
 
-  const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]
-  if (!description) problems.push('missing meta description')
-  else if (description.length > 170) problems.push(`meta description is ${description.length} chars (aim for 170 or fewer)`)
+  // Search rules apply to pages meant for search. A page that opts out with
+  // a robots noindex meta (the /admin/ content manager) skips them; every
+  // other rule below still applies to it.
+  const indexable = !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)
+  if (indexable) {
+    const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]
+    if (!description) problems.push('missing meta description')
+    else if (description.length > 170) problems.push(`meta description is ${description.length} chars (aim for 170 or fewer)`)
 
-  if (!/<link[^>]+rel="canonical"[^>]+href="https:\/\/wesdevpro\.com[^"]*"/i.test(html)) problems.push('missing canonical link')
+    if (!/<link[^>]+rel="canonical"[^>]+href="https:\/\/wesdevpro\.com[^"]*"/i.test(html)) problems.push('missing canonical link')
+
+    const h1Count = (html.match(/<h1[\s>]/gi) || []).length
+    if (h1Count !== 1) problems.push(`expected exactly one <h1>, found ${h1Count}`)
+  }
   if (!/<html[^>]+lang="en"/i.test(html)) problems.push('missing <html lang="en">')
-
-  const h1Count = (html.match(/<h1[\s>]/gi) || []).length
-  if (h1Count !== 1) problems.push(`expected exactly one <h1>, found ${h1Count}`)
 
   for (const img of html.match(/<img\b[^>]*>/gi) || []) {
     // Vue renders alt="" as a bare `alt`, which HTML treats as empty alt
