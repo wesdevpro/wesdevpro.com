@@ -36,7 +36,7 @@
       <ClientOnly>
         <div class="buefy-demo__preview">
           <b-field label="Project name" :label-for="`${uid}-name`" :type="type" :message="message">
-            <b-input :id="`${uid}-name`" v-model="name" :compat-fallthrough="false" :size="size" :disabled="disabled" />
+            <b-input :id="`${uid}-name`" v-model="name" :compat-fallthrough="false" icon-pack="fas" :size="size" :disabled="disabled" />
           </b-field>
           <b-field label="Stack">
             <b-taginput v-model="stack" aria-label="Stack" maxtags="3" aria-close-label="Remove tag" :size="size" :disabled="disabled" />
@@ -96,7 +96,8 @@ const code = computed(() => {
   const field = [type.value && `type="${type.value}"`, message.value && `message="${message.value}"`].filter(Boolean).join(' ')
   return [
     `<b-field label="Project name" label-for="demo-name"${field ? ` ${field}` : ''}>`,
-    `  <b-input id="demo-name" v-model="name" :compat-fallthrough="false"${extra} />`,
+    // Buefy's status icons default to the mdi pack; this site ships Font Awesome.
+    `  <b-input id="demo-name" v-model="name" :compat-fallthrough="false" icon-pack="fas"${extra} />`,
     `</b-field>`,
     `<b-field label="Stack">`,
     `  <b-taginput v-model="stack" aria-label="Stack" maxtags="3" aria-close-label="Remove tag"${extra} />`,
