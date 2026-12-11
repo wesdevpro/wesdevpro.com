@@ -11,7 +11,8 @@ const offlineWorkRoutes = Object.fromEntries(
     .filter((file) => file.endsWith(".md"))
     .filter((file) => {
       const frontmatter = readFileSync(new URL(file, workDir), "utf8").split(/^---\s*$/m)[1] ?? "";
-      return /^offline:\s*true\s*$/m.test(frontmatter);
+      // YAML booleans: true/True/TRUE, optionally followed by a ` # comment`.
+      return /^offline:[ \t]+(?:true|True|TRUE)(?:[ \t]+#.*|[ \t]*)$/m.test(frontmatter);
     })
     .map((file) => [`/work/${file.slice(0, -3)}`, { sitemap: false, robots: false }]),
 );
