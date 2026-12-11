@@ -14,7 +14,6 @@
       width="1600"
       height="900"
       :loading="eager ? 'eager' : 'lazy'"
-      :fetchpriority="eager ? 'high' : undefined"
       decoding="async"
     >
   </div>

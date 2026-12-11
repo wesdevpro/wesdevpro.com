@@ -18,9 +18,8 @@
         />
 
         <ul v-if="filtered.length" class="columns is-multiline is-variable is-6 listing-grid">
-          <li v-for="(post, index) in filtered" :key="post.path" class="column is-half-desktop is-full-tablet">
+          <li v-for="post in filtered" :key="post.path" class="column is-half-desktop is-full-tablet">
             <BlogCard
-              :eager="index === 0"
               :title="post.title"
               :description="post.description"
               :img-src="post.coverImage"
