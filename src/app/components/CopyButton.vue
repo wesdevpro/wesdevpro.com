@@ -51,18 +51,26 @@ onMounted(() => {
 
 onBeforeUnmount(() => clearTimeout(timer))
 
+// Each click is an attempt; only the latest may set the status or the timer,
+// so a slow earlier write can't replace a newer result.
+let attempt = 0
+
 async function copy(value: string) {
+  const current = ++attempt
   clearTimeout(timer)
   // Back to idle first, so a second copy inside the reset window changes the
   // live region again and is announced again.
   status.value = 'idle'
   await nextTick()
+  let result: 'copied' | 'failed'
   try {
     await navigator.clipboard.writeText(value)
-    status.value = 'copied'
+    result = 'copied'
   } catch {
-    status.value = 'failed'
+    result = 'failed'
   }
+  if (current !== attempt) return
+  status.value = result
   timer = setTimeout(() => (status.value = 'idle'), RESET_MS)
 }
 
