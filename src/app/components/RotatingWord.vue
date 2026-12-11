@@ -3,25 +3,48 @@
     <!-- Screen readers get the first word only, so the heading reads the
          same every time and nothing is announced on each change. -->
     <span class="is-sr-only">{{ words[0] }}</span>
-    <span ref="stack" class="rotating-word__stack" aria-hidden="true" :style="slotWidth ? { width: `${slotWidth}px` } : undefined">
-      <span
+    <!-- With `href`, each word is also a link for pointer and touch. It stays
+         out of the tab order: the parent provides the keyboard path. The
+         word holds still while a mouse is over it (not after a tap, which
+         would never send the matching leave). -->
+    <span
+      ref="stack"
+      class="rotating-word__stack"
+      aria-hidden="true"
+      :style="slotWidth ? { width: `${slotWidth}px` } : undefined"
+      @pointerenter="hovering = $event.pointerType === 'mouse'"
+      @pointerleave="hovering = false"
+    >
+      <component
+        :is="href ? 'a' : 'span'"
         v-for="(word, i) in words"
         :key="word"
         class="rotating-word__item"
         :class="{ 'is-current': i === index, 'was-current': i === previous }"
-      >{{ word }}</span>
+        :href="href"
+        :tabindex="href ? -1 : undefined"
+        @click="emit('choose', i, $event)"
+      >{{ word }}</component>
     </span>
   </span>
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ words: string[] }>()
+const props = defineProps<{
+  words: string[]
+  href?: string
+  /** Holds the current word, e.g. while the parent's link to it has focus. */
+  hold?: boolean
+}>()
+const emit = defineEmits<{ choose: [index: number, event: MouseEvent] }>()
 const paused = defineModel<boolean>("paused", { default: false })
+const index = defineModel<number>("index", { default: 0 })
 
 const INTERVAL_MS = 3200
 
-const index = ref(0)
 const previous = ref(-1)
+const hovering = ref(false)
+const stopped = computed(() => paused.value || props.hold || hovering.value)
 const stack = useTemplateRef<HTMLElement>("stack")
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -64,8 +87,8 @@ function start() {
 
 let reducedMotion = false
 
-watch(paused, (isPaused) => {
-  if (isPaused || reducedMotion) stop()
+watch(stopped, (isStopped) => {
+  if (isStopped || reducedMotion) stop()
   else start()
 })
 
@@ -75,7 +98,7 @@ onMounted(() => {
   measure()
   document.fonts.ready.then(measure)
   window.addEventListener("resize", measure)
-  if (!paused.value) start()
+  if (!stopped.value) start()
 })
 
 onBeforeUnmount(() => {
@@ -112,6 +135,23 @@ onBeforeUnmount(() => {
 
 .rotating-word__item:nth-child(even) {
   color: var(--color-link);
+}
+
+/* Only the word showing takes the pointer; the waiting ones sit on top of
+   it, invisible, and would otherwise catch the click. */
+.rotating-word__item:not(.is-current) {
+  pointer-events: none;
+}
+
+a.rotating-word__item {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.rotating-word__item:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
 }
 
 /* The incoming word rises into place while the outgoing one fades upward. */

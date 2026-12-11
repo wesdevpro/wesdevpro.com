@@ -147,7 +147,7 @@ const layouts: DiagramLayout[] = [
 ]
 
 const highlight = ref<string | null>(null)
-const activeDemo = useState<string>('activeDemo')
+const selectDemo = useSelectDemo()
 
 function lit(side: 'in' | 'out', index: number) {
   const input = inputs.find((item) => item.key === highlight.value)
@@ -155,13 +155,8 @@ function lit(side: 'in' | 'out', index: number) {
   return side === 'in' ? inputs.indexOf(input) === index : input.outputs.includes(index)
 }
 
-// Selects the matching demo and moves focus to its tab. Focusing scrolls it
-// into view (with the navbar offset from styles.css), and keyboard users
-// land on the tab list, where arrow keys continue.
-async function select(input: DiagramInput) {
-  activeDemo.value = input.demo
-  await nextTick()
-  document.getElementById(`demo-tab-${input.demo}`)?.focus()
+function select(input: DiagramInput) {
+  selectDemo(input.demo)
 }
 </script>
 
