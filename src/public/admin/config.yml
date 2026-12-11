@@ -1,8 +1,9 @@
 # Decap CMS configuration for wesdevpro.com. See docs/CMS.md.
 #
 # The content contract is src/content.config.ts (Zod). Every field below
-# mirrors a field there: same name, same optional/required, same type. When
-# the schema changes, change this file in the same commit.
+# mirrors a field there: same name and type, and the same optional/required
+# except for the two exceptions noted below. When the schema changes, change
+# this file in the same commit.
 #
 # Optional fields have no `default` on purpose. Decap writes a default into
 # the file on save, and an invented value is worse than a missing one.
@@ -13,6 +14,10 @@
 # when the optional object is absent, which blocked saving every case
 # study. Nothing else catches a half-filled object: `npm run generate`
 # passes with one (tested), so the object hints say what must be filled.
+#
+# Exception: an author's `github` is required here although the schema makes
+# it optional. It is the author's file name (`slug`) and the value blog posts
+# use to pick an author, so an author without one could not be saved or used.
 
 backend:
   name: github
@@ -113,7 +118,7 @@ collections:
         label: Headline figure
         widget: object
         required: false
-        hint: "One real, measured figure. Never a placeholder value. If you add one, fill in both Value and Label."
+        hint: "One real, measured figure. Never a placeholder value. If you add one, fill in Value and Label, and always Measured on and Source."
         fields:
           - { name: value, label: Value, widget: string, required: false }
           - { name: label, label: Label, widget: string, required: false }
@@ -188,5 +193,5 @@ collections:
     fields:
       - { name: name, label: Name, widget: string, required: false }
       - { name: avatar, label: Avatar, widget: string, required: false, hint: "A path under /images/. Outside images are blocked by the site's security policy." }
-      - { name: github, label: GitHub username, widget: string, required: false, hint: "Blog posts refer to an author by this value." }
+      - { name: github, label: GitHub username, widget: string, hint: "Also the file name. Blog posts refer to an author by this value." }
       - { name: url, label: URL, widget: string, required: false }

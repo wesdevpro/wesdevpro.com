@@ -30,14 +30,16 @@ pull request deploys like any other commit.
 ## Collections
 
 `src/public/admin/config.yml` mirrors the Zod schemas in
-`src/content.config.ts`, field for field. Change both in the same commit.
+`src/content.config.ts`, field for field, with two exceptions listed at the
+top of that file (the inner fields of optional objects, and an author's
+`github`, which is required in the CMS). Change both in the same commit.
 
 | Collection | Folder | Notes |
 |---|---|---|
 | Blog posts | `src/content/blog` | The category list is the schema enum. Author is chosen from the Authors collection by its `github` value, which is what the post page matches on. |
 | Work | `src/content/work` | `date` is a text field, because older entries use `MM-DD-YYYY`. |
 | Services | `src/content/services` | No new services from the CMS (three by decision). `relatedWork` entries must look like `/work/<slug>`. |
-| Authors | `src/content/authors` | JSON files. The file name is the GitHub username. |
+| Authors | `src/content/authors` | JSON files. The file name is the GitHub username, so that field is required in the CMS. |
 
 ### Optional fields
 
@@ -84,7 +86,6 @@ package, 1.x, with its default settings). For our files that means:
 - Long strings are folded at 80 characters.
 - Keys are written in the order the fields appear in `config.yml`.
 - Author JSON is written with 2-space indentation, and the existing files use 4.
-
 - Dates lose their quotes (`date: "2025-09-07"` becomes `date: 2025-09-07`).
   The schema coerces both to the same date.
 - CRLF line endings in Author JSON become LF.
