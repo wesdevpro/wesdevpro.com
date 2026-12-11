@@ -33,18 +33,16 @@
 const props = defineProps<{
   words: string[]
   href?: string
-  /** Holds the current word, e.g. while the parent's link to it has focus. */
-  hold?: boolean
 }>()
 const emit = defineEmits<{ choose: [index: number, event: MouseEvent] }>()
 const paused = defineModel<boolean>("paused", { default: false })
-const index = defineModel<number>("index", { default: 0 })
 
 const INTERVAL_MS = 3200
 
+const index = ref(0)
 const previous = ref(-1)
 const hovering = ref(false)
-const stopped = computed(() => paused.value || props.hold || hovering.value)
+const stopped = computed(() => paused.value || hovering.value)
 const stack = useTemplateRef<HTMLElement>("stack")
 let timer: ReturnType<typeof setInterval> | undefined
 

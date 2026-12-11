@@ -4,7 +4,7 @@
 
 Branch `overnight/production-readiness-cms`, cut from `ccabce8`. Local, unsigned commits; not pushed or deployed. No dependency changes. Details in `docs/overnight/2026-12-11/HANDOFF.md`.
 
-- **Hero word:** the highlighted word now opens the matching example in the workflow bench (copy-paste and follow-up open the CRM example, data-entry the invoice one, reporting and spreadsheet the report one; repetitive scrolls to the bench without choosing). A "See the … example" link beside Pause gives keyboard and screen-reader visitors the same path. The word holds still while a mouse is over it or the link has focus.
+- **Hero word:** the highlighted word now opens the matching example in the workflow bench (copy-paste and follow-up open the CRM example, data-entry the invoice one, reporting and spreadsheet the report one; repetitive scrolls to the bench without choosing). A "See the examples" link beside Pause takes keyboard and screen-reader visitors to the bench; its text stays fixed so it never changes under a screen reader. The word holds still while a mouse is over it.
 - **Copy buttons:** code samples and Markdown code blocks get a Copy button, shown only where the browser allows clipboard access, with a visible and announced "Copied" or "Copy failed".
 - **Section links:** h2 and h3 headings in posts and case studies get a "Copy link to section" button beside the heading. Heading ids and existing links are unchanged.
 - **Process steps:** on /services and the service pages, a step can be marked to keep your place with a toggle button on its title; all steps stay visible.

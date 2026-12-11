@@ -5,7 +5,7 @@
         <div class="columns is-multiline is-vcentered is-variable is-8">
           <div class="column is-7-desktop is-full-tablet">
             <p class="eyebrow">Software Engineering for Small Businesses</p>
-            <h1 class="title">I build software that takes the <EmphasisWord><RotatingWord v-model:paused="wordPaused" v-model:index="wordIndex" :words="HERO_WORDS" href="#automation-examples" :hold="linkHeld" @choose="openExample" /></EmphasisWord> work off your team's plate.</h1>
+            <h1 class="title">I build software that takes the <EmphasisWord><RotatingWord v-model:paused="wordPaused" :words="HERO_WORDS" href="#automation-examples" @choose="openExample" /></EmphasisWord> work off your team's plate.</h1>
             <div class="hero-word-controls">
               <!-- WCAG 2.2.2: anything that changes on its own for more than
                    five seconds needs a way to stop it. Hidden, like the motion,
@@ -19,21 +19,11 @@
                 <span class="icon is-small" aria-hidden="true"><i class="fas" :class="wordPaused ? 'fa-play' : 'fa-pause'" /></span>
                 <span>{{ wordPaused ? "Play" : "Pause" }}</span>
               </button>
-              <!-- The keyboard and screen reader way into the example the word
-                   names (the word itself is a pointer-only link). The word holds
-                   while this has focus, so its target cannot change under it.
-                   It is set in the mono face, so a width in `ch` fits the
-                   longest label exactly and the link never reflows. -->
-              <a
-                href="#automation-examples"
-                class="hero-word-link"
-                :style="{ '--label-chars': LONGEST_LABEL }"
-                @click="onLinkClick"
-                @focus="linkHeld = true"
-                @blur="linkHeld = false"
-                @pointerdown="linkHeld = true"
-                @pointercancel="linkHeld = false"
-              >{{ wordLabel }} <span aria-hidden="true">-&gt;</span></a>
+              <!-- The keyboard and screen reader way to the examples. Its text
+                   stays fixed: text that followed the word would change under
+                   a screen reader's reading cursor. The word itself is the
+                   pointer shortcut to the example it names. -->
+              <a href="#automation-examples" class="hero-word-link">See the examples <span aria-hidden="true">-&gt;</span></a>
             </div>
             <p class="subtitle is-4">I build custom tools, connect the systems you already use, and make websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy.</p>
             <div class="hero-actions">
@@ -68,18 +58,7 @@ const WORD_DEMOS: Record<string, string> = {
   "follow-up": "crm",
 }
 
-function labelFor(word: string) {
-  const tab = workflows.find((workflow) => workflow.id === WORD_DEMOS[word])?.tab
-  return tab ? `See the ${tab} example` : "See the examples"
-}
-
-// Characters in the longest label, plus " ->".
-const LONGEST_LABEL = Math.max(...HERO_WORDS.map((word) => labelFor(word).length)) + 3
-
 const wordPaused = ref(false)
-const wordIndex = ref(0)
-const linkHeld = ref(false)
-const wordLabel = computed(() => labelFor(HERO_WORDS[wordIndex.value]!))
 
 const selectDemo = useSelectDemo()
 
@@ -89,13 +68,6 @@ function openExample(index: number, event: MouseEvent) {
     event.preventDefault()
     selectDemo(id)
   }
-}
-
-function onLinkClick(event: MouseEvent) {
-  openExample(wordIndex.value, event)
-  // A tap on some touch screens never focuses the link, so no blur would
-  // let the word go.
-  linkHeld.value = document.activeElement === event.currentTarget
 }
 </script>
 
@@ -151,9 +123,7 @@ function onLinkClick(event: MouseEvent) {
   color: var(--color-accent);
 }
 
-/* Each character is 1ch plus the label tracking. */
 .hero-word-link {
-  min-width: calc(var(--label-chars) * (1ch + var(--tracking-label)));
   white-space: nowrap;
   text-decoration: none;
 }
