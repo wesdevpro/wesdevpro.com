@@ -29,4 +29,12 @@ const pre = useTemplateRef<HTMLPreElement>('pre')
   padding: var(--space-sm);
   margin: 0;
 }
+
+/* Touch screens show the copy button all the time (no hover), so the first
+   line starts below it instead of running under it. */
+@media (pointer: coarse) {
+  .code-sample__pre {
+    padding-top: calc(1.5rem + 2 * var(--space-2xs));
+  }
+}
 </style>

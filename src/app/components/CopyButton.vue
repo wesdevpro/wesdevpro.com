@@ -34,7 +34,34 @@ const props = withDefaults(
   { icon: 'fa-copy', iconOnly: false, copiedText: 'Copied', overlay: false },
 )
 
-const { supported, status, copy } = useClipboardCopy()
+const RESET_MS = 2000
+
+// False on the server and in browsers without the Clipboard API (or outside
+// a secure context), so those render no button rather than one that fails.
+const supported = ref(false)
+const status = ref<'idle' | 'copied' | 'failed'>('idle')
+let timer: ReturnType<typeof setTimeout> | undefined
+
+onMounted(() => {
+  supported.value = window.isSecureContext && typeof navigator.clipboard?.writeText === 'function'
+})
+
+onBeforeUnmount(() => clearTimeout(timer))
+
+async function copy(value: string) {
+  clearTimeout(timer)
+  // Back to idle first, so a second copy inside the reset window changes the
+  // live region again and is announced again.
+  status.value = 'idle'
+  await nextTick()
+  try {
+    await navigator.clipboard.writeText(value)
+    status.value = 'copied'
+  } catch {
+    status.value = 'failed'
+  }
+  timer = setTimeout(() => (status.value = 'idle'), RESET_MS)
+}
 
 const visibleText = computed(() => {
   if (status.value === 'copied') return props.copiedText
@@ -57,7 +84,7 @@ const announcement = computed(() => {
   min-width: 1.5rem;
   min-height: 1.5rem;
   padding: var(--space-3xs) var(--space-2xs);
-  border: 1px solid var(--color-border);
+  border: var(--border-hairline);
   border-radius: var(--radius-sm);
   background: var(--color-surface-1);
   font-family: var(--font-mono);

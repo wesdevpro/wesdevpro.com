@@ -31,6 +31,14 @@ defineProps({
 .prose-pre:not(:last-child) {
   margin-bottom: var(--bulma-content-block-margin-bottom);
 }
+
+/* Touch screens show the copy button all the time (no hover), so the first
+   line starts below it instead of running under it. */
+@media (pointer: coarse) {
+  .prose-pre > pre {
+    padding-top: calc(1.5rem + 2 * var(--space-2xs));
+  }
+}
 </style>
 
 <style>
