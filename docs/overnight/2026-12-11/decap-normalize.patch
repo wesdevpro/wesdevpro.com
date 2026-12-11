@@ -1,0 +1,128 @@
+Decap CMS normalization patch. NOT committed. Apply with:
+  git apply docs/overnight/2026-12-11/decap-normalize.patch
+from the repo root, then review, run lint/generate/check, and commit it yourself.
+
+Why: Decap (yaml 1.10.3) drops YAML comments when it saves an entry. These
+hunks move every frontmatter comment into an HTML comment at the top of the
+body, which Decap keeps byte for byte (bodies use the raw-only markdown
+widget). Nothing is deleted; the wording is unchanged apart from the buefy.md
+note gaining a one-line heading.
+
+  1. blog/buefy-migration.md       TODO(wesley) note -> body comment
+  2. services/systems-integration  relatedWork note  -> body comment
+  3. work/buefy.md                 stack + stat provenance notes -> body comment
+  4. work/bluebird-theatre.md, work/imagine-land-works.md:
+     date "01-01-2026" -> "2026-01-01". SEPARATE, OPTIONAL hunk: a latent
+     timezone fix, not needed for the CMS. z.coerce.date() hands the string to
+     new Date(); "MM-DD-YYYY" is not ISO, so it is parsed as local midnight,
+     while "YYYY-MM-DD" is parsed as UTC midnight. Builds run in UTC today so
+     nothing visible changes. Both entries have dateVerified: false, so the
+     date is hidden either way. Drop these two hunks if you prefer.
+
+diff --git a/src/content/blog/buefy-migration.md b/src/content/blog/buefy-migration.md
+index de139b6..fa22467 100644
+--- a/src/content/blog/buefy-migration.md
++++ b/src/content/blog/buefy-migration.md
+@@ -11,13 +11,16 @@ date: "2025-09-07"
+ updated: "2026-12-07"
+ coverImage: "/images/buefy-banner.png"
+ author: "wesdevpro"
+-# TODO(wesley): if you measured bundle size or load time before and after the
+-# port, add the numbers and how they were measured. The earlier "about 30%"
+-# figure was removed because it had no source. Also confirm whether the Vue 3
+-# documentation and migration guide are still outstanding; if so, say so in
+-# "Where It Stands".
+ ---
+ 
++<!--
++TODO(wesley): if you measured bundle size or load time before and after the
++port, add the numbers and how they were measured. The earlier "about 30%"
++figure was removed because it had no source. Also confirm whether the Vue 3
++documentation and migration guide are still outstanding; if so, say so in
++"Where It Stands".
++-->
++
+ Vue 2 reached end of life on December 31, 2023, which meant no more security fixes or browser compatibility updates for anything still built on it. Buefy, the Bulma-based component library I now maintain, was one of those things, so moving it to Vue 3 stopped being optional and became the only way to keep it usable. I did that work with the [Buefy Vue 3 development team](https://github.com/buefy/buefy-vue3-development-team), and this post covers what the port involved.
+ 
+ ## What Changed in the Code
+diff --git a/src/content/services/systems-integration.md b/src/content/services/systems-integration.md
+index 91d02a1..74abd34 100644
+--- a/src/content/services/systems-integration.md
++++ b/src/content/services/systems-integration.md
+@@ -40,11 +40,14 @@ faq:
+     answer: "Vendors change their APIs from time to time, which is why every integration I build includes error alerts. If a connection breaks, you hear about it instead of discovering missing records weeks later. The documentation also explains how each connection works, so I or another developer can fix it quickly."
+   - question: "Is it safe to connect my business systems this way?"
+     answer: "I use each vendor's official authentication, give every integration only the access it needs, and store credentials in the platform's secret storage rather than in code. Data moves directly between your systems wherever possible. I document exactly what each integration can read and write, so you always know what has access to what."
+-# relatedWork: add a case study here once one actually shows integration
+-# work. Imagine Land Works is a website project, so it isn't listed.
+ order: 2
+ ---
+ 
++<!--
++relatedWork: add a case study here once one actually shows integration
++work. Imagine Land Works is a website project, so it isn't listed.
++-->
++
+ Most small businesses already pay for good tools. The cost hides in the gaps between them: the inquiry someone retypes into the CRM, the invoice copied into the books, the report rebuilt from three exports every Monday.
+ 
+ I close those gaps by connecting the systems you already use, so information is entered once and shows up everywhere it is needed. Where AI helps, such as sorting a busy inbox or reading an invoice, I add it with a person approving the result.
+diff --git a/src/content/work/bluebird-theatre.md b/src/content/work/bluebird-theatre.md
+index 40308c8..965bf17 100644
+--- a/src/content/work/bluebird-theatre.md
++++ b/src/content/work/bluebird-theatre.md
+@@ -1,7 +1,7 @@
+ ---
+ name: BlueBird Theatre
+ description: "A concept site built for a local community theater, not a delivered client engagement."
+-date: "01-01-2026"
++date: "2026-01-01"
+ dateVerified: false
+ order: 3
+ concept: true
+diff --git a/src/content/work/buefy.md b/src/content/work/buefy.md
+index 5ca0cd5..e0aea2d 100644
+--- a/src/content/work/buefy.md
++++ b/src/content/work/buefy.md
+@@ -8,11 +8,7 @@ featured: true
+ repoUrl: "https://github.com/buefy/buefy"
+ coverImage: "/images/buefy-banner.png"
+ collaborators: ["kikuo", "buefy-vue3-development-team"]
+-stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"] # verified against buefy/buefy package.json, 2026-12-05
+-# Measured from the public npm downloads API (api.npmjs.org), summed across
+-# 18-month windows because the API caps a single range at 18 months. The
+-# earlier "2.8M all-time" figure was one 18-month window, not the total.
+-# Re-measure and update `asOf` before changing these numbers.
++stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"]
+ stat:
+   value: "19.7M"
+   label: "npm downloads, all-time"
+@@ -23,6 +19,16 @@ secondaryStat:
+   label: "npm downloads, past 12 months"
+ ---
+ 
++<!--
++Frontmatter notes, kept here because the CMS drops YAML comments on save.
++- stack: verified against buefy/buefy package.json, 2026-12-05.
++- stat and secondaryStat: measured from the public npm downloads API
++  (api.npmjs.org), summed across 18-month windows because the API caps a
++  single range at 18 months. The earlier "2.8M all-time" figure was one
++  18-month window, not the total. Re-measure and update `asOf` before
++  changing these numbers.
++-->
++
+ I'm the lead maintainer of Buefy, an open source component library that gives Vue developers ready-made buttons, forms, tables, dialogs, and other interface pieces styled with Bulma. I led its migration from Vue 2 to Vue 3 as part of the [buefy-vue3-development-team](https://github.com/buefy/buefy-vue3-development-team), working alongside co-maintainer Kikuo Emoto.
+ 
+ This isn't client work, but it is the clearest public evidence of how I handle software that other people depend on.
+diff --git a/src/content/work/imagine-land-works.md b/src/content/work/imagine-land-works.md
+index fd49b11..2de532e 100644
+--- a/src/content/work/imagine-land-works.md
++++ b/src/content/work/imagine-land-works.md
+@@ -5,7 +5,7 @@ client: "Imagine Land Works"
+ sector: "Landscaping and land clearing"
+ tags: ["client-work", "website", "small-business"]
+ liveUrl: "https://imaginelandworks.com"
+-date: "01-01-2026"
++date: "2026-01-01"
+ dateVerified: false
+ order: 1
+ ---

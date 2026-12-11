@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Content Manager · wesdevpro.com</title>
+    <!-- Absolute, so /admin without the trailing slash still finds it. -->
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+    <!-- Decap's own styles grey out every link (3.4:1 on its background);
+         this keeps the privacy link readable (about 7:1). -->
+    <style>
+      .admin-footer { padding: 0.5rem 1rem; font: 14px/1.4 system-ui, sans-serif; }
+      .admin-footer a { color: #1f4f9a; text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <noscript>The content manager needs JavaScript.</noscript>
+    <!-- Logging in here goes through GitHub and Netlify; the notice is one
+         click away, as on every other page. -->
+    <footer class="admin-footer"><a href="/privacy">Privacy notice</a></footer>
+    <!-- Decap CMS, vendored at an exact version. See VENDORED.md. -->
+    <script src="/admin/decap-cms.js"></script>
+  </body>
+</html>

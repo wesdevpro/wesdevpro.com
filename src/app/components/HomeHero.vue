@@ -5,19 +5,26 @@
         <div class="columns is-multiline is-vcentered is-variable is-8">
           <div class="column is-7-desktop is-full-tablet">
             <p class="eyebrow">Software Engineering for Small Businesses</p>
-            <h1 class="title">I build software that takes the <EmphasisWord><RotatingWord v-model:paused="wordPaused" :words="HERO_WORDS" /></EmphasisWord> work off your team's plate.</h1>
-            <!-- WCAG 2.2.2: anything that changes on its own for more than
-                 five seconds needs a way to stop it. Hidden, like the motion,
-                 for visitors who ask for reduced motion. -->
-            <button
-              type="button"
-              class="hero-word-toggle"
-              :aria-label="wordPaused ? 'Play the changing word' : 'Pause the changing word'"
-              @click="wordPaused = !wordPaused"
-            >
-              <span class="icon is-small" aria-hidden="true"><i class="fas" :class="wordPaused ? 'fa-play' : 'fa-pause'" /></span>
-              <span>{{ wordPaused ? "Play" : "Pause" }}</span>
-            </button>
+            <h1 class="title">I build software that takes the <EmphasisWord><RotatingWord v-model:paused="wordPaused" :words="HERO_WORDS" href="#automation-examples" @choose="openExample" /></EmphasisWord> work off your team's plate.</h1>
+            <div class="hero-word-controls">
+              <!-- WCAG 2.2.2: anything that changes on its own for more than
+                   five seconds needs a way to stop it. Hidden, like the motion,
+                   for visitors who ask for reduced motion. -->
+              <button
+                type="button"
+                class="hero-word-toggle"
+                :aria-label="wordPaused ? 'Play the changing word' : 'Pause the changing word'"
+                @click="wordPaused = !wordPaused"
+              >
+                <span class="icon is-small" aria-hidden="true"><i class="fas" :class="wordPaused ? 'fa-play' : 'fa-pause'" /></span>
+                <span>{{ wordPaused ? "Play" : "Pause" }}</span>
+              </button>
+              <!-- The keyboard and screen reader way to the examples. Its text
+                   stays fixed: text that followed the word would change under
+                   a screen reader's reading cursor. The word itself is the
+                   pointer shortcut to the example it names. -->
+              <a href="#automation-examples" class="hero-word-link">See the examples <span aria-hidden="true">-&gt;</span></a>
+            </div>
             <p class="subtitle is-4">I build custom tools, connect the systems you already use, and make websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy.</p>
             <div class="hero-actions">
               <NuxtLink to="/contact" class="button is-primary is-medium">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
@@ -38,7 +45,33 @@
 // screen readers hear and the one shown without motion.
 const HERO_WORDS = ["repetitive", "copy-paste", "data-entry", "reporting", "spreadsheet", "follow-up"]
 
+// The bench example each word names, where one honestly matches: copying
+// leads into a CRM and setting the follow-up reminder are the contact form
+// example, retyping invoices is data entry, and the weekly report starts as
+// a pasted spreadsheet. "repetitive" is all of them, so it opens the bench
+// without choosing.
+const WORD_DEMOS: Record<string, string> = {
+  "copy-paste": "crm",
+  "data-entry": "invoice",
+  reporting: "report",
+  spreadsheet: "report",
+  "follow-up": "crm",
+}
+
 const wordPaused = ref(false)
+
+const selectDemo = useSelectDemo()
+
+function openExample(index: number, event: MouseEvent) {
+  // A modified or non-primary click keeps the browser's own link behaviour
+  // (new tab, new window, download).
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const id = WORD_DEMOS[HERO_WORDS[index]!]
+  if (id) {
+    event.preventDefault()
+    selectDemo(id)
+  }
+}
 </script>
 
 <style scoped>
@@ -59,11 +92,18 @@ const wordPaused = ref(false)
   margin-bottom: 0;
 }
 
-.home-hero .hero-word-toggle + .subtitle {
+.home-hero .hero-word-controls + .subtitle {
   margin-top: 0;
 }
 
-.hero-word-toggle {
+.hero-word-controls {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-sm);
+}
+
+.hero-word-toggle,
+.hero-word-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
@@ -81,8 +121,14 @@ const wordPaused = ref(false)
   transition: color var(--dur-fast) var(--ease-standard);
 }
 
-.hero-word-toggle:hover {
+.hero-word-toggle:hover,
+.hero-word-link:hover {
   color: var(--color-accent);
+}
+
+.hero-word-link {
+  white-space: nowrap;
+  text-decoration: none;
 }
 
 .hero-word-toggle .icon {

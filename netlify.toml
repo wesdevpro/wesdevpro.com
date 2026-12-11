@@ -36,6 +36,17 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# The content manager (src/public/admin, docs/CMS.md) is never indexed. Its
+# HTML also carries a robots meta tag; this covers config.yml and the script.
+# robots.txt does not disallow /admin, so crawlers can see this header.
+# Login does not work yet: the /* policy above also applies here and blocks
+# api.github.com. The proposed admin policy is in docs/CMS.md and needs the
+# owner's approval.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Redirects live in src/nuxt.config.ts routeRules, which nuxt generate writes
 # to `_redirects`. Don't add [[redirects]] here: Netlify reads `_redirects`
 # first, and its final `/* /404.html 404` catch-all matches before any rule in

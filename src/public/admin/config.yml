@@ -1,0 +1,201 @@
+# Decap CMS configuration for wesdevpro.com. See docs/CMS.md.
+#
+# The content contract is src/content.config.ts (Zod). Every field below
+# mirrors a field there: same name and type, and the same optional/required
+# except for the two exceptions noted below. When the schema changes, change
+# this file in the same commit.
+#
+# Optional fields have no `default` on purpose. Decap writes a default into
+# the file on save, and an invented value is worse than a missing one.
+#
+# Exception: the subfields of the optional objects (testimonial, stat,
+# secondaryStat) are marked required: false although the schema requires
+# them when the object is present. Decap validates required subfields even
+# when the optional object is absent, which blocked saving every case
+# study. Nothing else catches a half-filled object: `npm run generate`
+# passes with one (tested), so the object hints say what must be filled.
+#
+# Exception: an author's `github` is required here although the schema makes
+# it optional. It is the author's file name (`slug`) and the value blog posts
+# use to pick an author, so an author without one could not be saved or used.
+
+backend:
+  name: github
+  repo: wesdevpro/wesdevpro.com
+  branch: main
+
+# Every save is a branch and a pull request. Publishing from the CMS merges
+# that pull request, so the real review gate is GitHub branch protection on
+# `main` (required reviews), not this setting. See docs/CMS.md.
+publish_mode: editorial_workflow
+
+# Only used when the CMS page is served from localhost and a pinned
+# decap-server is running on 127.0.0.1:8081. Ignored in production.
+local_backend: true
+
+site_url: https://wesdevpro.com
+display_url: https://wesdevpro.com
+
+media_folder: src/public/images
+public_folder: /images
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{date}})"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text, required: false, hint: "Used as the meta description. 170 characters at most." }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - name: category
+        label: Category
+        widget: select
+        required: false
+        options:
+          - AI for small businesses
+          - Business automation
+          - Website strategy
+          - Software engineering
+          - Open source
+          - Business technology
+          - Behind the build
+      - { name: date, label: Published, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
+      - { name: updated, label: Updated, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true, required: false, hint: "Set only when the post changed in substance. Feeds dateModified." }
+      - { name: coverImage, label: Cover image, widget: string, required: false, hint: "A path under /images/, e.g. /images/buefy-banner.png." }
+      # The post page matches this against each author's `github` value.
+      - { name: author, label: Author, widget: relation, collection: authors, value_field: github, search_fields: [name, github], display_fields: [name] }
+      # Raw Markdown only: the rich editor rewrites MDC blocks such as
+      # ::migration-changes, tables and HTML comments when it saves.
+      - { name: body, label: Body, widget: markdown, modes: [raw] }
+
+  - name: work
+    label: Work
+    label_singular: Case study
+    folder: src/content/work
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}}"
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: description, label: Description, widget: text, required: false }
+      - { name: client, label: Client, widget: string, required: false, hint: "Leave empty for work that had no client. Never guess." }
+      - { name: sector, label: Sector, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: stack, label: Stack, widget: list, required: false, hint: "Technologies actually used." }
+      # A string, not a date picker: older entries use MM-DD-YYYY, and a
+      # picker would rewrite them on every save.
+      - { name: date, label: Date, widget: string, pattern: ['^(\d{4}-\d{2}-\d{2}|\d{2}-\d{2}-\d{4})$', "YYYY-MM-DD"] }
+      # The site treats a missing dateVerified as true, but Decap shows a
+      # missing boolean as off. `default` covers new entries; every existing
+      # entry sets the field explicitly, so the switch always shows what the
+      # site does.
+      - { name: dateVerified, label: Date verified, widget: boolean, required: false, default: true, hint: "Turn off when the date is a placeholder: the site then hides the date instead of showing it." }
+      - { name: order, label: Order, widget: number, value_type: int, required: false, hint: "Sort key on /work. 1 comes first." }
+      - { name: featured, label: Featured, widget: boolean, required: false, hint: "Adds the accent keyline on the Work index." }
+      - { name: concept, label: Concept, widget: boolean, required: false, hint: "For work that was not delivered to a client. Shows a Concept label and keeps it off the homepage." }
+      - { name: offline, label: Offline, widget: boolean, required: false, hint: "Hides the entry everywhere; its page returns 404 and the next build leaves it out of the sitemap. If another page still links to it, the build fails until that link is removed." }
+      - { name: repoUrl, label: Repository URL, widget: string, required: false }
+      - { name: liveUrl, label: Live site URL, widget: string, required: false }
+      - { name: coverImage, label: Cover image, widget: string, required: false, hint: "A path under /images/." }
+      - { name: screenshots, label: Screenshots, widget: list, required: false, hint: "Paths under /images/." }
+      - name: testimonial
+        label: Testimonial
+        widget: object
+        required: false
+        hint: "Only a real quote from a real client, with their permission. Never a placeholder. If you add one, fill in both Quote and Author."
+        fields:
+          - { name: quote, label: Quote, widget: text, required: false }
+          - { name: author, label: Author, widget: string, required: false }
+          - { name: business, label: Business, widget: string, required: false }
+      - { name: collaborators, label: Collaborators, widget: list, required: false }
+      - name: stat
+        label: Headline figure
+        widget: object
+        required: false
+        hint: "One real, measured figure. Never a placeholder value. If you add one, fill in Value and Label, and always Measured on and Source."
+        fields:
+          - { name: value, label: Value, widget: string, required: false }
+          - { name: label, label: Label, widget: string, required: false }
+          - { name: asOf, label: Measured on, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true, required: false }
+          - { name: source, label: Source, widget: string, required: false }
+      - name: secondaryStat
+        label: Secondary figure
+        widget: object
+        required: false
+        hint: "Same measurement date and source as the headline figure. If you add one, fill in both Value and Label."
+        fields:
+          - { name: value, label: Value, widget: string, required: false }
+          - { name: label, label: Label, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown, modes: [raw] }
+
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    extension: md
+    format: frontmatter
+    # Three services by decision; new ones are added in code review, not here.
+    create: false
+    identifier_field: title
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: headline, label: Headline, widget: string, required: false, hint: "The H1 on the service page." }
+      - { name: summary, label: Summary, widget: text, required: false, hint: "One sentence. Used on cards and as the meta description." }
+      - { name: seoTitle, label: SEO title, widget: string, required: false, hint: "The <title>, without the site name." }
+      - { name: whoFor, label: Who it is for, widget: text, required: false }
+      - name: problems
+        label: Problems
+        widget: list
+        required: false
+        fields:
+          - { name: problem, label: Problem, widget: text }
+          - { name: solution, label: Solution, widget: text }
+      - { name: includes, label: Includes, widget: list, required: false }
+      - { name: excludes, label: Excludes, widget: list, required: false }
+      - name: useCases
+        label: Use cases
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: body, label: Body, widget: text }
+      - name: faq
+        label: FAQ
+        widget: list
+        required: false
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
+      - name: relatedWork
+        label: Related work
+        widget: list
+        required: false
+        field: { name: path, label: Path, widget: string, pattern: ['^/work/[a-z0-9-]+$', "A case study path, e.g. /work/buefy"] }
+      - { name: startingPrice, label: Starting price, widget: string, required: false, hint: "Leave empty unless there is a real, current price. Never a placeholder." }
+      - { name: order, label: Order, widget: number, value_type: int, required: false }
+      - { name: body, label: Body, widget: markdown, modes: [raw], required: false }
+
+  - name: authors
+    label: Authors
+    label_singular: Author
+    folder: src/content/authors
+    extension: json
+    format: json
+    create: true
+    slug: "{{github}}"
+    identifier_field: name
+    fields:
+      - { name: name, label: Name, widget: string, required: false }
+      - { name: avatar, label: Avatar, widget: string, required: false, hint: "A path under /images/. Outside images are blocked by the site's security policy." }
+      - { name: github, label: GitHub username, widget: string, hint: "Also the file name. Blog posts refer to an author by this value." }
+      - { name: url, label: URL, widget: string, required: false }

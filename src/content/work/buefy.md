@@ -3,6 +3,7 @@ name: Buefy
 description: "Open source Vue component library. I'm the lead maintainer and led its migration from Vue 2 to Vue 3."
 tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
+dateVerified: true
 order: 2
 featured: true
 repoUrl: "https://github.com/buefy/buefy"
@@ -44,6 +45,9 @@ I refactored components to Vue 3's Composition API where it made the code easier
 The library is written in TypeScript and Vue 3, styled with Bulma and Sass, bundled with Rollup, and tested with Vitest. Some third-party packages Buefy depended on were never updated for Vue 3, so I either upgraded them, forked them, or replaced them with small internal implementations.
 
 I used automated component tests throughout, so each refactor could be checked against the expected behavior instead of by eye. That safety net is what made it possible to change a large codebase in small steps.
+
+::buefy-demo
+::
 
 ## Technical Challenges
 

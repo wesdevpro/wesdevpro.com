@@ -67,20 +67,28 @@ function visibleText(html) {
     .replace(/&nbsp;/g, ' ')
 }
 
-function check(html) {
+function check(html, page) {
   const problems = []
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim()
   if (!title) problems.push('missing or empty <title>')
 
-  const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]
-  if (!description) problems.push('missing meta description')
-  else if (description.length > 170) problems.push(`meta description is ${description.length} chars (aim for 170 or fewer)`)
+  // Search rules apply to pages meant for search. The /admin/ content
+  // manager is not one: it is noindex and has no description, canonical or
+  // H1. It is exempted by path, not by its robots meta, so a public page that
+  // is noindex by mistake still fails here. Every other rule below still
+  // applies to it.
+  const isAdmin = page === '/admin' || page.startsWith('/admin/')
+  if (!isAdmin) {
+    const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]
+    if (!description) problems.push('missing meta description')
+    else if (description.length > 170) problems.push(`meta description is ${description.length} chars (aim for 170 or fewer)`)
 
-  if (!/<link[^>]+rel="canonical"[^>]+href="https:\/\/wesdevpro\.com[^"]*"/i.test(html)) problems.push('missing canonical link')
+    if (!/<link[^>]+rel="canonical"[^>]+href="https:\/\/wesdevpro\.com[^"]*"/i.test(html)) problems.push('missing canonical link')
+
+    const h1Count = (html.match(/<h1[\s>]/gi) || []).length
+    if (h1Count !== 1) problems.push(`expected exactly one <h1>, found ${h1Count}`)
+  }
   if (!/<html[^>]+lang="en"/i.test(html)) problems.push('missing <html lang="en">')
-
-  const h1Count = (html.match(/<h1[\s>]/gi) || []).length
-  if (h1Count !== 1) problems.push(`expected exactly one <h1>, found ${h1Count}`)
 
   for (const img of html.match(/<img\b[^>]*>/gi) || []) {
     // Vue renders alt="" as a bare `alt`, which HTML treats as empty alt
@@ -116,8 +124,8 @@ for (const file of files.sort()) {
   const html = await readFile(file, 'utf-8')
   // netlify-static redirect stubs, if any, are not pages.
   if (/<meta[^>]+http-equiv="refresh"/i.test(html)) continue
-  const problems = check(html)
   const page = '/' + relative(root, file).split(sep).join('/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')
+  const problems = check(html, page)
   if (problems.length) {
     failures += problems.length
     console.log(`FAIL ${page}`)
