@@ -13,13 +13,13 @@
         <fieldset :disabled="!ready">
           <legend class="label">Size</legend>
           <label v-for="option in SIZES" :key="option.label" class="buefy-demo__choice">
-            <input v-model="size" type="radio" name="buefy-demo-size" :value="option.value"> {{ option.label }}
+            <input v-model="size" type="radio" :name="`${uid}-size`" :value="option.value"> {{ option.label }}
           </label>
         </fieldset>
         <fieldset :disabled="!ready">
           <legend class="label">Type</legend>
           <label v-for="option in TYPES" :key="option.label" class="buefy-demo__choice">
-            <input v-model="type" type="radio" name="buefy-demo-type" :value="option.value"> {{ option.label }}
+            <input v-model="type" type="radio" :name="`${uid}-type`" :value="option.value"> {{ option.label }}
           </label>
         </fieldset>
         <fieldset :disabled="!ready">
@@ -35,8 +35,8 @@
            default height, so nothing below moves when it arrives. -->
       <ClientOnly>
         <div class="buefy-demo__preview">
-          <b-field label="Project name" label-for="demo-name" :type="type" :message="message">
-            <b-input id="demo-name" v-model="name" :compat-fallthrough="false" :size="size" :disabled="disabled" />
+          <b-field label="Project name" :label-for="`${uid}-name`" :type="type" :message="message">
+            <b-input :id="`${uid}-name`" v-model="name" :compat-fallthrough="false" :size="size" :disabled="disabled" />
           </b-field>
           <b-field label="Stack">
             <b-taginput v-model="stack" aria-label="Stack" maxtags="3" aria-close-label="Remove tag" :size="size" :disabled="disabled" />
@@ -69,8 +69,11 @@ const TYPES = [
 ]
 const MESSAGES: Record<string, string> = {
   'is-success': 'That name is free.',
-  'is-danger': 'Give the project a name.',
+  'is-danger': 'That name is taken.',
 }
+
+// Ids and radio-group names stay unique if the demo appears twice on a page.
+const uid = useId()
 
 const size = ref<string | undefined>(undefined)
 const type = ref<string | undefined>(undefined)
