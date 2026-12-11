@@ -32,6 +32,7 @@
                 @focus="linkHeld = true"
                 @blur="linkHeld = false"
                 @pointerdown="linkHeld = true"
+                @pointercancel="linkHeld = false"
               >{{ wordLabel }} <span aria-hidden="true">-&gt;</span></a>
             </div>
             <p class="subtitle is-4">I build custom tools, connect the systems you already use, and make websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy.</p>
