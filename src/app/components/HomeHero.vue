@@ -63,6 +63,9 @@ const wordPaused = ref(false)
 const selectDemo = useSelectDemo()
 
 function openExample(index: number, event: MouseEvent) {
+  // A modified or non-primary click keeps the browser's own link behaviour
+  // (new tab, new window, download).
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const id = WORD_DEMOS[HERO_WORDS[index]!]
   if (id) {
     event.preventDefault()
