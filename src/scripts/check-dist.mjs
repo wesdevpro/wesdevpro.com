@@ -67,16 +67,18 @@ function visibleText(html) {
     .replace(/&nbsp;/g, ' ')
 }
 
-function check(html) {
+function check(html, page) {
   const problems = []
   const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim()
   if (!title) problems.push('missing or empty <title>')
 
-  // Search rules apply to pages meant for search. A page that opts out with
-  // a robots noindex meta (the /admin/ content manager) skips them; every
-  // other rule below still applies to it.
-  const indexable = !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)
-  if (indexable) {
+  // Search rules apply to pages meant for search. The /admin/ content
+  // manager is not one: it is noindex and has no description, canonical or
+  // H1. It is exempted by path, not by its robots meta, so a public page that
+  // is noindex by mistake still fails here. Every other rule below still
+  // applies to it.
+  const isAdmin = page === '/admin' || page.startsWith('/admin/')
+  if (!isAdmin) {
     const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]
     if (!description) problems.push('missing meta description')
     else if (description.length > 170) problems.push(`meta description is ${description.length} chars (aim for 170 or fewer)`)
@@ -122,8 +124,8 @@ for (const file of files.sort()) {
   const html = await readFile(file, 'utf-8')
   // netlify-static redirect stubs, if any, are not pages.
   if (/<meta[^>]+http-equiv="refresh"/i.test(html)) continue
-  const problems = check(html)
   const page = '/' + relative(root, file).split(sep).join('/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')
+  const problems = check(html, page)
   if (problems.length) {
     failures += problems.length
     console.log(`FAIL ${page}`)
