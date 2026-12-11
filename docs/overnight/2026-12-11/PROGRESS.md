@@ -2,7 +2,8 @@
 
 Branch `overnight/production-readiness-cms` in the worktree
 `D:\Sources\wesdevpro\wesdevpro.com-overnight`, cut from `ccabce8`. Commits
-are local only and unsigned (owner signs before pushing). Nothing is pushed.
+are local only and GPG-signed (re-signed in place on 2026-12-11, which
+changed every hash; the hashes below are the signed ones). Nothing is pushed.
 
 ## State
 
@@ -11,18 +12,22 @@ are local only and unsigned (owner signs before pushing). Nothing is pushed.
 | Worktree and branch | done | |
 | `npm ci` in worktree | done | 960 packages, 0 vulnerabilities, lockfile unchanged |
 | Production baseline | done; first pass partly contaminated, quiet re-run clean | BASELINE.md; re-run in a quiet window, see QUALITY_REPORT.md |
-| I1 hero word → bench | done, browser-verified | `8692993` |
-| I3 copy code | done, browser-verified | `bb90097` |
-| I4 heading links | done, browser-verified | `12bf00c` |
-| I5 process steps | done, browser-verified | `fcc6c6f` |
-| I2 Buefy demo | done, browser-verified | `5237821` |
-| /blog LCP fix | tried, no effect in A/B, reverted | `2128e27`, `62c485c` |
-| check-dist noindex rule | done | `bae92a7` |
-| Decap files and config | done; round-trip tested | `c6aa755` |
+| I1 hero word → bench | done, browser-verified | `551d55a` |
+| I3 copy code | done, browser-verified | `d08b4ff` |
+| I4 heading links | done, browser-verified | `08cf59c` |
+| I5 process steps | done, browser-verified | `61fa6e8` |
+| I2 Buefy demo | done, browser-verified | `11e6763` |
+| /blog LCP fix | tried, no effect in A/B, reverted | `2265663`, `ee607fb` |
+| check-dist noindex rule | done | `d2d954b` |
+| Decap files and config | done; round-trip tested | `edc78e6` |
 | Decap normalization patch | prepared, not applied | `decap-normalize.patch` |
 | Visual matrix | done | QUALITY_REPORT.md |
 | Proposals | done | INTERACTION_PROPOSALS.md |
 | Independent review | done; 0 P0, 2 P1 (docs, committed), 11 of 12 others fixed | QUALITY_REPORT.md |
+| Commits signed | done, all `G` | `git log --format='%h %G? %s'` |
+| Open decision 1: hero link label | decided (Fable): fixed "See the examples" label | `4cce4e4` |
+| Open decision 2: /blog SQLite | decided (Fable): SQLite kept out of the entry chunk | `6d8ea54` |
+| Open decision 3: /work/buefy demo | decided (Fable): keep as is | no change |
 
 ## Decisions recorded during the run
 

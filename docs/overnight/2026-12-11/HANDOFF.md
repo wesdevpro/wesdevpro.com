@@ -10,7 +10,7 @@ BLOCKED until you apply a small content patch. Lighthouse results are in
 
 - Worktree: `D:\Sources\wesdevpro\wesdevpro.com-overnight`
 - Branch: `overnight/production-readiness-cms`, cut from `ccabce8`
-- Commits: local only, **unsigned**, not pushed, no PR. Your main checkout
+- Commits: local only, **GPG-signed**, not pushed, no PR. Your main checkout
   and its uncommitted edits were not touched.
 - No dependency changes: `package.json`, `package-lock.json` and
   `buefy.css` are byte-identical to `ccabce8`.
@@ -33,7 +33,7 @@ so the previous run's `docs/overnight/*` files stay untouched:
 
 | Commit | What |
 |---|---|
-| `feat: link hero word to its workflow example` | I1. The word and a "See the … example" link open the matching bench tab |
+| `feat: link hero word to its workflow example` | I1. The word opens the matching bench tab; a companion link (later given a fixed label, below) is the keyboard path |
 | `feat: add copy buttons to code blocks` | I3 |
 | `feat: add copy-link buttons to prose headings` | I4 |
 | `feat: let visitors mark a process step` | I5 |
@@ -49,16 +49,22 @@ so the previous run's `docs/overnight/*` files stay untouched:
 | `build: exempt only /admin from search checks` | Review finding |
 | `fix: require author username in the CMS` | Review finding |
 | `docs: …` | CHANGELOG, the normalization patch and this folder |
+| `fix: give the hero examples link a fixed label` | Open decision 1, decided by Fable |
+| `perf: keep in-browser SQLite out of the entry` | Open decision 2, decided by Fable |
+| `docs: …` | These docs, updated for the two commits above |
 
 The revert and the narrowed check are new commits on top, not rewritten
-history. Squash them when you sign, if you prefer a cleaner log.
+history. The whole branch was later re-signed in place, which changed every
+hash but no content (checked: the tree matched the unsigned branch).
+The unsigned original is kept as the local branch
+`overnight/pre-sign-backup`; delete it when you no longer need it.
 
 ## Owner actions
 
-In order. None of these were done for you.
+In order. Only the first was done for you, at your request.
 
-1. **Sign the commits before pushing.** From the worktree:
-   `git rebase --exec "git commit --amend --no-edit -S" ccabce8`
+1. **Sign the commits before pushing.** Done: every commit shows `G` in
+   `git log --format='%h %G? %s' ccabce8..`.
 2. **Merge your RotatingWord edit.** Your uncommitted 700 → 400 ms change in
    the main checkout's `RotatingWord.vue` was left alone. This branch did not
    touch those transition lines, so it should merge cleanly. Check the word
@@ -105,33 +111,33 @@ In order. None of these were done for you.
    in their browser's local storage. If anyone other than you will edit, a
    line in `/privacy` about the content manager's login is worth adding.
    `COOKIE_INVENTORY.md` could note the `/admin/` local-storage entry.
-9. **Review the review.** The one finding I did not fix is the first item
-   under "Open decisions". The full list is in `QUALITY_REPORT.md`.
+9. **Review the review.** The one finding left open at first is now fixed
+   (decision 1 below). The full list is in `QUALITY_REPORT.md`.
 
-## Open decisions
+## Decisions made after the run
 
-1. **The hero's "See the … example" link under a screen reader.** The word
-   holds while the link has focus, but a screen reader's browse cursor reads
-   the link without focusing it. So its text ("See the CRM example", then
-   "See the Invoice example") can change between hearing it and pressing
-   Enter, and Enter opens whatever is showing then. The options trade
-   against each other:
-   - A fixed accessible name ("See the workflow examples") is stable, but it
-     no longer contains the visible text, which fails WCAG 2.5.3 Label in
-     Name for speech-input users.
-   - A fixed visible label for everyone loses the per-word link.
-   - Keeping it as built accepts the drift. The heading's screen-reader text
-     is already the fixed word "repetitive".
-   I left it as built. My recommendation is the second option if the drift
-   bothers you. It is a copy and design call, so it is yours.
-2. **`/blog` mobile Lighthouse.** It is 94 locally and 96 (93–96) in
-   production, before and after this branch. The cause is Nuxt Content's
-   SQLite worker and wasm, which load on every page and compete with the
-   cover image on a throttled connection. See `QUALITY_REPORT.md`. Fixing it
-   is a build-config change, so it is proposed rather than done.
-3. **`/work/buefy` mobile** went from 98 to 96 (runs 95–96) because the demo
-   mounts real Buefy components at load. If you want the margin back, mount
-   the preview when it scrolls near the viewport.
+You asked Fable to decide the three open decisions; these are its calls,
+carried out and verified.
+
+1. **The hero link under a screen reader: fixed visible label.** The link
+   used to follow the rotating word ("See the CRM example", then "See the
+   Invoice example"), but it only held still with focus, and a screen
+   reader's browse cursor never gives it focus. It now always reads "See
+   the examples" and goes to the bench. The word itself is still the
+   pointer shortcut to its example. Checked at 1440 and 320 and with
+   reduced motion: label constant, Enter reaches the bench, clicking
+   "reporting" opens the report tab, hover holds the word, no console
+   errors, CLS under 0.01.
+2. **`/blog` mobile: SQLite kept out of the entry chunk.** The cause was
+   this repo's `manualChunks`, not Nuxt Content. Every page now preloads
+   about 455 KB less JavaScript and no longer fetches the 393 KB wasm.
+   The score effect is mixed (details and A/B in `QUALITY_REPORT.md`):
+   `/blog` 92 → 93, `/work/buefy` 92 → 95, `/blog/buefy-migration`
+   98 → 95 on simulated TBT, although its real main-thread work fell.
+   `/blog` mobile is still below 95 locally.
+3. **`/work/buefy` demo: kept as is.** Lazy mounting would mostly move work
+   outside Lighthouse's window. Revisit only if production measures it
+   below 95 after deploy.
 
 ## What remains uncertain
 
@@ -143,9 +149,10 @@ In order. None of these were done for you.
 - **Publishing from the CMS** (merging a draft) was not exercised locally.
   Only saving drafts was.
 - **Production Lighthouse for this branch** is unknown until it is
-  deployed. The local A/B says the branch changes nothing measurable except
-  `/work/buefy` (−2). Production itself varies run to run with the network
-  and the Cloudflare beacon.
+  deployed. Before the SQLite change, the local A/B said the branch changed
+  nothing measurable except `/work/buefy` (−2); the SQLite change's own A/B
+  is in `QUALITY_REPORT.md`. Production itself varies run to run with the
+  network and the Cloudflare beacon.
 - **The touch-screen copy button** was checked with Chrome's touch
   emulation, not on a real phone.
 - **Hosted headers** were not checked, because nothing was deployed.

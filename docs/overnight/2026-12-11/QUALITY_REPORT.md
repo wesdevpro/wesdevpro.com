@@ -116,10 +116,39 @@ from discovering the image late:
   showed no change (LCP 2.93 s both ways), so it was reverted
   (`revert: eager first blog card image`).
 
-Proposal for Wesley, not done: find out why Nuxt Content's client database
-is preloaded on pages that query nothing on the client (every page's data is
-in its prerendered payload). Removing those preloads is a build-config
-change, and it is outside this run's scope.
+**Follow-up, done (`perf: keep in-browser SQLite out of the entry`).** The
+cause was this repo's own `manualChunks`: its catch-all named
+`@sqlite.org/sqlite-wasm` into `vendor`, which became the entry chunk, so
+Nuxt Content's lazy import was not lazy. The package is now left unnamed.
+
+| Every page | Before | After |
+|---|---|---|
+| Entry script | 340 KB | 128 KB |
+| Preloaded JS (/blog) | 1.11 MB | 0.65 MB |
+| SQLite worker, proxy, wasm fetched on load | yes | no |
+
+With route payloads blocked, a client-side navigation to /blog and to a
+post still queries the database through the lazy chunk and renders the
+same headings on both builds.
+
+Interleaved A/B, mobile, 5 runs each, both builds served from the WSL
+filesystem (`lh/ab3.tsv`). This session's machine ran slower than the
+earlier A/B, so compare the columns with each other, not with the tables
+above.
+
+| Route | Before (median, runs) | After (median, runs) | LCP before → after |
+|---|---|---|---|
+| `/` | 98 (96–98) | 98 (97–98) | 1.81 → 1.80 s |
+| `/blog` | 92 (92–93) | 93 (91–94) | 2.93 → 2.78 s |
+| `/blog/buefy-migration` | 98 (95–98) | 95 (94–97) | 1.80 → 1.80 s |
+| `/work/buefy` | 92 (91–95) | 95 (93–97) | 1.95 → 1.95 s |
+
+The post page's lower score is TBT (84 → 199 ms median, simulated). In
+the last run of each side, its total main-thread work fell (1.96 → 1.68 s,
+script evaluation 652 → 557 ms) and time to interactive came earlier
+(5.5 → 4.9 s), so the same long tasks now fall inside the simulated
+blocking window. Kept, because visitors download about 455 KB less on
+every page. `/blog` mobile still measures below 95 locally.
 
 ## Browser checks (puppeteer-core + axe-core)
 
@@ -176,7 +205,7 @@ found no P0. Its findings and what happened to each:
 |---|---|---|---|
 | 1 | P1 | `decap-normalize.patch` referenced but uncommitted | committed with the docs |
 | 2 | P1 | CHANGELOG entry uncommitted | committed with the docs |
-| 3 | P2 | Hero companion link's text changes under a screen reader's browse cursor | **not fixed**, see HANDOFF "Open decisions" |
+| 3 | P2 | Hero companion link's text changes under a screen reader's browse cursor | fixed after the run: the link now has a fixed label (`fix: give the hero examples link a fixed label`), see HANDOFF "Decisions made after the run" |
 | 4 | P2 | Arrow keys on process steps marked steps and blocked scrolling | fixed: plain toggles |
 | 5 | P2 | New authors could be created without the field used as the file name | fixed: required in the CMS |
 | 6 | P2 | `check-dist` skipped search checks on any noindex page | fixed: `/admin` only, by path |
