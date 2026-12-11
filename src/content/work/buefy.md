@@ -45,6 +45,9 @@ The library is written in TypeScript and Vue 3, styled with Bulma and Sass, bund
 
 I used automated component tests throughout, so each refactor could be checked against the expected behavior instead of by eye. That safety net is what made it possible to change a large codebase in small steps.
 
+::buefy-demo
+::
+
 ## Technical Challenges
 
 Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
