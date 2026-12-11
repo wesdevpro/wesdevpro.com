@@ -52,11 +52,16 @@ chose.
   service row hides the price line when it is empty (`ServiceRows.vue`).
 - **dateVerified**: turn it off when `date` is a placeholder. Cards then hide
   the date instead of showing it (`CaseStudyCard.vue`). Empty or on shows the
-  date.
+  date. Decap shows a missing boolean as off, so every entry sets the field
+  explicitly and new entries default to on; the switch shows what the site
+  does.
 - **concept**: adds the Concept label and keeps the entry off the homepage
   (`HomeFeaturedWork.vue`).
 - **offline**: hides the entry everywhere, and its page returns 404
-  (`useContent.ts`).
+  (`useContent.ts`). The build reads the flag and leaves offline entries out
+  of the sitemap and robots rules (`nuxt.config.ts`), so no config edit is
+  needed. If another page still links to the entry, `npm run generate` fails
+  on the dead link until that link is removed; the deploy preview shows it.
 - **stat**: one real, measured figure. Always fill in `asOf` and `source`.
 
 ### Bodies: raw Markdown only
