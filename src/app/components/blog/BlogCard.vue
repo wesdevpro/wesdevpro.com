@@ -3,7 +3,7 @@
         <!-- Mouse-only shortcut, like CaseStudyCard: the title link is the
              accessible path to the same post. -->
         <NuxtLink :to="path" class="content-card__media-link" tabindex="-1" aria-hidden="true">
-            <MediaFrame :src="imgSrc" alt="" />
+            <MediaFrame :src="imgSrc" alt="" :eager="eager" />
         </NuxtLink>
 
         <div class="card-content content-card__body">
@@ -57,6 +57,8 @@ interface Props {
     /** Display name, already resolved from the authors collection. */
     authorName?: string
     readingMinutes?: number
+    /** Load the cover immediately: the first card, in view on page load. */
+    eager?: boolean
 }
 
 const props = defineProps<Props>()
