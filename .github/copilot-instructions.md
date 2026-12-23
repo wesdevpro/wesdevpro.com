@@ -6,25 +6,26 @@ These instructions guide AI-assisted contributions (GitHub Copilot, Copilot Chat
 
 Related instruction files:
 
-- `.github/agents/wesdevpro.agent.md` — operating playbook for autonomous coding agents (WSL execution rule, workflow steps). Must stay consistent with this file; this file is the canonical source of truth on conflict.
+- `AGENTS.md` (repo root) — the short entry point every agent reads first: hard rules, skill routing, and the definition of done. It wins on conflict; this file is the detailed Vue/Nuxt/security reference it points to.
+- `.github/agents/wesdevpro.agent.md` — operating playbook for autonomous coding agents (WSL execution rule, workflow steps). Must stay consistent with this file.
 - `.github/website-style-sheet.md` — visual/content design direction. Apply for UI, copy, and modernization tasks.
-- Design/content skills consulted per-task in `.claude/skills/` (`buefy`, `nuxt`, `seo`, `wesdevpro-style`, `writing`) — human/agent-authored guidance that overlaps with this file; treat as complementary, not a substitute.
+- Skills consulted per-task in `.claude/skills/` (indexed in `.claude/skills/README.md` and routed from `AGENTS.md`) — treat as complementary, not a substitute.
 
 ## Scope and Tech Stack
 
 Single Nuxt app rooted at `src/` (all commands run with `src/` as the working directory / `npm` root — see `package.json` there, not at repo root).
 
-- **Framework**: Nuxt `^4.4.2` (Vue `^3.5.32`, `vue-router` `^5.0.4`), Composition API + `<script setup>` throughout.
-- **Content**: `@nuxt/content` `^3.12` with Zod schemas (`src/content.config.ts`), backed by `better-sqlite3`.
+- **Framework**: Nuxt 4, Vue 3.5, `vue-router` 5 (exact ranges in `src/package.json`), Composition API + `<script setup>` throughout.
+- **Content**: `@nuxt/content` 3 with Zod schemas (`src/content.config.ts`), on Node's built-in SQLite (`content.experimental.sqliteConnector: "native"`), not the `better-sqlite3` addon.
 - **UI**: Bulma (via `buefy.scss` `@forward`) + Buefy `^3.0.5`, custom CSS tokens (`src/app/assets/styles/tokens.css`), Sass compiled to `buefy.css` by a separate `build:bulma` script — **not** Nuxt's own CSS pipeline.
 - **Modules**: `@nuxt/eslint`, `@nuxt/content`, `@nuxtjs/color-mode`, `@nuxtjs/robots`, `@nuxtjs/sitemap`.
 - **Rendering/hosting**: Fully static (`nuxt generate`), deployed to Netlify free tier via `nitro.preset: "netlify-static"` (see `netlify.toml` and the preset comment in `src/nuxt.config.ts`). **No Netlify Functions, no live Node server in production.** Anything that assumes a request-time backend (auth, sessions, cookies, form POST handlers, per-request personalization) is out of scope unless the hosting model changes — confirm with Wesley before adding one.
 - **Lint**: ESLint `^10.2.0` via `@nuxt/eslint`'s flat config, generated into `src/.nuxt/eslint.config.mjs` and re-exported from `src/eslint.config.mjs`. Don't hand-edit the generated file; add custom rules in `src/eslint.config.mjs`.
-- **CI**: `.github/workflows/build-test.yml` runs `npm ci` + `npm run build` from `src/` on push/PR to `main`. Lint and `nuxt generate` are **not yet gated in CI** (see the TODO in that file) — run them locally before proposing changes regardless.
+- **CI**: `.github/workflows/build-test.yml` runs `npm ci`, `npm run lint`, `npm run build`, `npm run generate` and `npm run check` from `src/` on push/PR to `main`.
 
 ## Repository Layout (Key Paths)
 
-- `src/app/pages/` — file-based routes (`.vue`). Dynamic routes: `blog/[slug].vue`, `work/[slug].vue`.
+- `src/app/pages/` — file-based routes (`.vue`). Dynamic routes: `blog/[slug].vue`, `work/[slug].vue`, `services/[slug].vue`.
 - `src/app/components/` — flat + `blog/` subfolder; PascalCase filenames, auto-imported.
 - `src/app/layouts/default.vue`, `src/app/app.vue` — shell, canonical-URL `useHead`.
 - `src/app/plugins/buefy-plugin.ts` — registers Buefy and imports the compiled CSS chain (`tokens.css` → `buefy.css` → `styles.css`); order matters.
@@ -33,7 +34,7 @@ Single Nuxt app rooted at `src/` (all commands run with `src/` as the working di
 - `src/content.config.ts` — Zod schemas for every collection; the single source of truth for frontmatter shape.
 - `src/server/api/mcp/*.get.ts`, `src/server/routes/.well-known/mcp.json.ts`, `src/server/utils/mcp.ts` — read-only, agent-discovery JSON endpoints. See `src/server/README.md` for the static-hosting caveat (these serve a build-time snapshot in production; only resolve dynamically under `nuxt dev`).
 - `src/nuxt.config.ts` — modules, `routeRules` (redirects + sitemap/robots opt-outs), `nitro.prerender.routes` (routes not linked anywhere and thus invisible to the link-crawler — new unlinked routes must be added here or they 404 post-deploy), Vite `manualChunks`.
-- `netlify.toml` — Netlify build config (`base = "src"`, `command = "npm run generate"`, `publish = "dist"`). No `[[headers]]` block currently exists — see Security section.
+- `netlify.toml` — Netlify build config (`base = "src"`, `command = "npm run generate"`, `publish = "dist"`). Its `[[headers]]` blocks carry the security headers, the enforced CSP, and the immutable cache rule for `/_nuxt/*` — see Security section.
 - `.github/workflows/` — CI.
 
 ## Vue 3 Conventions
@@ -69,11 +70,11 @@ Apply these when touching any code that renders untrusted/external data, handles
 - **A03 Injection / XSS**
   - No `v-html`, no `innerHTML` assignment, and no manually-built `<script>`/`<style>` tags from anything other than `JSON.stringify()`'d plain data (see Vue/Nuxt sections above).
   - Content rendering stays exclusively through `<ContentRenderer>`/`@nuxt/content`'s own markdown pipeline (remark/rehype, already sandboxed) — don't add a second, hand-rolled markdown-to-HTML path.
-  - Content collection queries go through `queryCollection(...)`'s typed builder (`.path()`, `.where()`, etc.) — never construct or execute raw SQL against the underlying `better-sqlite3` file, and never interpolate request input into a query string.
+  - Content collection queries go through `queryCollection(...)`'s typed builder (`.path()`, `.where()`, etc.) — never construct or execute raw SQL against the underlying SQLite file, and never interpolate request input into a query string.
   - Any future `server/api` route that accepts user input (query params, POST body) must validate/parse it (Zod, matching the pattern already used for content schemas) before using it — don't trust `getQuery()`/`readBody()` values as pre-validated, even for read-only endpoints.
 - **A05 Security Misconfiguration**
-  - `netlify.toml` currently has no `[[headers]]` block. When adding one (or touching deploy config), include baseline hardening headers — `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` trimmed to what's actually used, and a `Content-Security-Policy` scoped to this site's real origins (self + `fonts.googleapis.com`/`fonts.gstatic.com` for the Google Fonts links in `nuxt.config.ts`, plus Netlify's own asset origin). Treat this as a known gap to close opportunistically, not something to silently work around.
-  - Don't add new third-party script/style/font origins without also considering the CSP implication once one exists; keep the external-origin list in `app.head.link` (`nuxt.config.ts`) as the inventory of what's actually allowed to load.
+  - `netlify.toml` sets HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, COOP, and an **enforced** `Content-Security-Policy` (self, plus Cloudflare Web Analytics). Don't weaken any of them; `npm run check:preview -- <url>` verifies them on a deploy.
+  - A new third-party script, style, font, image host or API will be blocked by the CSP until its origin is added there. Adding one also means updating `ALLOWED_THIRD_PARTY_HOSTS` in `src/scripts/check-dist.mjs`, `docs/compliance/COOKIE_INVENTORY.md` and `/privacy`. Fonts and icons are self-hosted for this reason.
   - Keep `sourcemap.client: false` (already set) — don't flip client sourcemaps on for production builds; that ships app source structure to end users unnecessarily.
 - **A08 Software and Data Integrity**
   - `package-lock.json` (in `src/`) is committed and CI uses `npm ci` — never hand-edit the lockfile; regenerate it via `npm install`/`npm update` and let the user run that (see project memory: the user runs `npm install`/build commands themselves, not Claude/Copilot, due to a prior WSL vs. native-Windows `better-sqlite3` native-module mismatch).
@@ -81,7 +82,7 @@ Apply these when touching any code that renders untrusted/external data, handles
   - Prefer zero new dependencies for problems solvable with existing stack primitives (Nuxt/Vue built-ins, Bulma/Buefy, `@nuxt/content`) — this repo deliberately avoids stack swaps (locked decision: no Tailwind, no component-library swap, no new build system).
 - **A02 Cryptographic Failures / Secrets**
   - `.env`/`.env.*` are already gitignored (`!.env.example` allowed) — never commit real secrets, tokens, or API keys, and never hardcode them in `nuxt.config.ts`, `app.config.ts`, or any client-bundled file. If a future feature needs a secret (e.g. the mooted Cloudflare Worker form backend), it belongs server-side/in the external worker, never in `runtimeConfig.public` or `app.config.ts` (both ship to the client).
-  - The contact form (`contact.vue`) is currently a client-only stub with **no network call** by design — do not wire it to a real endpoint without also adding server-side validation/rate-limiting at that endpoint; client-side validation alone (current `fieldErrors` checks) is a UX nicety, never a security boundary.
+  - The contact form (`contact.vue`) composes an email and hands it to the visitor's mail app via `mailto:`; it makes **no network call** by design — do not wire it to a real endpoint without also adding server-side validation/rate-limiting at that endpoint; client-side validation alone (current `fieldErrors` checks) is a UX nicety, never a security boundary.
 - **A01 Broken Access Control**
   - All current `server/api` routes are unauthenticated, read-only `GET` endpoints serving public content (`sections`, `search`, `page-info`) — keep any new endpoint in that category unless there's an explicit reason (and a design discussion) to add mutation or authenticated behavior.
 - **Dependency/asset hygiene**

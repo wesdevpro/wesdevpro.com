@@ -7,7 +7,6 @@
 | # | Item | Question for counsel | Finding |
 |---|---|---|---|
 | A1 | SC LLC formation (planned) | Operating agreement. How to handle client agreements signed before formation (wait, or have the LLC adopt them). Assigning existing IP and accounts to the LLC. What changes on the site, in contracts and on invoices. | LC-01 |
-| A1a | Orangeburg Part-time Players agreement | Paid versus donated terms. Ownership of the site and its accounts. Signing as the LLC. Media and minors' data responsibilities sitting with the theater (CLIENT_HANDOFF.md). | LC-22 |
 | A2 | Employment agreement | Do the IP-assignment, moonlighting, conflict-of-interest or non-solicit clauses reach client work? Is written employer consent needed? | LC-02 |
 | A3 | Client contract template | Covers an MSA or development agreement, SOW, IP assignment versus license (including pre-existing and reusable code), warranty disclaimer, limitation of liability, indemnities, payment, acceptance, data protection, confidentiality, termination and governing law. | LC-03 |
 | A4 | "Full ownership" statement | Is `about.vue:25` consistent with the template from A3? Should it be qualified? | LC-03 |

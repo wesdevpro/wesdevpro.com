@@ -94,11 +94,11 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   vertical-align: baseline;
   clip-path: inset(-0.5em 0 -0.5em 0);
-  transition: width 700ms var(--ease-standard);
+  transition: width 400ms var(--ease-standard);
 }
 
-/* A slow change, longer than the site's usual 140-240ms, by the owner's
-   request (2026-12-10): it should read as calm, not as a flicker. */
+/* Longer than the site's usual 140-240ms so it reads as calm, not as a
+   flicker; the owner asked for 700ms, then for a quicker 400ms (2026-12-10). */
 .rotating-word__item {
   position: absolute;
   top: 0;
@@ -106,8 +106,8 @@ onBeforeUnmount(() => {
   opacity: 0;
   transform: translateY(0.35em);
   transition:
-    opacity 700ms var(--ease-standard),
-    transform 700ms var(--ease-standard);
+    opacity 400ms var(--ease-standard),
+    transform 400ms var(--ease-standard);
 }
 
 .rotating-word__item:nth-child(even) {

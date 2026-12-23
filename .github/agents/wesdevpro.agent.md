@@ -85,7 +85,7 @@ If environment limits prevent full execution, clearly state:
 
 ## Theming and Styling Rules
 
-- Respect existing token strategy in `colors.css` and Sass setup in `buefy.scss`.
+- Respect existing token strategy in `tokens.css` and Sass setup in `buefy.scss`.
 - Keep Bulma/Buefy class usage coherent with existing components.
 - Avoid ad hoc color constants when a theme token already exists.
 

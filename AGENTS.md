@@ -1,0 +1,73 @@
+# wesdevpro.com
+
+Wesley Ford's personal-brand site: custom software, systems integration and websites for small
+businesses. A static Nuxt 4 site (Vue 3, TypeScript, Buefy/Bulma, Nuxt Content) generated with
+`nuxt generate` and hosted on Netlify. The app and its `package.json` live in `src/`; every npm
+command runs from there.
+
+The site should read as designed and engineered by one careful person. Anything that reads as
+a generated template, in code, design or copy, is a defect here.
+
+## Hard rules
+
+- **npm:** Node runs in WSL, not on the Windows PATH. `npm install`, `npm ci`, `npm update`
+  and anything else that changes `node_modules` or `package-lock.json` are Wesley's to run.
+  Diagnose, then hand him the command.
+- **Git and deploys:** commit, push, open a PR or deploy only when asked. Commits follow
+  Conventional Commits, subject 50 characters or fewer. Leave unrelated uncommitted work alone.
+- **Owner sign-off first:** a new dependency, a third-party script, font, embed or API, any
+  analytics or tracking beyond Cloudflare Web Analytics, a change to the contact flow, and any
+  stack swap (the stack is locked: no Tailwind, no component-library or build-system change).
+- **Facts:** never invent a client, testimonial, metric, price, credential, guarantee or reply
+  time. A missing fact is written `TODO(wesley)`.
+- **Generated files:** `src/app/assets/styles/buefy.css` and its map come from
+  `npm run build:bulma`; edit `buefy.scss`. `src/.nuxt/` and `src/dist/` are build output.
+- **Scope:** make the change that was asked for. A redesign, a refactor of untouched code, or
+  a copy rewrite is proposed, not slipped in.
+- **Scores are evidence:** never tune a page for an audit tool in a way a visitor would not
+  benefit from.
+
+## Skills
+
+Skills live in `.claude/skills/<name>/SKILL.md`. Claude Code loads them by description. Any
+other agent: open the `SKILL.md` named below before starting that kind of work, and follow the
+files it points to. Load what the task needs, not the whole set.
+
+| Task | Skills, in order |
+|---|---|
+| Page, component, layout, plugin, config | `nuxt` → `vue` → `buefy` (if UI) → `wesdevpro-code-deslop` |
+| Anything visual: styling, tokens, a new section | `wesdevpro-style` → `buefy` → `wesdevpro-design-deslop` → `wesdevpro-visual-qa` |
+| Copy: pages, services, case studies, posts, meta | `writing` → `wesdevpro-content-deslop` |
+| Implementing meta tags, sitemap, robots, JSON-LD | `seo` (+ `schema` when choosing or validating a schema type) |
+| SEO audit, rankings, indexing, internal links | `seo-audit` → fixes through `seo` |
+| Visibility in AI search and answer engines | `ai-seo` → fixes through `seo` |
+| Calls to action, contact form, page flow, lead tracking | `wesdevpro-conversion-optimization` → `cro` for general method |
+| Accessibility work or audit | `accessibility` + `wesdevpro-production-readiness` (accessibility reference) |
+| Performance or Core Web Vitals | `performance` / `core-web-vitals` + `wesdevpro-production-readiness` (performance reference) |
+| Whole-site quality audit | `web-quality-audit` |
+| UI code review against interface guidelines | `web-design-guidelines` |
+| Before calling anything done, before a PR, after a deploy | `wesdevpro-production-readiness` |
+
+**Precedence.** The project's own skills (`wesdevpro-*`, `writing`, `seo`, `nuxt`, `buefy`) and
+`docs/BRAND_GUIDELINES.md` beat every vendored skill. The vendored ones are general references
+written for other stacks and other businesses; where they assume React, Tailwind, GA4, a SaaS
+funnel, A/B testing, a different heading or voice convention, or a generic visual style, the
+project rule stands. When one of them suggests running an `npx` tool, adding a file such as
+`llms.txt`, or naming a paid product, that is a proposal for Wesley, not a step to take.
+`.claude/skills/README.md` lists each skill's source, version and known conflicts.
+
+## Done
+
+Work is done when the gates in `wesdevpro-production-readiness` that apply to the change have
+run and passed, or are listed as not run with the reason. The final report says what changed,
+which gates ran with their results, and what remains uncertain.
+
+## Reference, read when relevant
+
+- `.github/copilot-instructions.md`: detailed Vue, Nuxt, Nuxt Content and OWASP-aligned
+  security conventions for this repo.
+- `docs/BRAND_GUIDELINES.md`: positioning, messaging, banned vocabulary.
+- `docs/SEO_STRATEGY.md`, `docs/CONTENT_ROADMAP.md`: page intent, keywords, measurement plan.
+- `docs/QA_REPORT.md`: the measured Lighthouse, accessibility and production baseline.
+- `docs/compliance/MAINTENANCE_CHECKLIST.md`: what forces a privacy or compliance re-check.
+- `CHANGELOG.md`: user-visible changes are recorded here.

@@ -24,7 +24,7 @@ Use it as the shared style baseline for implementation tasks, design decisions, 
 - Improve readability by tuning shades, opacity, and surface contrast instead of changing hue identity.
 - Avoid pure black on pure white extremes for large reading surfaces.
 - Ensure text/background contrast remains accessible.
-- Update tokens in one place first (`src/app/assets/styles/colors.css`) before component-level overrides.
+- Update tokens in one place first (`src/app/assets/styles/tokens.css`) before component-level overrides.
 
 ## Typography Guidance
 

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/src/app/assets/styles/buefy.css)",
+      "Edit(/src/app/assets/styles/buefy.css.map)",
+      "Edit(/src/package-lock.json)",
+      "Read(/src/.env)",
+      "Read(/src/.env.*)",
+      "Read(/.env)",
+      "Read(/.env.*)"
+    ]
+  }
+}

@@ -20,4 +20,4 @@ wesdevpro-style/
   assets/                    wordmark, tagline lockup, diamond monogram, text-only mark
 ```
 
-Self-contained — no network access needed beyond Google Fonts and the Font Awesome CDN at runtime.
+Self-contained. On wesdevpro.com the fonts and Font Awesome are self-hosted (the CSP blocks CDNs); only surfaces outside this repo load Google Fonts.
