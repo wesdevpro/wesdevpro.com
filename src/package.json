@@ -19,7 +19,7 @@
   "dependencies": {
     "@nuxt/content": "^3.17.0",
     "@nuxtjs/color-mode": "^4.2.0",
-    "@nuxtjs/robots": "^6.2.4",
+    "@nuxtjs/robots": "^7.3.1",
     "@nuxtjs/sitemap": "^8.6.2",
     "buefy": "^3.1.1",
     "nuxt": "^4.7.1",
