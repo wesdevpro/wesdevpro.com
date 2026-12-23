@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import NavBar from "@components/navigation/NavBar.astro";
+import type SEOMetaData from '@types/SEOMetaData.ts';
+
+const metadata: SEOMetaData = {
+   title: "My Website",
+   description: "A great website built with Astro"
+};
+---
+
+<BaseLayout metadata={metadata}>
+   <NavBar></NavBar>
+   <slot />
+</BaseLayout>

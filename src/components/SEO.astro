@@ -1,0 +1,26 @@
+---
+import type { SEOMetaData } from "@types/SEOMetaData";
+import { ContentType } from "@types/SEOMetaData";
+
+
+const props = Astro.props as { metadata: SEOMetaData };
+const { metadata } = props;
+---
+
+<!-- Generic SEO -->
+<link rel="canonical" href={metadata.url}/>
+
+<!-- Open Graph SEO -->
+<meta property="og:title" content={metadata.title} />
+<meta property="og:description" content={metadata.description} />
+<meta property="og:type" content={metadata.contentType} />
+<meta property="og:url" content={metadata.url} />
+<meta property="og:image" content={metadata.image} />
+
+<!-- Twitter SEO -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={metadata.title}>
+<meta name="twitter:description" content={metadata.description}>
+<meta name="twitter:image" content={metadata.image}>
+
+<!-- JSON LD SEO -->

@@ -1,0 +1,24 @@
+---
+import Seo from '@components/SEO.astro';
+import SEOMetaData from '@types/SEOMetaData.ts'
+
+const props = Astro.props as { metadata: SEOMetaData };
+const { metadata } = props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Astro description" />
+		<meta name="viewport" content="width=device-width" />
+      <link rel="icon" href="/favicon.ico" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jgthms/minireset.css@master/minireset.min.css" type="text/css" />
+      <meta name="generator" content={Astro.generator} />
+		<title>{metadata.title}</title>
+      <Seo {metadata} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

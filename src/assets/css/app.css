@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  color-scheme: "light";
+  --color-primary: #143561;
+  --color-secondary: #a1bdc9;
+  --color-accent: #354d64;
+  --color-neutral: #262626;
+  --color-base-100: #fafafa;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  color-scheme: "dark";
+  --color-base-100: #050505;
+  --color-primary: #9ebfeb;
+  --color-secondary: #36525e;
+  --color-accent: #9bb3ca;
+  --color-neutral: #262626;
+}
+
