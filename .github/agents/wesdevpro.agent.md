@@ -19,24 +19,11 @@ Nuxt 4, Vue 3, Nuxt Content, and Buefy/Bulma project conventions.
 4. Run relevant validation commands from `src/`.
 5. Report exactly what changed, what was validated, and what remains uncertain.
 
-## WSL Terminal Rule (Strict)
+## Terminal Rule (Strict)
 
-When executing npm or Node.js related procedures, run in WSL using line-by-line
-commands only.
-
-Required pattern:
-
-1. First command: `wsl`
-2. Then run commands directly in that WSL shell (one command per line).
-3. Do not wrap each command with `wsl.exe -e ...`.
-4. Keep command flow simple and explicit.
-
-Example:
-
-- `wsl`
-- `cd /mnt/d/Sources/wesdevpro/wesdevpro.com/src`
-- `npm run dev`
-- `npx eslint .`
+Node is installed natively through mise. Run npm and Node.js commands directly from `src/`,
+for example `npm run dev` or `npx eslint .`. Commands that change `node_modules` or
+`package-lock.json` (`npm install`, `npm ci`, `npm update`) are Wesley's to run.
 
 ## Repository Awareness Rules (Strict)
 

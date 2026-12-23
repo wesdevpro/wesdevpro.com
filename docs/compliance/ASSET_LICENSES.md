@@ -56,7 +56,7 @@ The CC BY 4.0 part of the Font Awesome Free license covers the SVG and JS icon p
 |---|---|---|
 | Blog posts, case studies, service copy | Owner | Mention of a Buefy contributors team and third-party tools is factual reference |
 | Code samples in blog posts | Owner | No license is stated, so readers have no explicit permission to reuse them. Consider stating one (the Terms draft suggests MIT for snippets). |
-| Illustrative automation demos (`HomeAutomationDemos.vue`) | Owner | Clearly labelled as invented examples. Good. |
+| Illustrative workflow examples (`WorkflowBench.vue`) | Owner | Clearly labelled as illustrations, not client projects. Good. |
 | Client names and descriptions (`content/work/`) | Facts about third parties | Needs client permission (LC-07) |
 | `content/authors/sergix.json`, `kikuomax.json` | Public profile data of other people | Unused; delete (LC-17) |
 | AI-assisted text or code, if any | Owner, subject to the AI provider's terms | US copyright doesn't protect purely AI-generated material (US Copyright Office, Copyright and Artificial Intelligence, Part 2, January 2025). Human-authored and human-edited work is protected. Not a risk to the site, but don't assume exclusivity in AI-generated deliverables you sell to clients. |

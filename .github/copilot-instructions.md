@@ -6,7 +6,7 @@ These instructions guide AI-assisted contributions (GitHub Copilot, Copilot Chat
 
 Related instruction files:
 
-- `.github/agents/wesdevpro.agent.md` — operating playbook for autonomous coding agents (WSL execution rule, workflow steps). Must stay consistent with this file; this file is the canonical source of truth on conflict.
+- `.github/agents/wesdevpro.agent.md` — operating playbook for autonomous coding agents (terminal rule, workflow steps). Must stay consistent with this file; this file is the canonical source of truth on conflict.
 - `.github/website-style-sheet.md` — visual/content design direction. Apply for UI, copy, and modernization tasks.
 - Design/content skills consulted per-task in `.claude/skills/` (`buefy`, `nuxt`, `seo`, `wesdevpro-style`, `writing`) — human/agent-authored guidance that overlaps with this file; treat as complementary, not a substitute.
 
@@ -76,7 +76,7 @@ Apply these when touching any code that renders untrusted/external data, handles
   - Don't add new third-party script/style/font origins without also considering the CSP implication once one exists; keep the external-origin list in `app.head.link` (`nuxt.config.ts`) as the inventory of what's actually allowed to load.
   - Keep `sourcemap.client: false` (already set) — don't flip client sourcemaps on for production builds; that ships app source structure to end users unnecessarily.
 - **A08 Software and Data Integrity**
-  - `package-lock.json` (in `src/`) is committed and CI uses `npm ci` — never hand-edit the lockfile; regenerate it via `npm install`/`npm update` and let the user run that (see project memory: the user runs `npm install`/build commands themselves, not Claude/Copilot, due to a prior WSL vs. native-Windows `better-sqlite3` native-module mismatch).
+  - `package-lock.json` (in `src/`) is committed and CI uses `npm ci` — never hand-edit the lockfile; regenerate it via `npm install`/`npm update` and let the user run that (see the npm rule in `AGENTS.md`).
   - Pin new dependency versions the way existing ones are pinned (caret ranges in `package.json`); don't add a dependency with a `latest`/unpinned tag.
   - Prefer zero new dependencies for problems solvable with existing stack primitives (Nuxt/Vue built-ins, Bulma/Buefy, `@nuxt/content`) — this repo deliberately avoids stack swaps (locked decision: no Tailwind, no component-library swap, no new build system).
 - **A02 Cryptographic Failures / Secrets**
@@ -123,7 +123,7 @@ Run from `src/`:
 2. `npm run lint` (`eslint .`, flat config via `@nuxt/eslint`) — must be clean, or any pre-existing failures explicitly called out as pre-existing.
 3. `npm run build` (runs `build:bulma` then `nuxt build`) and/or `npm run generate` when the change affects prerendering, routing, or anything CI's `build-test.yml` gate would catch.
 
-If full validation isn't possible in the current environment, state explicitly: which commands ran, which didn't, why, and the risk of what wasn't checked. Do not run `npm install`/lockfile-mutating commands or cross-environment (WSL/native) reinstalls on the user's behalf — surface the diagnosis and let them run it.
+If full validation isn't possible in the current environment, state explicitly: which commands ran, which didn't, why, and the risk of what wasn't checked. Do not run `npm install`/lockfile-mutating commands or reinstalls on the user's behalf — surface the diagnosis and let them run it.
 
 ## Documentation Impact Assessment (Mandatory)
 

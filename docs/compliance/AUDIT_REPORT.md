@@ -240,7 +240,7 @@ Already tracked. See `netlify.toml:21-29` and docs/QA_REPORT.md, section 2a. It'
 - **Evidence:** The code is in good shape:
   - skip link (`layouts/default.vue`)
   - labelled fields and `aria-invalid` errors (`contact.vue`)
-  - ARIA tabs (`HomeAutomationDemos.vue`)
+  - ARIA tabs (`WorkflowBench.vue`; at audit time, `HomeAutomationDemos.vue`)
   - `lang="en"`
   - one `<h1>` per page and alt text, both enforced by `npm run check`
   
