@@ -6,7 +6,7 @@
               <p class="subtitle is-5">{{ subtitle }}</p>
             </div>
             <div class="home-contact__action">
-              <NuxtLink :to="href" class="button is-primary is-medium home-contact__cta">{{ ctaLabel }}</NuxtLink>
+              <NuxtLink :to="href" class="button is-medium on-band">{{ ctaLabel }}</NuxtLink>
               <p class="home-contact__secondary">
                 Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
               </p>
@@ -29,7 +29,7 @@ withDefaults(defineProps<{
   // say so here. Neither is promised anywhere on the site yet.
   subtitle: 'Describe the problem in a few sentences. I read every message myself and write the reply.',
   href: '/contact',
-  ctaLabel: 'Start a Project',
+  ctaLabel: 'Discuss Your Project',
 })
 </script>
 
@@ -62,13 +62,6 @@ withDefaults(defineProps<{
   .home-contact__action {
     grid-column: 9 / span 4;
   }
-}
-
-/* A teal button would disappear on the band, so this one is reversed. */
-.home-contact .button.home-contact__cta {
-  border-color: var(--color-on-band);
-  background: var(--color-on-band);
-  color: var(--color-band);
 }
 
 .home-contact :deep(a:not(.button)) {

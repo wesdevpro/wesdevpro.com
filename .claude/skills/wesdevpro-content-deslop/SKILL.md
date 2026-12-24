@@ -50,7 +50,7 @@ passage still says what the original meant.
 | A keyword repeated where a pronoun would read naturally; a location or service name wedged into a heading | Natural wording; the `seo` skill's title and description rules |
 | A claim with no number, date or example behind it ("improves efficiency") | The specific thing that changed, or cut it |
 | Hedges and intensifiers: genuinely, truly, really, simply, just, very | Delete |
-| Agency plural, hype, luxury register | First person, plain, understated |
+| Agency plural, hype, luxury register | Business or "you" as the subject, "I" for accountability, plain, understated |
 | An "AI-powered" badge or AI as the headline | The AI messaging rule in the brand guidelines |
 
 ## Never

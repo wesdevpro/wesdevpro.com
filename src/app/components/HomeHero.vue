@@ -1,63 +1,96 @@
 <template>
-  <section class="section home-hero">
-    <div class="wrap home-hero__grid">
-      <div>
-        <h1 class="title home-hero__title">I'm Wesley Ford. I build software and websites for small businesses.</h1>
-        <p class="home-hero__lede">If your team retypes the same information every week, or your website is hard to update, I can help. You talk to me from the first call to launch, and I write the code.</p>
-        <div class="hero-actions">
-          <NuxtLink to="/contact" class="button is-primary is-medium">Start a Project</NuxtLink>
-          <a href="#work" class="button is-light is-medium">See My Work</a>
-        </div>
+  <section class="section bleed home-hero">
+    <div class="wrap home-hero__inner">
+      <h1 class="title home-hero__title">Software built around your business.</h1>
+      <p class="home-hero__lede">Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them.</p>
+      <div class="hero-actions">
+        <NuxtLink to="/contact" class="button is-medium on-band">Discuss Your Project</NuxtLink>
+        <NuxtLink to="/services" class="button is-medium on-band on-band--outline">Explore Services</NuxtLink>
       </div>
-      <figure class="home-hero__figure">
-        <img
-          class="home-shot"
-          v-bind="responsiveImage('/images/work/imagine-land-works/estimator.webp', '(min-width: 530px) 480px, 100vw')"
-          src="/images/work/imagine-land-works/estimator.webp"
-          alt="Price estimator on the Imagine Land Works website: land clearing on a 2 acre lot shows an estimated range of $9,000 to $16,000."
-          width="1280"
-          height="920"
-          fetchpriority="high"
-        >
-        <figcaption>The price estimator I built for Imagine Land Works, a land-clearing company in Florida.</figcaption>
-      </figure>
+    </div>
+    <div class="home-hero__mark">
+      <img :src="brandMark" width="288" height="288" alt="">
     </div>
   </section>
 </template>
 
+<script setup lang="ts">
+import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
+</script>
+
 <style scoped>
-.home-hero__grid {
-  display: grid;
-  gap: var(--space-lg) var(--grid-gutter);
-  align-items: center;
+/* The logo file as it is, enlarged and cropped by the band. The navbar loads
+   the same file, so the picture costs no extra download. */
+.home-hero {
+  --focus-ring: 2px solid var(--color-on-band); /* the teal ring is too dark on navy */
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--main-top)); /* sits against the navbar */
+  background: var(--color-band);
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 1;
 }
 
 .home-hero .home-hero__title {
-  max-width: 20ch;
+  max-width: 12ch;
   margin-bottom: var(--space-md);
-  font-size: clamp(2rem, 1.55rem + 2vw, 3.25rem);
+  font-size: clamp(2.3rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.06;
+  color: var(--color-on-band);
 }
 
 .home-hero__lede {
-  max-width: 48ch;
+  max-width: 44ch;
   margin: 0;
   font-size: var(--step-1);
+  color: var(--color-on-band-muted);
 }
 
-.home-hero__figure {
-  max-width: 30rem;
-  margin: 0;
+.home-hero__mark {
+  height: 14.5rem;
+  margin: var(--space-lg) 0 calc(-1 * var(--section-y));
+  overflow: hidden;
 }
 
-.home-hero__figure figcaption {
-  margin-top: var(--figure-gap);
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
+.home-hero__mark img {
+  display: block;
+  width: 20rem;
+  max-width: none;
+  height: auto;
+  margin: -3rem auto 0;
 }
 
 @media (min-width: 900px) {
-  .home-hero__grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .home-hero {
+    display: flex;
+    align-items: center;
+    min-height: min(39rem, calc(100svh - var(--navbar-height)));
+  }
+
+  .home-hero__mark {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 55%;
+    height: auto;
+    margin: 0;
+  }
+
+  .home-hero__mark img {
+    position: absolute;
+    top: -25%;
+    left: 22%;
+    margin: 0;
+    width: auto;
+    height: 150%;
+  }
+}
+
+@media (min-width: 1216px) {
+  .home-hero__mark img {
+    left: 6%;
   }
 }
 </style>

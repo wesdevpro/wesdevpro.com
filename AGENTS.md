@@ -1,7 +1,8 @@
 # wesdevpro.com
 
-Wesley Ford's personal-brand site: custom software, systems integration and websites for small
-businesses. A static Nuxt 4 site (Vue 3, TypeScript, Buefy/Bulma, Nuxt Content) generated with
+The website of wesdevpro, Wesley Ford's software business: custom software, systems integration
+and websites for small businesses. The business and what it sells come first, projects are the
+evidence, and Wesley provides the personal accountability. A static Nuxt 4 site (Vue 3, TypeScript, Buefy/Bulma, Nuxt Content) generated with
 `nuxt generate` and hosted on Netlify. The app and its `package.json` live in `src/`; every npm
 command runs from there.
 

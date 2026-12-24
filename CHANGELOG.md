@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: business-first homepage (2026-12-24)
+
+Branch `feat/business-homepage`. No dependency changes.
+
+- **Homepage:** opens with "Software built around your business.", what wesdevpro sells, and its own logo on navy. The Imagine Land Works price estimator moved out of the hero and stays in the case study.
+- **Order:** services come before past work. A new section covers how projects are run, including written scope, ownership, and support after launch.
+- **Buttons:** the main button now says "Discuss Your Project" on every page, or "Contact" on narrow phones.
+- **Design:** the closing contact band uses the logo's navy and meets the footer. Share images match the new homepage.
+- **Accessibility:** the keyboard focus outline is now visible on the contact band. It was teal on teal in the light theme.
+
 ## Unreleased: final review fixes (2026-12-24)
 
 Branch `feat/final-review`. No dependency changes.

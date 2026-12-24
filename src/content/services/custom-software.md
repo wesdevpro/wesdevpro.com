@@ -1,7 +1,7 @@
 ---
 title: Custom Software
 headline: Custom Software for Small Businesses
-summary: "I build internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly. I also repair and rebuild older systems."
+summary: "Internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly. Repairs and rebuilds of older systems, too."
 seoTitle: Custom Business Software for Small Businesses
 whoFor: "For businesses that have outgrown spreadsheets and email threads, or that pay for several tools when one built for the job would do."
 includes:

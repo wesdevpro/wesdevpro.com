@@ -5,7 +5,7 @@
     <p v-for="service in services" :key="service.path">
       <NuxtLink :to="service.path">Read about {{ service.title.toLowerCase() }}</NuxtLink>
     </p>
-    <NuxtLink :to="contactHref" class="button is-primary">Start a Project</NuxtLink>
+    <NuxtLink :to="contactHref" class="button is-primary">Discuss Your Project</NuxtLink>
   </aside>
 </template>
 

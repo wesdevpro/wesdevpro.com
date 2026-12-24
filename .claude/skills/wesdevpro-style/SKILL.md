@@ -1,6 +1,6 @@
 ---
 name: wesdevpro-style
-description: Apply the wesdevpro visual style (Wesley Ford's personal brand — custom software, systems integration, and websites for small businesses, backed by fintech engineering and Buefy) to any UI, page, component, or asset. Use whenever building or restyling wesdevpro.com, portfolio/blog surfaces, prototypes, mocks, or marketing assets that must look on-brand. Covers design tokens (color, three-voice type, spacing, radii, effects), component recipes, copy voice, and a review checklist.
+description: Apply the wesdevpro visual style (Wesley Ford's software business: custom software, systems integration, and websites for small businesses) to any UI, page, component, or asset. Use whenever building or restyling wesdevpro.com, portfolio/blog surfaces, prototypes, mocks, or marketing assets that must look on-brand. Covers design tokens (color, three-voice type, spacing, radii, effects), component recipes, copy voice, and a review checklist.
 ---
 
 # wesdevpro style
@@ -14,7 +14,7 @@ Paper, ink, and teal — reading-first, **editorial and engineered**. Magazine s
 
 The brand's enemy is looking **templated / default** (stock Bulma + Inter SaaS page), and the marks of generated design count as templated. Until December 2026 this skill prescribed two "signatures", a teal `/` with an uppercase mono label above every section and a teal keyline on cards. The owner removed both. Don't bring them back.
 
-What carries the identity now: the diamond logo, teal used sparingly, plain headings that say something, and real screenshots, code and figures from Wesley's work.
+What carries the identity now: the diamond logo at large scale on its own navy (homepage hero and share cards), teal for actions, and plain headings that say something. Screenshots and figures are evidence, below the offer. A client's branding never fills the first screen.
 
 Don't use: labels above headings, uppercase or monospace labels, slash prefixes, `·` separators, tag pills, arrows on links, grids of feature cards, cards inside cards, numbering for things that aren't a sequence, or one highlighted word in a headline.
 
@@ -24,7 +24,7 @@ The second enemy is looking **empty**. An editorial layout promises content. A m
 
 - **Tokens only.** No hardcoded hex, font names, radii, shadows, or durations. Everything references the custom properties in `references/tokens.css` — copy that file in and link it once, before component CSS.
 - **Three typefaces, no fourth.** Space Grotesk for headings (600, tracking `-0.02em`). Inter for body, nav, buttons, labels, tables and controls. Inconsolata for code and worked arithmetic only.
-- **Paper / ink / accent — the three-role color model.** Paper (warm off-white base, ~75% of any view) is what everything sits on. Ink (near-black text, logic navy for deep headings, ~20%) carries all reading and structure — it is not an accent and never was interchangeable with one. Teal is the **one** accent (~5% of area, but concentrated: fewer, larger, bolder placements — a full-bleed band with reversed type, a primary CTA — rather than diffuse small touches on every card). A teal hover state on a link is correct; teal as a third-tier decorative tint on eight small elements per page is not.
+- **Paper / ink / accent — the three-role color model.** Paper (warm off-white base, ~75% of any view) is what everything sits on. Ink (near-black text, logic navy for deep headings, ~20%) carries all reading and structure — it is not an accent and never was interchangeable with one. Teal is the **one** accent (~5% of area, but concentrated: fewer, larger, bolder placements — a primary CTA, a progress bar — rather than diffuse small touches on every card). A teal hover state on a link is correct; teal as a third-tier decorative tint on eight small elements per page is not.
 - **Flat and border-led.** Solid fills; hairline `1px` borders; `--shadow-card` (`0 1px 2px`) resting, `--shadow-card-hover` (`0 3px 10px`) on hover; hover lift **-1px**. No ambient radial washes, no gradient sheen, no `0 20px 45px` floats, no textures, no patterns. The only allowed gradient is `--gradient-media` (the logo's own navy→teal) for cover-image placeholders.
 - **Tight radii.** Tags/small inputs 3px, buttons/inputs 6px, cards/panels/media 10px. Pills are for avatars and the theme toggle **only** — never buttons.
 - **Precise motion.** `cubic-bezier(0.2, 0, 0, 1)`, 140–240ms. No bounces, no infinite loops, no parallax, no hover scale, no scroll-triggered reveals. Motion confirms interaction; it never decorates. Allowed because the visitor started it: the page crossfade on navigation, a step change in the Project Fit Guide, a demo step revealed by "Next Step". Every one is turned off under `prefers-reduced-motion` (owner decision, 2026-12-07).

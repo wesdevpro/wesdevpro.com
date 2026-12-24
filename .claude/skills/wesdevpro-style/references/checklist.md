@@ -54,7 +54,7 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 
 ## Content & assets
 
-- [ ] First person, no emoji, no exclamation marks, no hype.
+- [ ] Business or "you" as the subject for services, "I" for accountability, no emoji, no exclamation marks, no hype.
 - [ ] Links and buttons carry no arrow and say where they go.
 - [ ] The mark SVG is unmodified and unrecolored. `NavBrand` composes the mark alongside a live-text wordmark (Space Grotesk) rather than the flattened lockup image — fixed brand-ink hex in light mode, site ink/accent tokens in dark mode, no background chip. Icons are Font Awesome `fas`/`fab`, functional only.
 

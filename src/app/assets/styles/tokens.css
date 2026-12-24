@@ -114,8 +114,10 @@
   --color-border-control:  #7D7A73;  /* form fields: 3:1 on every surface they sit on (WCAG 1.4.11) */
 
   --color-primary-soft: var(--color-accent-soft); /* primary no longer has a distinct identity from accent */
-  --color-band:            #0F756D;  /* closing contact band, the same in both themes */
-  --color-on-band:         #FAF8F4;  /* 5.3:1 on the band */
+  --color-band:            #002F5A;  /* the logo's navy: homepage hero and closing contact band, the same in both themes */
+  --color-on-band:         #FAF8F4;  /* 12.7:1 on the band */
+  --color-on-band-muted:   #D5E1E8;
+  --color-on-band-border:  #8FB0C2;  /* 3:1 or more on the band (WCAG 1.4.11) */
   --color-shadow: color-mix(in srgb, var(--color-ink) 10%, transparent); /* alpha kept — compositing is the point (D6) */
 
   /* --- Semantic aliases (theme-independent) --------------- */

@@ -1,5 +1,5 @@
 <template>
-  <section id="automation-examples" class="section home-calculator" aria-labelledby="home-calculator-title">
+  <section id="automation-examples" class="section bleed home-calculator" aria-labelledby="home-calculator-title">
     <div class="wrap">
       <SectionHeader
         title="Automation Calculator"

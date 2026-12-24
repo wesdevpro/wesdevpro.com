@@ -1,7 +1,7 @@
 ---
 title: Systems Integration
 headline: Systems Integration and Automation
-summary: "I connect your website, customer list (CRM), accounting, email, and other tools so nobody has to copy data between them by hand."
+summary: "Connections between your website, customer list (CRM), accounting, email, and other tools, so nobody has to copy data between them by hand."
 seoTitle: Systems Integration and Workflow Automation
 whoFor: "For businesses that already run several tools, where someone spends part of the day copying information from one to another."
 includes:

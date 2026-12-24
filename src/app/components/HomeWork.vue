@@ -1,7 +1,7 @@
 <template>
   <section id="work" class="section home-work" aria-labelledby="home-work-title">
     <div class="wrap">
-      <SectionHeader title="Selected Work" title-id="home-work-title" />
+      <SectionHeader title="Selected Work" subtitle="A client website and an open source library, with who did what." title-id="home-work-title" />
 
       <WorkItem
         title="Imagine Land Works"

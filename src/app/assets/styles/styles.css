@@ -146,7 +146,7 @@ pre:focus-visible,
 }
 
 
-/* Touch screens: NavBar.vue puts a "Start a Project" button in the brand
+/* Touch screens: NavBar.vue puts a contact button in the brand
    bar, which already takes the free space with margin-left: auto. Without
    this the burger's own auto margin would split that space and leave the
    button floating mid-bar. */
@@ -195,12 +195,12 @@ pre:focus-visible,
    Bulma's widescreen step. */
 @media (min-width: 1024px) and (max-width: 1215px) {
   .site-navbar .navbar-item.is-nav-link {
-    padding-inline: 0.55rem;
+    padding-inline: 0.45rem;
   }
 
   .site-navbar .navbar-item.is-nav-link::after {
-    left: 0.55rem;
-    right: 0.55rem;
+    left: 0.45rem;
+    right: 0.45rem;
   }
 }
 
@@ -212,8 +212,10 @@ pre:focus-visible,
 }
 
 .site-main {
-  padding-top: 1.25rem;
-  padding-bottom: 2.2rem;
+  --main-top: 1.25rem;
+  --main-bottom: 2.2rem;
+  padding-top: var(--main-top);
+  padding-bottom: var(--main-bottom);
 }
 
 .section {
@@ -239,6 +241,15 @@ pre:focus-visible,
   width: 100%;
   max-width: var(--grid-max);
   margin-inline: auto;
+}
+
+/* Sections with their own background reach the window edges: this cancels
+   main's 2rem side padding, which phones don't have. */
+@media (min-width: 769px) {
+  .bleed {
+    margin-inline: -2rem;
+    padding-inline: 5rem; /* main's 2rem + .section's 3rem */
+  }
 }
 
 /* Split section: heading in the left four columns, content in the right
@@ -349,6 +360,22 @@ pre:focus-visible,
   border-color: var(--color-border-strong);
   background-color: var(--surface-raised);
   color: var(--color-text-strong);
+}
+
+.button.on-band {
+  border-color: var(--color-on-band);
+  background-color: var(--color-on-band);
+  color: var(--color-band);
+}
+
+.button.on-band--outline {
+  border-color: var(--color-on-band-border);
+  background-color: transparent;
+  color: var(--color-on-band);
+}
+
+.button.on-band--outline:hover {
+  border-color: var(--color-on-band);
 }
 
 .button:active,
@@ -629,7 +656,7 @@ pre:focus-visible,
 
 @media (max-width: 1023px) {
   .site-main {
-    padding-top: 0.95rem;
+    --main-top: 0.95rem;
   }
 
   .site-navbar .navbar-brand {
