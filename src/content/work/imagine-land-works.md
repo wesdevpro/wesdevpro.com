@@ -1,6 +1,6 @@
 ---
 name: Imagine Land Works
-description: "A public website for a licensed land-clearing and site-prep company, built to look credible and be findable by the customers searching for that work."
+description: "A public website for a land-clearing and site-prep company, built to look credible and be findable by the customers searching for that work."
 client: "Imagine Land Works"
 sector: "Landscaping and land clearing"
 tags: ["client-work", "website", "small-business"]
@@ -26,13 +26,13 @@ until these are supplied:
 
 ## The Problem
 
-Imagine Land Works is a licensed and insured land-clearing and site-prep company operating out of Lakeland, Florida. The business didn't need a particular piece of technology. It needed to look credible to the people searching for a land-clearing or site-prep crew, and to be found when someone searched for one.
+Imagine Land Works is an insured land-clearing and site-prep company operating out of Lakeland, Florida. The business didn't need a particular piece of technology. It needed to look credible to the people searching for a land-clearing or site-prep crew, and to be found when someone searched for one.
 
 For a local service business, the website is often the first thing a customer sees after a search or a referral. If it looks unfinished or makes the business hard to contact, the customer moves on to the next result.
 
 ## What I Built
 
-I built a public website for Imagine Land Works that presents the company as the licensed, insured operation it is and gives a prospective customer a direct path to get in touch. The site is live at [imaginelandworks.com](https://imaginelandworks.com).
+I built a public website for Imagine Land Works that presents the company as the insured operation it is and gives a prospective customer a direct path to get in touch. The site is live at [imaginelandworks.com](https://imaginelandworks.com).
 
 <!--
 TODO(wesley): The Approach. How did you decide what the site needed? Which

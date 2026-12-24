@@ -19,7 +19,7 @@
           <p>I bring the same discipline to client work: nothing ships that I'm not willing to be responsible for maintaining later.</p>
 
           <h2 class="title is-4 about-prose__heading">Background</h2>
-          <p>I got into software because I wanted to know why things worked, and I had a habit of taking them apart until I found out. That turned into writing code across the stack, frontend through backend, on internal tools at a fintech company, where software has to be correct and secure before it ships. I hold a Software Architecture Foundations certification.<!-- TODO(wesley): name the issuing organization and year so this claim can be checked. --></p>
+          <p>I got into software because I wanted to know why things worked, and I had a habit of taking them apart until I found out. That turned into writing code across the stack, frontend through backend, on internal tools at a fintech company, where software has to be correct and secure before it ships.<!-- TODO(wesley): a LinkedIn Learning course could be named here once its exact title and year are confirmed. --></p>
 
           <h2 class="title is-4 about-prose__heading">How I Work</h2>
           <p>Most small business websites don't fail because someone picked the wrong technology. They fail because nobody maintained them, and eventually nobody could.</p>
@@ -35,8 +35,6 @@
               <dd>I'm the lead maintainer of Buefy for Vue 3.</dd>
               <dt>Day job</dt>
               <dd>I'm a software engineer in financial technology.</dd>
-              <dt>Certification</dt>
-              <dd>I hold a Software Architecture Foundations certification.</dd>
               <dt>Range</dt>
               <dd>I work across the full stack, not only the frontend.</dd>
               <dt>Location</dt>

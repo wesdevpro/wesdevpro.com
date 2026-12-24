@@ -59,7 +59,7 @@ const steps = [
   {
     step: 4,
     title: 'Testing',
-    body: 'I test with your real data and real devices, including phones, a keyboard, and a screen reader for anything on the web. You review the result too, because you know your business better than any test does.',
+    body: 'I test with your real data and real devices, and anything on the web gets checked on phones and with a keyboard. You review the result too, because you know your business better than any test does.',
   },
   {
     step: 5,

@@ -35,7 +35,7 @@ faq:
   - question: "Do I need to switch tools for this to work?"
     answer: "Usually not. Most modern business software has an API or an automation integration, and I work with what you already use. If one of your tools can't be connected, I tell you that up front, along with the realistic options, instead of building a fragile workaround that breaks the next time the vendor changes something."
   - question: "How long does an integration take?"
-    answer: "Most integration work takes a few days to two weeks, depending on how many systems are involved and how messy the existing data is. You get a specific estimate in the written scope before anything starts. If cleaning up the data turns out to be a bigger job than expected, I tell you before doing the extra work."
+    answer: "It varies with how many systems are involved and how messy the existing data is. You get a specific estimate in the written scope before anything starts. If cleaning up the data turns out to be a bigger job than expected, I tell you before doing the extra work."
   - question: "What happens when one of the connected tools changes?"
     answer: "Vendors change their APIs from time to time, which is why every integration I build includes error alerts. If a connection breaks, you hear about it instead of discovering missing records weeks later. The documentation also explains how each connection works, so I or another developer can fix it quickly."
   - question: "Is it safe to connect my business systems this way?"

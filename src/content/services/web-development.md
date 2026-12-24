@@ -17,7 +17,7 @@ includes:
   - "Design and build of the full site, with every page reviewed on phones and desktops"
   - "A working contact path that reaches your inbox, not a bare email link"
   - "Technical search setup, including titles, descriptions, structured data, a sitemap, and local business details"
-  - "Accessibility as a baseline, tested with a keyboard and a screen reader"
+  - "Accessibility as a baseline, tested with a keyboard"
   - "A walkthrough of how to update the site yourself, plus the source code and every account"
 excludes:
   - "Ongoing content writing or photography, since you provide the words and images or we scope that separately"
@@ -31,7 +31,7 @@ useCases:
     body: "Inquiries from the website flow straight into a CRM or job tracker instead of an inbox, which pairs this service with systems integration."
 faq:
   - question: "How long does a website take?"
-    answer: "Most sites take three to five weeks from the first call to launch, depending on how much content you have ready and how many rounds of feedback we go through. You get a specific estimate in the written scope before anything starts, and the biggest factor is usually how quickly the text and photos come together."
+    answer: "It varies with the size of the site, how much content you have ready, and how many rounds of feedback we go through. You get a specific estimate in the written scope before anything starts, and the biggest factor is usually how quickly the text and photos come together."
   - question: "Do you use a website builder or write custom code?"
     answer: "It depends on what you need to do after launch. If you want to edit pages often yourself, I may recommend a content management system. If the site changes rarely and speed matters most, I build a lightweight custom site. Either way, you own the code and accounts, and I explain the tradeoff before we pick."
   - question: "Will my new site help me show up in search?"
