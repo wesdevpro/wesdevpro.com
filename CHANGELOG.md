@@ -6,6 +6,7 @@ Branch `chore/seo-modules`. Updates `@nuxtjs/robots` to 7.3.1 and `@nuxtjs/sitem
 
 - **Sitemap:** lists the same 13 pages. Decorative pictures, such as the logo in the page headers, are no longer listed as page images.
 - **Sitemap in a browser:** opens as plain XML, because the module no longer adds its own styled view.
+- **Preview copies:** Netlify previews now tell search engines not to index them. The live site is unchanged, and `check:preview` confirms both.
 
 ## Unreleased: business messaging and support terms (2026-12-24)
 

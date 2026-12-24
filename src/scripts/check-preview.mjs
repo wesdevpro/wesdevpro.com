@@ -82,13 +82,24 @@ async function checkStatuses() {
 async function checkSeoFiles() {
   const { res, body } = await get('/sitemap.xml', { follow: true })
   record(res.status === 200, 'sitemap.xml 200', String(res.status))
+  record(!body.includes('bluebird-theatre'), 'sitemap omits bluebird-theatre')
+  const { body: robots } = await get('/robots.txt', { follow: true })
+  const { body: home } = await get('/', { follow: true })
+  const blocked = /^Disallow: \/\s*$/m.test(robots)
+  const noindex = /<meta name="robots" content="noindex/.test(home)
+
+  // nuxt-site-config keeps Netlify's preview and branch copies out of search
+  // and empties their sitemap. Only production lists pages.
+  if (new URL(base).hostname !== 'wesdevpro.com') {
+    record(blocked && noindex, 'preview is closed to search engines')
+    return
+  }
+  record(!blocked && !noindex, 'live site is open to search engines')
   for (const slug of ['custom-software', 'systems-integration', 'web-development']) {
     record(body.includes(`/services/${slug}</loc>`), `sitemap lists /services/${slug}`)
   }
   record(body.includes('/privacy</loc>'), 'sitemap lists /privacy')
-  record(!body.includes('bluebird-theatre'), 'sitemap omits bluebird-theatre')
-  const robots = await get('/robots.txt', { follow: true })
-  record(robots.res.status === 200 && /Sitemap: https:\/\/wesdevpro\.com\/sitemap\.xml/.test(robots.body), 'robots.txt references sitemap')
+  record(/Sitemap: https:\/\/wesdevpro\.com\/sitemap\.xml/.test(robots), 'robots.txt references sitemap')
 }
 
 async function checkAssets() {
