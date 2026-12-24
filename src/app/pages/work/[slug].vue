@@ -48,10 +48,10 @@
 
         <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
           <NuxtLink :to="nextWork.path" class="detail-page__more-link">
-            Next: {{ nextWork.name }} <span aria-hidden="true">-&gt;</span>
+            Next: {{ nextWork.name }}
           </NuxtLink>
           <NuxtLink to="/work" class="detail-page__more-link detail-page__more-link--secondary">
-            All Work <span aria-hidden="true">-&gt;</span>
+            All Work
           </NuxtLink>
         </nav>
       </div>

@@ -6,32 +6,10 @@
         subtitle="Every project follows the same six steps."
       />
 
-      <!-- Every step stays on the page. Pressing a step's title marks it, so a
-           visitor can hold their place while talking it through. They are plain
-           toggle buttons, one Tab stop each; arrow keys are left to scroll the
-           page. Before hydration, and without JavaScript, the titles are plain
-           text: no control that does nothing. -->
       <ol class="process-section__list">
-        <li
-          v-for="(step, index) in steps"
-          :key="step.step"
-          class="process-section__step"
-          :class="{ 'is-marked': index === marked }"
-        >
-          <div>
-            <h3 class="title is-5 process-section__title">
-              <span aria-hidden="true">{{ step.step }}. </span>
-              <button
-                v-if="interactive"
-                type="button"
-                class="process-section__toggle"
-                :aria-pressed="index === marked ? 'true' : 'false'"
-                @click="marked = index === marked ? null : index"
-              >{{ step.title }}</button>
-              <template v-else>{{ step.title }}</template>
-            </h3>
-            <p class="process-section__body">{{ step.body }}</p>
-          </div>
+        <li v-for="step in steps" :key="step.step" class="process-section__step">
+          <h3 class="title is-5 process-section__title"><span aria-hidden="true">{{ step.step }}. </span>{{ step.title }}</h3>
+          <p class="process-section__body">{{ step.body }}</p>
         </li>
       </ol>
     </div>
@@ -63,7 +41,7 @@ const steps = [
   {
     step: 5,
     title: 'Launch',
-    body: 'It goes live at a time that suits your business, with a way to undo it if anything goes wrong. I watch it closely for the first few days.',
+    body: 'It goes live at a time that suits your business, with a way to undo it if anything goes wrong. The scope says how long I keep watching it after launch.',
   },
   {
     step: 6,
@@ -71,11 +49,6 @@ const steps = [
     body: 'You get the source code, accounts, and documentation listed in the scope. I walk you through the routine changes you can make yourself.',
   },
 ]
-
-const interactive = ref(false)
-onMounted(() => (interactive.value = true))
-
-const marked = ref<number | null>(null)
 </script>
 
 <style scoped>
@@ -89,9 +62,6 @@ const marked = ref<number | null>(null)
 }
 
 .process-section__step {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
   padding-top: var(--space-sm);
   border-top: var(--border-hairline);
 }
@@ -103,41 +73,6 @@ const marked = ref<number | null>(null)
 .process-section__body {
   margin: 0;
   color: var(--color-text-muted);
-}
-
-/* The title reads as a title; only the pointer and the hover colour say it
-   can be pressed. */
-.process-section__toggle {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: inherit;
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-standard);
-}
-
-.process-section__toggle:hover {
-  color: var(--color-accent);
-}
-
-/* A marked step gets a heavier rule in the accent colour, drawn as a shadow
-   so the hairline's 1px never changes the layout, and its text at full
-   strength. The other steps are left exactly as they were. */
-.process-section__step.is-marked {
-  box-shadow: inset 0 3px 0 var(--color-accent);
-}
-
-.process-section__step.is-marked .process-section__body {
-  color: var(--color-text);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .process-section__toggle {
-    transition: none;
-  }
 }
 
 @media (max-width: 1023px) {

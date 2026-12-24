@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: About, Contact and Blog (2026-12-24)
+
+Branch `feat/about-contact-blog`. No dependency changes.
+
+- **About:** a shorter page in plain first person. The facts card and pull quote, which repeated the text, are gone, and the page links to the Imagine Land Works project.
+- **Contact:** the form shows name, message and service. It no longer asks for an email address, because the visitor's own email carries it. Business name, website, budget, timeline and how you found me sit under "Add more details". The form still opens the visitor's email app, and every detail still reaches the message.
+- **Blog:** posts are a plain list. The topic filter appears once there is more than one post. The author card is now a byline.
+- **Buefy migration post:** shorter, with the npm figure described as downloads that include automated installs.
+- **Services:** alerts and support after launch depend on the project, and the copy now says so. The "Step Through It" control and the clickable process titles are gone; all of their text is still shown.
+- **Design:** form labels use normal type instead of uppercase monospace. Case studies and posts end with a plain section instead of a card, and closing links drop their arrows.
+
 ## Unreleased: service pages with their own content (2026-12-24)
 
 Branch `feat/service-pages`. No dependency changes.

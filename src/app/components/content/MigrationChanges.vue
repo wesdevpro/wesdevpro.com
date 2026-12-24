@@ -1,7 +1,7 @@
 <template>
   <figure class="migration not-prose">
     <figcaption class="migration__caption">
-      <span class="label label--accent">Three Changes Vue 3 Made</span>
+      <strong>Three changes Vue 3 made.</strong>
       Simplified examples from the official Vue 3 migration guide, not Buefy's source. Pick one to compare.
     </figcaption>
 
@@ -36,11 +36,11 @@
     >
       <div class="migration__code">
         <div>
-          <p class="label">Vue 2</p>
+          <p class="migration__version">Vue 2</p>
           <pre><code>{{ change.before }}</code></pre>
         </div>
         <div>
-          <p class="label label--accent">Vue 3</p>
+          <p class="migration__version">Vue 3</p>
           <pre><code>{{ change.after }}</code></pre>
         </div>
       </div>
@@ -119,11 +119,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
 <style scoped>
 .migration {
   margin: var(--space-lg) 0;
-  padding: var(--space-md);
-  border: var(--border-hairline);
-  border-top: var(--keyline-width) solid var(--color-accent);
-  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
-  background: var(--surface-card);
 }
 
 .migration__caption {
@@ -132,8 +127,10 @@ function onKeydown(event: KeyboardEvent, index: number) {
   color: var(--color-text-muted);
 }
 
-.migration__caption .label {
-  display: block;
+.migration__version {
+  margin-bottom: var(--space-3xs);
+  font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
 }
 
 .migration__tabs {

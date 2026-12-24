@@ -3,21 +3,16 @@
     <div class="wrap">
       <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
       <header class="detail-page__header">
-        <p class="eyebrow">{{ post.category || 'Writing' }}</p>
         <h1 class="detail-page__title">{{ post.title }}</h1>
         <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
         <div class="detail-page__meta">
+          <span v-if="author?.name" class="detail-page__meta-item">
+            By <NuxtLink v-if="author.url" :to="author.url">{{ author.name }}</NuxtLink><template v-else>{{ author.name }}</template>
+          </span>
           <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
           <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
           <span class="detail-page__meta-item">{{ minutes }} min read</span>
         </div>
-        <AuthorCard
-          v-if="author?.name && author?.github"
-          :name="author.name"
-          :github="author.github"
-          :avatar="author.avatar"
-          :url="author.url"
-        />
       </header>
 
       <div class="post-layout" :class="{ 'post-layout--with-toc': tocLinks.length >= 3 }">
@@ -30,16 +25,14 @@
             </div>
           </section>
 
-          <NextStepPanel title="Dealing with Something Like This in Your Business?" :services="relatedServices">
-            I build software, integrations, and websites for small businesses. Tell me what you're working on, and I'll tell you straight whether I can help.
-          </NextStepPanel>
+          <NextStepPanel :services="relatedServices" />
 
           <nav v-if="nextPost" class="detail-page__more" aria-label="More posts">
             <NuxtLink :to="nextPost.path" class="detail-page__more-link">
-              Next: {{ nextPost.title }} <span aria-hidden="true">-&gt;</span>
+              Next: {{ nextPost.title }}
             </NuxtLink>
             <NuxtLink to="/blog" class="detail-page__more-link detail-page__more-link--secondary">
-              All Posts <span aria-hidden="true">-&gt;</span>
+              All Posts
             </NuxtLink>
           </nav>
         </div>
@@ -49,8 +42,6 @@
 </template>
 
 <script setup lang="ts">
-import AuthorCard from '~/components/blog/AuthorCard.vue'
-
 const route = useRoute()
 
 // Keyed by route.path (not a static 'post' string) and watching the route:
