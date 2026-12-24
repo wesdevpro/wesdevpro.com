@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: copy and code cleanup (2026-12-24)
+
+Branch `chore/deslop-phase-1`. No dependency changes.
+
+- **Headings:** service examples and workflow titles use Title Case, like every other heading.
+- **Copy:** the home page and Buefy descriptions, and one workflow introduction, are full sentences. The web development summary loses a filler word.
+- **Case studies:** the closing "Next" and "All Work" links use the same spacing as blog posts, which adds 6 to 7px.
+- **Code:** unused styles and component options are removed, and the blog list and post pages share one query.
+
 ## Unreleased: interactions and content manager (2026-12-11)
 
 Branch `overnight/production-readiness-cms`, cut from `ccabce8`. Local, signed commits; not pushed or deployed. No dependency changes. Details in `docs/overnight/2026-12-11/HANDOFF.md`.

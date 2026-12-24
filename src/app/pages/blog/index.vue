@@ -48,10 +48,7 @@ useSeoMeta({
   ...ogImageMeta(),
 })
 
-const { data: posts } = await useAsyncData('posts', async () => {
-  const data = await queryCollection('blog').all()
-  return data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-})
+const { data: posts } = await usePosts()
 
 // Posts store the author's GitHub handle; cards show the person's name.
 const { data: authors } = await useAsyncData('authors', () => queryCollection('authors').all())

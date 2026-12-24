@@ -23,13 +23,13 @@ excludes:
   - "Licensing fees for any third-party services the software depends on"
   - "Native iOS or Android apps, which I scope separately if a browser-based tool won't do"
 useCases:
-  - title: "Intake and job tracking"
+  - title: "Intake and Job Tracking"
     body: "A service business replaces a whiteboard and a spreadsheet with a simple tool that records each request, assigns it, and shows its status to anyone who needs it."
-  - title: "Customer self-service portal"
+  - title: "Customer Self-Service Portal"
     body: "Customers log in to see their quotes, invoices, or project updates, which cuts down on the phone calls and emails asking for the same information."
-  - title: "Document processing with review"
+  - title: "Document Processing with Review"
     body: "Incoming invoices or forms are read automatically and turned into draft records, and a staff member approves each one before it reaches the books."
-  - title: "Replacing a fragile legacy tool"
+  - title: "Replacing a Fragile Legacy Tool"
     body: "An internal system written years ago gets rebuilt on current technology, keeping the behavior the business depends on and dropping the parts nobody uses."
 faq:
   - question: "How do you decide whether I need custom software at all?"

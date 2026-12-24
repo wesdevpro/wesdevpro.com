@@ -1,5 +1,5 @@
 // Shared content queries. The sort order and the offline rule used to be
-// repeated in every component that listed work or services; keeping them
+// repeated in every component that listed work, services or posts; keeping them
 // here means a new rule (or a new flag) changes in one place.
 //
 // The useAsyncData keys are fixed strings on purpose: every caller wants
@@ -10,6 +10,14 @@ export function useServices() {
   return useAsyncData('content:services', async () => {
     const data = await queryCollection('services').all()
     return data.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+  })
+}
+
+/** Blog posts, newest first. */
+export function usePosts() {
+  return useAsyncData('content:posts', async () => {
+    const data = await queryCollection('blog').all()
+    return data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
   })
 }
 

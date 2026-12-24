@@ -23,13 +23,13 @@ excludes:
   - "Buying or licensing the third-party tools themselves"
   - "Replacing a core system entirely, which I scope as a custom software project"
 useCases:
-  - title: "Contact form to CRM"
+  - title: "Contact Form to CRM"
     body: "A website inquiry becomes a CRM contact with the source, service, and message attached, and the right person gets a notification within a minute."
-  - title: "Invoice to accounting record"
+  - title: "Invoice to Accounting Record"
     body: "Invoices that arrive by email are read, matched to a vendor, and created as draft bills that a staff member approves."
-  - title: "Scheduled reporting"
+  - title: "Scheduled Reporting"
     body: "Sales, job, and payment data from separate systems are combined into one weekly report without anyone exporting a spreadsheet."
-  - title: "Categorized inbox"
+  - title: "Categorized Inbox"
     body: "Incoming messages are sorted by type and urgency, and routine questions get a drafted reply waiting for review."
 faq:
   - question: "Do I need to switch tools for this to work?"
