@@ -8,14 +8,13 @@ liveUrl: "https://imaginelandworks.com"
 coverImage: "/images/work/imagine-land-works/home.webp"
 coverAlt: "Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button."
 stack: ["Astro", "Tailwind CSS", "Netlify"] # read from the live site and its source, 2026-12-24
-date: "01-01-2026"
-dateVerified: false
+date: "2026-05-27" # production certificate and DNS change, from public records
+dateVerified: true
 order: 1
 ---
 
 <!--
 TODO(wesley), still to supply:
-- the real launch date, then remove `dateVerified: false`
 - anything the owner asked for that shaped the site, in their words
 - a testimonial, only if a real one exists, in the testimonial frontmatter
 - measured traffic or inquiry figures, dated, for Results
@@ -69,4 +68,4 @@ Quote requests go through Jobber, a service that field crews use to manage jobs.
 
 ## Results
 
-The site is live at [imaginelandworks.com](https://imaginelandworks.com). I haven't collected traffic or inquiry figures for it, so I can't tell you how much work it has brought in.
+The site launched in May 2026, and I added the estimator and the ZIP code check in July. It is live at [imaginelandworks.com](https://imaginelandworks.com). I haven't collected traffic or inquiry figures for it, so I can't tell you how much work it has brought in.

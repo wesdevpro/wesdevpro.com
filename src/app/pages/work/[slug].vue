@@ -123,7 +123,7 @@ const articleMeta = computed(() => {
   // A handful of entries carry a known-placeholder date (dateVerified: false)
   // until a real one is confirmed — don't render it as if it were real.
   if (visiblePost.value.date && visiblePost.value.dateVerified !== false) {
-    items.push({ label: 'Published', value: formatDate(visiblePost.value.date) })
+    items.push({ label: visiblePost.value.client ? 'Launched' : 'Published', value: formatDate(visiblePost.value.date) })
   }
   if (visiblePost.value.liveUrl) items.push({ label: 'Live Site', value: visiblePost.value.liveUrl.replace(/^https?:\/\//, ''), href: visiblePost.value.liveUrl })
   if (visiblePost.value.repoUrl) items.push({ label: 'Repository', value: 'View source', href: visiblePost.value.repoUrl })
@@ -192,7 +192,8 @@ useHead(() => {
           url,
           mainEntityOfPage: url,
           image: ogImage.value.ogImage,
-          ...(work.date && work.dateVerified !== false ? { datePublished: new Date(work.date).toISOString() } : {}),
+          // A client entry's date is the site's launch, not the article's.
+          ...(work.date && work.dateVerified !== false && !work.client ? { datePublished: new Date(work.date).toISOString() } : {}),
           author: { '@id': absoluteUrl('/about#person') },
           publisher: { '@id': absoluteUrl('/#organization') },
           isPartOf: { '@id': absoluteUrl('/#website') },

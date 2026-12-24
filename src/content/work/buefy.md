@@ -1,6 +1,6 @@
 ---
 name: Buefy
-description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I led its migration from Vue 2 to Vue 3."
+description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I helped bring it from Vue 2 to Vue 3."
 tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
 dateVerified: true
@@ -34,14 +34,16 @@ Buefy was built for Vue 2, a framework that stopped getting security fixes at th
 
 ## Moving to Vue 3
 
-I led the move with the [buefy-vue3-development-team](https://github.com/buefy/buefy-vue3-development-team). Co-maintainer Kikuo Emoto wrote a large share of the component code. I reviewed more than 200 of the pull requests, reorganized the project so the library and its documentation build together, set up automatic testing on every change, and published the early releases.
+The credit for the code belongs mostly to my co-maintainer, [Kikuo Emoto](https://github.com/kikuomax). Kikuo started the Vue 3 version in April 2021 and wrote nearly all of it, including the component tests and most of the conversion to TypeScript. The work happened in public, in the [buefy-next repository](https://github.com/ntohq/buefy-next).
 
-We converted the components one at a time and kept the way developers use them as close to the old version as we could. That way, a team upgrading its application had less of its own code to change.
+I joined in July 2023. I published the packages that developers installed, set up the tests to run on every pull request, converted six of the components to TypeScript, and reviewed more than 200 pull requests. Several other contributors sent fixes along the way.
+
+The components kept their old structure, and the way developers use them stayed as close to the Vue 2 version as possible. A team upgrading its application had less of its own code to change.
 
 ::migration-changes
 ::
 
-The Vue 3 version first shipped as a separate package in July 2023, so people could try it without risking a working application. In June 2025 it replaced the old one under the main Buefy name.
+The Vue 3 version first shipped as a separate package in July 2023, so people could try it without risking a working application. In June 2025 I moved it into the main Buefy project, where it replaced the old version.
 
 ## Try It
 

@@ -26,7 +26,7 @@
       <article class="home-work__item home-work__item--text">
         <div>
           <h3 class="home-work__title">Buefy</h3>
-          <p>Buefy is a free library of buttons, forms, tables and other parts that developers use to build web applications. I'm its lead maintainer, and I led its move from Vue 2 to Vue 3. Other people's products run on this code, so each release has to keep them working.</p>
+          <p>Buefy is a free library of buttons, forms, tables and other parts that developers use to build web applications. I'm its lead maintainer, and I helped bring it from Vue 2 to Vue 3. Other people's products run on this code, so each release has to keep them working.</p>
           <p class="home-work__links">
             <NuxtLink to="/work/buefy">Read about my work on Buefy</NuxtLink>
           </p>
