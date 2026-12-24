@@ -1,22 +1,16 @@
 <template>
-  <aside class="card has-keyline next-step" :aria-labelledby="titleId">
-    <p class="label label--accent">Next Step</p>
-    <h2 :id="titleId" class="title is-4 next-step__title">{{ title }}</h2>
-    <p class="next-step__body">
-      <slot>Tell me what you need, and I'll tell you whether I'm the right fit.</slot>
+  <aside class="next-step" :aria-labelledby="titleId">
+    <h2 :id="titleId" class="next-step__title">{{ title }}</h2>
+    <p><slot>Tell me what you need, and I'll tell you whether I'm the right fit.</slot></p>
+    <p v-for="service in services" :key="service.path">
+      <NuxtLink :to="service.path">Read about {{ service.title.toLowerCase() }}</NuxtLink>
     </p>
-    <p v-if="services?.length" class="next-step__related">
-      <span class="label">Related {{ services.length === 1 ? 'Service' : 'Services' }}</span>
-      <NuxtLink v-for="service in services" :key="service.path" :to="service.path" class="next-step__related-link">
-        {{ service.title }} <span aria-hidden="true">-&gt;</span>
-      </NuxtLink>
-    </p>
-    <NuxtLink :to="contactHref" class="button is-primary">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
+    <NuxtLink :to="contactHref" class="button is-primary">Start a Project</NuxtLink>
   </aside>
 </template>
 
 <script setup lang="ts">
-// The closing call to action on case studies and blog posts: a low-pressure
+// The closing call to action on case studies and blog posts: a short
 // prompt, any related service pages, and the contact link (with the service
 // preselected when the page relates to exactly one).
 const props = withDefaults(defineProps<{
@@ -24,7 +18,7 @@ const props = withDefaults(defineProps<{
   services?: { title: string; path: string }[]
   titleId?: string
 }>(), {
-  title: 'Have something similar in mind?',
+  title: 'Work With Me',
   services: () => [],
   titleId: 'next-step-title',
 })
@@ -37,32 +31,18 @@ const contactHref = computed(() => {
 
 <style scoped>
 .next-step {
-  margin-top: 2.5rem;
-  padding: var(--space-md);
   max-width: var(--measure-prose);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--border-hairline);
 }
 
 .next-step__title {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step-2);
 }
 
-.next-step__body,
-.next-step__related {
+.next-step p {
   margin-bottom: var(--space-sm);
-}
-
-.next-step__related {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1rem;
-}
-
-.next-step__related .label {
-  margin: 0;
-}
-
-.next-step__related-link {
-  font-weight: var(--weight-semibold);
 }
 </style>

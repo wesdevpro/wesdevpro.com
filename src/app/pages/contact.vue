@@ -2,25 +2,21 @@
   <section class="section page-contact">
     <div class="wrap contact-layout">
       <div class="contact-layout__intro">
-      <header class="section-header">
-        <p class="section-header__eyebrow">Contact</p>
-        <h1 class="title section-header__title">Tell me about the business and what it needs.</h1>
-        <p class="section-header__subtitle">A few sentences is enough to start. Only the first three fields are required, and there is no account to create.</p>
-      </header>
+      <SectionHeader
+        title="Start a Project"
+        subtitle="Tell me what your business does and what you need. A few sentences is enough."
+        level="h1"
+      />
       <h2 class="contact-next__title">What Happens Next</h2>
-      <ol class="ruled contact-next">
-        <li><span class="contact-next__n" aria-hidden="true">1</span>I read every message myself.</li>
-        <li><span class="contact-next__n" aria-hidden="true">2</span>If the project looks like a good fit, I suggest a short call to talk through the details. If it isn't, I say so and point you somewhere better suited when I can.</li>
-        <li><span class="contact-next__n" aria-hidden="true">3</span>Before any work starts, you get a written scope, a timeline and a price to read and agree to.</li>
+      <ol class="contact-next">
+        <li>I read your message and write back myself.</li>
+        <li>If it looks like a good fit, I suggest a short call. If it isn't, I say so.</li>
+        <li>You get a written scope, a timeline, and a price to agree to before any work starts.</li>
       </ol>
-      <p class="contact-elsewhere">
-        <span class="label">Also Find Me On</span>
-        <a href="https://github.com/wesdevpro" target="_blank" rel="noopener">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/wesdevpro" target="_blank" rel="noopener">LinkedIn</a>
-      </p>
+      <p>You can skip the form and email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
       </div>
 
-      <div class="contact-panel box surface-panel">
+      <div class="contact-panel">
         <form v-if="!submitted" novalidate @submit.prevent="onSubmit">
           <!--
             Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
@@ -31,7 +27,7 @@
             same because Buefy only wraps these Bulma classes.
           -->
           <div class="field">
-            <label class="label" for="contact-name">Name (required)</label>
+            <label class="label" for="contact-name">Name</label>
             <div class="control">
               <input
                 id="contact-name"
@@ -50,26 +46,7 @@
           <p v-if="fieldErrors.name" id="contact-name-error" class="contact-field-error">{{ fieldErrors.name }}</p>
 
           <div class="field">
-            <label class="label" for="contact-email">Email (required)</label>
-            <div class="control">
-              <input
-                id="contact-email"
-                v-model="form.email"
-                class="input"
-                type="email"
-                name="email"
-                autocomplete="email"
-                required
-                aria-required="true"
-                :aria-invalid="fieldErrors.email ? 'true' : undefined"
-                :aria-describedby="fieldErrors.email ? 'contact-email-error' : undefined"
-              >
-            </div>
-          </div>
-          <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
-
-          <div class="field">
-            <label class="label" for="contact-needs">What do you need? (required)</label>
+            <label class="label" for="contact-needs">What do you need?</label>
             <div class="control">
               <textarea
                 id="contact-needs"
@@ -84,28 +61,8 @@
               />
             </div>
           </div>
-          <p id="contact-needs-hint" class="contact-field-hint">What the business does, what you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
+          <p id="contact-needs-hint" class="contact-field-hint">What you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
           <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
-          <p class="contact-optional__title"><span class="label">Optional</span> Helps me reply with something useful, but skip anything you'd rather not say.</p>
-
-          <div class="columns contact-optional">
-            <div class="column">
-              <div class="field">
-                <label class="label" for="contact-business">Business name (optional)</label>
-                <div class="control">
-                  <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization">
-                </div>
-              </div>
-            </div>
-            <div class="column">
-              <div class="field">
-                <label class="label" for="contact-website">Current website (optional)</label>
-                <div class="control">
-                  <input id="contact-website" v-model="form.website" class="input" type="url" name="website" autocomplete="url" placeholder="example.com">
-                </div>
-              </div>
-            </div>
-          </div>
 
           <div class="field">
             <label class="label" for="contact-service">Service (optional)</label>
@@ -119,51 +76,73 @@
             </div>
           </div>
 
-          <div class="columns contact-optional">
-            <div class="column">
-              <div class="field">
-                <label class="label" for="contact-budget">Budget range (optional)</label>
-                <div class="control is-expanded">
-                  <div class="select is-fullwidth">
-                    <select id="contact-budget" v-model="form.budget" name="budget">
-                      <option value="" disabled hidden>Select a range</option>
-                      <option v-for="option in budgetOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                    </select>
+          <details class="contact-details">
+            <summary>Add more details (optional)</summary>
+            <div class="columns contact-optional">
+              <div class="column">
+                <div class="field">
+                  <label class="label" for="contact-business">Business name</label>
+                  <div class="control">
+                    <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization">
+                  </div>
+                </div>
+              </div>
+              <div class="column">
+                <div class="field">
+                  <label class="label" for="contact-website">Current website</label>
+                  <div class="control">
+                    <input id="contact-website" v-model="form.website" class="input" type="url" name="website" autocomplete="url" placeholder="example.com">
                   </div>
                 </div>
               </div>
             </div>
-            <div class="column">
-              <div class="field">
-                <label class="label" for="contact-timeline">Timeline (optional)</label>
-                <div class="control is-expanded">
-                  <div class="select is-fullwidth">
-                    <select id="contact-timeline" v-model="form.timeline" name="timeline">
-                      <option value="" disabled hidden>Select a timeline</option>
-                      <option v-for="option in timelineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <div class="field">
-            <label class="label" for="contact-source">How did you hear about me? (optional)</label>
-            <div class="control is-expanded">
-              <div class="select is-fullwidth">
-                <select id="contact-source" v-model="form.source" name="source">
-                  <option value="" disabled hidden>Select one</option>
-                  <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                </select>
+            <div class="columns contact-optional">
+              <div class="column">
+                <div class="field">
+                  <label class="label" for="contact-budget">Budget range</label>
+                  <div class="control is-expanded">
+                    <div class="select is-fullwidth">
+                      <select id="contact-budget" v-model="form.budget" name="budget">
+                        <option value="" disabled hidden>Select a range</option>
+                        <option v-for="option in budgetOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="column">
+                <div class="field">
+                  <label class="label" for="contact-timeline">Timeline</label>
+                  <div class="control is-expanded">
+                    <div class="select is-fullwidth">
+                      <select id="contact-timeline" v-model="form.timeline" name="timeline">
+                        <option value="" disabled hidden>Select a timeline</option>
+                        <option v-for="option in timelineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+
+            <div class="field">
+              <label class="label" for="contact-source">How did you hear about me?</label>
+              <div class="control is-expanded">
+                <div class="select is-fullwidth">
+                  <select id="contact-source" v-model="form.source" name="source">
+                    <option value="" disabled hidden>Select one</option>
+                    <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </details>
 
           <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
 
-          <button type="submit" class="button is-primary is-medium">Write the Email <span aria-hidden="true">-&gt;</span></button>
-          <p class="contact-field-hint contact-submit-hint">This opens your email app with your message filled in, ready to send to me. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
+          <button type="submit" class="button is-primary is-medium">Write the Email</button>
+          <p class="contact-field-hint contact-submit-hint">This opens your email app with the message filled in, and you press send. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
         </form>
 
         <div v-else ref="successEl" class="contact-form__success" role="status" tabindex="-1">
@@ -178,10 +157,6 @@
           </div>
           <p class="contact-copy__status" aria-live="polite">{{ copyStatus }}</p>
         </div>
-
-        <p class="contact-panel__secondary">
-          Prefer to write your own? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
-        </p>
       </div>
     </div>
   </section>
@@ -227,7 +202,6 @@ const timelineOptions = [
 
 const form = reactive({
   name: '',
-  email: '',
   needs: '',
   business: '',
   website: '',
@@ -254,7 +228,6 @@ const submitted = ref(false)
 const error = ref('')
 const fieldErrors = reactive({
   name: '',
-  email: '',
   needs: '',
 })
 const errorEl = ref<HTMLElement | null>(null)
@@ -295,10 +268,6 @@ const successEl = ref<HTMLElement | null>(null)
 const copyStatus = ref('')
 const copyLabel = ref('Copy Message')
 
-// Deliberately loose: catches typos like a missing @ or domain without
-// rejecting unusual but valid addresses. The mail client is the real check.
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 function labelFor(options: { value: string; label: string }[], value: string) {
   return options.find((o) => o.value === value)?.label
 }
@@ -307,7 +276,6 @@ const composed = computed(() => {
   const service = labelFor(serviceOptions, form.service)
   const details = [
     `Name: ${form.name.trim()}`,
-    `Email: ${form.email.trim()}`,
     form.business.trim() ? `Business: ${form.business.trim()}` : '',
     form.website.trim() ? `Website: ${form.website.trim()}` : '',
     service ? `Service: ${service}` : '',
@@ -338,16 +306,15 @@ function openMail() {
 
 // TODO(wesley): replace the mailto handoff with a POST to a Cloudflare
 // Worker endpoint once one exists (under consideration, not built yet).
+// That form will need an email field again; today the visitor's own email
+// already carries their address.
 // Until then nothing is sent from this site: the visitor's own email app
 // sends the message, so no spam protection or data storage is needed here.
 async function onSubmit() {
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
-  if (!form.email.trim()) fieldErrors.email = 'Enter your email.'
-  else if (!EMAIL_PATTERN.test(form.email.trim())) fieldErrors.email = 'Enter an email address like name@example.com.'
-  else fieldErrors.email = ''
   fieldErrors.needs = form.needs.trim() ? '' : 'Tell me what you need.'
 
-  const missing = [fieldErrors.name, fieldErrors.email, fieldErrors.needs].filter(Boolean)
+  const missing = [fieldErrors.name, fieldErrors.needs].filter(Boolean)
   if (missing.length) {
     error.value = 'Please fix the highlighted field' + (missing.length > 1 ? 's' : '') + ' below.'
     await nextTick()
@@ -400,41 +367,24 @@ useSeoMeta({
   font-size: var(--step-1);
 }
 
-.contact-next > li {
-  display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr);
-  padding-block: var(--space-sm);
+.contact-next {
+  margin: 0 0 var(--space-md);
+  padding-left: 1.2rem;
 }
 
-.contact-next__n {
-  font-family: var(--font-mono);
-  color: var(--color-accent);
+.contact-next > li + li {
+  margin-top: var(--space-2xs);
 }
 
-.contact-elsewhere {
-  margin-top: var(--space-lg);
+.contact-details {
+  margin-bottom: var(--space-md);
 }
 
-.contact-elsewhere .label {
-  display: block;
-}
-
-.contact-optional__title {
-  margin: var(--space-lg) 0 var(--space-sm);
-  padding-top: var(--space-md);
-  border-top: var(--border-hairline);
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
-}
-
-.contact-optional__title .label {
-  display: block;
-}
-
-.contact-panel {
-  margin: 0;
-  border: var(--border-hairline);
-  border-top: var(--keyline-width) solid var(--color-accent);
+.contact-details > summary {
+  min-height: 44px;
+  padding-block: var(--space-2xs);
+  color: var(--color-link);
+  cursor: pointer;
 }
 
 @media (min-width: 1024px) {
@@ -449,7 +399,7 @@ useSeoMeta({
   }
 
   .contact-panel {
-    grid-column: 6 / span 7;
+    grid-column: 7 / span 6;
   }
 }
 
@@ -463,12 +413,6 @@ useSeoMeta({
   .contact-optional > .column + .column {
     padding-top: 0;
   }
-}
-
-.contact-panel__secondary {
-  margin-top: 1rem;
-  color: var(--color-text-muted);
-  font-size: var(--step--1);
 }
 
 .contact-form__error {

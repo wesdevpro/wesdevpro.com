@@ -8,7 +8,7 @@ includes:
   - "A short map of the systems you use and where data gets copied by hand"
   - "Connections built on each tool's official API or a well-supported automation platform"
   - "Testing with your real data before anything goes live"
-  - "Alerts when a connection fails"
+  - "A plan for what happens when a connection fails, such as an alert"
   - "Documentation of every connection, and the accounts listed in the scope"
 excludes:
   - "Buying or licensing the tools themselves"
@@ -37,7 +37,7 @@ I don't have an integration case study to show yet, so these are typical example
 
 ## When a Connection Breaks
 
-Vendors change their software, and connections sometimes stop working. Every one I build sends an alert when it fails, so you don't find missing records weeks later.
+Vendors change their software, and connections sometimes stop working. For the ones your business depends on, I can set up an alert so you don't find missing records weeks later. What gets an alert depends on the project, and the scope says which.
 
 The documentation explains how each connection works. I can fix it from there, and so can another developer.
 

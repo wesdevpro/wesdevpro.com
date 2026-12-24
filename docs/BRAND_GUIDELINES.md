@@ -100,7 +100,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `FaqSection` | Disclosure FAQ. Don't repeat an answer that another service page already gives. |
 | `CaseStudyCard`, `MediaFrame` | Work listings. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of home, services, work and blog index pages. |
-| `NextStepPanel` | The closing CTA on case studies and blog posts, with related service links and a service-preselecting contact link. |
+| `NextStepPanel` | The closing section on case studies and blog posts, with related service links and a service-preselecting contact link. |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
 | `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
 | `MigrationChanges` (content component) | The Vue 2 to Vue 3 comparison inside the Buefy case study, used in Markdown as `::migration-changes`. |

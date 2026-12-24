@@ -3,13 +3,14 @@
     <section class="blog-index section is-fullheight-navbar">
       <div class="wrap">
         <SectionHeader
-          eyebrow="Writing"
-          title="Notes on Software, Automation, and Open Source"
-          subtitle="I write about software, automation, and websites for small businesses, and about what I learn maintaining Buefy."
+          title="Writing on Software and Automation"
+          subtitle="Notes from building software for small businesses and maintaining Buefy."
           level="h1"
         />
 
+        <!-- A filter over one post only gets in the way. -->
         <TagFilter
+          v-if="(posts?.length ?? 0) > 1"
           :tags="tags"
           :active="activeTag"
           :result-count="filtered.length"
@@ -17,16 +18,13 @@
           @select="setTag"
         />
 
-        <ul v-if="filtered.length" class="columns is-multiline is-variable is-6 listing-grid">
-          <li v-for="post in filtered" :key="post.path" class="column is-half-desktop is-full-tablet">
+        <ul v-if="filtered.length" class="ruled">
+          <li v-for="post in filtered" :key="post.path">
             <BlogCard
               :title="post.title"
               :description="post.description"
-              :img-src="post.coverImage"
               :path="post.path"
               :date="post.date"
-              :tags="post.tags"
-              :author-name="authorNames[post.author]"
               :reading-minutes="minutesByPath[post.path]"
             />
           </li>
@@ -35,7 +33,7 @@
         <p v-else>No posts found.</p>
       </div>
     </section>
-    <ContactHero title="Have a problem you want solved, not just read about?" />
+    <ContactHero />
   </div>
 </template>
 
@@ -49,12 +47,6 @@ useSeoMeta({
 })
 
 const { data: posts } = await usePosts()
-
-// Posts store the author's GitHub handle; cards show the person's name.
-const { data: authors } = await useAsyncData('authors', () => queryCollection('authors').all())
-const authorNames = computed<Record<string, string>>(() =>
-  Object.fromEntries((authors.value ?? []).map((a) => [a.github, a.name])),
-)
 
 const { tags, activeTag, filtered, setTag } = useTagFilter(posts, (post) => post.tags)
 

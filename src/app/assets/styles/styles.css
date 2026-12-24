@@ -423,8 +423,7 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.content-card__eyebrow,
-.content-card__author {
+.content-card__eyebrow {
   margin: 0;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
@@ -683,45 +682,6 @@ a.content-card__tag--link:focus-visible {
   }
 }
 
-.author-card {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 1rem;
-  padding: 0.92rem;
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-}
-
-.author-card__avatar {
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: var(--radius-pill);
-  object-fit: cover;
-}
-
-.author-card__name {
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-snug);
-}
-
-/* Inline-flex with a 24px minimum keeps both links at the WCAG 2.5.8
-   target size without changing how the card reads. */
-.author-card__name a,
-.author-card__meta a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-}
-
-.author-card__meta {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-}
-
 .detail-page {
   max-width: 76ch;
   margin: 0 auto;
@@ -757,10 +717,7 @@ a.content-card__tag--link:focus-visible {
 
 .detail-page__meta-item {
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
   font-size: var(--step--1);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
 }
 
 /* "Next" and "All" links that close a case study or a post. */
@@ -875,14 +832,14 @@ a.content-card__tag--link:focus-visible {
   border-bottom: none;
 }
 
-/* Buefy-generated form fields: mono uppercase labels, tight radius, teal focus */
+/* Form labels are read, not scanned, so they use the body face. */
 .field .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--step--1);
-  font-weight: var(--weight-eyebrow);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-text-strong);
   margin-bottom: 0.4rem;
 }
 
