@@ -54,17 +54,13 @@ useHead(() => ({
   list-style: none;
   margin: 0;
   padding: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-size: var(--step--1);
 }
 
-/* Reuses the brand slash as the separator rather than a new glyph. */
 .breadcrumbs__item + .breadcrumbs__item::before {
-  content: var(--label-marker);
+  content: "/";
   margin-right: 0.35rem;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
 }
 
 .breadcrumbs__link {

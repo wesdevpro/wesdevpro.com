@@ -64,23 +64,19 @@ withDefaults(defineProps<{
   }
 }
 
-/* Bulma's .is-primary now resolves to the same teal as the band background —
-   a teal-on-teal button disappears, so this context overrides it to the
-   on-band treatment (reversed) instead. */
-.home-contact__cta {
-  background: var(--color-on-accent) !important;
-  color: var(--color-accent) !important;
-  border-color: var(--color-on-accent) !important;
+/* A teal button would disappear on the band, so this one is reversed. */
+.home-contact .button.home-contact__cta {
+  border-color: var(--color-on-band);
+  background: var(--color-on-band);
+  color: var(--color-band);
 }
 
 .home-contact :deep(a:not(.button)) {
-  color: var(--color-on-accent);
-  text-decoration-color: color-mix(in srgb, var(--color-on-accent) 50%, transparent);
+  color: var(--color-on-band);
 }
 
 .home-contact__secondary {
   margin-top: 1.1rem;
-  color: var(--color-on-accent);
   font-size: var(--step--1);
 }
 </style>

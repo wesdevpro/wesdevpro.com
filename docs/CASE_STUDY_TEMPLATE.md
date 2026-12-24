@@ -13,7 +13,6 @@ repoUrl: "https://github.com/..."     # if public
 date: "2026-01-31"                    # launch or engagement date
 dateVerified: true                    # false hides the date if it's a placeholder
 order: 3                              # position on /work and the homepage
-featured: false                       # keyline on the /work card
 concept: false                        # true = labelled "Concept", never client work
 offline: true                         # remove once the content is ready
 coverImage: "/images/work/<slug>/cover.webp"

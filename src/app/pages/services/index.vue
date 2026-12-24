@@ -24,7 +24,7 @@
     <SplitSection title="Where AI Fits" title-id="services-ai-title" class="services-ai">
       <div class="services-ai__body">
         <p>I use AI inside custom software and integrations when it saves real time. It can sort a busy inbox, read invoices into draft records, or draft routine replies.</p>
-        <p>Someone on your team approves each draft before anything is sent, saved, or charged. I keep sensitive data out of AI services unless the task needs it.</p>
+        <p>Someone on your team approves what the AI writes before it goes to a customer or into your books. I keep sensitive data out of AI services unless the task needs it.</p>
         <p><NuxtLink to="/services/systems-integration#workflow-examples">See five examples in the Automation Calculator</NuxtLink></p>
       </div>
     </SplitSection>
@@ -57,7 +57,7 @@ const faqItems = [
   },
   {
     question: 'Is accessibility part of the build?',
-    answer: 'Yes, on every project. I build with semantic HTML, keyboard navigation, readable color contrast, and alt text on every meaningful image. I test each page with a keyboard before I call it done.',
+    answer: 'Yes, on every project. I check that every page works with a keyboard, that the text has enough contrast to read, and that images have descriptions for people who can\'t see them.',
   },
   {
     question: 'Do you work with businesses outside South Carolina?',

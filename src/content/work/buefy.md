@@ -5,9 +5,10 @@ tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
 dateVerified: true
 order: 2
-featured: true
 repoUrl: "https://github.com/buefy/buefy"
 coverImage: "/images/buefy-banner.png"
+coverWidth: 950
+coverHeight: 500
 collaborators: ["kikuo", "buefy-vue3-development-team"]
 stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"] # verified against buefy/buefy package.json, 2026-12-05
 # Measured from the public npm downloads API (api.npmjs.org), summed across
@@ -20,7 +21,7 @@ stat:
   asOf: "2026-12-04"
   source: "npm registry"
 secondaryStat:
-  value: "1.97M"
+  value: "1.99M"
   label: "npm downloads, past 12 months"
 ---
 
@@ -56,7 +57,7 @@ Most of the job comes after the big release. There were fourteen 3.x releases be
 
 If someone closed a dialog and reopened it right away, every dialog on the page could stop working until they reloaded it. The button did nothing, and the page could no longer be scrolled. The closing animation was finishing twice, and the second finish removed the dialog that had just been reopened.
 
-[The fix](https://github.com/buefy/buefy/pull/4442) was a few lines. I also added three tests that fail without it, so the same bug can't come back unnoticed. The library had about 1,000 automated tests when that change went in.
+[The fix, on GitHub](https://github.com/buefy/buefy/pull/4442), was a few lines. I also added three tests that fail without it, so the same bug can't come back unnoticed. The library had about 1,000 automated tests when that change went in.
 
 ## What This Means for a Business
 
@@ -67,7 +68,7 @@ If your staff rely on a system every day, you need the same care: change it in s
 | Measure                       | Value                                         |
 | ----------------------------- | --------------------------------------------- |
 | npm downloads, all-time       | 19.7M (as of Dec 4, 2026)                     |
-| npm downloads, past 12 months | 1.97M (Dec 5, 2025 to Dec 4, 2026)            |
+| npm downloads, past 12 months | 1.99M (Dec 5, 2025 to Dec 4, 2026)            |
 | Pull requests I've had merged | 138 in the main repository (as of Dec 24, 2026) |
 | Source code                   | [buefy/buefy](https://github.com/buefy/buefy) |
 

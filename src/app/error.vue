@@ -3,7 +3,6 @@
     <section class="section error-page">
       <div class="wrap split">
         <div class="split__aside">
-          <p class="eyebrow">{{ isNotFound ? '404' : 'Error' }}</p>
           <h1 class="title error-page__title">{{ heading }}</h1>
           <p class="lede">
             {{ isNotFound
@@ -14,7 +13,7 @@
         <nav class="split__body" aria-label="Where to go instead">
           <ul class="ruled error-page__links">
             <li v-for="link in links" :key="link.to">
-              <NuxtLink :to="link.to" class="error-page__link" @click="handleClick">{{ link.label }} <span aria-hidden="true">-&gt;</span></NuxtLink>
+              <NuxtLink :to="link.to" class="error-page__link" @click="handleClick">{{ link.label }}</NuxtLink>
               <p>{{ link.body }}</p>
             </li>
           </ul>
@@ -35,9 +34,9 @@ const isNotFound = computed(() => props.error?.statusCode === 404)
 const heading = computed(() => (isNotFound.value ? 'Page Not Found' : 'Something Went Wrong'))
 
 const links = [
-  { to: '/services', label: 'Services', body: 'Custom software, systems integration and websites for small businesses.' },
+  { to: '/services', label: 'Services', body: 'Custom software, systems integration, and websites for small businesses.' },
   { to: '/work', label: 'Work', body: 'Client work and the Buefy open source case study.' },
-  { to: '/contact', label: 'Start a Project', body: 'Tell me what you need built. I read every message myself.' },
+  { to: '/contact', label: 'Start a Project', body: 'Tell me what you need built.' },
   { to: '/', label: 'Home Page', body: 'Start from the beginning.' },
 ]
 

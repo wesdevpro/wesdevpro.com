@@ -99,7 +99,7 @@ function onKeydown(event: KeyboardEvent) {
 .theme-switch__option[aria-checked="true"] {
   background: var(--surface-raised);
   color: var(--color-text-strong);
-  box-shadow: var(--shadow-card);
+  box-shadow: inset 0 0 0 1px var(--color-border-control);
 }
 
 .theme-switch__option:focus-visible {
@@ -110,6 +110,12 @@ function onKeydown(event: KeyboardEvent) {
 @media (prefers-reduced-motion: reduce) {
   .theme-switch__option {
     transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .theme-switch__option[aria-checked="true"] {
+    border: 2px solid Highlight;
   }
 }
 

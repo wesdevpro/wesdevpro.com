@@ -8,6 +8,13 @@
             <NuxtLink to="/contact" class="button is-primary is-small site-navbar__cta">Start a Project</NuxtLink>
          </div>
       </template>
+      <!-- Buefy's own burger is a link with a button role; a real button
+           answers Space as well as Enter and always states if it's open. -->
+      <template #burger="{ isOpened, toggleActive }">
+         <button type="button" class="navbar-burger" :class="{ 'is-active': isOpened }" aria-label="Menu" :aria-expanded="isOpened ? 'true' : 'false'" @click="toggleActive">
+            <span v-for="line in 4" :key="line" aria-hidden="true" />
+         </button>
+      </template>
       <template #start>
          <!-- Every path starts with "/", so the default active class would
               mark Home on every page; only the exact match counts here. -->
@@ -28,7 +35,9 @@
 </template>
 
 <script setup lang="ts">
-import { BNavbar, BNavbarItem } from "buefy";
+// Per-component files: the package's main entry is one bundle that brings
+// every Buefy component with it.
+import { BNavbar, BNavbarItem } from "buefy/dist/esm/navbar";
 </script>
 
 <style scoped>
@@ -48,15 +57,19 @@ import { BNavbar, BNavbarItem } from "buefy";
   padding-right: 0;
 }
 
-/* Under 360px the logo, button and burger need about 14px more than the
-   bar has; the button gives it up so the logo stays on the content edge. */
+/* Under 360px the logo, button and burger need more room than the bar has,
+   and a visible scrollbar takes another 15px. */
 @media (max-width: 359px) {
   .site-navbar__cta-item--touch {
     padding-left: 0.25rem;
   }
 
   .site-navbar__cta-item--touch .site-navbar__cta {
-    padding-inline: 0.75em;
+    padding-inline: 0.5em;
+  }
+
+  .site-navbar :deep(.site-brand__word) {
+    font-size: 1.05rem;
   }
 }
 </style>

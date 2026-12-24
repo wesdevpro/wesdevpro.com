@@ -6,6 +6,9 @@ Structural defaults assumed from `tokens.css` base layer: headings are already S
 
 ---
 
+
+> **Partly retired, December 2026.** The eyebrow, the card with a keyline, tag and emphasis-word recipes below describe a design the site no longer uses. `SKILL.md` lists what replaced them. Copy current components from `src/app/components/`.
+
 ## SIGNATURE 1 — Eyebrow (`/ SELECTED WORK`)
 
 Every section, and featured cards, open with this. It is the brand's label voice.

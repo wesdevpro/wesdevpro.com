@@ -10,8 +10,8 @@ export const DEFAULT_OG_IMAGE = '/images/og-default.png'
 
 const OG_CARD_SIZE = { width: 1200, height: 630 }
 const OG_CARDS: Record<string, string> = {
-  '/images/og-default.png': 'wesdevpro: custom software and automation for small businesses',
-  '/images/og-about.png': 'Wesley Ford, software engineer and Buefy maintainer',
+  '/images/og-default.png': 'wesdevpro: software and websites for small businesses',
+  '/images/og-about.png': 'Wesley Ford, software engineer in South Carolina',
   '/images/og-custom-software.png': 'wesdevpro Custom Software',
   '/images/og-systems-integration.png': 'wesdevpro Systems Integration',
   '/images/og-web-development.png': 'wesdevpro Web Development',

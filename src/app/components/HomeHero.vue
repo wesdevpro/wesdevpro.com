@@ -12,6 +12,7 @@
       <figure class="home-hero__figure">
         <img
           class="home-shot"
+          v-bind="responsiveImage('/images/work/imagine-land-works/estimator.webp', '(min-width: 530px) 480px, 100vw')"
           src="/images/work/imagine-land-works/estimator.webp"
           alt="Price estimator on the Imagine Land Works website: land clearing on a 2 acre lot shows an estimated range of $9,000 to $16,000."
           width="1280"

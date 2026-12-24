@@ -8,9 +8,6 @@
       />
       <AutomationCalculator :workflow="invoices" />
       <p class="home-calculator__more">
-        <NuxtLink to="/contact?service=custom-software">Tell me about the work you want to automate</NuxtLink>
-      </p>
-      <p class="home-calculator__more">
         The starting numbers are made up. The Systems Integration page has
         <NuxtLink to="/services/systems-integration#workflow-examples">four more examples</NuxtLink>:
         customer inquiries, contact forms, internal documents, and weekly reports.

@@ -36,6 +36,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Fonts keep the same name between deploys, so a month rather than forever.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
 # The content manager (src/public/admin, docs/CMS.md) is never indexed. Its
 # HTML also carries a robots meta tag; this covers config.yml and the script.
 # robots.txt does not disallow /admin, so crawlers can see this header.

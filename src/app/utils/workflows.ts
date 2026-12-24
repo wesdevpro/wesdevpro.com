@@ -25,37 +25,8 @@ export interface Workflow {
 
 export const workflows: Workflow[] = [
   {
-    id: 'inquiry',
-    service: { slug: 'systems-integration', title: 'Systems Integration' },
-    estimate: { unit: ['inquiry', 'inquiries'], perWeek: 30, manualMinutes: 8, reviewMinutes: 2 },
-    tab: 'Customer Inquiry',
-    title: 'Sort Customer Inquiries and Draft Replies',
-    intro: 'A message comes in through the website. Instead of sitting in a shared inbox, it is sorted, logged, and answered in draft within a minute, and a person approves the reply.',
-    input: `From: Sam Rivera (sam@example.com)
-Subject: Quote for a new patio
-
-Hi, we're looking to add a 12x16
-patio behind our house sometime
-in the spring. Do you do that,
-and roughly what would it cost?`,
-    steps: [
-      'The message is read and tagged by service type and urgency.',
-      'A lead record is created in the CRM with the details filled in.',
-      'A reply is drafted from your own approved answers.',
-      'The right person is notified and approves or edits the draft.',
-    ],
-    output: `Lead: Sam Rivera
-Service: Patio installation
-Timing: Spring
-Urgency: Normal
-Status: Reply drafted, awaiting review
-
-Draft: "Hi Sam, thanks for reaching
-out. We do install patios..."`,
-  },
-  {
     id: 'invoice',
-    service: { slug: 'custom-software', title: 'Custom Software' },
+    service: { slug: 'systems-integration', title: 'Systems Integration' },
     estimate: { unit: ['invoice', 'invoices'], perWeek: 40, manualMinutes: 6, reviewMinutes: 1 },
     tab: 'Invoice',
     title: 'Turn Invoices Into Draft Bills',
@@ -81,12 +52,41 @@ Due: Net 30 from 03/02
 Check: Line items match total`,
   },
   {
+    id: 'inquiry',
+    service: { slug: 'systems-integration', title: 'Systems Integration' },
+    estimate: { unit: ['inquiry', 'inquiries'], perWeek: 30, manualMinutes: 8, reviewMinutes: 2 },
+    tab: 'Customer Inquiry',
+    title: 'Sort Customer Inquiries and Draft Replies',
+    intro: 'A message comes in through the website. Instead of sitting in a shared inbox, it is sorted, logged, and answered in draft within a minute, and a person approves the reply.',
+    input: `From: Sam Rivera (sam@example.com)
+Subject: Quote for a new patio
+
+Hi, we're looking to add a 12x16
+patio behind our house sometime
+in the spring. Do you do that,
+and roughly what would it cost?`,
+    steps: [
+      'The message is read and tagged by service type and urgency.',
+      'A lead is added to your customer list (CRM) with the details filled in.',
+      'A reply is drafted from your own approved answers.',
+      'The right person is notified and approves or edits the draft.',
+    ],
+    output: `Lead: Sam Rivera
+Service: Patio installation
+Timing: Spring
+Urgency: Normal
+Status: Reply drafted, awaiting review
+
+Draft: "Hi Sam, thanks for reaching
+out. We do install patios..."`,
+  },
+  {
     id: 'crm',
     service: { slug: 'systems-integration', title: 'Systems Integration' },
     estimate: { unit: ['form submission', 'form submissions'], perWeek: 20, manualMinutes: 5, reviewMinutes: 0 },
     tab: 'Contact Form',
-    title: 'Send Contact Forms to the CRM',
-    intro: 'The form on your website feeds the CRM directly, so no inquiry depends on someone remembering to copy it over.',
+    title: 'Send Contact Forms to Your Customer List',
+    intro: 'The form on your website adds each person to your customer list (CRM), so no inquiry depends on someone remembering to copy it over.',
     input: `Website form submission
 Name: Alex Chen
 Email: alex@example.com
@@ -158,7 +158,6 @@ section 3`,
 Jobs completed: 18
 Revenue collected: $14,250
 New leads: 9
-Overdue invoices: 2 (flagged)
-Time spent by staff: 0 minutes`,
+Overdue invoices: 2 (flagged)`,
   },
 ]

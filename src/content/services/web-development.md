@@ -5,10 +5,10 @@ summary: "I design and build fast, accessible websites for small businesses, wit
 seoTitle: Small Business Website Design in South Carolina
 whoFor: "For businesses with no website yet, one that is slow or hard to update, or one that gets visitors but few inquiries."
 image:
-  src: /images/work/imagine-land-works/home.webp
-  alt: "Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button."
-  caption: "The site I built for Imagine Land Works, a land-clearing company in Lakeland, Florida."
-  width: 1600
+  src: /images/work/imagine-land-works/service-page.webp
+  alt: "Land clearing page on the Imagine Land Works website, with a Get a Free Estimate button and a list of what the service includes."
+  caption: "The land clearing page on the site I built for Imagine Land Works, in Lakeland, Florida. Each of its nine services has a page like this."
+  width: 1440
   height: 900
 includes:
   - "Design and build of the full site, with every page checked on phones and desktops"

@@ -11,7 +11,7 @@ const offlineWorkRoutes = Object.fromEntries(
     .filter((file) => file.endsWith(".md"))
     .filter((file) => {
       const frontmatter = readFileSync(new URL(file, workDir), "utf8").split(/^---\s*$/m)[1] ?? "";
-      return /^offline:\s*true\s*$/m.test(frontmatter);
+      return /^offline:\s*true\b/m.test(frontmatter);
     })
     .map((file) => [`/work/${file.slice(0, -3)}`, { sitemap: false, robots: false }]),
 );
@@ -32,10 +32,11 @@ export default defineNuxtConfig({
       },
       link: [
         // Self-hosted variable fonts (@font-face in tokens.css). Preloaded
-        // because all three voices appear above the fold on every page: the
-        // Inconsolata eyebrow, the Space Grotesk headline, and Inter body.
+        // because both appear above the fold on every page: Space Grotesk
+        // headlines and Inter body text. Inconsolata only sets code, so it
+        // loads when a page uses it.
         // Font preloads need crossorigin even on the same origin.
-        ...["space-grotesk", "inter", "inconsolata"].map((name) => ({
+        ...["space-grotesk", "inter"].map((name) => ({
           rel: "preload",
           href: `/fonts/${name}-latin-var.woff2`,
           as: "font",
@@ -203,12 +204,10 @@ export default defineNuxtConfig({
               return;
             }
 
-            if (id.includes("@fortawesome")) {
-              return "fontawesome";
-            }
-
-            if (id.includes("buefy") || id.includes("bulma")) {
-              return "ui-vendor";
+            // Unnamed, so the demo's form controls load only on the page that
+            // shows them and every other page gets just the navbar.
+            if (id.includes("buefy")) {
+              return;
             }
 
             if (id.includes("@nuxt/content")) {

@@ -1,6 +1,6 @@
 <template>
   <figure class="case-figure">
-    <img :src="src" :alt="alt" :width="width" :height="height" loading="lazy" decoding="async">
+    <img v-bind="responsiveImage(src, '(min-width: 600px) 544px, 100vw')" :src="src" :alt="alt" :width="width" :height="height" loading="lazy" decoding="async">
     <figcaption>{{ caption }}</figcaption>
   </figure>
 </template>

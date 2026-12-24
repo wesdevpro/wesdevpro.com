@@ -1,31 +1,30 @@
 <template>
-  <div v-if="src" class="media-frame">
+  <div class="media-frame">
     <!-- width/height give the browser an aspect ratio before the file
          loads; CSS sets the rendered size. -->
     <img
       class="media-frame__image"
+      v-bind="responsiveImage(src, '(min-width: 1024px) 832px, 100vw')"
       :src="src"
-      :alt="alt || ''"
+      :alt="alt"
       width="1600"
       height="900"
-      :loading="eager ? 'eager' : 'lazy'"
+      :loading="eager ? undefined : 'lazy'"
+      :fetchpriority="eager ? 'high' : undefined"
       decoding="async"
     >
   </div>
-  <div v-else class="media-placeholder" aria-hidden="true" />
 </template>
 
 <script setup lang="ts">
 interface Props {
-  src?: string
-  alt?: string
+  src: string
+  alt: string
   /** Load immediately, for an image that is in view on page load. */
   eager?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
-  src: undefined,
-  alt: undefined,
   eager: false,
 })
 </script>

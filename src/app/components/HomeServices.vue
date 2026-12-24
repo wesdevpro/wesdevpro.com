@@ -11,6 +11,7 @@
         <p>{{ service.summary }}</p>
       </li>
     </ul>
+    <p class="home-services__guide">Not sure which you need? <NuxtLink to="/services#fit-guide">Answer two questions</NuxtLink> and I'll suggest one.</p>
   </SplitSection>
 </template>
 
@@ -28,6 +29,10 @@ const { data: services } = await useServices()
 .home-services__title {
   margin-bottom: var(--space-3xs);
   font-size: var(--step-2);
+}
+
+.home-services__guide {
+  margin-top: var(--space-md);
 }
 
 .home-services p {

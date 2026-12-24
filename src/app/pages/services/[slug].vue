@@ -11,6 +11,7 @@
         <figure v-if="service.image" class="service-hero__figure">
           <img
             class="home-shot"
+            v-bind="responsiveImage(service.image.src, '(min-width: 1024px) 50vw, 100vw')"
             :src="service.image.src"
             :alt="service.image.alt"
             :width="service.image.width"
@@ -165,17 +166,6 @@ useHead(() => {
 
 .service-body__prose :deep(.content > div > .prose-heading:first-child) {
   margin-top: 0;
-}
-
-/* These tables hold sentences, not figures, so they use the body face. */
-.service-body__prose .content :deep(table) {
-  font-family: var(--font-body);
-  font-size: var(--step--1);
-}
-
-.service-body__prose .content :deep(th) {
-  letter-spacing: normal;
-  text-transform: none;
 }
 
 .service-body__prose .content :deep(:is(th, td):first-child) {

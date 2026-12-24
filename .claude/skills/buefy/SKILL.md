@@ -20,14 +20,13 @@ mixins, `Vue.use(Buefy)` on a Vue 2 root, old `$buefy` global toasts) as **not a
 
 ## How components are registered
 
-- Global registration happens once in [buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts)
-  via `nuxtApp.vueApp.use(Buefy, {})` — every `b-*` tag is usable in any template with no per-file
-  import.
-- Some files (e.g. `NavBar.vue`) additionally import components explicitly
-  (`import { BNavbar, BNavbarItem } from "buefy"`) purely for template type-checking/IDE support.
-  This is redundant with the global registration but harmless — do it for new components too if
-  the file already leans on explicit imports, otherwise don't bother; global registration alone is
-  enough.
+- There is no global registration. Import each component where it is used, from its own file:
+  `import { BNavbar } from "buefy/dist/esm/navbar"`. The package's main entry is a single bundle, so
+  importing from `"buefy"` sends every component to every visitor.
+- [buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) only loads the stylesheets.
+- [buefy.scss](../../../src/app/assets/sass/buefy.scss) includes only the Bulma and Buefy modules and
+  the Font Awesome icons in use. If a component, helper class or icon looks unstyled, add it there and
+  run `npm run build:bulma`.
 - Not every Bulma-styled element needs a Buefy component. Plain Bulma classes (`button`, `hero`,
   `column`, `box`, `title`) are used directly on native HTML tags throughout (see `HomeHero.vue`,
   `contact.vue`) — reach for a `b-*` component only when you need its JS behavior (state, a11y,
@@ -45,9 +44,7 @@ Always pass `pack="fas"` (or `"far"`/`"fab"` as appropriate) explicitly:
 <b-icon pack="fas" icon="moon" size="is-small" />
 ```
 
-In anything that renders on the server, prefer plain Font Awesome markup (`<span class="icon is-small"><i class="fas fa-moon" /></span>`, which is what `<b-icon>` outputs): Buefy components have rendered as empty comments in Nuxt's server output. `ThemeToggle.vue` and `SiteSearch.vue` use that pattern. If a component takes many icons, prefer setting
-`iconPack: 'fas'` at the `.use(Buefy, { ... })` call in `buefy-plugin.ts` over repeating `pack=` —
-but that changes the default project-wide, so do it deliberately, not inside a single-component fix.
+In anything that renders on the server, prefer plain Font Awesome markup (`<span class="icon is-small"><i class="fas fa-moon" /></span>`, which is what `<b-icon>` outputs): Buefy components have rendered as empty comments in Nuxt's server output. `ThemeToggle.vue` and `SiteSearch.vue` use that pattern.
 
 ## Styling & theming — two separate layers
 

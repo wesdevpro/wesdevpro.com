@@ -2,22 +2,16 @@
   <section class="section page-contact">
     <div class="wrap contact-layout">
       <div class="contact-layout__intro">
-      <SectionHeader
-        title="Start a Project"
-        subtitle="Tell me what your business does and what you need. A few sentences is enough."
-        level="h1"
-      />
-      <h2 class="contact-next__title">What Happens Next</h2>
-      <ol class="contact-next">
-        <li>I read your message and write back myself.</li>
-        <li>If it looks like a good fit, I suggest a short call. If it isn't, I say so.</li>
-        <li>You get a written scope, a timeline, and a price to agree to before any work starts.</li>
-      </ol>
-      <p>You can skip the form and email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+        <SectionHeader
+          title="Start a Project"
+          subtitle="Tell me what your business does and what you need. A few sentences is enough."
+          level="h1"
+        />
+        <p>You can skip the form and email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
       </div>
 
       <div class="contact-panel">
-        <form v-if="!submitted" novalidate @submit.prevent="onSubmit">
+        <form v-show="!submitted" novalidate @submit.prevent="onSubmit">
           <!--
             Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
             inside Nuxt's server render those components came out as empty
@@ -28,9 +22,11 @@
           -->
           <div class="field">
             <label class="label" for="contact-name">Name</label>
+            <p v-if="fieldErrors.name" id="contact-name-error" class="contact-field-error">{{ fieldErrors.name }}</p>
             <div class="control">
               <input
                 id="contact-name"
+                ref="nameEl"
                 v-model="form.name"
                 class="input"
                 type="text"
@@ -43,13 +39,15 @@
               >
             </div>
           </div>
-          <p v-if="fieldErrors.name" id="contact-name-error" class="contact-field-error">{{ fieldErrors.name }}</p>
 
           <div class="field">
             <label class="label" for="contact-needs">What do you need?</label>
+            <p id="contact-needs-hint" class="contact-field-hint">What you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
+            <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
             <div class="control">
               <textarea
                 id="contact-needs"
+                ref="needsEl"
                 v-model="form.needs"
                 class="textarea"
                 name="needs"
@@ -61,8 +59,6 @@
               />
             </div>
           </div>
-          <p id="contact-needs-hint" class="contact-field-hint">What you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
-          <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
 
           <div class="field">
             <label class="label" for="contact-service">Service (optional)</label>
@@ -139,16 +135,27 @@
             </div>
           </details>
 
-          <p v-if="error" id="contact-form-error" ref="errorEl" class="contact-form__error" role="alert" tabindex="-1">{{ error }}</p>
-
-          <button type="submit" class="button is-primary is-medium">Write the Email</button>
-          <p class="contact-field-hint contact-submit-hint">This opens your email app with the message filled in, and you press send. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
+          <!-- Disabled until the page can handle the click. Before then a
+               submit would put the visitor's message in the page address. -->
+          <button type="submit" class="button is-primary is-medium" :disabled="!ready">Write the Email</button>
+          <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
+          <p class="contact-submit-hint">This opens your email app with the message filled in, and you press send. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
         </form>
 
-        <div v-else ref="successEl" class="contact-form__success" role="status" tabindex="-1">
-          <p class="contact-form__success-title">Your email app should have opened with the message ready to send.</p>
-          <p>If it didn't open, or you use webmail, copy the message below and send it to <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
-          <label class="label contact-copy__label" for="contact-composed">Your message</label>
+        <div v-if="submitted" class="contact-form__success">
+          <h2 ref="successEl" class="contact-form__success-title" tabindex="-1">Your message isn't sent yet. Press send in your email app.</h2>
+          <p>If no email app opened, or you use webmail, start a new email and copy these into it.</p>
+          <dl class="contact-copy__fields">
+            <div>
+              <dt>To</dt>
+              <dd>{{ appConfig.contactEmail }} <CopyButton :text="appConfig.contactEmail" label="Copy the email address" /></dd>
+            </div>
+            <div>
+              <dt>Subject</dt>
+              <dd>{{ composed.subject }} <CopyButton :text="composed.subject" label="Copy the subject" /></dd>
+            </div>
+          </dl>
+          <label class="label contact-copy__label" for="contact-composed">Message</label>
           <textarea id="contact-composed" class="textarea contact-copy__text" readonly :value="composed.body" rows="10" />
           <div class="contact-copy__actions">
             <button type="button" class="button is-primary" @click="copyMessage">{{ copyLabel }}</button>
@@ -157,6 +164,15 @@
           </div>
           <p class="contact-copy__status" aria-live="polite">{{ copyStatus }}</p>
         </div>
+      </div>
+
+      <div class="contact-layout__next">
+        <h2 class="contact-next__title">What Happens Next</h2>
+        <ol class="contact-next">
+          <li>I read your message and write back myself.</li>
+          <li>If it looks like a good fit, I suggest a short call. If it isn't, I say so.</li>
+          <li>You get a written scope, a timeline, and a price to agree to before any work starts.</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -218,24 +234,37 @@ const form = reactive({
 // anywhere except in the email the visitor chooses to send.
 const arrivedFrom = ref('')
 
-// mailto: URLs over roughly 2,000 characters get truncated or rejected by
-// some mail clients, so the free-text field is capped. The copy fallback
-// always carries the full text.
+// Some mail clients truncate or reject mailto: links over roughly 2,000
+// characters, counted after encoding (a line break is six, an emoji twelve).
+// The copy fallback always carries the full text.
 const NEEDS_MAX = 1500
-const MAILTO_BODY_MAX = 1800
+const MAILTO_MAX = 1950
+const SHORTENED_NOTE = '\n\n[Shortened to fit. The full message can be copied from the website.]'
 
 const submitted = ref(false)
-const error = ref('')
+const ready = ref(false)
 const fieldErrors = reactive({
   name: '',
   needs: '',
 })
-const errorEl = ref<HTMLElement | null>(null)
+const nameEl = ref<HTMLInputElement | null>(null)
+const needsEl = ref<HTMLTextAreaElement | null>(null)
+const starter = useContactStarter()
+
+// An error goes away as soon as its field is filled in.
+watch(() => form.name, (value) => {
+  if (value.trim()) fieldErrors.name = ''
+})
+watch(() => form.needs, (value) => {
+  if (value.trim()) fieldErrors.needs = ''
+})
 
 // Service pages link here as /contact?service=<slug>. Applied after mount,
 // because the prerendered HTML has no query string and setting it during
 // setup would make the server and client markup disagree.
 onMounted(() => {
+  ready.value = true
+
   const back = window.history.state?.back
   const utm = typeof route.query.utm_source === 'string' ? route.query.utm_source : ''
   let referrerHost = ''
@@ -252,6 +281,10 @@ onMounted(() => {
   if (typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
     form.service = requested
   }
+
+  // The calculator leaves a sentence with the visitor's own numbers.
+  if (starter.value && !form.needs.trim()) form.needs = `${starter.value}\n\n`
+  starter.value = ''
 
   // The Project Fit Guide links here with ?need=<key>. Start the message
   // with the matching sentence, which the visitor can edit or delete. Never
@@ -292,12 +325,27 @@ const composed = computed(() => {
   }
 })
 
+/** Percent-encodes for a mailto: link. Half of an emoji, which a length limit
+ *  can leave behind, would make encodeURIComponent throw. */
+function encodeForMail(text: string) {
+  return encodeURIComponent(text.replace(/\p{Surrogate}/gu, '').replace(/\n/g, '\r\n'))
+}
+
 const mailtoHref = computed(() => {
-  let body = composed.value.body
-  if (body.length > MAILTO_BODY_MAX) {
-    body = `${body.slice(0, MAILTO_BODY_MAX)}\n\n[Shortened to fit in an email link.]`
+  const start = `mailto:${appConfig.contactEmail}?subject=${encodeForMail(composed.value.subject)}&body=`
+  const full = encodeForMail(composed.value.body)
+  if (start.length + full.length <= MAILTO_MAX) return start + full
+
+  const note = encodeForMail(SHORTENED_NOTE)
+  let room = MAILTO_MAX - start.length - note.length
+  let body = ''
+  for (const character of composed.value.body) {
+    const encoded = encodeForMail(character)
+    room -= encoded.length
+    if (room < 0) break
+    body += encoded
   }
-  return `mailto:${appConfig.contactEmail}?subject=${encodeURIComponent(composed.value.subject)}&body=${encodeURIComponent(body)}`
+  return start + body + note
 })
 
 function openMail() {
@@ -314,15 +362,14 @@ async function onSubmit() {
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
   fieldErrors.needs = form.needs.trim() ? '' : 'Tell me what you need.'
 
-  const missing = [fieldErrors.name, fieldErrors.needs].filter(Boolean)
-  if (missing.length) {
-    error.value = 'Please fix the highlighted field' + (missing.length > 1 ? 's' : '') + ' below.'
+  const invalid = fieldErrors.name ? nameEl.value : fieldErrors.needs ? needsEl.value : null
+  if (invalid) {
+    // After the error renders, so a screen reader reads it with the field.
     await nextTick()
-    errorEl.value?.focus()
+    invalid.focus()
     return
   }
 
-  error.value = ''
   openMail()
   submitted.value = true
   await nextTick()
@@ -330,9 +377,8 @@ async function onSubmit() {
 }
 
 async function copyMessage() {
-  const text = `To: ${appConfig.contactEmail}\nSubject: ${composed.value.subject}\n\n${composed.value.body}`
   try {
-    await navigator.clipboard.writeText(text)
+    await navigator.clipboard.writeText(composed.value.body)
     copyLabel.value = 'Copied'
     copyStatus.value = 'The message is copied. Paste it into a new email.'
   } catch {
@@ -340,17 +386,19 @@ async function copyMessage() {
   }
 }
 
-function editMessage() {
+async function editMessage() {
   submitted.value = false
   copyStatus.value = ''
   copyLabel.value = 'Copy Message'
+  await nextTick()
+  needsEl.value?.focus()
 }
 
 useSeoMeta({
   title: 'Contact: Start a Project',
-  description: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. I read every message myself.',
+  description: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. You get a written scope and price before any work starts.',
   ogTitle: 'Contact: Start a Project · wesdevpro',
-  ogDescription: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. I read every message myself.',
+  ogDescription: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. You get a written scope and price before any work starts.',
   ...ogImageMeta(),
 })
 </script>
@@ -390,16 +438,17 @@ useSeoMeta({
 @media (min-width: 1024px) {
   .contact-layout {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
   }
 
-  .contact-layout__intro {
+  .contact-layout__intro,
+  .contact-layout__next {
     grid-column: 1 / span 5;
-    position: sticky;
-    top: calc(var(--navbar-height) + var(--space-lg));
   }
 
   .contact-panel {
     grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
   }
 }
 
@@ -415,44 +464,58 @@ useSeoMeta({
   }
 }
 
-.contact-form__error {
-  color: var(--color-ink-deep);
-  font-weight: var(--weight-semibold);
-  margin-bottom: 0.75rem;
+.contact-field-error,
+.contact-field-hint {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--step--1);
 }
 
 .contact-field-error {
-  color: var(--color-ink-deep);
-  font-size: var(--step--1);
+  color: var(--color-text-strong);
   font-weight: var(--weight-semibold);
-  margin-top: -0.5rem;
-  margin-bottom: 0.75rem;
 }
 
-.contact-field-hint {
+.contact-field-hint,
+.contact-submit-hint {
   color: var(--color-text-muted);
-  font-size: var(--step--1);
-  margin-top: -0.5rem;
-  margin-bottom: 0.75rem;
 }
 
 .contact-submit-hint {
-  margin-top: 0.6rem;
+  margin: var(--space-xs) 0 0;
+  font-size: var(--step--1);
 }
 
-.contact-form__error:focus,
-.contact-form__success:focus {
+.contact-panel :is(.input, .textarea)[aria-invalid="true"] {
+  border-color: var(--color-text-strong);
+  box-shadow: inset 0 0 0 1px var(--color-text-strong);
+}
+
+.contact-form__success-title {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step-1);
+}
+
+.contact-form__success-title:focus {
+  outline: none;
+}
+
+.contact-form__success-title:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
-.contact-form__success {
-  padding: 0.5rem 0;
+.contact-copy__fields {
+  margin: var(--space-sm) 0 0;
 }
 
-.contact-form__success-title {
+.contact-copy__fields dt {
   font-weight: var(--weight-semibold);
   color: var(--color-text-strong);
+}
+
+.contact-copy__fields dd {
+  margin: 0 0 var(--space-2xs);
+  overflow-wrap: anywhere;
 }
 
 .contact-copy__label {

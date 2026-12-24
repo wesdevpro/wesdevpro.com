@@ -72,18 +72,23 @@ export const PROJECT_FIT_PATHS: FitPath[] = [
       },
       {
         key: 'old-app',
-        label: 'We depend on an older app that is hard to change',
-        starter: 'We depend on an older app that is hard to change, and I would like to know whether it can be updated rather than replaced.',
+        label: 'We rely on older software that nobody maintains',
+        starter: 'We rely on older software that nobody maintains, and I would like to know whether it can be updated rather than replaced.',
       },
     ],
     why: 'This is custom software. I build tools around the way your business already works, so your team stops working around the gaps in software made for someone else.',
   },
   {
     key: 'website',
-    label: "Our website doesn't bring in inquiries",
+    label: "We need a website, or ours isn't working",
     service: 'web-development',
-    question: 'What is the main problem with the site today?',
+    question: 'Which of these sounds closest?',
     needs: [
+      {
+        key: 'no-website',
+        label: "We don't have a website yet",
+        starter: "We don't have a website yet, and I would like one that explains what we do and how to reach us.",
+      },
       {
         key: 'no-contact',
         label: "People visit but don't get in touch",
@@ -100,7 +105,7 @@ export const PROJECT_FIT_PATHS: FitPath[] = [
         starter: 'Our website looks out of date and is hard for us to update, and I would like one we can keep current ourselves.',
       },
     ],
-    why: 'This is web development. I build fast, accessible websites that explain what you do, show up in search, and make getting in touch easy.',
+    why: 'This is web development. I build fast, accessible websites that explain what you do, give search engines what they need to list you, and make getting in touch easy.',
   },
   {
     key: 'unsure',

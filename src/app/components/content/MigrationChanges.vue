@@ -1,5 +1,5 @@
 <template>
-  <figure class="migration not-prose">
+  <figure class="migration">
     <figcaption class="migration__caption">
       <strong>Three changes Vue 3 made.</strong>
       Simplified examples from the official Vue 3 migration guide, not Buefy's source. Pick one to compare.
@@ -210,6 +210,16 @@ function onKeydown(event: KeyboardEvent, index: number) {
 @media (max-width: 640px) {
   .migration__code {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .migration__tab {
+    border-bottom-color: Canvas;
+  }
+
+  .migration__tab.is-active {
+    border-bottom-color: Highlight;
   }
 }
 

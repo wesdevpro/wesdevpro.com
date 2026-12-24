@@ -1,41 +1,21 @@
 <template>
   <div>
-    <section class="section is-fullheight-navbar">
+    <section class="section">
       <div class="wrap">
         <SectionHeader
-          eyebrow="Selected Work"
           title="Client Work and Case Studies"
-          subtitle="Each case study covers the problem, how I approached it, and what changed, with figures only where I can point to a source."
+          subtitle="What each project needed, what I built, and who else worked on it."
           level="h1"
         />
 
-        <TagFilter
-          :tags="tags"
-          :active="activeTag"
-          :result-count="filtered.length"
-          :noun="['project', 'projects']"
-          @select="setTag"
-        />
-
-        <div v-if="filtered.length" class="columns is-multiline is-variable is-6 mt-2 listing-grid">
-          <div v-for="project in filtered" :key="project.path" class="column is-half-desktop is-full-tablet">
-            <CaseStudyCard
-              :name="project.name"
-              :description="project.description"
-              :cover-image="project.coverImage"
-              :path="project.path"
-              :date="project.date"
-              :date-verified="project.dateVerified !== false"
-              :client="project.client"
-              :tags="project.tags"
-              :repo-url="project.repoUrl"
-              :keyline="!!project.featured"
-              :concept="!!project.concept"
-            />
-          </div>
-        </div>
-
-        <p v-else>No work found.</p>
+        <WorkItem v-for="(item, index) in items" :key="item.path" :title="item.name" level="h2" :image="item.image" :eager="index === 0">
+          <p>{{ item.description }}</p>
+          <p class="work-status">{{ item.status }}</p>
+          <template #links>
+            <NuxtLink :to="item.path">Read about {{ item.name }}</NuxtLink>
+            <a v-if="item.link" :href="item.link.href" target="_blank" rel="noopener">{{ item.link.label }}</a>
+          </template>
+        </WorkItem>
       </div>
     </section>
     <ContactHero title="Want something like this for your business?" />
@@ -45,14 +25,38 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Client Work and Case Studies',
-  description: 'Case studies of my client work and open source projects, including the Buefy migration from Vue 2 to Vue 3, with the problem, the approach, and the results.',
+  description: 'Case studies of my work: a website for a land-clearing company in Florida, and moving the Buefy component library from Vue 2 to Vue 3.',
   ogTitle: 'Client Work and Case Studies · wesdevpro',
-  ogDescription: 'Case studies of my client work and open source projects, including the Buefy migration from Vue 2 to Vue 3, with the problem, the approach, and the results.',
+  ogDescription: 'Case studies of my work: a website for a land-clearing company in Florida, and moving the Buefy component library from Vue 2 to Vue 3.',
   ...ogImageMeta(),
 })
 
 const { data: projects } = await useVisibleWork()
-const { tags, activeTag, filtered, setTag } = useTagFilter(projects, (project) => project.tags)
+
+const items = computed(() =>
+  (projects.value ?? []).map((project) => ({
+    path: project.path,
+    name: project.name,
+    description: project.description,
+    status: statusFor(project),
+    image: project.coverImage
+      ? { src: project.coverImage, alt: project.coverAlt || `${project.name} logo`, width: project.coverWidth ?? 1600, height: project.coverHeight ?? 900 }
+      : undefined,
+    link: project.liveUrl
+      ? { href: project.liveUrl, label: `Visit ${project.liveUrl.replace(/^https?:\/\//, '')}` }
+      : project.repoUrl
+        ? { href: project.repoUrl, label: `See the ${project.name} code on GitHub` }
+        : undefined,
+  })),
+)
+
+function statusFor(project: NonNullable<typeof projects.value>[number]) {
+  const kind = project.concept ? 'Concept' : project.client ? 'Client project' : 'Open source'
+  // A few entries carry a placeholder date until the real one is confirmed.
+  if (project.dateVerified === false) return kind
+  const verb = project.client ? 'launched' : 'case study published'
+  return `${kind}, ${verb} ${formatDate(project.date)}`
+}
 
 useHead(() => ({
   script: [
@@ -79,3 +83,11 @@ useHead(() => ({
   ],
 }))
 </script>
+
+<style scoped>
+.work-status {
+  margin-top: var(--space-2xs);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+</style>

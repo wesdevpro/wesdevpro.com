@@ -12,16 +12,16 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 
 - [ ] Every heading is Space Grotesk, weight 600/700, `letter-spacing: -0.02em`.
 - [ ] Body, nav, buttons, inputs are Inter; body line-height 1.7, prose 1.72, `text-wrap: pretty`.
-- [ ] Every eyebrow, tag, date, read-time, stack label, and code span is Inconsolata. (If a surface has no mono anywhere, it will read templated.)
+- [ ] Inconsolata appears only in code and worked arithmetic, never in labels or metadata.
 - [ ] No fourth (script/serif/display) face anywhere — the emphasis word reuses Inconsolata, not a new family.
 - [ ] Title Case on headings/nav/buttons; sentence case in body.
 - [ ] Sizes come from the `--step-*` clamps or the editorial reading scale (`--text-*`), not one-off values.
 
 ## Signatures
 
-- [ ] Each major section opens with an UPPERCASE mono eyebrow prefixed by a **teal** `/`.
-- [ ] The 2px keyline appears on featured/interactive cards — and on a minority of cards, not all of them.
-- [ ] No third signature invented (no new decorative motif, badge shape, or ornament).
+- [ ] Sections open with a plain heading: no label above it, no uppercase, no slash.
+- [ ] No tag pills, link arrows, card grids or cards inside cards.
+- [ ] No decorative motif, badge shape or ornament.
 - [ ] `.emphasis` (the mono-word-in-headline treatment) appears **at most once per page**. Twice is a bug.
 
 ## Color

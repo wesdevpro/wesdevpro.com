@@ -9,8 +9,8 @@
 # the file on save, and an invented value is worse than a missing one.
 #
 # Exception: the subfields of the optional objects (testimonial, stat,
-# secondaryStat) are marked required: false although the schema requires
-# them when the object is present. Decap validates required subfields even
+# secondaryStat, and a service's image) are marked required: false although
+# the schema requires them when the object is present. Decap validates required subfields even
 # when the optional object is absent, which blocked saving every case
 # study. Nothing else catches a half-filled object: `npm run generate`
 # passes with one (tested), so the object hints say what must be filled.
@@ -101,12 +101,13 @@ collections:
       # site does.
       - { name: dateVerified, label: Date verified, widget: boolean, required: false, default: true, hint: "Turn off when the date is a placeholder: the site then hides the date instead of showing it." }
       - { name: order, label: Order, widget: number, value_type: int, required: false, hint: "Sort key on /work. 1 comes first." }
-      - { name: featured, label: Featured, widget: boolean, required: false, hint: "Adds the accent keyline on the Work index." }
       - { name: concept, label: Concept, widget: boolean, required: false, hint: "For work that was not delivered to a client. Shows a Concept label and keeps it off the homepage." }
-      - { name: offline, label: Offline, widget: boolean, required: false, hint: "Hides the entry everywhere; its page returns 404 and the next build leaves it out of the sitemap. If another page still links to it, the build fails until that link is removed." }
+      - { name: offline, label: Offline, widget: boolean, required: false, hint: "Hides the entry on the site, but its text stays in the public repository and the site's search data. Its page returns 404 and the next build leaves it out of the sitemap. If another page still links to it, the build fails until that link is removed." }
       - { name: repoUrl, label: Repository URL, widget: string, required: false }
       - { name: liveUrl, label: Live site URL, widget: string, required: false }
       - { name: coverImage, label: Cover image, widget: string, required: false, hint: "A path under /images/." }
+      - { name: coverWidth, label: Cover width in pixels, widget: number, value_type: int, required: false, hint: "Only needed when the image isn't 1600 by 900." }
+      - { name: coverHeight, label: Cover height in pixels, widget: number, value_type: int, required: false }
       - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "What the image shows, for people who cannot see it." }
       - { name: screenshots, label: Screenshots, widget: list, required: false, hint: "Paths under /images/." }
       - name: testimonial
@@ -159,13 +160,13 @@ collections:
         widget: object
         collapsed: true
         required: false
-        hint: "A screenshot beside the page heading. Only use one the client has approved."
+        hint: "A screenshot beside the page heading. Only use one the client has approved. If you add one, fill in every field."
         fields:
-          - { name: src, label: Path, widget: string, hint: "A path under /images/." }
-          - { name: alt, label: Description for screen readers, widget: string }
-          - { name: caption, label: Caption, widget: string }
-          - { name: width, label: Width, widget: number, value_type: int }
-          - { name: height, label: Height, widget: number, value_type: int }
+          - { name: src, label: Path, widget: string, required: false, hint: "A path under /images/." }
+          - { name: alt, label: Description for screen readers, widget: string, required: false }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: width, label: Width, widget: number, value_type: int, required: false }
+          - { name: height, label: Height, widget: number, value_type: int, required: false }
       - { name: includes, label: Includes, widget: list, required: false }
       - { name: excludes, label: Excludes, widget: list, required: false }
       - name: faq

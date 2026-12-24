@@ -35,7 +35,7 @@ The Vue 3 codebase is written in TypeScript, type-checked with `vue-tsc`, and co
 
 ## Where It Stands
 
-Buefy was downloaded about 1.97 million times in the twelve months to December 4, 2026, according to the npm registry. That count includes automated installs. A breaking change in a component library reaches every app that updates to it, so the migration had to be careful.
+Buefy was downloaded about 1.99 million times in the twelve months to December 4, 2026, according to the npm registry. That count includes automated installs. A breaking change in a component library reaches every app that updates to it, so the migration had to be careful.
 
 ## If Your Own App Still Runs on Vue 2
 

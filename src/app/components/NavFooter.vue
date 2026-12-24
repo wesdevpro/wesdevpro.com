@@ -36,7 +36,8 @@
             </nav>
          </div>
          <div class="site-footer__legal">
-            <p class="is-size-7">&copy; {{ new Date().getFullYear() }} {{ appConfig.legalName }} · <NuxtLink to="/privacy">Privacy</NuxtLink></p>
+            <p>&copy; {{ new Date().getFullYear() }} {{ appConfig.legalName }}</p>
+            <NuxtLink to="/privacy">Privacy Notice</NuxtLink>
          </div>
       </div>
    </footer>
@@ -96,6 +97,10 @@ const appConfig = useAppConfig()
    margin-top: var(--space-sm);
    padding-top: var(--space-sm);
    border-top: var(--border-hairline);
-   text-align: left;
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--space-3xs) var(--space-md);
+   align-items: center;
+   font-size: var(--text-small);
 }
 </style>

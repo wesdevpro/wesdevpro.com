@@ -1,10 +1,10 @@
 <template>
   <div>
-    <section class="blog-index section is-fullheight-navbar">
+    <section class="blog-index section">
       <div class="wrap">
         <SectionHeader
-          title="Writing on Software and Automation"
-          subtitle="Notes from building software for small businesses and maintaining Buefy."
+          title="Writing on Software"
+          subtitle="Notes on building software and maintaining Buefy."
           level="h1"
         />
 
@@ -39,10 +39,10 @@
 
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Writing on Software and Automation',
-  description: 'I write about custom software, business automation, and small business websites, plus notes from maintaining the Buefy open source library.',
-  ogTitle: 'Writing on Software and Automation · wesdevpro',
-  ogDescription: 'I write about custom software, business automation, and small business websites, plus notes from maintaining the Buefy open source library.',
+  title: 'Writing on Software',
+  description: 'Articles by Wesley Ford on building software and maintaining Buefy, an open source library of interface components for Vue.',
+  ogTitle: 'Writing on Software · wesdevpro',
+  ogDescription: 'Articles by Wesley Ford on building software and maintaining Buefy, an open source library of interface components for Vue.',
   ...ogImageMeta(),
 })
 
@@ -63,7 +63,7 @@ useHead(() => ({
         '@type': ['CollectionPage', 'Blog'],
         '@id': absoluteUrl('/blog#webpage'),
         url: absoluteUrl('/blog'),
-        name: 'Writing on Software and Automation',
+        name: 'Writing on Software',
         isPartOf: { '@id': absoluteUrl('/#website') },
         author: { '@id': absoluteUrl('/about#person') },
         blogPost: (posts.value ?? []).map((post) => ({

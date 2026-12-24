@@ -51,7 +51,7 @@ chose.
 - **startingPrice**: leave empty unless there is a real, current price. The
   service row hides the price line when it is empty (`ServiceRows.vue`).
 - **dateVerified**: turn it off when `date` is a placeholder. Cards then hide
-  the date instead of showing it (`CaseStudyCard.vue`). Empty or on shows the
+  the date instead of showing it (`pages/work/index.vue` and the case study page). Empty or on shows the
   date. Decap shows a missing boolean as off, so every entry sets the field
   explicitly and new entries default to on; the switch shows what the site
   does.
@@ -129,7 +129,7 @@ changed.
 
 #### Optional objects
 
-`testimonial`, `stat` and `secondaryStat` are optional, but their inner
+`testimonial`, `stat`, `secondaryStat` and a service's `image` are optional, but their inner
 fields are required by the schema when the object is present. Decap
 validates required inner fields even when the object is empty, which made
 every case study unsaveable, so the inner fields are marked optional in
