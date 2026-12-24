@@ -18,7 +18,7 @@ author: "wesdevpro"
 # "Where It Stands".
 ---
 
-Vue 2 reached end of life on December 31, 2023, which meant no more security fixes or browser compatibility updates for anything still built on it. Buefy, the Bulma-based component library I now maintain, was one of those things, so moving it to Vue 3 stopped being optional and became the only way to keep it usable. My co-maintainer [Kikuo Emoto](https://github.com/kikuomax) wrote nearly all of the Vue 3 code. I joined in 2023 to publish it, review it and convert some of the components to TypeScript. This post covers what the port involved.
+Vue 2 reached end of life on December 31, 2023, which meant no more security fixes or browser compatibility updates for anything still built on it. Buefy, the Bulma-based component library I now maintain, was one of those things, so moving it to Vue 3 stopped being optional and became the only way to keep it usable. My co-maintainer [Kikuo Emoto](https://github.com/kikuomax) wrote nearly all of the Vue 3 code. I joined in 2023 and managed the project: I reviewed and published the work, converted some of the components to TypeScript, and brought it all back into the main Buefy project. This post covers what the port involved.
 
 ## What Changed in the Code
 

@@ -13,7 +13,7 @@
           <p>I work full-time as a software engineer in financial technology and take on a small number of client projects alongside it. I keep only a few projects running at a time on purpose, with regular checkpoints along the way, so you always know where things stand. When a project calls for AI-assisted automation, I build and ship that part myself, the same way I build and maintain everything else I put my name on.</p>
 
           <h2 class="title is-4 about-prose__heading">Buefy</h2>
-          <p>I'm the lead maintainer of Buefy, an open source component library for Vue, and I helped bring it from Vue 2 to Vue 3. The <NuxtLink to="/work/buefy">Buefy case study</NuxtLink> covers who did what, and I wrote up the technical side in <NuxtLink to="/blog/buefy-migration">Migrating Buefy from Vue 2 to Vue 3</NuxtLink>.</p>
+          <p>I'm the lead maintainer of Buefy, an open source component library for Vue, and I managed its move from Vue 2 to Vue 3. The <NuxtLink to="/work/buefy">Buefy case study</NuxtLink> covers who did what, and I wrote up the technical side in <NuxtLink to="/blog/buefy-migration">Migrating Buefy from Vue 2 to Vue 3</NuxtLink>.</p>
           <p>Maintaining a library other developers build on is a specific kind of discipline. You can't break someone's site with an update, and you inherit decisions made years before you showed up that you still have to live with.</p>
           <PullQuote class="about-pull-quote">Every shortcut you take comes back as somebody else's bug report.</PullQuote>
           <p>I bring the same discipline to client work: nothing ships that I'm not willing to be responsible for maintaining later.</p>
