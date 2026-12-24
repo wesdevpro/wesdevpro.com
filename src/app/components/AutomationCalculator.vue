@@ -52,7 +52,7 @@
           <strong>{{ hoursPerYear(result.savedMinutes) }} hours a year</strong> over {{ WORKING_WEEKS }} working weeks.
         </template>
         <template v-else>
-          With these numbers, automating this would not save time. Not every task is worth automating, and I'll tell you when yours isn't.
+          With these numbers, automating this would not save time. Not every task is worth automating.
         </template>
       </p>
       <p class="calc__caveat">

@@ -14,7 +14,7 @@ excludes:
   - "Native iOS or Android apps"
 faq:
   - question: "Will I be locked in to working with you?"
-    answer: "No. You get the code, the hosting accounts, and the documentation at handover, and the written scope lists exactly what is included. I build on widely used technology, so another developer can take over. You can keep me on for changes later if you want to."
+    answer: "No. At handover you get the code, the documentation, and the accounts listed in the scope. The software is built on widely used technology, so another developer can take over. If you want me to look after it instead, maintenance is optional and agreed in writing."
   - question: "How do you handle AI and sensitive business data?"
     answer: "I only send data to an AI service when the task needs it, and I choose providers whose terms say they don't train on your data. Sensitive fields can be stripped out or kept on your own systems. Someone on your team approves what the AI writes before it goes to a customer or into your books."
 relatedWork:
@@ -24,7 +24,7 @@ order: 1
 
 ## Check Whether You Can Buy It First
 
-Buying is usually cheaper than building, so I start by looking for a product that already does the job. If one fits, I'll tell you to buy it.
+Buying is usually cheaper than building, so I look for a product that already does the job first. If one fits, I'll tell you to buy it.
 
 Building makes sense when the products you can buy:
 
@@ -32,9 +32,9 @@ Building makes sense when the products you can buy:
 - cost more over a few years than a build would
 - can't connect to the systems you already run
 
-## Software I Can Build
+## What Can Be Built
 
-These are typical examples, not client projects.
+There's no custom software case study for a client to show yet, so these are examples of what can be built.
 
 **Job tracking.** A small tool records each request, assigns it, and shows its status. It replaces the whiteboard, or the spreadsheet only one person understands.
 
@@ -42,7 +42,7 @@ These are typical examples, not client projects.
 
 **Document processing.** Software reads incoming invoices or forms and fills in a draft record. Someone on your team approves it before it reaches the books. You can [estimate the time this would save](/services/systems-integration#workflow-examples).
 
-**Replacing an old system.** I map what the system does today, then repair or rebuild it in documented code. It keeps what the business depends on and drops the parts nobody uses.
+**Replacing an old system.** The current system is mapped first, then repaired or rebuilt in documented code. The new version keeps what the business depends on and drops the parts nobody uses.
 
 ## Fixing Software Other People Depend On
 

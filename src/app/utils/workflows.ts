@@ -57,7 +57,7 @@ Check: Line items match total`,
     estimate: { unit: ['inquiry', 'inquiries'], perWeek: 30, manualMinutes: 8, reviewMinutes: 2 },
     tab: 'Customer Inquiry',
     title: 'Sort Customer Inquiries and Draft Replies',
-    intro: 'A message comes in through the website. Instead of sitting in a shared inbox, it is sorted, logged, and answered in draft within a minute, and a person approves the reply.',
+    intro: 'A message comes in through the website. Instead of sitting in a shared inbox, it is sorted, logged, and given a draft reply, and a person approves the reply before it goes out.',
     input: `From: Sam Rivera (sam@example.com)
 Subject: Quote for a new patio
 

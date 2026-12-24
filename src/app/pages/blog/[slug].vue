@@ -1,44 +1,49 @@
 <template>
-  <article v-if="post" class="detail-page detail-page--post section">
-    <div class="wrap">
-      <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
-      <header class="detail-page__header">
-        <h1 class="detail-page__title">{{ post.title }}</h1>
-        <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
-        <div class="detail-page__meta">
-          <span v-if="author?.name" class="detail-page__meta-item">
-            By <NuxtLink v-if="author.url" :to="author.url">{{ author.name }}</NuxtLink><template v-else>{{ author.name }}</template>
-          </span>
-          <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
-          <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
-          <span class="detail-page__meta-item">{{ minutes }} min read</span>
-        </div>
-      </header>
+  <div v-if="post">
+    <article class="detail-page detail-page--post section">
+      <div class="wrap">
+        <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
+        <header class="detail-page__header">
+          <h1 class="detail-page__title">{{ post.title }}</h1>
+          <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
+          <div class="detail-page__meta">
+            <span v-if="author?.name" class="detail-page__meta-item">
+              By <NuxtLink v-if="author.url" :to="author.url">{{ author.name }}</NuxtLink><template v-else>{{ author.name }}</template>
+            </span>
+            <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
+            <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
+            <span class="detail-page__meta-item">{{ minutes }} min read</span>
+          </div>
+        </header>
 
-      <div class="post-layout" :class="{ 'post-layout--with-toc': tocLinks.length >= 3 }">
-        <PostToc v-if="tocLinks.length >= 3" :links="tocLinks" class="post-layout__toc" />
+        <div class="post-layout" :class="{ 'post-layout--with-toc': tocLinks.length >= 3 }">
+          <PostToc v-if="tocLinks.length >= 3" :links="tocLinks" class="post-layout__toc" />
 
-        <div class="post-layout__body">
-          <section class="detail-page__prose">
-            <div class="content">
-              <ContentRenderer :value="post" />
-            </div>
-          </section>
+          <div class="post-layout__body">
+            <section class="detail-page__prose">
+              <div class="content">
+                <ContentRenderer :value="post" />
+              </div>
+            </section>
 
-          <NextStepPanel :services="relatedServices" />
+            <p v-for="service in relatedServices" :key="service.path" class="post-layout__service">
+              <NuxtLink :to="service.path">Read about {{ service.title.toLowerCase() }}</NuxtLink>
+            </p>
 
-          <nav v-if="nextPost" class="detail-page__more" aria-label="More posts">
-            <NuxtLink :to="nextPost.path" class="detail-page__more-link">
-              Next: {{ nextPost.title }}
-            </NuxtLink>
-            <NuxtLink to="/blog" class="detail-page__more-link detail-page__more-link--secondary">
-              All Posts
-            </NuxtLink>
-          </nav>
+            <nav v-if="nextPost" class="detail-page__more" aria-label="More posts">
+              <NuxtLink :to="nextPost.path" class="detail-page__more-link">
+                Next: {{ nextPost.title }}
+              </NuxtLink>
+              <NuxtLink to="/blog" class="detail-page__more-link detail-page__more-link--secondary">
+                All Posts
+              </NuxtLink>
+            </nav>
+          </div>
         </div>
       </div>
-    </div>
-  </article>
+    </article>
+    <ContactHero :href="contactPath(relatedServices)" />
+  </div>
 </template>
 
 <script setup lang="ts">

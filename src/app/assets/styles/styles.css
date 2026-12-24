@@ -181,7 +181,7 @@ pre:focus-visible,
   position: absolute;
   left: 0.8rem;
   right: 0.8rem;
-  bottom: 0.7rem;
+  bottom: 0.45rem;
   height: 2px;
   border-radius: var(--radius-sm);
   background: var(--color-accent);
@@ -252,6 +252,16 @@ pre:focus-visible,
   }
 }
 
+/* A rule above a section, as wide as its content. */
+.section.is-ruled {
+  padding-top: 0;
+}
+
+.section.is-ruled > .wrap {
+  padding-top: var(--section-y);
+  border-top: var(--border-hairline);
+}
+
 /* Split section: heading in the left four columns, content in the right
    eight. On desktop the heading stays in view while its content scrolls. */
 .split {
@@ -275,10 +285,6 @@ pre:focus-visible,
   .split__aside-inner {
     position: sticky;
     top: calc(var(--navbar-height) + var(--space-lg));
-  }
-
-  .split__aside h2.section-header__title {
-    font-size: var(--step-3);
   }
 }
 
@@ -315,6 +321,10 @@ pre:focus-visible,
   font-size: var(--step-4);
   margin-bottom: 0.72rem;
   max-width: 18ch;
+}
+
+h2.section-header__title {
+  font-size: var(--step-3);
 }
 
 .section-header__subtitle,

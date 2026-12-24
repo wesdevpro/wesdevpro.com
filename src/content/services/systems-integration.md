@@ -37,9 +37,11 @@ These are typical examples, not client projects.
 
 ## When a Connection Breaks
 
-Vendors change their software, and connections sometimes stop working. For the ones your business depends on, I can set up an alert so you don't find missing records weeks later. What gets an alert depends on the project, and the scope says which.
+Vendors change their software, and connections sometimes stop working. The ones your business depends on can have an alert, so you don't find missing records weeks later. What gets an alert depends on the project, and the scope says which.
 
-The documentation explains how each connection works. I can fix it from there, and so can another developer.
+I work full-time in financial technology, so I'm not on call during the workday. If your business can't wait for a fix, tell me early. We agree on what is realistic in the scope.
+
+The documentation explains how each connection works. Any developer can fix it from there, including me.
 
 <!-- TODO(wesley): set a starting price anchor once decided, then add
      startingPrice to the frontmatter above. -->

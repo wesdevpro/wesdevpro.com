@@ -1,12 +1,12 @@
 <template>
-  <section id="fit-guide" class="section fit-guide" aria-labelledby="fit-guide-title">
+  <section id="fit-guide" class="section" aria-labelledby="fit-guide-title">
     <div class="wrap">
       <div class="columns is-variable is-8">
         <div class="column is-5">
           <SectionHeader
             title="Find the Right Service"
             title-id="fit-guide-title"
-            subtitle="Answer two questions and I'll suggest a service and start your message. Nothing is sent until you send it."
+            subtitle="Answer two questions to get a suggested service and the start of a message. Nothing is sent until you send it."
           />
         </div>
 
@@ -135,10 +135,6 @@ function reset() {
 </script>
 
 <style scoped>
-.fit-guide {
-  border-top: var(--border-hairline);
-}
-
 .fit-guide__panel {
   min-height: 20rem;
 }

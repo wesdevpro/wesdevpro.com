@@ -1,19 +1,13 @@
 <template>
   <div class="services-page">
-    <section class="section">
-      <div class="wrap split">
-        <div class="split__aside">
-          <div class="split__aside-inner">
-            <SectionHeader
-              title="Software, Integrations, and Websites for Small Businesses"
-              subtitle="You get the scope and price in writing before I start, and you work directly with me."
-              level="h1"
-            />
-          </div>
-        </div>
-        <div class="split__body">
-          <ServiceRows v-if="services" :services="services" />
-        </div>
+    <PageBand
+      title="Software, Integrations, and Websites for Small Businesses"
+      subtitle="The scope and price are in writing before work starts, and you work directly with the engineer."
+    />
+
+    <section class="section" aria-label="Services">
+      <div class="wrap">
+        <ServiceRows v-if="services" :services="services" />
       </div>
     </section>
 
@@ -21,10 +15,10 @@
 
     <ProcessSection />
 
-    <SplitSection title="Where AI Fits" title-id="services-ai-title" class="services-ai">
+    <SplitSection title="Where AI Fits" title-id="services-ai-title" class="is-ruled">
       <div class="services-ai__body">
-        <p>I use AI inside custom software and integrations when it saves real time. It can sort a busy inbox, read invoices into draft records, or draft routine replies.</p>
-        <p>Someone on your team approves what the AI writes before it goes to a customer or into your books. I keep sensitive data out of AI services unless the task needs it.</p>
+        <p>AI goes into custom software and integrations when it saves real time. It can sort a busy inbox, read invoices into draft records, or draft routine replies.</p>
+        <p>Someone on your team approves what the AI writes before it goes to a customer or into your books. Data goes to an AI service only when the task needs it, and only to providers whose terms say they don't train on it.</p>
         <p><NuxtLink to="/services/systems-integration#workflow-examples">See five examples in the Automation Calculator</NuxtLink></p>
       </div>
     </SplitSection>
@@ -38,14 +32,17 @@
 const { data: services } = await useServices()
 
 // Service-specific questions live on each /services/<slug> page. These are
-// the ones that apply to every engagement. The pricing and maintenance
-// answers stay out until Wesley decides those terms.
-// TODO(wesley): add "How does pricing work?" and "Do you offer ongoing
-// maintenance?" once those terms are decided.
+// the ones that apply to every engagement. The pricing,
+// maintenance, repair and availability terms are owner decisions (2026-12-24):
+// no published price, repair period or reply time.
 const faqItems = [
   {
+    question: 'How is a project priced?',
+    answer: 'It depends on the work, so I don\'t quote a number before we talk. The price goes up with the number of systems involved, the amount of old data to move, and how much has to be custom. You get the price in the written scope before work starts. If something changes it, we agree on the change before the work goes on.',
+  },
+  {
     question: 'How long does a project take?',
-    answer: 'It depends on the size of the job, so I don\'t quote a number before we talk. You get an estimate in the written scope before any work starts. Larger projects are split into phases that each deliver something you can use. If something changes the estimate, I tell you when I find it.',
+    answer: 'It depends on the size of the job. The written scope gives you an estimate before any work starts. Larger projects are split into phases that each deliver something you can use. If something changes the estimate, I tell you when I find it.',
   },
   {
     question: 'What happens if I\'m unavailable during the project?',
@@ -54,6 +51,18 @@ const faqItems = [
   {
     question: 'Who owns the code and content?',
     answer: 'You do. At handover you get the source code, the accounts, and the content, and the written scope lists exactly what is included. If you want another developer to take over later, they can do that without calling me first.',
+  },
+  {
+    question: 'Is maintenance available after launch?',
+    answer: 'Yes, if you want it. Some software needs regular updates, and some only needs a change now and then, so maintenance is agreed separately for each client. The agreement says what is covered and what it costs. You can also have another developer look after it, because you get the code and documentation at handover.',
+  },
+  {
+    question: 'What if something breaks after launch?',
+    answer: 'Your written scope says how long I fix faults in my own work at no extra charge, and how later fixes are handled. We agree on that before work starts, because a small website and a system your team uses all day need different arrangements.',
+  },
+  {
+    question: 'Can I reach you during the workday?',
+    answer: 'I work full-time in financial technology, so I\'m not on call during the workday. If your project may need urgent help at certain times, tell me early. We agree on what is realistic in the scope, and I say so if I\'m not the right fit.',
   },
   {
     question: 'Is accessibility part of the build?',
@@ -67,9 +76,9 @@ const faqItems = [
 
 useSeoMeta({
   title: 'Custom Software, Integration, and Web Services',
-  description: 'I offer custom business software, systems integration and workflow automation, and website development for small businesses, from South Carolina.',
+  description: 'Custom business software, systems integration and workflow automation, and websites for small businesses, from an independent engineer in South Carolina.',
   ogTitle: 'Custom Software, Integration, and Web Services · wesdevpro',
-  ogDescription: 'I offer custom business software, systems integration and workflow automation, and website development for small businesses, each scoped in writing.',
+  ogDescription: 'Custom business software, systems integration and workflow automation, and websites for small businesses, each scoped in writing.',
   ...ogImageMeta(),
 })
 
@@ -112,10 +121,6 @@ useHead(() => ({
 </script>
 
 <style scoped>
-.services-ai {
-  border-top: var(--border-hairline);
-}
-
 .services-ai__body p {
   max-width: var(--measure-prose);
   margin-bottom: var(--space-sm);

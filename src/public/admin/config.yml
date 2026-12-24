@@ -9,7 +9,7 @@
 # the file on save, and an invented value is worse than a missing one.
 #
 # Exception: the subfields of the optional objects (testimonial, stat,
-# secondaryStat, and a service's image) are marked required: false although
+# and secondaryStat) are marked required: false although
 # the schema requires them when the object is present. Decap validates required subfields even
 # when the optional object is absent, which blocked saving every case
 # study. Nothing else catches a half-filled object: `npm run generate`
@@ -155,18 +155,6 @@ collections:
       - { name: summary, label: Summary, widget: text, required: false, hint: "One sentence. Used on cards and as the meta description." }
       - { name: seoTitle, label: SEO title, widget: string, required: false, hint: "The <title>, without the site name." }
       - { name: whoFor, label: Who it is for, widget: text, required: false }
-      - name: image
-        label: Heading image
-        widget: object
-        collapsed: true
-        required: false
-        hint: "A screenshot beside the page heading. Only use one the client has approved. If you add one, fill in every field."
-        fields:
-          - { name: src, label: Path, widget: string, required: false, hint: "A path under /images/." }
-          - { name: alt, label: Description for screen readers, widget: string, required: false }
-          - { name: caption, label: Caption, widget: string, required: false }
-          - { name: width, label: Width, widget: number, value_type: int, required: false }
-          - { name: height, label: Height, widget: number, value_type: int, required: false }
       - { name: includes, label: Includes, widget: list, required: false }
       - { name: excludes, label: Excludes, widget: list, required: false }
       - name: faq

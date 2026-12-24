@@ -2,7 +2,7 @@
 // contact form's ?need= prefill (pages/contact.vue). One list, so the guide's
 // recommendation and the message it starts can't drift apart.
 //
-// Copy rules (writing skill): first person for Wesley's voice in `why`; the
+// Copy rules (writing skill): `why` says what the customer gets; the
 // `starter` lines are in the visitor's voice because they land in the
 // visitor's own message, which they can edit before sending. No promises of
 // price, timing, or results.
@@ -25,7 +25,7 @@ export interface FitPath {
   /** Step two question for this path. */
   question: string
   needs: FitNeed[]
-  /** Why this service fits, in Wesley's voice. */
+  /** Why this service fits. */
   why: string
 }
 
@@ -52,7 +52,7 @@ export const PROJECT_FIT_PATHS: FitPath[] = [
         starter: 'Someone builds our reports by copying data into spreadsheets each week, and I would like that report to build itself.',
       },
     ],
-    why: 'This is a systems integration project. I connect the tools you already pay for so information entered once shows up everywhere it is needed, with a person still approving anything that matters.',
+    why: 'This is a systems integration project. The tools you already pay for are connected, so information entered once shows up everywhere it is needed. A person still approves anything that matters.',
   },
   {
     key: 'no-fit',
@@ -76,7 +76,7 @@ export const PROJECT_FIT_PATHS: FitPath[] = [
         starter: 'We rely on older software that nobody maintains, and I would like to know whether it can be updated rather than replaced.',
       },
     ],
-    why: 'This is custom software. I build tools around the way your business already works, so your team stops working around the gaps in software made for someone else.',
+    why: 'This is custom software. It is built around the way your business already works, so your team stops working around the gaps in software made for someone else.',
   },
   {
     key: 'website',
@@ -105,7 +105,7 @@ export const PROJECT_FIT_PATHS: FitPath[] = [
         starter: 'Our website looks out of date and is hard for us to update, and I would like one we can keep current ourselves.',
       },
     ],
-    why: 'This is web development. I build fast, accessible websites that explain what you do, give search engines what they need to list you, and make getting in touch easy.',
+    why: 'This is web development. You get a fast, accessible website that explains what you do, gives search engines what they need to list you, and makes getting in touch easy.',
   },
   {
     key: 'unsure',

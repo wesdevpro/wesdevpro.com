@@ -1,13 +1,12 @@
 <template>
   <div>
-    <section class="section">
-      <div class="wrap">
-        <SectionHeader
-          title="Client Work and Case Studies"
-          subtitle="What each project needed, what I built, and who else worked on it."
-          level="h1"
-        />
+    <PageBand
+      title="Client Work and Case Studies"
+      subtitle="A client website, and the open source library I maintain. Each page says what I did and who else worked on it."
+    />
 
+    <section class="section" aria-label="Projects">
+      <div class="wrap">
         <WorkItem v-for="(item, index) in items" :key="item.path" :title="item.name" level="h2" :image="item.image" :eager="index === 0">
           <p>{{ item.description }}</p>
           <p class="work-status">{{ item.status }}</p>
@@ -25,9 +24,9 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Client Work and Case Studies',
-  description: 'Case studies of my work: a website for a land-clearing company in Florida, and moving the Buefy component library from Vue 2 to Vue 3.',
+  description: 'Case studies from wesdevpro: a website for a land-clearing company in Florida, and moving the Buefy component library from Vue 2 to Vue 3.',
   ogTitle: 'Client Work and Case Studies · wesdevpro',
-  ogDescription: 'Case studies of my work: a website for a land-clearing company in Florida, and moving the Buefy component library from Vue 2 to Vue 3.',
+  ogDescription: 'Case studies from wesdevpro: a website for a land-clearing company in Florida, and moving the Buefy component library from Vue 2 to Vue 3.',
   ...ogImageMeta(),
 })
 
