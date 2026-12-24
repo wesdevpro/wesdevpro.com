@@ -2,9 +2,8 @@
   <section id="process" class="section process-section">
     <div class="wrap">
       <SectionHeader
-        eyebrow="Process"
         title="How a Project Runs"
-        subtitle="Six steps from the first conversation to handing you the keys."
+        subtitle="Every project follows the same six steps."
       />
 
       <!-- Every step stays on the page. Pressing a step's title marks it, so a
@@ -19,9 +18,9 @@
           class="process-section__step"
           :class="{ 'is-marked': index === marked }"
         >
-          <span class="process-section__number" aria-hidden="true">{{ String(step.step).padStart(2, '0') }}</span>
           <div>
             <h3 class="title is-5 process-section__title">
+              <span aria-hidden="true">{{ step.step }}. </span>
               <button
                 v-if="interactive"
                 type="button"
@@ -43,33 +42,33 @@
 const steps = [
   {
     step: 1,
-    title: 'Discovery',
-    body: 'We talk through the business, the problem, and what a good result looks like. I ask how the work happens today, and I tell you if I am not the right fit or if an off-the-shelf tool would do the job.',
+    title: 'First Conversation',
+    body: 'You tell me how the work happens today and what you want to change. If I am not the right fit, or a tool you can buy would do the job, I say so.',
   },
   {
     step: 2,
     title: 'Scope and Price',
-    body: 'You get a written scope that says what I will build, what is out of scope, how long it should take, and what it costs. Nothing starts until you have read it and agreed to it.',
+    body: 'I write down what I will build, what is left out, how long it should take, and what it costs. Nothing starts until you agree to it.',
   },
   {
     step: 3,
     title: 'Build',
-    body: 'I build in short stages and show you working pieces along the way, not just at the end. If something changes the scope or the timeline, I tell you when I find it rather than at the deadline.',
+    body: 'I build in short stages and show you working pieces along the way. If something changes the scope or the timeline, I tell you when I find it.',
   },
   {
     step: 4,
     title: 'Testing',
-    body: 'I test with your real data and real devices, and anything on the web gets checked on phones and with a keyboard. You review the result too, because you know your business better than any test does.',
+    body: 'I test with your real data. Anything on the web gets checked on phones and with a keyboard. You review it too, because you know the business.',
   },
   {
     step: 5,
     title: 'Launch',
-    body: 'I put the work live at a time that suits your business, with a way to roll back if anything goes wrong. I stay close to it for the first days after launch to catch problems while they are small.',
+    body: 'It goes live at a time that suits your business, with a way to undo it if anything goes wrong. I watch it closely for the first few days.',
   },
   {
     step: 6,
     title: 'Handover',
-    body: 'You get the source code, every account, and documentation written for whoever works on it next. I walk you through the routine changes you can make yourself, so you are never stuck waiting on me.',
+    body: 'You get the source code, accounts, and documentation listed in the scope. I walk you through the routine changes you can make yourself.',
   },
 ]
 
@@ -95,13 +94,6 @@ const marked = ref<number | null>(null)
   gap: 0.6rem;
   padding-top: var(--space-sm);
   border-top: var(--border-hairline);
-}
-
-.process-section__number {
-  font-family: var(--font-mono);
-  font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
-  color: var(--color-accent);
 }
 
 .process-section__title {

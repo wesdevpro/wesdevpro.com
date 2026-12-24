@@ -1,23 +1,17 @@
 <template>
   <section id="workflow-examples" class="section bench" aria-labelledby="bench-title">
     <div class="wrap">
-      <div class="bench__head">
-        <SectionHeader
-          eyebrow="Try It"
-          title="Do the Arithmetic for Your Week"
-          subtitle="Step through what changes when it is automated, then put in your own numbers to see what it costs your week today."
-          title-id="bench-title"
-        />
-        <p class="bench__notice">
-          <strong>These are illustrations, not client projects.</strong>
-          Every name, message and starting number is made up to show the shape of the work.
-        </p>
-      </div>
+      <SectionHeader
+        title="Automation Calculator"
+        subtitle="Pick a job your team does by hand, see what would change, and put in your own numbers."
+        title-id="bench-title"
+      />
+      <p class="bench__notice">These are illustrations, not client projects. Every name, message, and starting number is made up.</p>
 
-      <div class="bench__layout">
+      <div>
         <div class="bench__picker" role="tablist" aria-label="Common jobs done by hand">
           <button
-            v-for="(item, index) in items"
+            v-for="(item, index) in workflows"
             :id="`demo-tab-${item.id}`"
             :key="item.id"
             ref="tabEls"
@@ -31,13 +25,12 @@
             @click="active = index"
             @keydown="onKeydown($event, index)"
           >
-            <span class="bench__tab-name">{{ item.tab }}</span>
-            <span class="bench__tab-problem">{{ item.problem }}</span>
+            {{ item.tab }}
           </button>
         </div>
 
         <div
-          v-for="(item, index) in items"
+          v-for="(item, index) in workflows"
           :id="`demo-panel-${item.id}`"
           :key="item.id"
           role="tabpanel"
@@ -50,11 +43,11 @@
 
           <div class="flow">
             <div>
-              <p class="label">Before: Arrives As</p>
+              <h4 class="flow__label">Before</h4>
               <pre class="flow__data">{{ item.input }}</pre>
             </div>
             <div>
-              <p class="label">What Happens</p>
+              <h4 class="flow__label">What Happens</h4>
               <ol class="flow__steps">
                 <li
                   v-for="(step, stepIndex) in item.steps"
@@ -67,7 +60,7 @@
               </ol>
             </div>
             <div>
-              <p class="label label--accent">After: Ends Up As</p>
+              <h4 class="flow__label">After</h4>
               <div class="flow__out-wrap">
                 <pre
                   class="flow__data flow__data--out"
@@ -83,12 +76,11 @@
                reader sets the pace. -->
           <div v-if="index === active" class="flow__controls">
             <button v-if="!stepping" type="button" class="button is-light is-small" @click="startStepping">
-              Step Through It <span aria-hidden="true">-&gt;</span>
+              Step Through It
             </button>
             <template v-else>
               <button v-if="!outputShown" ref="nextEl" type="button" class="button is-primary is-small" @click="nextStep">
                 {{ shownSteps < item.steps.length ? `Next Step (${shownSteps + 1} of ${item.steps.length})` : 'Show the Result' }}
-                <span aria-hidden="true">-&gt;</span>
               </button>
               <button v-else type="button" class="button is-light is-small" @click="startStepping">Replay</button>
               <button v-if="!outputShown" type="button" class="button is-light is-small" @click="showAll">Show All</button>
@@ -98,7 +90,7 @@
           <AutomationCalculator class="bench__calc" :workflow="item" />
 
           <p class="bench__next">
-            <NuxtLink :to="`/contact?service=${item.service.slug}`">Tell Me About Yours <span aria-hidden="true">-&gt;</span></NuxtLink>
+            <NuxtLink :to="`/contact?service=${item.service.slug}`">Tell me about the work you want to automate</NuxtLink>
           </p>
         </div>
       </div>
@@ -108,19 +100,12 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{
-  /** Service slug: only this service's workflows are shown. */
-  service: string
-}>()
-
-const items = computed(() => workflows.filter((item) => item.service.slug === props.service))
-
 // Static, simulated examples: no network calls and no AI API.
-const activeId = ref(items.value[0]!.id)
+const activeId = ref(workflows[0]!.id)
 const active = computed({
-  get: () => Math.max(0, items.value.findIndex((item) => item.id === activeId.value)),
+  get: () => Math.max(0, workflows.findIndex((item) => item.id === activeId.value)),
   set: (index: number) => {
-    activeId.value = items.value[index]!.id
+    activeId.value = workflows[index]!.id
   },
 })
 const tabEls = ref<HTMLButtonElement[]>([])
@@ -133,7 +118,7 @@ const outputShown = ref(true)
 const announcement = ref('')
 const nextEl = ref<HTMLButtonElement[] | HTMLButtonElement | null>(null)
 
-const activeWorkflow = computed(() => items.value[active.value]!)
+const activeWorkflow = computed(() => workflows[active.value]!)
 
 function resetStepping() {
   stepping.value = false
@@ -175,10 +160,10 @@ function showAll() {
   announcement.value = 'All steps and the result are shown.'
 }
 
-// WAI-ARIA tabs pattern. The list is vertical on desktop and wraps on
-// small screens, so both arrow axes move between tabs.
+// WAI-ARIA tabs pattern. The list wraps on small screens, so both arrow
+// axes move between tabs.
 function onKeydown(event: KeyboardEvent, index: number) {
-  const next = tabKeyTarget(event.key, index, items.value.length, true)
+  const next = tabKeyTarget(event.key, index, workflows.length, true)
   if (next === null) return
   event.preventDefault()
   active.value = next
@@ -189,96 +174,45 @@ function onKeydown(event: KeyboardEvent, index: number) {
 <style scoped>
 .bench {
   background: var(--surface-raised);
-  border-top: var(--border-hairline);
-  border-bottom: var(--border-hairline);
-}
-
-.bench__head {
-  display: grid;
-  gap: 0 var(--grid-gutter);
-  align-items: end;
 }
 
 .bench__notice {
-  max-width: 34rem;
-  margin-bottom: var(--section-header-gap);
-  padding-left: var(--space-sm);
-  border-left: var(--keyline-width) solid var(--color-accent);
-  font-size: var(--step--1);
-  color: var(--color-text);
+  max-width: var(--measure-prose);
 }
 
-.bench__layout {
-  display: grid;
-  gap: var(--space-lg) var(--grid-gutter);
-  align-items: start;
-}
-
-/* Picker: the problems, in the owner's words. */
 .bench__picker {
-  display: grid;
-  gap: 0;
-  border-top: var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  margin-top: var(--space-lg);
+  border-bottom: 1px solid var(--color-border-control);
 }
 
 .bench__tab {
-  display: grid;
-  gap: 0.2rem;
-  width: 100%;
   min-height: 44px;
-  padding: var(--space-sm) var(--space-sm) var(--space-sm) calc(var(--space-sm) + var(--keyline-width));
+  margin-bottom: -1px;
+  padding: var(--space-2xs) 0;
   border: 0;
-  border-bottom: var(--border-hairline);
-  border-left: var(--keyline-width) solid transparent;
+  border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--color-text);
   font: inherit;
-  text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
 }
 
 .bench__tab:hover {
-  background: var(--surface-card);
-}
-
-.bench__tab.is-active {
-  border-left-color: var(--color-accent);
-  background: var(--surface-card);
-}
-
-.bench__tab-name {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.bench__tab.is-active .bench__tab-name {
   color: var(--color-accent);
 }
 
-.bench__tab-problem {
-  font-size: var(--step--1);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
+.bench__tab.is-active {
+  border-bottom-color: var(--color-accent);
   color: var(--color-text-strong);
-}
-
-.bench__tab:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: calc(-1 * var(--focus-offset) - 2px);
+  font-weight: var(--weight-semibold);
 }
 
 .bench__panel {
   min-width: 0;
-  padding: var(--space-lg);
-  border: var(--border-hairline);
-  border-top: var(--keyline-width) solid var(--color-accent);
-  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
-  background: var(--surface-card);
+  padding-top: var(--space-lg);
 }
 
 /* The panel's own `display` would otherwise beat the UA [hidden] style. */
@@ -304,6 +238,11 @@ function onKeydown(event: KeyboardEvent, index: number) {
 .bench__intro {
   max-width: var(--measure-prose);
   color: var(--color-text-muted);
+}
+
+.flow__label {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--step-0);
 }
 
 /* Before / steps / after */
@@ -393,51 +332,13 @@ function onKeydown(event: KeyboardEvent, index: number) {
   font-weight: var(--weight-semibold);
 }
 
-@media (min-width: 1024px) {
-  .bench__head,
-  .bench__layout {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  }
-
-  .bench__head > :first-child {
-    grid-column: 1 / span 7;
-  }
-
-  .bench__notice {
-    grid-column: 9 / span 4;
-  }
-
-  .bench__picker {
-    grid-column: 1 / span 3;
-    position: sticky;
-    top: calc(var(--navbar-height) + var(--space-lg));
-  }
-
-  .bench__panel {
-    grid-column: 4 / span 9;
-  }
-}
-
-@media (max-width: 1023px) {
-  .bench__picker {
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  }
-}
-
 @media (max-width: 900px) {
   .flow {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
-  .bench__panel {
-    padding: var(--space-md);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .bench__tab,
   .flow__steps li,
   .flow__data--out {
     transition: none;

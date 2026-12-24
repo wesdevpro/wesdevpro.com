@@ -95,15 +95,14 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `SplitSection`, `.wrap`, `.split`, `.ruled` | Page layout on the 12-column grid (1280px). `SplitSection` puts the section heading in the left four columns, sticky on desktop, and content in the right eight. `.ruled` is a hairline-separated list. Mix split and full-width sections so pages don't repeat one composition. |
 | `.label` / `.label--accent` (global class) | Small mono uppercase metadata label (field names, statuses, captions). Use it instead of re-declaring mono, uppercase and tracking in scoped CSS. |
 | `SiteBreadcrumbs` | Visible trail and `BreadcrumbList` schema from one `items` prop. Used on service, case-study and blog pages. |
-| `ServiceRows` | Numbered, ruled service rows (home and /services) read from the services collection. |
-| `ProblemSolutionList` | Ruled two-column problem and fix list (service pages). Prefer it to card grids. |
-| `ProcessSection` | The 6-step engagement process. |
-| `FaqSection` | Disclosure FAQ, with answers of 40 to 80 words. |
+| `ServiceRows` | Ruled list of services on /services, read from the services collection. |
+| `ProcessSection` | The six-step process. It lives once, at `/services#process`; other pages link to it. |
+| `FaqSection` | Disclosure FAQ. Don't repeat an answer that another service page already gives. |
 | `CaseStudyCard`, `MediaFrame` | Work listings. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of home, services, work and blog index pages. |
 | `NextStepPanel` | The closing CTA on case studies and blog posts, with related service links and a service-preselecting contact link. |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
-| `WorkflowBench` | Service page demonstration: pick a job, step through it, and enter your own numbers to see the time it costs. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
+| `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
 | `MigrationChanges` (content component) | The Vue 2 to Vue 3 comparison inside the Buefy case study, used in Markdown as `::migration-changes`. |
 | `ProofStat` | Large figure plus label. Always paired with a measurement date. |
 | `ArticleHeader`, `PullQuote`, `Standfirst`, `Figure`, `Sidenote`, `DataTable`, `CodeSample` | Editorial furniture for case studies and posts. |

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: service pages with their own content (2026-12-24)
+
+Branch `feat/service-pages`. No dependency changes.
+
+- **Service pages:** each page now has its own content instead of one shared template. Web Development shows the Imagine Land Works site, Custom Software covers when to buy instead of build and a real Buefy fix, and Systems Integration opens with the Automation Calculator.
+- **Automation Calculator:** all five examples are together on the Systems Integration page. The homepage and `/services` link to them.
+- **Process:** the six steps appear once, on `/services`, with a link from each service page.
+- **Copy:** shorter pages with plain headings. Overlapping problem, deliverable and use case lists are merged, and repeated questions moved to `/services`.
+- **Design:** service pages no longer use slash labels, numbered services or arrows on buttons.
+- **Content fields:** services drop `problems` and `useCases` and gain an optional `image`.
+
 ## Unreleased: case studies with evidence (2026-12-24)
 
 Branch `feat/case-study-evidence`. No dependency changes.

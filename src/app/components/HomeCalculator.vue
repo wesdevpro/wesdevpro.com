@@ -11,9 +11,9 @@
         <NuxtLink to="/contact?service=custom-software">Tell me about the work you want to automate</NuxtLink>
       </p>
       <p class="home-calculator__more">
-        The starting numbers are made up. There are more examples for
-        <NuxtLink to="/services/systems-integration#workflow-examples">leads, inquiries and weekly reports</NuxtLink> and for
-        <NuxtLink to="/services/custom-software#workflow-examples">invoices and internal documents</NuxtLink>.
+        The starting numbers are made up. The Systems Integration page has
+        <NuxtLink to="/services/systems-integration#workflow-examples">four more examples</NuxtLink>:
+        customer inquiries, contact forms, internal documents, and weekly reports.
       </p>
     </div>
   </section>

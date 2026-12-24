@@ -4,20 +4,19 @@
       <div class="columns is-variable is-8">
         <div class="column is-5">
           <SectionHeader
-            eyebrow="Find Your Starting Point"
-            title="Which Kind of Project Is This?"
+            title="Find the Right Service"
             title-id="fit-guide-title"
-            subtitle="Two quick questions point you at the right service and start your message for you. Nothing is sent until you choose to send it."
+            subtitle="Answer two questions and I'll suggest a service and start your message. Nothing is sent until you send it."
           />
         </div>
 
         <div class="column is-7">
-          <div class="card fit-guide__panel">
+          <div class="fit-guide__panel">
             <Transition name="fit-step" mode="out-in" @after-enter="onStepEntered">
               <!-- Step 1. Each option is a real link to the matching service
                    page, so it still works before JavaScript loads. -->
               <div v-if="step === 1" key="step-1" class="fit-step">
-                <p class="label">Step 1 of 2</p>
+                <p class="fit-step__count">Question 1 of 2</p>
                 <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">What's slowing the business down?</h3>
                 <ul class="fit-options">
                   <li v-for="option in paths" :key="option.key">
@@ -26,42 +25,38 @@
                       class="fit-option"
                       @click.prevent="choosePath(option)"
                     >
-                      <span>{{ option.label }}</span>
-                      <span class="fit-option__arrow" aria-hidden="true">-&gt;</span>
+                      {{ option.label }}
                     </a>
                   </li>
                 </ul>
               </div>
 
               <div v-else-if="step === 2 && path" key="step-2" class="fit-step">
-                <p class="label">Step 2 of 2</p>
+                <p class="fit-step__count">Question 2 of 2</p>
                 <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">{{ path.question }}</h3>
                 <ul class="fit-options">
                   <li v-for="choice in path.needs" :key="choice.key">
                     <button type="button" class="fit-option" @click="chooseNeed(choice)">
-                      <span>{{ choice.label }}</span>
-                      <span class="fit-option__arrow" aria-hidden="true">-&gt;</span>
+                      {{ choice.label }}
                     </button>
                   </li>
                 </ul>
-                <button type="button" class="fit-guide__back" @click="goBack">
-                  <span aria-hidden="true">&lt;-</span> Back
-                </button>
+                <button type="button" class="fit-guide__back" @click="goBack">Back</button>
               </div>
 
               <div v-else-if="step === 3 && path" key="step-3" class="fit-step fit-result">
-                <p class="label label--accent">{{ service ? 'Recommended' : 'Start Here' }}</p>
+                <p v-if="service" class="fit-step__count">Suggested service</p>
                 <h3 ref="headingEl" class="title is-4 fit-step__question" tabindex="-1">
                   {{ service ? service.title : 'Tell Me About It' }}
                 </h3>
                 <p class="fit-result__why">{{ path.why }}</p>
                 <p v-if="need" class="fit-result__starter">
-                  <span class="label">Your message will start with</span>
+                  <span class="fit-step__count">Your message will start with</span>
                   <q>{{ need.starter }}</q>
                 </p>
                 <div class="fit-result__actions">
-                  <NuxtLink :to="contactLink" class="button is-primary">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
-                  <NuxtLink v-if="service" :to="service.path" class="button is-light">Read About {{ service.title }} <span aria-hidden="true">-&gt;</span></NuxtLink>
+                  <NuxtLink :to="contactLink" class="button is-primary">Start a Project</NuxtLink>
+                  <NuxtLink v-if="service" :to="service.path" class="button is-light">Read About {{ service.title }}</NuxtLink>
                 </div>
                 <button type="button" class="fit-guide__back" @click="reset">Start Over</button>
               </div>
@@ -145,8 +140,13 @@ function reset() {
 }
 
 .fit-guide__panel {
-  padding: var(--space-lg);
-  min-height: 22rem;
+  min-height: 20rem;
+}
+
+.fit-step__count {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
 }
 
 .fit-step__question {
@@ -173,39 +173,24 @@ function reset() {
 .fit-option {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
   width: 100%;
   min-height: 3rem;
   padding: var(--space-xs) var(--space-sm);
-  border: var(--border-hairline);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-md);
-  background: var(--surface-raised);
+  background: var(--surface-card);
   color: var(--color-text-strong);
   font: inherit;
   font-weight: var(--weight-medium);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast) var(--ease-standard);
+  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 
 .fit-option:hover,
 .fit-option:focus-visible {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-card-hover);
-  transform: translateY(var(--lift-hover));
-  color: var(--color-text-strong);
-}
-
-.fit-option__arrow {
-  flex: none;
-  font-family: var(--font-mono);
-  color: var(--color-text-muted);
-}
-
-.fit-option:hover .fit-option__arrow,
-.fit-option:focus-visible .fit-option__arrow {
+  border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
@@ -239,7 +224,7 @@ function reset() {
   background: var(--surface-raised);
 }
 
-.fit-result__starter .label {
+.fit-result__starter .fit-step__count {
   display: block;
 }
 
@@ -275,11 +260,6 @@ function reset() {
   .fit-step-enter-active,
   .fit-step-leave-active {
     transition: none;
-  }
-
-  .fit-option:hover,
-  .fit-option:focus-visible {
-    transform: none;
   }
 
   .fit-step-enter-from {
