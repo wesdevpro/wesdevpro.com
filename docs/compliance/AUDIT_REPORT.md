@@ -71,9 +71,8 @@ Severity follows the brief: CRITICAL, HIGH, MEDIUM, LOW, INFORMATIONAL. **Confir
 | LC-04 | Privacy notice completeness | MEDIUM | Confirmed | Draft ready |
 | LC-06 | Asset provenance (public repo) | MEDIUM | Confirmed | Owner decision |
 | LC-07 | Portfolio claims and permission | MEDIUM | Confirmed | Owner |
-| LC-22 | Theater case study contradicts the real engagement | MEDIUM | Confirmed | Owner (entry is offline) |
 | LC-08 | Unsubstantiated credential | MEDIUM | Confirmed | Owner |
-| LC-09 | CSP not enforced | MEDIUM | Confirmed | Tracked in QA_REPORT.md |
+| LC-09 | CSP not enforced | MEDIUM | Confirmed | **Resolved** (`ce81c49`) |
 | LC-10 | No tracking-regression guard | MEDIUM | Confirmed | **Implemented** |
 | LC-11 | AI and data-handling promises | MEDIUM | Confirmed | Owner |
 | LC-05 | Font Awesome license not shipped | LOW | Confirmed | **Implemented** |
@@ -97,9 +96,9 @@ Severity follows the brief: CRITICAL, HIGH, MEDIUM, LOW, INFORMATIONAL. **Confir
   - "wesdevpro" isn't a legal person, so the copyright notice names no one who can hold copyright.
   - If client work is done as a sole proprietor, contract and negligence claims reach personal assets.
   - Presenting a brand as an organization is fine. Presenting it as an entity that doesn't exist, in contracts or on invoices, isn't.
-- **Update 2026-12-07:** the owner plans to form **a South Carolina LLC** soon. That settles the entity choice. Five things follow from it:
+- **Update 2026-12-07:** this is the official wesdevpro site. Today it represents Wesley Ford's personal brand. Once the planned **South Carolina LLC** (wesdevpro LLC) is formed, it represents the LLC. Five things follow:
   1. **Until formation, set the copyright holder to "Wesley Ford".** The current footer and JSON-LD are otherwise fine.
-  2. **Watch out for contracts signed before formation.** Agreements you sign before the LLC exists bind you personally, and the LLC doesn't automatically take them over. Either wait to sign new client agreements (including the Orangeburg Part-time Players one) until the LLC exists, or have the LLC formally adopt or assume them afterwards. An attorney should advise on which.
+  2. **Watch out for contracts signed before formation.** Agreements you sign before the LLC exists bind you personally, and the LLC doesn't automatically take them over. Either wait to sign new client agreements until the LLC exists, or have the LLC formally adopt or assume them afterwards. An attorney should advise on which.
   3. **Move the assets to the LLC after formation.** Assign the copyright in the site and your reusable code to it in writing. Move the domain, Netlify, GitHub org and email accounts into its name, or document that you license them to it.
   4. **Keep the liability protection intact.** Use a separate bank account, and sign everything as "[Name] LLC, by Wesley Ford, Member". Mixing personal and LLC funds weakens the shield.
   5. **Update the site once formed:**
@@ -177,37 +176,23 @@ Severity follows the brief: CRITICAL, HIGH, MEDIUM, LOW, INFORMATIONAL. **Confir
 ### LC-07: Portfolio claims about a client (MEDIUM)
 - **Evidence:**
   - `content/work/imagine-land-works.md:3,28,34` say the client is "licensed and insured" and name the business and its location.
-  - `bluebird-theatre.md` is `offline: true` and unpublished. Good.
+  - `bluebird-theatre.md` (`offline: true`, so not public) still calls the work a "concept site … built on my own initiative rather than as paid client work". BlueBird Theatre is now a real job you're working on (owner, 2026-12-07).
 - **Impact:**
   - A licensing or insurance claim about another business is a factual claim you would have to support.
   - Naming a client implies an endorsement, and it should have the client's permission.
 - **Remediation:**
-  - Get written (email is fine) permission from the client to be featured.
+  - Get written (email is fine) permission from each client to be featured.
   - Either confirm the licensed and insured facts (the client's license number or certificate) or say "as the company describes itself."
+  - Before the BlueBird entry goes live, rewrite it to match the engagement and use the name the theater approves. Track the theater's own site compliance in that project, not here.
 - **Responsible:** Owner.
-
-### LC-22: The theater case study contradicts the real engagement (MEDIUM, before publishing)
-- **Evidence:** `content/work/bluebird-theatre.md` says three things that no longer hold:
-  - "concept site … built on my own initiative rather than as paid client work"
-  - "not a delivered client engagement"
-  - "a local community theater", with no name
-
-  The owner says (2026-12-07) that wesdevpro is building the site **for** The Orangeburg Part-time Players, a 501(c)(3) ([ProPublica](https://projects.propublica.org/nonprofits/organizations/570779352)). The entry is `offline: true`, so nothing false is public today.
-- **Impact:** Once published, the entry must describe the engagement accurately. Naming the organization needs their permission.
-- **Remediation:** Before setting `offline: false`:
-  - Rewrite the entry to match what actually happened: a commissioned site, or a concept that became one.
-  - Use the name they approve.
-  - Get written OK to feature them.
-  - Describe them as a nonprofit community theater. They're accurately a 501(c)(3); "charity" isn't needed.
-- **Responsible:** Owner. **Status:** Content not changed; it stays offline.
 
 ### LC-08: Certification claim lacks an issuer (MEDIUM)
 - **Evidence:** `about.vue:21,34`, "Software Architecture Foundations certified." An existing TODO says to add the issuer and year.
 - **Reference:** FTC Act §5, misrepresenting qualifications.
 - **Remediation:** Add the issuer and year, or remove the claim. This is a substantiation step, not a suggestion that the claim is false.
 
-### LC-09: CSP is Report-Only (MEDIUM)
-Already tracked. See `netlify.toml:21-29` and docs/QA_REPORT.md, section 2a. It's relevant here because enforcing the CSP is what stops an injected third-party script from loading. Enforce it after the deploy-preview check.
+### LC-09: CSP was Report-Only (MEDIUM, resolved)
+Enforced in `ce81c49` (2026-12-07), after a headless-Chrome probe found zero violations (docs/QA_REPORT.md, section 2c). It matters here because the enforced CSP blocks any third-party script, image or connection outside its allowlist in the browser. That complements the build-time guard in LC-10. Add a host to both before using it.
 
 ### LC-10: Nothing stopped a tracker from shipping unnoticed (MEDIUM)
 - **Evidence:** The no-banner determination (LC-20) holds only while no consent-requiring technology is added. Before this audit nothing enforced that.
@@ -234,13 +219,13 @@ Already tracked. See `netlify.toml:21-29` and docs/QA_REPORT.md, section 2a. It'
 - **Optional fix:** Self-host the avatar in `public/images/authors/` and drop the host from the CSP and the allowlist. This would matter only if EU visitors became a focus. A German court fined a site for sending IPs to Google Fonts (LG München I, 3 O 17493/20, 2022).
 
 ### LC-13: No privacy link where the form collects data (LOW)
-- **Status:** **Implemented.** The contact form's submit hint (`src/app/pages/contact.vue:147`) now links to `/privacy`. There's no "I agree" checkbox, and none is needed: the form is not a contract, and the visitor sends the email themselves.
+- **Status:** **Implemented.** The contact form's submit hint (`src/app/pages/contact.vue:152`) now links to `/privacy`. There's no "I agree" checkbox, and none is needed: the form is not a contract, and the visitor sends the email themselves.
 
 ### LC-14: Accessibility statement and manual QA (LOW)
 - **Evidence:** The code is in good shape:
   - skip link (`layouts/default.vue`)
   - labelled fields and `aria-invalid` errors (`contact.vue`)
-  - ARIA tabs (`HomeAutomationDemos.vue`)
+  - ARIA tabs (`WorkflowBench.vue`; at audit time, `HomeAutomationDemos.vue`)
   - `lang="en"`
   - one `<h1>` per page and alt text, both enforced by `npm run check`
   
@@ -303,7 +288,7 @@ A pattern search of tracked files found no keys, tokens or credentials. The only
 1. Answer the [BUSINESS_PROFILE.md](BUSINESS_PROFILE.md) questionnaire. Questions 1-9 settle LC-01 to LC-03 and LC-07.
 2. Book an attorney consult covering the entity, the employment agreement and a client contract template (LC-01 to LC-03). This is the highest-value step.
 3. Approve and publish the revised privacy notice (LC-04).
-4. Run `npm run check` to confirm the new guard (LC-10), then commit.
+4. ~~Run `npm run check` to confirm the new guard (LC-10), then commit.~~ Done: committed in `f69ff91`; CI green.
 5. Delete the unused images and author records (LC-06, LC-17).
 6. Fix the claims: add the certification issuer, confirm portfolio permission, keep an AI-provider record (LC-07, LC-08, LC-11).
-7. Run the a11y QA matrix, publish the accessibility statement, and enforce the CSP (LC-14, LC-09).
+7. Run the a11y QA matrix and publish the accessibility statement (LC-14). The CSP is already enforced (LC-09).

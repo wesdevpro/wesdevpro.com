@@ -5,7 +5,7 @@ description: Apply the wesdevpro visual style (Wesley Ford's personal brand — 
 
 # wesdevpro style
 
-Paper, ink, and teal — reading-first, **editorial and engineered**. Magazine structure on a component-spec chassis: strong typographic hierarchy, real body copy at measure, captioned photography, flat surfaces, hairline borders, tight radii, three type voices, exactly two signatures.
+Paper, ink, and teal — reading-first, **editorial and engineered**. Magazine structure on a component-spec chassis: strong typographic hierarchy, real body copy at measure, captioned photography, flat surfaces, hairline borders, tight radii, three typefaces.
 
 > Positioning: custom software, systems integration, and websites for small businesses, built directly by the engineer the client talks to. Fintech engineering and Buefy maintainership are the proof, not the market.
 > Brand: wesdevpro / Wesley Ford. On wording, `docs/BRAND_GUIDELINES.md` and the `writing` skill win over this skill.
@@ -24,7 +24,7 @@ The second enemy is looking **empty**. An editorial layout promises content. A m
 
 - **Tokens only.** No hardcoded hex, font names, radii, shadows, or durations. Everything references the custom properties in `references/tokens.css` — copy that file in and link it once, before component CSS.
 - **Three typefaces, no fourth.** Space Grotesk for headings (600, tracking `-0.02em`). Inter for body, nav, buttons, labels, tables and controls. Inconsolata for code and worked arithmetic only.
-- **Paper / ink / accent — the three-role color model.** Paper (warm off-white base, ~75% of any view) is what everything sits on. Ink (near-black text, logic navy for deep headings and the structural keyline, ~20%) carries all reading and structure — it is not an accent and never was interchangeable with one. Teal is the **one** accent (~5% of area, but concentrated: fewer, larger, bolder placements — a full-bleed band with reversed type, a primary CTA, a keyline, a bullet marker — rather than diffuse small touches on every card). A teal hover state on a link is correct; teal as a third-tier decorative tint on eight small elements per page is not. **Documented exception:** `/buefy` runs denser and more mono-forward than any other page — code samples, data tables, a teal-forward reading of the same one accent — because that page is entirely the craft signal. It is not a color-rule exception anymore (teal is site-wide now); it's a density and register exception. No other page matches its density.
+- **Paper / ink / accent — the three-role color model.** Paper (warm off-white base, ~75% of any view) is what everything sits on. Ink (near-black text, logic navy for deep headings, ~20%) carries all reading and structure — it is not an accent and never was interchangeable with one. Teal is the **one** accent (~5% of area, but concentrated: fewer, larger, bolder placements — a full-bleed band with reversed type, a primary CTA — rather than diffuse small touches on every card). A teal hover state on a link is correct; teal as a third-tier decorative tint on eight small elements per page is not.
 - **Flat and border-led.** Solid fills; hairline `1px` borders; `--shadow-card` (`0 1px 2px`) resting, `--shadow-card-hover` (`0 3px 10px`) on hover; hover lift **-1px**. No ambient radial washes, no gradient sheen, no `0 20px 45px` floats, no textures, no patterns. The only allowed gradient is `--gradient-media` (the logo's own navy→teal) for cover-image placeholders.
 - **Tight radii.** Tags/small inputs 3px, buttons/inputs 6px, cards/panels/media 10px. Pills are for avatars and the theme toggle **only** — never buttons.
 - **Precise motion.** `cubic-bezier(0.2, 0, 0, 1)`, 140–240ms. No bounces, no infinite loops, no parallax, no hover scale, no scroll-triggered reveals. Motion confirms interaction; it never decorates. Allowed because the visitor started it: the page crossfade on navigation, a step change in the Project Fit Guide, a demo step revealed by "Next Step". Every one is turned off under `prefers-reduced-motion` (owner decision, 2026-12-07).
@@ -35,7 +35,7 @@ The second enemy is looking **empty**. An editorial layout promises content. A m
 
 ## Layout
 
-12-column grid, container max ~1280px (`--grid-max`). Prose lives in columns 2–8 (`--grid-prose-start` / `--grid-prose-span`). The margin column, 9–12 (`--grid-margin-start` / `--grid-margin-span`), carries sidenotes, metadata, and pull quotes. Figures break out to 2–12 or full-bleed 1–12.
+12-column grid, container max ~1280px (`--grid-max`). Prose lives in columns 2–8 (`--grid-prose-start` / `--grid-prose-span`). The margin column, 9–12 (`--grid-margin-start` / `--grid-margin-span`), carries metadata and pull quotes. Figures break out to 2–12 or full-bleed 1–12.
 
 Asymmetry is the default. Nothing is centered unless there's a reason. Section padding varies by importance rather than being uniform.
 
@@ -47,9 +47,9 @@ Sections carry prose, not bullet triplets. Minimums, so this is checkable rather
 
 - Any card carrying an offer or a service: 60 words minimum
 - Any process step: 40 words minimum
-- Any index entry: a 25-word standfirst minimum
+- Any index entry: a 25-word description minimum
 - Any case study: 600 words minimum
-- Any FAQ answer (`/services` only — see `components.md`'s FAQ recipe): 40–80 words
+- Any FAQ answer (service pages only): 40–80 words
 
 Below the minimum, the section is not ready. Mark it `TODO` rather than shipping it thin or restyling it smaller to hide the gap. The same discipline applies to proof numbers: one genuinely strong number at large display size beats padding it out to a three-up row that advertises how few strong numbers exist.
 
@@ -58,7 +58,7 @@ Below the minimum, the section is not ready. Mark it `TODO` rather than shipping
 | File | Read it when |
 |---|---|
 | `references/tokens.css` | Always. The complete token layer — copy into the project as the global stylesheet base. |
-| `references/components.md` | Building any UI: eyebrow, section header, card + keyline, buttons, tags, nav, inputs, footer, media placeholder. Copy-paste CSS. |
+| `references/components.md` | Building any UI: which live component to reuse, and the rules the code can't show. |
 | `references/voice.md` | Writing any copy — headings, subtitles, CTAs, microcopy. |
 | `references/checklist.md` | Before declaring work done, and when auditing/refactoring an existing surface. |
 | `assets/*.svg` | Any lockup, favicon, avatar, or nav logo. |
@@ -68,7 +68,7 @@ Below the minimum, the section is not ready. Mark it `TODO` rather than shipping
 1. **Recon before edits.** Find the global stylesheet entry, the existing theme-toggle logic, and where component styles live. Report the plan before large changes.
 2. **Tokens first.** Land `tokens.css` + the Google Fonts link, verify both themes resolve, then migrate components to reference tokens — don't restyle components while values are still hardcoded.
 3. **Stay in the host stack.** The production site is Nuxt 4 (Vue 3) + Bulma via Buefy; the tokens deliberately mirror `--bulma-*` channel names so Buefy components inherit them. Do not introduce Tailwind, another CSS framework, or a component-library swap to satisfy this style. In other stacks, express the same tokens natively (CSS vars, theme object, `@theme`) — the values are what matter.
-4. **Small reviewable commits**, one concern each: `tokens: color channels`, `type: three-voice system`, `cards: keyline + flat elevation`, `buttons: tight radius`.
+4. **Small reviewable commits**, one concern each: `tokens: color channels`, `type: heading scale`, `buttons: tight radius`.
 5. **Verify both themes** and run the checklist. No new console errors.
 
 **Out of scope unless asked:** new pages or sections, new dependencies, wholesale content rewrites, framework/build changes. Do not generate prose to fill an editorial slot — missing copy is reported, not written. Fix obviously off-brand microcopy in passing; suggest anything bigger rather than doing it.

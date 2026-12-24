@@ -238,7 +238,7 @@ For editing without GitHub, or for testing a CMS change:
 
 1. Run the site locally (`npm run dev` in `src/`) and open
    `http://localhost:3000/admin/`.
-2. In WSL, in the repository root, start the pinned local proxy:
+2. In the repository root, start the pinned local proxy:
 
    ```sh
    npx --yes decap-server@3.12.0
@@ -256,7 +256,7 @@ tree, with no branches or pull requests. To try the editorial workflow
 locally, use a throwaway worktree and `MODE=git`:
 
 ```sh
-git clone --no-hardlinks /mnt/d/Sources/wesdevpro/wesdevpro.com ~/cms-fixture
+git clone --no-hardlinks . ~/cms-fixture
 cd ~/cms-fixture && git remote remove origin && git checkout -B main
 MODE=git npx --yes decap-server@3.12.0
 ```

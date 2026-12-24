@@ -5,7 +5,7 @@ description: Using the Buefy component library and Bulma theming in this Nuxt 4 
 
 # Buefy in this repo
 
-This project uses `buefy@3.0.5` — the **Vue 3-native** rewrite of Buefy, not the older Vue 2
+This project uses Buefy 3 (exact range in `src/package.json`) — the **Vue 3-native** rewrite of Buefy, not the older Vue 2
 library most docs/examples online still describe. Wesley co-maintains that fork upstream
 (`github.com/buefy/buefy`), so treat any Vue-2-flavored Buefy advice found online (options-API
 mixins, `Vue.use(Buefy)` on a Vue 2 root, old `$buefy` global toasts) as **not applicable here**.

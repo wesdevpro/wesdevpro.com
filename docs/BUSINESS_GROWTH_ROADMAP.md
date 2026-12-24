@@ -19,7 +19,7 @@ This separates what wesdevpro **offers today** from what it **could offer later*
 | Opportunity | Trigger to pursue it | What the site needs then |
 |---|---|---|
 | **Maintenance and support plans** (recurring revenue) | Two or more past clients asking for ongoing help, and a decided scope, response time and monthly price | Add `content/services/maintenance.md`; it renders automatically at `/services/maintenance`. Uncomment the maintenance FAQ in `pages/services/index.vue`. |
-| **Published starting prices or ranges** | Five or more completed projects to price from | Set `startingPrice` in each service file; `ServiceCard` already renders it. Add the pricing FAQ. |
+| **Published starting prices or ranges** | Five or more completed projects to price from | Set `startingPrice` in each service file; `ServiceRows` already renders it. Add the pricing FAQ. |
 | **Automation packages** (fixed scope and price, such as "Form to CRM setup") | The same integration built three or more times | A `packages` collection or a section on the systems-integration page. Package copy needs fixed deliverables. |
 | **Reusable software or SaaS** | A repeated client problem that one product could solve | A `/products` route and a new collection. Keep it separate from services so the consultancy doesn't look like a product company. |
 | **Strategic partnerships** (designers, marketers, bookkeepers) | A real referral relationship with written terms | A partners mention on /about. Never use logos without permission. |
