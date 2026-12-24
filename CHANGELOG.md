@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: robots and sitemap updates (2026-12-24)
+
+Branch `chore/seo-modules`. Updates `@nuxtjs/robots` to 7.3.1 and `@nuxtjs/sitemap` to 9.4.1.
+
+- **Sitemap:** lists the same 13 pages. Decorative pictures, such as the logo in the page headers, are no longer listed as page images.
+- **Sitemap in a browser:** opens as plain XML, because the module no longer adds its own styled view.
+
 ## Unreleased: business messaging and support terms (2026-12-24)
 
 Branch `feat/business-messaging`. No dependency changes.
