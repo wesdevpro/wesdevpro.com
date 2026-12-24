@@ -4,7 +4,7 @@
 
 - Analytics, advertising or another third-party script is added. `npm run check` will fail and point you back here.
 - An embed is added: video, maps, a scheduling widget, CAPTCHA, chat.
-- The contact flow changes: a new field, a stored copy of inquiries (a Microsoft List or CRM counts), or a different sender than the Cloudflare Worker in `worker/`.
+- The contact flow changes: a new field, a stored copy of inquiries (a Microsoft List or CRM counts), or a different sender than the contact form's Cloudflare Worker.
 - A newsletter or any marketing email starts (CAN-SPAM).
 - Testimonials or reviews are added (FTC Endorsement Guides, Consumer Reviews Rule).
 - Payments, accounts or subscriptions are introduced.

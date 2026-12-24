@@ -22,9 +22,6 @@ jobs:
           cache: npm
           cache-dependency-path: src/package-lock.json
 
-      - name: Test the contact form Worker
-        run: node --test worker/
-
       - name: Install dependencies
         run: npm ci
         working-directory: src

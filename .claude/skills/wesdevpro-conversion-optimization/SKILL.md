@@ -16,7 +16,7 @@ it reaches the site.
   metric is qualified inquiries per month, then inquiry-to-project rate. Traffic is not the
   goal.
 - **One path:** any page → "Discuss Your Project" → `/contact` → a form sent through the
-  Cloudflare Worker in `worker/` to Wesley's inbox, with a prefilled email as the fallback.
+  Cloudflare Worker to Wesley's inbox, with a prefilled email as the fallback.
   Neither the site nor the Worker stores anything. `?service=<slug>` and `?need=` preselect fields.
 - **Message order** on any page: outcome, how, proof, risk reversal, action
   (`docs/BRAND_GUIDELINES.md`, section 2).

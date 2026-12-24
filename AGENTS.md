@@ -30,7 +30,7 @@ a generated template, in code, design or copy, is a defect here.
 
 ## Commands
 
-Run from `src/`. The site has no unit test suite; the gates are lint, generate and check.
+Run from `src/`. There is no unit test suite; the gates are lint, generate and check.
 
 - `npm run dev`: dev server. It does not compile Sass.
 - `npm run build:bulma`: compile `app/assets/sass/buefy.scss` to the committed `buefy.css`.
@@ -39,7 +39,6 @@ Run from `src/`. The site has no unit test suite; the gates are lint, generate a
 - `npm run generate`: the static build Netlify deploys, written to `dist/`.
 - `npm run check`: checks the HTML in `dist/` (meta, headings, alt text, em dashes,
   third-party hosts). Run `generate` first or it checks stale output.
-- `node --test worker/` (from the repository root): the contact form Worker.
 - `npm run check:preview -- <url>`: headers, redirects and caching on a deployed copy.
 
 CI (Node 26) runs lint, build, generate and check on pushes and PRs to `main`.
@@ -48,8 +47,8 @@ CI (Node 26) runs lint, build, generate and check on pushes and PRs to `main`.
 
 - **No production server.** Every route is prerendered. `src/server/` handlers (RSS feed,
   `/.well-known/mcp.json`, `/api/mcp/*`) only serve their build-time response.
-- **Contact form:** the page posts to a Cloudflare Worker in `worker/`, deployed separately by
-  Wesley. See `worker/README.md`.
+- **Contact form:** the page posts to a Cloudflare Worker that lives in a separate private
+  repository and is deployed by Wesley.
 - **Routing:** the crawler finds linked pages. An unlinked route must be added to
   `nitro.prerender.routes` in `src/nuxt.config.ts`. Redirects go in `routeRules` there with
   `prerender: false`, never in `netlify.toml`.

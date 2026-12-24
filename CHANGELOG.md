@@ -2,7 +2,7 @@
 
 ## Unreleased: contact form that sends directly (2026-12-24)
 
-Branch `feat/direct-inquiry`. No npm dependency changes. Needs the Worker in `worker/` deployed first.
+Branch `feat/direct-inquiry`. No npm dependency changes. Needs the contact form Worker deployed first.
 
 - **Contact:** the form now sends your message from the page instead of opening your email app. It asks for an email address, and the website, budget and timeline questions are gone.
 - **If sending fails:** your text stays, and you can try again, open the message in your email app, or copy it.
