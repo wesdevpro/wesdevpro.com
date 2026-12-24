@@ -30,6 +30,8 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
+  src: undefined,
+  alt: undefined,
   framed: false,
   eager: false,
 })

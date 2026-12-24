@@ -165,7 +165,7 @@ export default defineNuxtConfig({
     experimental: {
       // Node's built-in SQLite (node:sqlite, Node 22.13+ without a flag)
       // instead of the better-sqlite3 native addon: no install script to
-      // build, and no Windows/WSL binary mismatch. CI and Netlify run Node 22.
+      // build, and no Windows/WSL binary mismatch. CI and Netlify run Node 26.
       sqliteConnector: "native",
     },
   },

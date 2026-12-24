@@ -19,7 +19,7 @@ withDefaults(
          width="288"
          height="288"
          alt=""
-      />
+      >
       <!--
         Live text, not the outlined wesdevpro-text.svg image — the logo's
         source font can't be recovered from that file (Illustrator exports

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "npm run build:bulma && nuxt build",
-    "build:bulma": "sass --load-path=node_modules ./app/assets/sass/buefy.scss ./app/assets/styles/buefy.css",
+    "build:bulma": "sass --quiet-deps --load-path=node_modules ./app/assets/sass/buefy.scss ./app/assets/styles/buefy.css",
     "start": "npm run build:bulma -- --watch",
     "dev": "nuxt dev",
     "dev:local": "npm run dev -- --host 0.0.0.0",
