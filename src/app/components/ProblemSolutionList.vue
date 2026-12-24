@@ -5,9 +5,6 @@
       <p class="problem-list__problem">{{ item.problem }}</p>
       <p class="label label--accent problem-list__solution-label">What I do</p>
       <p class="problem-list__solution">{{ item.solution }}</p>
-      <NuxtLink v-if="item.href" :to="item.href" class="problem-list__link">
-        {{ item.linkLabel || 'See the service' }} <span aria-hidden="true">-&gt;</span>
-      </NuxtLink>
     </li>
   </ul>
 </template>
@@ -51,13 +48,6 @@ defineProps<{ items: ProblemItem[] }>()
 .problem-list__solution {
   margin: 0;
   color: var(--color-text);
-}
-
-.problem-list__link {
-  display: inline-block;
-  margin-top: 0.6rem;
-  font-weight: var(--weight-semibold);
-  font-size: var(--step--1);
 }
 
 @media (max-width: 768px) {

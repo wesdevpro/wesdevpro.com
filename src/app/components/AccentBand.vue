@@ -1,14 +1,10 @@
 <template>
-  <section class="section band" :class="{ 'band--tight': tight }">
+  <section class="section band">
     <div class="wrap">
       <slot />
     </div>
   </section>
 </template>
-
-<script setup lang="ts">
-withDefaults(defineProps<{ tight?: boolean }>(), { tight: false })
-</script>
 
 <style scoped>
 /* Full-bleed teal, the concentrated end of the accent budget. At least one
@@ -29,8 +25,5 @@ withDefaults(defineProps<{ tight?: boolean }>(), { tight: false })
 }
 .band :deep(p) {
   color: var(--color-on-accent);
-}
-.band--tight {
-  padding-block: var(--space-xl);
 }
 </style>

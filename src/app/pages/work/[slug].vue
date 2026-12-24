@@ -270,28 +270,4 @@ useHead(() => {
 .detail-page__testimonial {
   margin-top: 2rem;
 }
-
-.detail-page__more {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: var(--border-hairline);
-}
-
-.detail-page__more-link {
-  font-weight: var(--weight-bold);
-  color: var(--color-link);
-}
-
-.detail-page__more-link:hover,
-.detail-page__more-link:focus-visible {
-  color: var(--color-accent);
-}
-
-.detail-page__more-link--secondary {
-  color: var(--color-text-muted);
-}
 </style>

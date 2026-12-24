@@ -84,10 +84,7 @@ const { data: author } = await useAsyncData(`blog-author:${route.path}`, () =>
 // "Next post" — same sort as the blog index, wrapping around to the first
 // post so this always has something to point to as long as more than one
 // post exists.
-const { data: allPosts } = await useAsyncData('all-blog-posts', async () => {
-  const data = await queryCollection('blog').all()
-  return data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-})
+const { data: allPosts } = await usePosts()
 
 const nextPost = computed(() => {
   const list = allPosts.value
@@ -200,30 +197,6 @@ useHead(() => {
 </script>
 
 <style scoped>
-.detail-page__more {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-md);
-  border-top: var(--border-hairline);
-}
-
-.detail-page__more-link {
-  font-weight: var(--weight-bold);
-  color: var(--color-link);
-}
-
-.detail-page__more-link:hover,
-.detail-page__more-link:focus-visible {
-  color: var(--color-accent);
-}
-
-.detail-page__more-link--secondary {
-  color: var(--color-text-muted);
-}
-
 /* On the 12-column grid like the case studies: contents in the margin
    column when the post has enough headings, prose at its measure beside it. */
 .detail-page--post {

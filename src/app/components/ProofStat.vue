@@ -1,6 +1,6 @@
 <template>
   <div v-if="value !== undefined && value !== null && value !== ''" class="proof-stat" :class="{ 'proof-stat--big': big }">
-    <p class="proof-stat__value" :class="{ 'is-pending': pending }">{{ value }}</p>
+    <p class="proof-stat__value">{{ value }}</p>
     <p class="label proof-stat__label">{{ label }}</p>
   </div>
 </template>
@@ -10,13 +10,11 @@ interface Props {
   label: string
   value?: string | number
   big?: boolean
-  pending?: boolean
 }
 
 withDefaults(defineProps<Props>(), {
   value: undefined,
   big: false,
-  pending: false,
 })
 </script>
 
@@ -42,18 +40,6 @@ withDefaults(defineProps<Props>(), {
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--color-ink);
-}
-
-.proof-stat__value.is-pending {
-  font-family: var(--font-mono);
-  font-size: var(--text-h2);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-muted);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  padding: 0.35em 0.6em;
-  display: inline-block;
-  letter-spacing: 0;
 }
 
 .proof-stat__label {
