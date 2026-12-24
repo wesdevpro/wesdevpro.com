@@ -10,7 +10,7 @@ a generated template, in code, design or copy, is a defect here.
 
 ## Hard rules
 
-- **npm:** Node is installed natively through mise. CI and Netlify use Node 22. `npm install`,
+- **npm:** Node is installed natively through mise. CI and Netlify use Node 26. `npm install`,
   `npm ci`, `npm update` and anything else that changes `node_modules` or `package-lock.json` are Wesley's to run.
   Diagnose, then hand him the command.
 - **Git and deploys:** commit, push, open a PR or deploy only when asked. Commits follow
@@ -40,7 +40,7 @@ Run from `src/`. There is no unit test suite; the gates are lint, generate and c
   third-party hosts). Run `generate` first or it checks stale output.
 - `npm run check:preview -- <url>`: headers, redirects and caching on a deployed copy.
 
-CI (Node 22) runs lint, build, generate and check on pushes and PRs to `main`.
+CI (Node 26) runs lint, build, generate and check on pushes and PRs to `main`.
 
 ## Architecture
 
