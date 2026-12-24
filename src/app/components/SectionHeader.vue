@@ -17,6 +17,8 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
+  subtitle: undefined,
+  titleId: undefined,
   level: 'h2',
 })
 </script>

@@ -73,6 +73,11 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  description: undefined,
+  coverImage: undefined,
+  client: undefined,
+  tags: undefined,
+  repoUrl: undefined,
   keyline: false,
   concept: false,
   dateVerified: true,

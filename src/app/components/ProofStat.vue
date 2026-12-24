@@ -14,6 +14,7 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
+  value: undefined,
   big: false,
   pending: false,
 })
