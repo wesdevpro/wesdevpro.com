@@ -1,6 +1,6 @@
 ---
 name: Buefy
-description: "Open source Vue component library. I'm the lead maintainer and led its migration from Vue 2 to Vue 3."
+description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I led its migration from Vue 2 to Vue 3."
 tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
 dateVerified: true
@@ -26,7 +26,7 @@ secondaryStat:
 
 I'm the lead maintainer of Buefy, an open source component library that gives Vue developers ready-made buttons, forms, tables, dialogs, and other interface pieces styled with Bulma. I led its migration from Vue 2 to Vue 3 as part of the [buefy-vue3-development-team](https://github.com/buefy/buefy-vue3-development-team), working alongside co-maintainer Kikuo Emoto.
 
-This isn't client work, but it is the clearest public evidence of how I handle software that other people depend on.
+This isn't client work, but it is the best public evidence of how I handle software that other people depend on.
 
 ## The Problem
 

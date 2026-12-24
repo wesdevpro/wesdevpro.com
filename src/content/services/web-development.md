@@ -1,7 +1,7 @@
 ---
 title: Web Development
 headline: A Website That Explains What You Do and Makes It Easy to Hire You
-summary: "I design and build fast, accessible websites for small businesses, with a contact path that actually reaches you and search basics done properly."
+summary: "I design and build fast, accessible websites for small businesses, with a contact path that reaches you and search basics done properly."
 seoTitle: Small Business Website Design in South Carolina
 whoFor: "For small businesses that need a real website, not a template with a logo swapped in. That includes businesses with no site yet, businesses whose current site is slow or hard to update, and businesses that get visitors but very few inquiries."
 problems:
@@ -23,11 +23,11 @@ excludes:
   - "Ongoing content writing or photography, since you provide the words and images or we scope that separately"
   - "Paid advertising management"
 useCases:
-  - title: "A first real website"
+  - title: "A First Real Website"
     body: "A local service business with only a social media page gets a site that explains its services, shows its work, and collects inquiries."
-  - title: "Rebuilding a slow, dated site"
+  - title: "Rebuilding a Slow, Dated Site"
     body: "An existing site that is hard to update and slow on phones gets rebuilt on a modern, fast foundation, with redirects so existing search rankings carry over."
-  - title: "A site that feeds your systems"
+  - title: "A Site That Feeds Your Systems"
     body: "Inquiries from the website flow straight into a CRM or job tracker instead of an inbox, which pairs this service with systems integration."
 faq:
   - question: "How long does a website take?"

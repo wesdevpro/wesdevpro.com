@@ -32,7 +32,7 @@ export const workflows: Workflow[] = [
     service: { slug: 'systems-integration', title: 'Systems Integration' },
     estimate: { unit: ['inquiry', 'inquiries'], perWeek: 30, manualMinutes: 8, reviewMinutes: 2 },
     tab: 'Customer Inquiry',
-    title: 'Customer inquiry to categorized lead and drafted reply',
+    title: 'Customer Inquiry to Categorized Lead and Drafted Reply',
     intro: 'A message comes in through the website. Instead of sitting in a shared inbox, it is sorted, logged, and answered in draft within a minute, and a person approves the reply.',
     input: `From: Sam Rivera (sam@example.com)
 Subject: Quote for a new patio
@@ -62,7 +62,7 @@ out. We do install patios..."`,
     service: { slug: 'custom-software', title: 'Custom Software' },
     estimate: { unit: ['invoice', 'invoices'], perWeek: 40, manualMinutes: 6, reviewMinutes: 1 },
     tab: 'Invoice',
-    title: 'Invoice document to structured business record',
+    title: 'Invoice Document to Structured Business Record',
     intro: 'Vendor invoices arrive as PDFs in an inbox. Rather than retyping each one, staff check a draft record that has already been filled in.',
     input: `invoice-00417.pdf
 
@@ -90,8 +90,8 @@ Check: Line items match total`,
     service: { slug: 'systems-integration', title: 'Systems Integration' },
     estimate: { unit: ['form submission', 'form submissions'], perWeek: 20, manualMinutes: 5, reviewMinutes: 0 },
     tab: 'Contact Form',
-    title: 'Website contact form to CRM notification',
-    intro: 'A simple, common integration. The form on your website feeds the CRM directly, so no inquiry depends on someone remembering to copy it over.',
+    title: 'Website Contact Form to CRM Notification',
+    intro: 'This is a simple, common integration. The form on your website feeds the CRM directly, so no inquiry depends on someone remembering to copy it over.',
     input: `Website form submission
 Name: Alex Chen
 Email: alex@example.com
@@ -118,7 +118,7 @@ Follow-up reminder: Set`,
     service: { slug: 'custom-software', title: 'Custom Software' },
     estimate: { unit: ['question', 'questions'], perWeek: 25, manualMinutes: 10, reviewMinutes: 2 },
     tab: 'Internal Documents',
-    title: 'Internal documents to searchable knowledge assistant',
+    title: 'Internal Documents to Searchable Knowledge Assistant',
     intro: 'Policies, price sheets, and how-to documents are scattered across folders. A search assistant answers staff questions from your own documents and shows where each answer came from.',
     input: `Staff question:
 "What's our policy on rescheduling
@@ -147,7 +147,7 @@ section 3`,
     service: { slug: 'systems-integration', title: 'Systems Integration' },
     estimate: { unit: ['report', 'reports'], perWeek: 1, manualMinutes: 90, reviewMinutes: 5 },
     tab: 'Weekly Report',
-    title: 'Repetitive manual reporting to an automated report',
+    title: 'Repetitive Manual Reporting to an Automated Report',
     intro: 'Every Monday someone exports data from three systems and pastes it into a spreadsheet. An automated report does the same work on a schedule.',
     input: `Every Monday, by hand:
 1. Export jobs from scheduling app
