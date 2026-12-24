@@ -1,53 +1,71 @@
 ---
 name: Imagine Land Works
-description: "A public website for a land-clearing and site-prep company, built to look credible and be findable by the customers searching for that work."
+description: "A website for a land-clearing and site-prep company in Lakeland, Florida, with a price estimator, a ZIP code check, and a page for each service and town."
 client: "Imagine Land Works"
 sector: "Landscaping and land clearing"
 tags: ["client-work", "website", "small-business"]
 liveUrl: "https://imaginelandworks.com"
 coverImage: "/images/work/imagine-land-works/home.webp"
-date: "01-01-2026"
-dateVerified: false
+coverAlt: "Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button."
+stack: ["Astro", "Tailwind CSS", "Netlify"] # read from the live site and its source, 2026-12-24
+date: "2026-05-27" # production certificate and DNS change, from public records
+dateVerified: true
 order: 1
 ---
 
 <!--
-TODO(wesley): this case study follows docs/CASE_STUDY_TEMPLATE.md but only
-contains facts already confirmed. It is under the 600-word density minimum
-until these are supplied:
-- more screenshots (mobile, service pages) for the `screenshots` field, in
-  public/images/work/imagine-land-works/.
-- the real engagement date, then remove `dateVerified: false`
-- `stack:` frontmatter with the technologies actually used
-- the Approach and Implementation sections below (pages, structure, how the
-  inquiry path works, local search setup). The prompts are in the comments.
-- a Lighthouse run on the live site (date it), for Verified Outcomes
+TODO(wesley), still to supply:
+- anything the owner asked for that shaped the site, in their words
 - a testimonial, only if a real one exists, in the testimonial frontmatter
+- measured traffic or inquiry figures, dated, for Results
+Everything below was checked against the live site on 2026-12-24. The local
+source is ahead of it, so check again before describing newer features.
 -->
 
 ## The Problem
 
-Imagine Land Works is an insured land-clearing and site-prep company operating out of Lakeland, Florida. The business didn't need a particular piece of technology. It needed to look credible to the people searching for a land-clearing or site-prep crew, and to be found when someone searched for one.
+Imagine Land Works is an insured land-clearing and site-prep company in Lakeland, Florida. It needed a website that looked credible and that people could find when they searched for a crew.
 
-For a local service business, the website is often the first thing a customer sees after a search or a referral. If it looks unfinished or makes the business hard to contact, the customer moves on to the next result.
+Land work is also hard to price from a distance. The company's own cost guide calls price one of the first questions property owners ask, and one of the hardest to answer with a single number. The amount of land, the trees on it, and how easily equipment can reach it all change the answer.
 
-## What I Built
+## A Rough Price Before the Phone Call
 
-I built a public website for Imagine Land Works that presents the company as the insured operation it is and gives a prospective customer a direct path to get in touch. Each service has its own page, and so do the towns the company covers.
+The home page has a price estimator. A visitor picks one of nine services and moves a slider from a quarter acre to ten acres. The price range updates as they go.
 
-The home page has a price estimator. A visitor picks a service and a lot size and sees a rough price range right away, with a note that the real price depends on terrain, density, and access. From there, one button leads to a request for an exact quote.
+::case-figure
+---
+src: /images/work/imagine-land-works/estimator.webp
+alt: "Price estimator set to land clearing on a 2 acre lot, showing an estimated range of $9,000 to $16,000."
+caption: "The estimator set to land clearing on two acres. It says the figure is a ballpark and what can change it."
+width: 1280
+height: 920
+---
+::
 
-The site is live at [imaginelandworks.com](https://imaginelandworks.com).
+It shows a range because a single figure would promise too much. The note under it says that terrain, density, and access affect the real price, and the button leads to a request for an exact quote.
 
-<!--
-TODO(wesley): The Approach. How did you decide what the site needed? Which
-pages exist and why? What did the owner need to be able to update?
+## Do You Work in My Area?
 
-TODO(wesley): Implementation. Framework and hosting, how the contact or
-quote request reaches the owner, local search setup (titles, structured
-data, Google Business Profile link), and anything that was tricky.
--->
+The company covers Lakeland and the towns around it. A visitor can type a ZIP code and get an answer right away. If the company works there, the answer links to the page for that town.
 
-## Verified Outcomes
+::case-figure
+---
+src: /images/work/imagine-land-works/zip-check.webp
+alt: "ZIP code check for 33801, answering: Yes, we serve Lakeland. View local services."
+caption: "The ZIP code check, answering for a Lakeland address."
+width: 980
+height: 704
+---
+::
 
-The site is live and public. No traffic, lead, or search-ranking figures have been collected for this project yet, so I don't claim any. This section will be updated if and when measured numbers exist, rather than implying a result that hasn't been tracked.
+## Pages for Each Service and Town
+
+Each of the nine services has its own page covering what is included and how the job runs. The land clearing, excavation, and demolition pages also give typical costs. Each main town has a page too. Someone searching for pond cleaning or for a crew in Winter Haven can land on a page about exactly that.
+
+Three longer guides answer the questions that come up before a job starts: what clearing costs, when a permit is needed, and which mistakes to avoid when preparing land for a house.
+
+Quote requests go through Jobber, a service that field crews use to manage jobs. The request form is built into the site, with a phone number beside it for people who would rather call.
+
+## Results
+
+The site launched in May 2026, and I added the estimator and the ZIP code check in July. It is live at [imaginelandworks.com](https://imaginelandworks.com). I haven't collected traffic or inquiry figures for it, so I can't tell you how much work it has brought in.

@@ -46,6 +46,7 @@ export default defineContentConfig({
         repoUrl: z.string().optional(), // client work may have no public repo
         liveUrl: z.string().optional(), // the deployed site, if it's public — surfaced as a clear link, not buried in body prose
         coverImage: z.string().optional(),
+        coverAlt: z.string().optional(), // describes coverImage; without it the project name is used
         screenshots: z.array(z.string()).optional(),
         testimonial: z.object({
           quote: z.string(),

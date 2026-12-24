@@ -107,6 +107,7 @@ collections:
       - { name: repoUrl, label: Repository URL, widget: string, required: false }
       - { name: liveUrl, label: Live site URL, widget: string, required: false }
       - { name: coverImage, label: Cover image, widget: string, required: false, hint: "A path under /images/." }
+      - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "What the image shows, for people who cannot see it." }
       - { name: screenshots, label: Screenshots, widget: list, required: false, hint: "Paths under /images/." }
       - name: testimonial
         label: Testimonial

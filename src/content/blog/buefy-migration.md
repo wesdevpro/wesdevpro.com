@@ -18,13 +18,13 @@ author: "wesdevpro"
 # "Where It Stands".
 ---
 
-Vue 2 reached end of life on December 31, 2023, which meant no more security fixes or browser compatibility updates for anything still built on it. Buefy, the Bulma-based component library I now maintain, was one of those things, so moving it to Vue 3 stopped being optional and became the only way to keep it usable. I did that work with the [Buefy Vue 3 development team](https://github.com/buefy/buefy-vue3-development-team), and this post covers what the port involved.
+Vue 2 reached end of life on December 31, 2023, which meant no more security fixes or browser compatibility updates for anything still built on it. Buefy, the Bulma-based component library I now maintain, was one of those things, so moving it to Vue 3 stopped being optional and became the only way to keep it usable. My co-maintainer [Kikuo Emoto](https://github.com/kikuomax) wrote nearly all of the Vue 3 code. I joined in 2023 and managed the project: I reviewed and published the work, converted some of the components to TypeScript, and brought it all back into the main Buefy project. This post covers what the port involved.
 
 ## What Changed in the Code
 
 Buefy's components still use the Options API, wrapped in `defineComponent`, so each one stayed close to its Vue 2 version instead of being rewritten from scratch. That made the port something we could review one component at a time, which matters in a library where every component is someone else's dependency.
 
-Most of the real work came from Vue 3's breaking changes. Vue 3 folded `$listeners` into `$attrs` and changed how `v-model` works on components, so any component that forwarded events or bound a value needed its wiring rewritten, not just renamed. Several community plugins Buefy relied on had stopped being maintained and never got Vue 3 versions, so I forked some of them and replaced others.
+Most of the real work came from Vue 3's breaking changes. Vue 3 folded `$listeners` into `$attrs` and changed how `v-model` works on components, so any component that forwarded events or bound a value needed its wiring rewritten, not just renamed. Several community plugins Buefy relied on had stopped being maintained and never got Vue 3 versions, so they had to be replaced or removed.
 
 ::migration-changes
 ::

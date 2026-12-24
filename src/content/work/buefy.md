@@ -1,6 +1,6 @@
 ---
 name: Buefy
-description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I led its migration from Vue 2 to Vue 3."
+description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I managed its move from Vue 2 to Vue 3."
 tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
 dateVerified: true
@@ -24,56 +24,53 @@ secondaryStat:
   label: "npm downloads, past 12 months"
 ---
 
-I'm the lead maintainer of Buefy, an open source component library that gives Vue developers ready-made buttons, forms, tables, dialogs, and other interface pieces styled with Bulma. I led its migration from Vue 2 to Vue 3 as part of the [buefy-vue3-development-team](https://github.com/buefy/buefy-vue3-development-team), working alongside co-maintainer Kikuo Emoto.
+Buefy gives developers ready-made buttons, forms, tables, dialogs, and other interface pieces for web applications. It is free, open source, and has been around since 2017. I'm its lead maintainer.
 
-This isn't client work, but it is the best public evidence of how I handle software that other people depend on.
+It isn't client work. It is the best public record of how I look after software that other people depend on, because every change is on GitHub for anyone to read.
 
 ## The Problem
 
-Vue 2 reached the end of its official support at the end of 2023, and Vue 3 changed enough of the framework's internals that libraries built for Vue 2 stopped working. Buefy was already widely installed by then, and the teams behind those installs needed a path forward that didn't mean rewriting their own interfaces from scratch.
+Buefy was built for Vue 2, a framework that stopped getting security fixes at the end of 2023. Vue 3 changed enough of the internals that libraries written for Vue 2 stopped working. Without a new version, every application using Buefy would have been stuck on an unsupported framework or facing a rewrite of its interface.
 
-Staying on Vue 2 would have left those projects stuck on an unsupported framework, so the library had to move. The hard part was moving it without breaking the applications already in production.
+## Moving to Vue 3
 
-## The Approach
+The credit for the code belongs mostly to my co-maintainer, [Kikuo Emoto](https://github.com/kikuomax). He started the Vue 3 version in April 2021 and wrote nearly all of it, including the component tests and most of the conversion to TypeScript. The work happened in public, in the [buefy-next repository](https://github.com/ntohq/buefy-next).
 
-I worked in phases rather than attempting one large rewrite. I started by auditing every component to find the ones that relied on Vue 2 patterns that no longer exist, such as deprecated lifecycle hooks and the old way of passing listeners and attributes through components. That audit set the order of the work, because the components with the most breaking changes needed the most testing.
+I joined in July 2023, mostly as project manager, with some development. I published the packages that developers installed, set up the tests to run on every pull request, and reviewed more than 200 pull requests. I also converted six of the components to TypeScript. Several other contributors sent fixes along the way.
 
-I refactored components to Vue 3's Composition API where it made the code easier to maintain, and kept the public API as close to the Vue 2 version as possible so developers upgrading their apps had less to change.
-
-## Implementation
-
-The library is written in TypeScript and Vue 3, styled with Bulma and Sass, bundled with Rollup, and tested with Vitest. Some third-party packages Buefy depended on were never updated for Vue 3, so I either upgraded them, forked them, or replaced them with small internal implementations.
-
-I used automated component tests throughout, so each refactor could be checked against the expected behavior instead of by eye. That safety net is what made it possible to change a large codebase in small steps.
-
-::buefy-demo
-::
-
-## Technical Challenges
-
-Vue 3 changed how attributes and event listeners flow through components, and several of Buefy's patterns had no direct equivalent. Those had to be redesigned rather than translated line by line, while keeping the behavior developers relied on.
+The components kept their old structure, and the way developers use them stayed as close to the Vue 2 version as possible. A team upgrading its application had less of its own code to change.
 
 ::migration-changes
 ::
 
-Backward compatibility was the constant constraint. Every change had to be weighed against the applications already using the library, because a careless update to a shared library breaks other people's software, not just your own.
+The Vue 3 version first shipped as a separate package in July 2023, so people could try it without risking a working application. In June 2025 I brought that work back into the main Buefy project, where it replaced the old version.
 
-## What It Shows
+## Try It
 
-For a business, the relevant part isn't Vue. It is the habit of changing software that is already in use without breaking the people who depend on it. That is the same problem a business faces when it modernizes a system its staff rely on every day, and I approach client work the same way: audit first, change in small tested steps, and keep the parts that work.
+::buefy-demo
+::
 
-## Outcomes
+## Keeping It Working
 
-Buefy now runs natively on Vue 3, without the Vue 2 compatibility shims the project relied on before. The figures below are the ones I can point to a public source for.
+Most of the job comes after the big release. There were fourteen 3.x releases between August 2025 and December 2026, and most of the changes in them are small repairs like this one.
 
-| Metric                        | Value                                         |
+If someone closed a dialog and reopened it right away, every dialog on the page could stop working until they reloaded it. The button did nothing, and the page could no longer be scrolled. The closing animation was finishing twice, and the second finish removed the dialog that had just been reopened.
+
+[The fix](https://github.com/buefy/buefy/pull/4442) was a few lines. I also added three tests that fail without it, so the same bug can't come back unnoticed. The library had about 1,000 automated tests when that change went in.
+
+## What This Means for a Business
+
+If your staff rely on a system every day, you need the same care: change it in small steps, test each one, and keep the parts that already work.
+
+## The Numbers
+
+| Measure                       | Value                                         |
 | ----------------------------- | --------------------------------------------- |
 | npm downloads, all-time       | 19.7M (as of Dec 4, 2026)                     |
 | npm downloads, past 12 months | 1.97M (Dec 5, 2025 to Dec 4, 2026)            |
-| Migration                     | Vue 2 to Vue 3                                |
-| Role                          | Lead maintainer                               |
-| Repository                    | [buefy/buefy](https://github.com/buefy/buefy) |
+| Pull requests I've had merged | 138 in the main repository (as of Dec 24, 2026) |
+| Source code                   | [buefy/buefy](https://github.com/buefy/buefy) |
 
-Download counts come from the public npm registry and include automated installs, such as continuous integration builds, so they measure how widely the package is installed rather than a count of individual developers. The all-time figure covers the library's full history, including the years before I became a maintainer.
+Download counts come from the public npm registry. They include automated installs, so they show how widely the package is installed, not how many people use it. The all-time figure covers the library's full history, including the years before I became a maintainer.
 
-I wrote about the technical details in [Migrating Buefy from Vue 2 to Vue 3](/blog/buefy-migration).
+I wrote about the technical side in [Migrating Buefy from Vue 2 to Vue 3](/blog/buefy-migration).
