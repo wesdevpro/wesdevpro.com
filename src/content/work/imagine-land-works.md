@@ -1,8 +1,8 @@
 ---
 name: Imagine Land Works
-description: "A website for a land-clearing and site-prep company in Lakeland, Florida, with a price estimator, a ZIP code check, and a page for each service and town."
+description: "A website for a land-clearing and site-prep company in Lakeland, Florida, with a price estimator, a ZIP code check, and a page for each service and each main town."
 client: "Imagine Land Works"
-sector: "Landscaping and land clearing"
+sector: "land clearing and site prep"
 tags: ["client-work", "website", "small-business"]
 liveUrl: "https://imaginelandworks.com"
 coverImage: "/images/work/imagine-land-works/home.webp"

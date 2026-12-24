@@ -2,7 +2,6 @@
   <section class="section page-privacy">
     <div class="wrap">
       <header class="section-header">
-        <p class="section-header__eyebrow">Privacy</p>
         <h1 class="title section-header__title">Privacy Notice</h1>
         <p class="section-header__subtitle">This site collects as little as it can. Last updated {{ updatedLabel }}.</p>
       </header>
@@ -18,7 +17,7 @@
         <p>The contact form does not send or store anything on this site. When you submit it, it opens your own email app with the message filled in, including the page or site you arrived from, and you decide whether to send it. If you do, I receive it like any other email and use it only to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
 
         <h2>Services This Site Relies On</h2>
-        <p>The site is hosted on Netlify, which keeps standard server logs, such as IP addresses and requested pages, for security and operations. Fonts and images are served from this site, not from a third party. Each of these providers handles that data under its own privacy policy.</p>
+        <p>The site is hosted on Netlify, which keeps standard server logs, such as IP addresses and requested pages, for security and operations. Fonts and images are served from this site, not from a third party. Netlify and Cloudflare each handle that data under their own privacy policies.</p>
 
         <h2>Questions</h2>
         <p>If you have a question about this notice or want something deleted, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
@@ -33,7 +32,7 @@
 // author image are self-hosted).
 // Update it whenever any of those change, and bump UPDATED.
 const appConfig = useAppConfig()
-const UPDATED = '2026-12-08'
+const UPDATED = '2026-12-24'
 const updatedLabel = formatDate(UPDATED)
 
 useSeoMeta({

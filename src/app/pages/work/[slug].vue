@@ -2,13 +2,23 @@
   <article v-if="visiblePost" class="detail-page case section">
     <div class="wrap">
       <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
-      <ArticleHeader
-        :title="visiblePost.name"
-        :standfirst="visiblePost.description"
-        :meta="articleMeta"
-      />
+      <header class="detail-page__header case__header">
+        <h1 class="detail-page__title">{{ visiblePost.name }}</h1>
+        <p class="detail-page__description">{{ visiblePost.description }}</p>
+      </header>
 
-      <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" eager />
+      <div class="case__intro">
+        <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" eager />
+        <dl class="case__facts">
+          <div v-for="item in articleMeta" :key="item.label">
+            <dt class="label">{{ item.label }}</dt>
+            <dd>
+              <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.value }}</a>
+              <template v-else>{{ item.value }}</template>
+            </dd>
+          </div>
+        </dl>
+      </div>
 
       <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
         <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
@@ -118,15 +128,15 @@ const articleMeta = computed(() => {
     items.push({ label: 'Status', value: 'Open Source' })
   }
   if (visiblePost.value.client || visiblePost.value.sector) {
-    items.push({ label: 'Client', value: [visiblePost.value.client, visiblePost.value.sector].filter(Boolean).join(' · ') })
+    items.push({ label: 'Client', value: [visiblePost.value.client, visiblePost.value.sector].filter(Boolean).join(', ') })
   }
   // A handful of entries carry a known-placeholder date (dateVerified: false)
   // until a real one is confirmed — don't render it as if it were real.
   if (visiblePost.value.date && visiblePost.value.dateVerified !== false) {
-    items.push({ label: visiblePost.value.client ? 'Launched' : 'Published', value: formatDate(visiblePost.value.date) })
+    items.push({ label: visiblePost.value.client ? 'Launched' : 'Case study published', value: formatDate(visiblePost.value.date) })
   }
   if (visiblePost.value.liveUrl) items.push({ label: 'Live Site', value: visiblePost.value.liveUrl.replace(/^https?:\/\//, ''), href: visiblePost.value.liveUrl })
-  if (visiblePost.value.repoUrl) items.push({ label: 'Repository', value: 'View source', href: visiblePost.value.repoUrl })
+  if (visiblePost.value.repoUrl) items.push({ label: 'Repository', value: `${visiblePost.value.name} on GitHub`, href: visiblePost.value.repoUrl })
   // `stack` lists technologies actually used; `tags` are topics and are not
   // shown here, so a tag like "migration" never reads as a technology.
   if (visiblePost.value.stack?.length) items.push({ label: 'Stack', value: visiblePost.value.stack.join(', ') })
@@ -174,7 +184,6 @@ useHead(() => {
         '@type': 'SoftwareSourceCode',
         name: work.name,
         codeRepository: work.repoUrl,
-        ...(work.stack?.length ? { programmingLanguage: work.stack } : {}),
       }
     : work.liveUrl
       ? { '@type': 'WebSite', name: work.name, url: work.liveUrl }
@@ -212,9 +221,25 @@ useHead(() => {
   max-width: none;
 }
 
-.case__cover {
-  max-width: 52rem;
-  margin-top: var(--space-xl);
+.case__header {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.case__intro {
+  display: grid;
+  gap: var(--space-lg) var(--grid-gutter);
+  align-items: start;
+}
+
+.case__facts {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.case__facts dd {
+  margin: 0;
 }
 
 .case__body {
@@ -232,8 +257,7 @@ useHead(() => {
 
 .case__aside-note {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
+  font-size: var(--step--1);
   color: var(--color-text-muted);
 }
 
@@ -243,8 +267,17 @@ useHead(() => {
 }
 
 @media (min-width: 1024px) {
+  .case__intro,
   .case__body {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  }
+
+  .case__cover {
+    grid-column: 1 / span 8;
+  }
+
+  .case__facts {
+    grid-column: 10 / span 3;
   }
 
   .case__prose {

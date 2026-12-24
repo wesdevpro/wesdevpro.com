@@ -58,6 +58,9 @@
       <p class="calc__caveat">
         An estimate from the numbers above, not a measured result. It leaves out the cost of building and running the automation, which depends on how the work happens today. That is what the first conversation is for.
       </p>
+      <p v-if="result" class="calc__next">
+        <NuxtLink :to="`/contact?service=${workflow.service.slug}`" @click="starter = message">Start a message with these numbers</NuxtLink>
+      </p>
     </div>
   </div>
 </template>
@@ -107,6 +110,15 @@ const result = computed(() => {
   const beforeMinutes = perWeek * manual
   const afterMinutes = perWeek * review
   return { perWeek, manual, review, beforeMinutes, afterMinutes, savedMinutes: beforeMinutes - afterMinutes }
+})
+
+const starter = useContactStarter()
+
+// In the visitor's voice: it lands in their message, where they can edit it.
+const message = computed(() => {
+  if (!result.value) return ''
+  const { perWeek, manual } = result.value
+  return `We handle about ${fmt(perWeek)} ${unit[perWeek === 1 ? 0 : 1]} a week, and each one takes about ${fmt(manual)} ${manual === 1 ? 'minute' : 'minutes'} by hand. I would like to automate that work.`
 })
 
 const barWidth = computed(() => {
@@ -240,6 +252,16 @@ function hoursPerYear(minutes: number) {
   background: var(--color-accent);
 }
 
+@media (forced-colors: active) {
+  .calc__bar > span {
+    background: CanvasText;
+  }
+
+  .calc__bar--after > span {
+    background: Highlight;
+  }
+}
+
 .calc__summary {
   font-size: var(--step-0);
   color: var(--color-text-strong);
@@ -249,6 +271,11 @@ function hoursPerYear(minutes: number) {
   margin: var(--space-2xs) 0 0;
   font-size: var(--step--1);
   color: var(--color-text-muted);
+}
+
+.calc__next {
+  margin: var(--space-md) 0 0;
+  font-weight: var(--weight-semibold);
 }
 
 @media (max-width: 900px) {

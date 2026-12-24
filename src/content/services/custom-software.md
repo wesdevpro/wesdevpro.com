@@ -1,7 +1,7 @@
 ---
 title: Custom Software
 headline: Custom Software for Small Businesses
-summary: "I build internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly."
+summary: "I build internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly. I also repair and rebuild older systems."
 seoTitle: Custom Business Software for Small Businesses
 whoFor: "For businesses that have outgrown spreadsheets and email threads, or that pay for several tools when one built for the job would do."
 includes:
@@ -16,7 +16,7 @@ faq:
   - question: "Will I be locked in to working with you?"
     answer: "No. You get the code, the hosting accounts, and the documentation at handover, and the written scope lists exactly what is included. I build on widely used technology, so another developer can take over. You can keep me on for changes later if you want to."
   - question: "How do you handle AI and sensitive business data?"
-    answer: "I only send data to an AI service when the task needs it, and I choose providers whose terms say they don't train on your data. Sensitive fields can be stripped out or kept on your own systems. A person on your team reviews anything the AI writes before it is sent or saved."
+    answer: "I only send data to an AI service when the task needs it, and I choose providers whose terms say they don't train on your data. Sensitive fields can be stripped out or kept on your own systems. Someone on your team approves what the AI writes before it goes to a customer or into your books."
 relatedWork:
   - /work/buefy
 order: 1
@@ -48,7 +48,7 @@ These are typical examples, not client projects.
 
 I'm the lead maintainer of Buefy, a free library of interface parts that developers use in their own applications. When something breaks there, it breaks in other people's products.
 
-One recent bug could freeze every dialog on a page until the visitor reloaded it. [The fix](https://github.com/buefy/buefy/pull/4442) was a few lines. I added three tests that fail without it, so the same bug can't come back unnoticed.
+One recent bug could freeze every dialog on a page until the visitor reloaded it. [The fix, on GitHub](https://github.com/buefy/buefy/pull/4442), was a few lines. I added three tests that fail without it, so the same bug can't come back unnoticed.
 
 You can read more [about my work on Buefy](/work/buefy), including who else built it.
 

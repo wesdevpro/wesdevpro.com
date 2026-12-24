@@ -93,7 +93,6 @@
 
   /* --- Paper / Ink / Accent (light) ------------------------ */
   --color-base:            #FAF8F4;  /* warm off-white paper, not cream, not stark white */
-  --color-base-elevated:   #FFFFFF;  /* cards lift by going whiter than the page */
   --color-surface-2:       #F0EDE7;
   --color-surface-3:       #DDD8CF;
   --color-surface-1:       color-mix(in srgb, var(--color-base) 96%, var(--color-surface-2)); /* not a named D2 role — re-based on the new flat paper tones instead of the old navy-tinted recipe */
@@ -115,25 +114,20 @@
   --color-border-control:  #7D7A73;  /* form fields: 3:1 on every surface they sit on (WCAG 1.4.11) */
 
   --color-primary-soft: var(--color-accent-soft); /* primary no longer has a distinct identity from accent */
+  --color-band:            #0F756D;  /* closing contact band, the same in both themes */
+  --color-on-band:         #FAF8F4;  /* 5.3:1 on the band */
   --color-shadow: color-mix(in srgb, var(--color-ink) 10%, transparent); /* alpha kept — compositing is the point (D6) */
 
   /* --- Semantic aliases (theme-independent) --------------- */
   --text-strong: var(--color-text-strong);
-  --color-text-body: var(--color-text); /* renamed from --text-body — the old name is now the size token in typography.css */
   --text-muted: var(--color-text-muted);
-  --text-link: var(--color-link);
-  --text-on-primary: var(--color-on-accent);
 
-  --surface-page: var(--color-base);
   --surface-card: var(--color-surface-1);
   --surface-raised: var(--color-surface-2);
   --surface-sunken: var(--color-surface-3);
 
-  --border-subtle: var(--color-border);
   --border-strong: var(--color-border-strong);
 
-  --accent-teal: var(--bulma-accent);
-  --accent-steel: var(--bulma-secondary);
 }
 
 /* ---- Dark token recipe, shared by media-query + explicit dark ---- */
@@ -161,7 +155,6 @@
 
     /* Gray, not black — a near-black navy read as too heavy/harsh. */
     --color-base:            #26282A;
-    --color-base-elevated:   #313335;
     --color-surface-2:       #2C2E30;
     --color-surface-3:       #46484B;
     --color-surface-1:       color-mix(in srgb, var(--color-base) 88%, var(--color-surface-2));
@@ -223,7 +216,6 @@
   --bulma-background-l: 100%;
 
   --color-base:            #FAF8F4;
-  --color-base-elevated:   #FFFFFF;
   --color-surface-2:       #F0EDE7;
   --color-surface-3:       #DDD8CF;
   --color-surface-1:       color-mix(in srgb, var(--color-base) 96%, var(--color-surface-2));
@@ -272,7 +264,6 @@
   --bulma-background-l: 16%;
 
   --color-base:            #26282A;
-  --color-base-elevated:   #313335;
   --color-surface-2:       #2C2E30;
   --color-surface-3:       #46484B;
   --color-surface-1:       color-mix(in srgb, var(--color-base) 88%, var(--color-surface-2));
@@ -342,10 +333,8 @@
      replacing it — other recipes (section header, tags) still reference it. */
   --text-caption:    0.8125rem; /* 13px  Inconsolata, captions and metadata */
   --text-small:      0.9375rem; /* 15px  labels, tags, fine print */
-  --text-body:       1.125rem;  /* 18px  Inter, all body prose */
   --text-lead:       1.375rem;  /* 22px  standfirst / deck */
   --text-h3:         1.5rem;    /* 24px */
-  --text-h2:         2rem;      /* 32px */
   --text-h1:         2.75rem;   /* 44px  max on any article page */
 
   /* --- Weights -------------------------------------------- */
@@ -354,8 +343,6 @@
   --weight-semibold: 600; /* @kind other */
   --weight-nav: 650; /* @kind other */
   --weight-bold: 700; /* @kind other */
-  --weight-eyebrow: 600; /* @kind other */
-  --weight-black: 800; /* @kind other */
 
   /* Display weights skew lighter — Space Grotesk reads heavy. */
   --weight-display: 600; /* @kind other */
@@ -374,13 +361,9 @@
 
   /* --- Letter spacing ------------------------------------- */
   --tracking-display: -0.02em; /* @kind other */
-  --tracking-title: -0.015em; /* @kind other */
   --tracking-nav: 0.01em; /* @kind other */
-  --tracking-eyebrow: 0.14em; /* @kind other */
-  --tracking-label: 0.08em; /* @kind other */
 
   /* --- Signature marker (logo's < / > motif) -------------- */
-  --label-marker: "/"; /* @kind other */
 }
 
 
@@ -407,15 +390,12 @@
   --space-md: 1.4rem;    /* ~22 · card padding */
   --space-lg: 2rem;      /* 32 */
   --space-xl: 3rem;      /* 48 */
-  --space-2xl: 4.8rem;   /* section rhythm cap */
 
   /* --- Section rhythm (fluid) ----------------------------- */
   --section-y: clamp(2.6rem, 2.1rem + 1.8vw, 4.8rem); /* @kind spacing */
   --section-header-gap: clamp(1.45rem, 1.2rem + 1.1vw, 2.5rem); /* @kind spacing */
 
   /* --- Layout containers ---------------------------------- */
-  --container-desktop: 60rem;     /* is-max-desktop */
-  --container-widescreen: 92rem;  /* blog / wide listings */
   --measure-prose: 68ch;          /* long-form reading width */
   --measure-lede: 58ch;           /* subtitle / lede width — existing section-header .lede pattern */
   --measure-lead: 54ch;           /* standfirst / deck width — distinct from --measure-lede above */
@@ -430,10 +410,6 @@
   --grid-columns: 12;
   --grid-gutter: 1.5rem;
   --grid-max: 1280px;
-  --grid-prose-start: 2;
-  --grid-prose-span: 7;
-  --grid-margin-start: 9;
-  --grid-margin-span: 4;
 }
 
 
@@ -448,7 +424,6 @@
   /* --- Elevation (flat, border-led) ----------------------- */
   --shadow-card: 0 1px 2px var(--color-shadow);        /* resting card */
   --shadow-card-hover: 0 3px 10px var(--color-shadow); /* hovered card */
-  --shadow-panel: 0 1px 2px var(--color-shadow);       /* surface panel */
   --shadow-soft: 0 1px 3px var(--color-shadow);        /* inline media */
 
   /* --- Borders -------------------------------------------- */
@@ -460,8 +435,6 @@
      signature/craft accent; ink is the structural (non-accent) variant —
      there is no second brand color anymore, just accent vs. structure. */
   --keyline-width: 2px;
-  --keyline-accent: var(--color-accent);    /* teal = the signature accent */
-  --keyline-primary: var(--color-ink-deep); /* ink = structural, not a color accent */
 
   /* --- Focus ---------------------------------------------- */
   --focus-ring: 2px solid var(--color-focus);
@@ -480,14 +453,10 @@
   --figure-radius: var(--radius-lg);
 
   /* --- Surfaces are flat; gradients reserved for real imagery --- */
-  --gradient-page: var(--color-base);        /* page is clean — no ambient wash */
-  --gradient-panel: var(--color-surface-1);  /* panels are flat surfaces */
-  --gradient-card: var(--color-surface-1);   /* cards are flat surfaces */
   /* Kept: media placeholder for blog covers — the logo's own navy→teal wash.
      Built from --color-ink-deep/--color-accent directly rather than the
      Bulma primary/accent channels above, since --bulma-primary now mirrors
      teal too (D1) — deriving from those would collapse this to teal→teal. */
-  --gradient-media: linear-gradient(135deg, color-mix(in srgb, var(--color-ink-deep) 30%, var(--color-surface-2)), color-mix(in srgb, var(--color-accent) 32%, var(--color-surface-2)));
 }
 
 

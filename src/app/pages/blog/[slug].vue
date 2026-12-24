@@ -63,11 +63,9 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 }
 
-const fallbackAuthor = 'undefined'
-
 const { data: author } = await useAsyncData(`blog-author:${route.path}`, () =>
   queryCollection('authors')
-    .where('github', '=', post.value?.author || fallbackAuthor)
+    .where('github', '=', post.value?.author ?? '')
     .first(),
   { watch: [post] }
 )

@@ -9,18 +9,13 @@
 | `public/images/wesdevpro-banner.jpg` | Yes | Default OG image | Owner's brand | OWNER CONFIRMATION REQUIRED | n/a | Confirm self-made |
 | `public/images/logo.png` | Yes | JSON-LD logo | Owner's brand | Owner (presumed) | n/a | Confirm |
 | `public/images/buefy-banner.png` | Yes | `/work/buefy` | Buefy project | Buefy project (MIT code; the brand mark isn't explicitly licensed) | Used to identify the project you maintain | Low risk |
-| `public/images/work/imagine-land-works/*.webp` | Yes | Homepage | Screenshots of imaginelandworks.com, taken 2026-12-24 | Client (site content and logo); site built by the owner | Shown with the client's agreement | OK (confirmed by the owner 2026-12-24) |
+| `public/images/work/imagine-land-works/*.webp` | Yes | Homepage, Work, Web Development and the case study | Screenshots of imaginelandworks.com, taken 2026-12-24 | Client (site content and logo); site built by the owner | Shown with the client's agreement | OK (confirmed by the owner 2026-12-24) |
 | `public/favicon.ico`, `favicon.svg` | Yes | Site icon | Owner's brand | Owner (presumed) | n/a | Confirm |
-| `public/NoAvatar.svg`, `app/assets/images/NoAvatar.svg` | Yes | Author fallback | UNKNOWN | UNKNOWN | UNKNOWN | Low (generic glyph); confirm or replace |
+| `public/NoAvatar.svg` | Yes | Author fallback | UNKNOWN | UNKNOWN | UNKNOWN | Low (generic glyph); confirm or replace |
 | `app/assets/images/wesdevpro-profile-logo.svg`, `wesdevpro-text.svg` | Yes | `NavBrand.vue` | Owner's brand | Owner (presumed) | n/a | Confirm |
-| `public/images/author-wesdevpro.png` (copy of GitHub avatar `u/11604664`, the diamond mark) | Yes (self-hosted since 2026-12-08) | Blog author card | Owner's brand mark | Owner | n/a | OK |
-| `app/assets/images/hero-image.jpg` (3.4 MB) | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** (LC-06) |
-| `app/assets/images/future.jpg` | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** |
-| `app/assets/images/tower.png` | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** |
-| `app/assets/images/background.svg`, `hero-desk.svg` | **Repo only** | Nothing | **UNKNOWN**: possibly an illustration library | UNKNOWN | UNKNOWN | **Delete or document** |
-| `app/assets/images/LinkedIn-Banner.jpg` | **Repo only** | Nothing | Probably the owner's | Owner (presumed) | n/a | Delete if unused |
+| `public/images/author-wesdevpro.png` (copy of GitHub avatar `u/11604664`, the diamond mark) | Yes (self-hosted since 2026-12-08) | Not shown since 2026-12-24; still named in the author record | Owner's brand mark | Owner | n/a | OK |
 | `app/assets/images/brand-logo.png`, `full-logo.png`, `wesdevpro-full-logo*.svg` | **Repo only** | Nothing | Owner's brand | Owner (presumed) | n/a | Fine to keep |
-| `app/assets/images/github_logo.png` | **Repo only** | Nothing | GitHub, Inc. | GitHub (trademark) | GitHub's logo usage terms | **Delete** |
+| `app/assets/images/github_logo.png` | **Repo only** | Nothing | Owner's brand (the diamond mark, despite the file name) | Owner (presumed) | n/a | Fine to keep |
 | `.claude/skills/wesdevpro-style/assets/*.svg` | Repo only | Agent styling reference | Owner's brand | Owner | n/a | OK |
 
 ## Fonts

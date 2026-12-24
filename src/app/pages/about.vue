@@ -12,7 +12,7 @@
       <h2 class="about__heading">Client Projects</h2>
       <p>I run only a few projects at a time. The person you talk to is the person who builds it.</p>
       <p>One example is the website for <NuxtLink to="/work/imagine-land-works">Imagine Land Works</NuxtLink>, a land-clearing company in Lakeland, Florida. I also build <NuxtLink to="/services/custom-software">custom software</NuxtLink> and <NuxtLink to="/services/systems-integration">connect the tools a business already uses</NuxtLink>.</p>
-      <p>I keep the structure plain and write down how it works, so another developer could take over without calling me. At handover you get the source code and accounts listed in the written scope. You can <NuxtLink to="/services#process">see how a project runs</NuxtLink> before you get in touch.</p>
+      <p>I keep the structure plain and write down how it works, so another developer could take over without calling me. You can <NuxtLink to="/services#process">see how a project runs</NuxtLink> before you get in touch.</p>
 
       <h2 class="about__heading">Buefy</h2>
       <p>I'm the lead maintainer of Buefy, a free library of buttons, forms, and other parts that developers use to build web applications. I managed its move from Vue 2 to Vue 3, and my co-maintainer Kikuo Emoto wrote nearly all of the code. The <NuxtLink to="/work/buefy">Buefy case study</NuxtLink> covers who did what.</p>

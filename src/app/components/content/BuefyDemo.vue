@@ -1,7 +1,7 @@
 <template>
-  <figure class="buefy-demo not-prose">
+  <figure class="buefy-demo">
     <figcaption class="buefy-demo__caption">
-      <span class="label label--accent">Try the Library</span>
+      <span class="label">Try the Library</span>
       Real Buefy components, running on this page. Change a setting and the template below changes with it.
     </figcaption>
 
@@ -56,6 +56,12 @@
 </template>
 
 <script setup lang="ts">
+// Per-component files, for the reason given in NavBar.vue.
+import { BField } from 'buefy/dist/esm/field'
+import { BInput } from 'buefy/dist/esm/input'
+import { BSwitch } from 'buefy/dist/esm/switch'
+import { BTaginput } from 'buefy/dist/esm/taginput'
+
 const SIZES = [
   { label: 'Small', value: 'is-small' },
   { label: 'Default', value: undefined },

@@ -3,7 +3,7 @@
     <div class="wrap split">
       <div class="split__aside">
         <div class="split__aside-inner">
-          <SectionHeader :eyebrow="eyebrow" :title="title" :subtitle="subtitle" :title-id="titleId" />
+          <SectionHeader :title="title" :subtitle="subtitle" :title-id="titleId" />
           <slot name="aside" />
         </div>
       </div>
@@ -16,7 +16,6 @@
 
 <script setup lang="ts">
 defineProps<{
-  eyebrow?: string
   title: string
   subtitle?: string
   titleId: string

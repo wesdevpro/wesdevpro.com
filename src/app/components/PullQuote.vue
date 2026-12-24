@@ -11,8 +11,6 @@ defineProps<{ attribution?: string }>()
 </script>
 
 <style scoped>
-/* Reuses the eyebrow's teal "/" as the opener rather than inventing a new
-   mark — this is editorial furniture, not a third signature. */
 .pull-quote {
   font-family: var(--font-display);
   font-size: var(--text-h3);
@@ -25,17 +23,13 @@ defineProps<{ attribution?: string }>()
 .pull-quote p {
   margin: 0;
 }
-.pull-quote p::before {
-  content: var(--label-marker);
-  color: var(--color-accent);
-  margin-right: 0.25em;
-}
 .pull-quote cite {
   display: block;
   margin-top: var(--space-2xs);
   font-style: normal;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: var(--weight-regular);
   color: var(--color-text-muted);
 }
 </style>

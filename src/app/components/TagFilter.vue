@@ -74,10 +74,8 @@ const status = computed(() => {
   border-radius: var(--radius-sm);
   background: var(--surface-card);
   color: var(--color-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--step--1);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease-standard), background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }

@@ -24,7 +24,7 @@
       <div class="site-search__panel">
         <div class="site-search__header">
           <h2 id="site-search-title" class="label">Search the Site</h2>
-          <button type="button" class="site-search__close" aria-label="Close search" @click="close">
+          <button type="button" class="site-search__close" aria-label="Esc, close search" @click="close">
             <span aria-hidden="true">Esc</span>
           </button>
         </div>
@@ -159,6 +159,8 @@ watch(query, () => {
 })
 
 const statusText = computed(() => {
+  if (state.value === 'loading') return 'Loading the index.'
+  if (state.value === 'error') return "Search couldn't load. Links to the main pages are below the search box."
   if (state.value !== 'ready' || !query.value.trim()) return ''
   const n = results.value.length
   return n ? `${n} result${n === 1 ? '' : 's'}. Use the arrow keys to choose, then Enter.` : 'No results.'
@@ -332,10 +334,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 }
 
 .site-search__section {
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-size: var(--step--1);
   color: var(--color-text-muted);
 }
 

@@ -3,7 +3,7 @@
     <div class="wrap">
       <SectionHeader
         title="How a Project Runs"
-        subtitle="Every project follows the same six steps."
+        subtitle="Six steps, from the first conversation to handover."
       />
 
       <ol class="process-section__list">

@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased: final review fixes (2026-12-24)
+
+Branch `feat/final-review`. No dependency changes.
+
+- **Contact form:** after "Write the Email", the page says the message isn't sent until you press send. The address, subject and message each copy separately. Errors point to the first field to fix and clear as you type. Long messages with accents or emoji now fit in the email link, and the button waits until the page is ready, so a message can't end up in the page address.
+- **Calculator:** "Start a message with these numbers" opens the contact form with a sentence built from your figures. The invoice example comes first.
+- **Service guide:** new answers for a business with no website and for older software nobody maintains. The homepage links to it.
+- **Work page:** projects are rows with a picture, a description and links, like the homepage. Tags and the topic filter are gone from this page. Case studies list their facts beside the cover image.
+- **Accessibility:** the phone menu button is a real button and answers the Space key, a long menu scrolls, focus outlines show on every control, page changes and search status are announced, and selected tabs and themes show in high contrast mode.
+- **Speed:** pages download less than half the stylesheet and about 40% less script than before, and phones get smaller pictures.
+- **Copy:** Kikuo Emoto is credited on the homepage, AI approval is described the same way everywhere, and claims about search and inquiries are more exact. The 12-month Buefy download figure is 1.99 million, re-measured from the npm registry for the same dates.
+- **Design:** no uppercase or monospace labels remain, the contact band is the same teal in both themes, and the share images match the new page headings.
+- **Content manager:** a service without a picture can be saved again.
+- **Removed:** seven unused pictures, six unused components, two icon fonts and the styles they needed.
+
 ## Unreleased: About, Contact and Blog (2026-12-24)
 
 Branch `feat/about-contact-blog`. No dependency changes.

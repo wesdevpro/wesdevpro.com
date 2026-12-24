@@ -29,9 +29,10 @@ Publish only what exists today. Future directions such as maintenance plans, pac
 | "Technology that moves your business forward." (brief's suggestion) | Low | Low | Low | It doesn't say what is built or for whom, and could be any IT firm. |
 | "I build AI tools and automation for small businesses." (previous) | High | Medium | Medium | It leads with "AI", which the owner chose not to sell as a standalone service, and it attracts tire-kickers. |
 | "Custom software, integrations, and websites for small businesses." | High | Low | Medium | Accurate but reads as a list of services. |
-| **"I build software that takes the repetitive work off your team's plate."** | High | High | High | **Selected.** It names the outcome buyers feel, keeps the first-person founder signal, and covers software, integration and AI without jargon. |
+| "I build software that takes the repetitive work off your team's plate." (previous) | High | High | High | It names an outcome, but doesn't say who is speaking or that websites are part of the work. |
+| **"I'm Wesley Ford. I build software and websites for small businesses."** | High | High | High | **Selected.** A person, what they do and who for, in one breath. |
 
-**Supporting line (selected):** "Custom tools, connections between the systems you already use, and websites that bring in inquiries. You work directly with me, a professional software engineer and the lead maintainer of Buefy."
+**Supporting line (selected):** "If your team retypes the same information every week, or your website is hard to update, I can help. You talk to me from the first call to launch, and I write the code."
 
 The brief's line stays useful as an internal north star, but not as copy.
 
@@ -41,11 +42,11 @@ The brief's line stays useful as an internal north star, but not as copy.
 2. **How:** custom software, systems integration, web development.
 3. **Proof:** Buefy maintainership (dated download figures), professional engineering, the Imagine Land Works site.
 4. **Risk reversal:** written scope first, you own everything, built to be handed over.
-5. **Action:** "Start a Project ->".
+5. **Action:** "Start a Project".
 
 ### AI messaging rule
 
-AI is a tool I use, not a product I sell. Mention it inside services and examples, always with these two promises: a person approves AI output before it is sent or saved, and sensitive data stays out unless the task needs it. Never say "AI-powered" as a badge.
+AI is a tool I use, not a product I sell. Mention it inside services and examples, always with these two promises: someone on the client's team approves AI output before it goes to a customer or into the books, and sensitive data stays out unless the task needs it. Never say "AI-powered" as a badge.
 
 ## 3. Voice
 
@@ -57,7 +58,7 @@ These rules apply alongside `.claude/skills/writing/SKILL.md` and `wesdevpro-sty
 - **Complete sentences,** of medium length. No fragment bullet lists in prose.
 - **No em dashes** in anything a visitor reads. Use commas, colons, semicolons or two sentences. `npm run check` enforces this.
 - **Title Case** for headings, nav and buttons. Sentence case for body and subtitles.
-- **CTAs** use the ASCII arrow: "Start a Project ->", "Read the Case Study ->".
+- **Links and buttons** say where they go ("Read about my work on Buefy") and carry no arrows.
 - **Never invent:** clients, numbers, testimonials, prices, reply-time promises, guarantees or certifications. Write `TODO(wesley)` instead.
 
 ### Banned vocabulary (reconciled)
@@ -81,9 +82,10 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | Element | Rule |
 |---|---|
 | Color | Paper (warm off-white, about 75%), ink (near-black and logo navy, about 20%), teal accent (about 5%, concentrated). Light and dark themes come from one token set. |
-| Type | Space Grotesk for headings, Inter for body and UI, Inconsolata for labels, metadata, code and one emphasis word per page. No fourth face. |
-| Signatures | (1) teal `/` UPPERCASE mono eyebrow on every section; (2) 2px top keyline on featured cards. No third signature. |
-| Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients except the media placeholder. |
+| Type | Space Grotesk for headings, Inter for body and UI, Inconsolata for code and worked arithmetic only. No fourth face. |
+| Headings | A plain heading, with no label above it. No uppercase labels, slash prefixes, numbering that isn't a sequence, tag pills or trailing arrows (removed December 2026). |
+| Identity | The diamond logo, teal, and screenshots of real work. Nothing decorative stands in for them. |
+| Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients. The closing contact band is the same dark teal in both themes. |
 | Motion | 140 to 240ms, `cubic-bezier(0.2,0,0,1)`, no loops, no parallax. Reduced motion is respected. |
 | Icons | Font Awesome, functional only. |
 
@@ -91,26 +93,27 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 
 | Component | Use |
 |---|---|
-| `SectionHeader` | Eyebrow, title and subtitle at the top of a section. Its `title-id` prop lets a `<section aria-labelledby>` reference it. |
+| `SectionHeader` | Title and subtitle at the top of a section. Its `title-id` prop lets a `<section aria-labelledby>` reference it. |
 | `SplitSection`, `.wrap`, `.split`, `.ruled` | Page layout on the 12-column grid (1280px). `SplitSection` puts the section heading in the left four columns, sticky on desktop, and content in the right eight. `.ruled` is a hairline-separated list. Mix split and full-width sections so pages don't repeat one composition. |
-| `.label` / `.label--accent` (global class) | Small mono uppercase metadata label (field names, statuses, captions). Use it instead of re-declaring mono, uppercase and tracking in scoped CSS. |
+| `.label` (global class) | Small semibold label for form fields, link groups and facts. |
 | `SiteBreadcrumbs` | Visible trail and `BreadcrumbList` schema from one `items` prop. Used on service, case-study and blog pages. |
 | `ServiceRows` | Ruled list of services on /services, read from the services collection. |
 | `ProcessSection` | The six-step process. It lives once, at `/services#process`; other pages link to it. |
 | `FaqSection` | Disclosure FAQ. Don't repeat an answer that another service page already gives. |
-| `CaseStudyCard`, `MediaFrame` | Work listings. |
+| `WorkItem` | One project as a picture beside its description, on the homepage and /work. |
+| `MediaFrame` | A bordered 16:9 image, used for case study covers. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of home, services, work and blog index pages. |
 | `NextStepPanel` | The closing section on case studies and blog posts, with related service links and a service-preselecting contact link. |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
 | `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
 | `MigrationChanges` (content component) | The Vue 2 to Vue 3 comparison inside the Buefy case study, used in Markdown as `::migration-changes`. |
 | `ProofStat` | Large figure plus label. Always paired with a measurement date. |
-| `ArticleHeader`, `PullQuote`, `Standfirst`, `Figure`, `Sidenote`, `DataTable`, `CodeSample` | Editorial furniture for case studies and posts. |
+| `PullQuote`, `CodeSample`, `CaseFigure` | Testimonials, code and captioned screenshots inside case studies and posts. |
 
 ## 6. Imagery and diagrams
 
-- **Diagrams** are inline SVG built from tokens (`--surface-card`, `--color-border-strong`, `--color-accent`), so they follow the theme. They need `role="img"`, a `<title>` and a `<desc>`. Labels use the mono voice.
-- **Screenshots** of client work go in `MediaFrame` with real alt text and a caption that says what it shows and why it matters. Use only screenshots the client has approved.
+- **Diagrams** are inline SVG built from tokens (`--surface-card`, `--color-border-strong`, `--color-accent`), so they follow the theme. They need `role="img"`, a `<title>` and a `<desc>`. Labels use the body face.
+- **Screenshots** of client work go in `WorkItem`, `MediaFrame` or `CaseFigure` with real alt text and a caption that says what it shows and why it matters. Use only screenshots the client has approved.
 - **Photography:** the site carries no photo of Wesley (removed at his request, 2026-12-07). Don't add one back without asking. No stock photos of people or "AI brains".
 - **Avoid** glowing AI graphics, gradient blobs, glassmorphism, and generic dashboard mockups presented as real work.
 

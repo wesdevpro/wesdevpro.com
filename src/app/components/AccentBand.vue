@@ -7,18 +7,11 @@
 </template>
 
 <style scoped>
-/* Full-bleed teal, the concentrated end of the accent budget. At least one
-   per page on Home and Services; never on every section. */
 .band {
-  --color-focus: var(--color-on-accent); /* the teal ring vanishes on teal */
-  background: var(--color-accent);
-  color: var(--color-on-accent); /* dark text in dark mode — #2DD2BC is too bright for reversed white */
+  --color-focus: var(--color-on-band); /* the teal ring vanishes on teal */
+  background: var(--color-band);
 }
-.band :deep(h2),
-.band :deep(h3) {
-  color: var(--color-on-accent);
-}
-.band :deep(p) {
-  color: var(--color-on-accent);
+.band :deep(:is(h2, h3, p)) {
+  color: var(--color-on-band);
 }
 </style>

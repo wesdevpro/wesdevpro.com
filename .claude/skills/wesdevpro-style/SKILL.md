@@ -12,19 +12,18 @@ Paper, ink, and teal — reading-first, **editorial and engineered**. Magazine s
 
 ## The one rule
 
-The brand's enemy is looking **templated / default** (stock Bulma + Inter SaaS page). The entire "stand out" budget is spent on two authored signatures; everything else stays quiet and exact.
+The brand's enemy is looking **templated / default** (stock Bulma + Inter SaaS page), and the marks of generated design count as templated. Until December 2026 this skill prescribed two "signatures", a teal `/` with an uppercase mono label above every section and a teal keyline on cards. The owner removed both. Don't bring them back.
+
+What carries the identity now: the diamond logo, teal used sparingly, plain headings that say something, and real screenshots, code and figures from Wesley's work.
+
+Don't use: labels above headings, uppercase or monospace labels, slash prefixes, `·` separators, tag pills, arrows on links, grids of feature cards, cards inside cards, numbering for things that aren't a sequence, or one highlighted word in a headline.
 
 The second enemy is looking **empty**. An editorial layout promises content. A magazine grid running thin prose reads worse than a minimal layout running thin prose, because the structure visibly advertises what is missing. If a section does not have the content to fill an editorial treatment, the fix is content, never padding, never a fallback to three-bullet cards.
-
-1. **Teal `/` eyebrow** — every section label is UPPERCASE Inconsolata, `letter-spacing: 0.14em`, opened by a teal `/`. E.g. `/ SELECTED WORK`, `/ WRITING`, `/ CONTACT`.
-2. **Spec-sheet keyline** — a **2px** top rule (teal for craft/featured, ink for structural/core) turns a card into a component spec. This is the depth signal; heavy shadows are not.
-
-Never add a third signature. If a design needs more interest, tighten structure instead. Figures, captions, pull quotes, sidenotes, and the margin column are editorial furniture, not additional signatures — don't count them toward a third, and don't treat the new furniture as license to invent one. The emphasis-word treatment (below, under type voices) is not a third signature either — it's the existing mono voice doing a new job, not a new mark.
 
 ## Non-negotiables
 
 - **Tokens only.** No hardcoded hex, font names, radii, shadows, or durations. Everything references the custom properties in `references/tokens.css` — copy that file in and link it once, before component CSS.
-- **Three type voices — no fourth.** Space Grotesk = all headings (600/700, tracking `-0.02em`). Inter = body, nav, buttons, controls (line-height 1.7, prose 1.72, `text-wrap: pretty`). Inconsolata = eyebrows, labels, tags, metadata, code — **and emphasis**: a single word inside a Space Grotesk headline can be set in Inconsolata 600 at `var(--color-accent)`, sized up slightly to optically match the surrounding display type (see `.emphasis` in `references/components.md`). At most once per page. A fourth (script/serif/display) face was considered and rejected: monospace-inside-sans is a more truthful signal for a library maintainer's brand than a script face, and the one-word-in-script gesture is a design cliché. All-Inter is the #1 default tell — never ship it.
+- **Three typefaces, no fourth.** Space Grotesk for headings (600, tracking `-0.02em`). Inter for body, nav, buttons, labels, tables and controls. Inconsolata for code and worked arithmetic only.
 - **Paper / ink / accent — the three-role color model.** Paper (warm off-white base, ~75% of any view) is what everything sits on. Ink (near-black text, logic navy for deep headings and the structural keyline, ~20%) carries all reading and structure — it is not an accent and never was interchangeable with one. Teal is the **one** accent (~5% of area, but concentrated: fewer, larger, bolder placements — a full-bleed band with reversed type, a primary CTA, a keyline, a bullet marker — rather than diffuse small touches on every card). A teal hover state on a link is correct; teal as a third-tier decorative tint on eight small elements per page is not. **Documented exception:** `/buefy` runs denser and more mono-forward than any other page — code samples, data tables, a teal-forward reading of the same one accent — because that page is entirely the craft signal. It is not a color-rule exception anymore (teal is site-wide now); it's a density and register exception. No other page matches its density.
 - **Flat and border-led.** Solid fills; hairline `1px` borders; `--shadow-card` (`0 1px 2px`) resting, `--shadow-card-hover` (`0 3px 10px`) on hover; hover lift **-1px**. No ambient radial washes, no gradient sheen, no `0 20px 45px` floats, no textures, no patterns. The only allowed gradient is `--gradient-media` (the logo's own navy→teal) for cover-image placeholders.
 - **Tight radii.** Tags/small inputs 3px, buttons/inputs 6px, cards/panels/media 10px. Pills are for avatars and the theme toggle **only** — never buttons.

@@ -59,18 +59,23 @@ async function scanStaticPages(): Promise<StaticPageMeta[]> {
   const pages: StaticPageMeta[] = []
   for (const file of files) {
     const source = await readFile(file, 'utf-8')
-    const titleMatch = source.match(/useSeoMeta\(\{[^}]*?title:\s*(['"`])(.*?)\1/s)
+    const titleMatch = source.match(/useSeoMeta\(\{[^}]*?title:\s*(['"`])((?:\\.|(?!\1).)*)\1/s)
     if (!titleMatch) continue
 
-    const descriptionMatch = source.match(/useSeoMeta\(\{[^}]*?description:\s*(['"`])(.*?)\1/s)
+    const descriptionMatch = source.match(/useSeoMeta\(\{[^}]*?description:\s*(['"`])((?:\\.|(?!\1).)*)\1/s)
     const relPath = relative(pagesDir, file).split(sep).join('/')
     pages.push({
       path: toRoutePath(relPath),
-      title: titleMatch[2],
-      description: descriptionMatch?.[2] ?? '',
+      title: unescapeQuotes(titleMatch[2]),
+      description: unescapeQuotes(descriptionMatch?.[2] ?? ''),
     })
   }
   return pages
+}
+
+/** The scan reads source text, where a quote inside a string is `\'`. */
+function unescapeQuotes(text: string): string {
+  return text.replace(/\\(['"`])/g, '$1')
 }
 
 function toRoutePath(relFile: string): string {

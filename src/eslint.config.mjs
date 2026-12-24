@@ -7,9 +7,7 @@ export default withNuxt(
     // pages, layouts and error.vue, and an unscoped override re-enables it.
     files: ['app/components/**/*.vue'],
     rules: {
-      // Editorial components used by name inside Markdown (MDC), where a
-      // single word reads naturally. Renaming them would break content files.
-      'vue/multi-word-component-names': ['error', { ignores: ['Figure', 'Sidenote', 'Standfirst'] }],
+      'vue/multi-word-component-names': 'error',
     },
   },
 )

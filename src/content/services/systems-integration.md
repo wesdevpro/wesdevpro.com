@@ -1,7 +1,7 @@
 ---
 title: Systems Integration
 headline: Systems Integration and Automation
-summary: "I connect your website, CRM, accounting, email, and other tools so nobody has to copy data between them by hand."
+summary: "I connect your website, customer list (CRM), accounting, email, and other tools so nobody has to copy data between them by hand."
 seoTitle: Systems Integration and Workflow Automation
 whoFor: "For businesses that already run several tools, where someone spends part of the day copying information from one to another."
 includes:
@@ -17,7 +17,7 @@ faq:
   - question: "Do I need to switch tools for this to work?"
     answer: "Usually not. Most modern business software has an official way to connect to other tools, and I work with what you already use. If one of your tools can't be connected, I tell you before the work starts and explain the options."
   - question: "Is it safe to connect my business systems this way?"
-    answer: "I use each vendor's official sign-in method and give every connection only the access it needs. Passwords and keys go in the platform's secret storage, not in the code. I document what each connection can read and write, so you always know what has access to what."
+    answer: "I use each vendor's official sign-in method and give every connection only the access it needs. Passwords and keys stay out of the code, in storage made for them. I document what each connection can read and write, so you always know what has access to what."
 # relatedWork: add a case study here once one actually shows integration
 # work. Imagine Land Works is a website project, so it isn't listed.
 order: 2
@@ -25,11 +25,11 @@ order: 2
 
 ## Common Connections
 
-I don't have an integration case study to show yet, so these are typical examples rather than client projects.
+These are typical examples, not client projects.
 
 | Connection | What happens |
 | --- | --- |
-| Website form to CRM | A contact is created with the message attached, and the right person is notified. |
+| Website form to customer list (CRM) | A contact is created with the message attached, and the right person is notified. |
 | Emailed invoices to accounting | Each invoice is read, matched to a supplier, and saved as a draft bill for someone to approve. |
 | Job or sales system to accounting | Records stay in step, and any that disagree are flagged for a person to check. |
 | Scheduling, payments, and sales to one report | The figures are combined and emailed on a schedule. |

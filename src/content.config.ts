@@ -40,12 +40,13 @@ export default defineContentConfig({
         date: z.coerce.date(),
         dateVerified: z.boolean().optional(), // set false when `date` is a known placeholder — render code hides the date instead of showing an unverified value; omitted/true = render normally
         order: z.number().optional(), // explicit sort key: 1 = Imagine Land Works, 2 = Buefy, 3 = BlueBird Theatre
-        featured: z.boolean().optional(), // drives the has-keyline treatment on the Work index
         concept: z.boolean().optional(), // drives the "Concept" label on the card + case-study page for non-delivered work
         offline: z.boolean().optional(), // set true to pull an entry out of display entirely (Work index + its own case-study page 404s) without deleting the content — e.g. a concept build that isn't actually live/finished yet
         repoUrl: z.string().optional(), // client work may have no public repo
         liveUrl: z.string().optional(), // the deployed site, if it's public — surfaced as a clear link, not buried in body prose
         coverImage: z.string().optional(),
+        coverWidth: z.number().optional(), // pixels; 1600x900 when left out
+        coverHeight: z.number().optional(),
         coverAlt: z.string().optional(), // describes coverImage; without it the project name is used
         screenshots: z.array(z.string()).optional(),
         testimonial: z.object({

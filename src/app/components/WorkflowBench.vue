@@ -6,7 +6,7 @@
         subtitle="Pick a job your team does by hand, see what would change, and put in your own numbers."
         title-id="bench-title"
       />
-      <p class="bench__notice">These are illustrations, not client projects. Every name, message, and starting number is made up.</p>
+      <p class="bench__notice">I don't have an integration case study to show yet, so these are illustrations. Every name, message, and starting number is made up.</p>
 
       <div>
         <div class="bench__picker" role="tablist" aria-label="Common jobs done by hand">
@@ -59,10 +59,6 @@
           </div>
 
           <AutomationCalculator class="bench__calc" :workflow="item" />
-
-          <p class="bench__next">
-            <NuxtLink :to="`/contact?service=${item.service.slug}`">Tell me about the work you want to automate</NuxtLink>
-          </p>
         </div>
       </div>
     </div>
@@ -206,14 +202,20 @@ function onKeydown(event: KeyboardEvent, index: number) {
   border-top: var(--border-hairline);
 }
 
-.bench__next {
-  margin: var(--space-lg) 0 0;
-  font-weight: var(--weight-semibold);
-}
-
 @media (max-width: 900px) {
   .flow {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Forced colors paint transparent borders, which would mark every tab. */
+@media (forced-colors: active) {
+  .bench__tab {
+    border-bottom-color: Canvas;
+  }
+
+  .bench__tab.is-active {
+    border-bottom-color: Highlight;
   }
 }
 

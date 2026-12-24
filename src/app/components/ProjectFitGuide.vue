@@ -1,5 +1,5 @@
 <template>
-  <section class="section fit-guide" aria-labelledby="fit-guide-title">
+  <section id="fit-guide" class="section fit-guide" aria-labelledby="fit-guide-title">
     <div class="wrap">
       <div class="columns is-variable is-8">
         <div class="column is-5">
@@ -17,7 +17,7 @@
                    page, so it still works before JavaScript loads. -->
               <div v-if="step === 1" key="step-1" class="fit-step">
                 <p class="fit-step__count">Question 1 of 2</p>
-                <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">What's slowing the business down?</h3>
+                <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">What do you need help with?</h3>
                 <ul class="fit-options">
                   <li v-for="option in paths" :key="option.key">
                     <a

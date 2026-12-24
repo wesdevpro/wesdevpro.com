@@ -56,10 +56,6 @@ a:hover {
   text-wrap: pretty;
 }
 
-.is-size-7 {
-  color: var(--text-muted);
-}
-
 .navbar {
   position: sticky;
   top: 0;
@@ -96,10 +92,25 @@ a:hover {
   }
 }
 
-/* Any fragment-link target (e.g. /services#<slug>) needs room under the
-   sticky navbar above, or the destination heading lands hidden behind it. */
-[id] {
-  scroll-margin-top: calc(var(--navbar-height) + var(--space-sm));
+/* Keeps fragment targets, and anything the keyboard scrolls to, clear of the
+   sticky navbar above. */
+html {
+  scroll-padding-top: calc(var(--navbar-height) + var(--space-sm));
+}
+
+/* Restated after buefy.css, whose .button and .select rules outrank the
+   element selectors in tokens.css. */
+:is(a, button, .button, summary):focus-visible,
+pre:focus-visible,
+.taginput .taginput-container:focus-within,
+.switch input[type="checkbox"]:focus-visible + .check {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* Bulma's arrow takes the page's link color, too dark on the dark theme. */
+.select:not(.is-multiple, .is-loading)::after {
+  border-color: var(--color-text-strong);
 }
 
 .site-navbar .navbar-brand {
@@ -154,15 +165,6 @@ a:hover {
   font-family: var(--font-ui);
   font-weight: var(--weight-nav);
   letter-spacing: var(--tracking-nav);
-}
-
-/* Inter draws "->" as an arrow through its contextual alternates, which
-   letter-spacing switches off and the display and mono faces lack. The
-   arrow in every link and button is set in Inter without tracking, so they
-   all look the same. */
-:is(a, button) > span[aria-hidden="true"] {
-  font-family: var(--font-ui);
-  letter-spacing: normal;
 }
 
 .site-navbar .navbar-item.router-link-active,
@@ -264,7 +266,7 @@ a:hover {
     top: calc(var(--navbar-height) + var(--space-lg));
   }
 
-  .split__aside .section-header__title {
+  .split__aside h2.section-header__title {
     font-size: var(--step-3);
   }
 }
@@ -290,43 +292,12 @@ a:hover {
   margin-bottom: 0;
 }
 
-.eyebrow,
-.section-header__eyebrow {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.45em;
-  margin-bottom: 0.62rem;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  font-weight: var(--weight-eyebrow);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.eyebrow::before,
-.section-header__eyebrow::before {
-  content: var(--label-marker);
-  color: var(--color-accent);
-  font-weight: var(--weight-bold);
-}
-
-/* Small mono metadata label: field names, statuses, "Problem" / "What I
-   do", stat captions. Same voice as the eyebrow but quieter and without the
-   slash, so it never competes with the section signature. Use this instead
-   of re-declaring mono + uppercase + tracking in a scoped style. */
+/* Small label: form fields, link groups, stat captions. */
 .label {
-  margin: 0 0 0.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.label--accent {
-  color: var(--color-accent);
+  margin: 0 0 var(--space-3xs);
+  font-size: var(--step--1);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
 }
 
 .section-header__title {
@@ -343,197 +314,6 @@ a:hover {
   line-height: var(--leading-prose);
 }
 
-.card,
-.box {
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-card);
-  transition: border-color var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
-}
-
-/* SIGNATURE 2: spec-sheet keyline — apply to a minority of cards only */
-.card.has-keyline {
-  border-top: var(--keyline-width) solid var(--keyline-accent);
-  border-top-left-radius: var(--radius-sm);
-  border-top-right-radius: var(--radius-sm);
-}
-
-.listing-grid {
-  align-items: stretch;
-}
-
-.content-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface-card);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--dur-base) var(--ease-standard), box-shadow var(--dur-base) var(--ease-standard), border-color var(--dur-base) var(--ease-standard), background-color var(--dur-base) var(--ease-standard);
-}
-
-/* Without a cover image a card would stretch to its neighbour's height and
-   leave an empty block; it keeps its own height instead. */
-.content-card.content-card--no-media {
-  height: auto;
-}
-
-.content-card:hover,
-.content-card:focus-within {
-  transform: translateY(var(--lift-hover));
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.content-card__media-link {
-  display: block;
-}
-
-.content-card__media,
-.media-placeholder {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--gradient-media);
-}
-
-.content-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.content-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 1.02rem;
-  padding: 1.4rem;
-}
-
-.content-card__meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.content-card__eyebrow {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-/* Two classes, to beat Bulma's .title:not(:last-child) margin. */
-.content-card .content-card__title {
-  margin: 0;
-  font-size: var(--step-2);
-  line-height: 1.2;
-}
-
-.content-card__title-link {
-  color: inherit;
-}
-
-.content-card__title-link:hover,
-.content-card__title-link:focus-visible {
-  color: var(--color-accent);
-}
-
-.content-card__summary {
-  margin: 0;
-  color: var(--color-text);
-  line-height: 1.66;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  line-clamp: 3;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-}
-
-.content-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.content-card__tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.7rem;
-  padding: 0.2em 0.5em;
-  border: var(--border-hairline);
-  border-radius: var(--radius-sm);
-  background: var(--surface-card);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-/* Tags that link to the filtered listing (/work?tag=, /blog?tag=). */
-a.content-card__tag--link {
-  text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
-}
-
-a.content-card__tag--link:hover,
-a.content-card__tag--link:focus-visible {
-  border-color: var(--color-border-strong);
-  color: var(--color-accent);
-}
-
-.content-card__tag--muted {
-  background: transparent;
-  border-color: var(--color-border);
-  color: var(--color-text-muted);
-}
-
-.content-card__footer {
-  margin-top: auto;
-  padding-top: 0.34rem;
-}
-
-.content-card__cta,
-.content-card__secondary-link {
-  display: inline-block;
-  /* Standalone block CTAs, not inline prose links — WCAG 2.2 2.5.8's
-     "in a sentence" exception doesn't apply, so they need a real minimum
-     clickable height (24px), not just the surrounding text's line-height. */
-  padding-block: 0.25rem;
-  font-weight: var(--weight-bold);
-  letter-spacing: 0.01em;
-}
-
-/* Default to --color-link, not the accent — every card's CTA rendering in
-   teal by default is exactly the diffuse-decorative-teal anti-pattern the
-   three-role model rules out. Teal is reserved for the hover state, same as
-   the global `a`/`a:hover` pattern in tokens.css. */
-.content-card__cta {
-  color: var(--color-link);
-}
-
-.content-card__cta:hover,
-.content-card__cta:focus-visible,
-.content-card__secondary-link:hover,
-.content-card__secondary-link:focus-visible {
-  color: var(--color-accent);
-}
-
-.content-card__secondary-link {
-  color: var(--color-text-muted);
-  font-size: 0.84rem;
-}
-
 /* Screenshots of real projects on the homepage. */
 .home-shot {
   display: block;
@@ -543,17 +323,13 @@ a.content-card__tag--link:focus-visible {
   border-radius: var(--radius-lg);
 }
 
-/* Bulma buttons are flex containers, which drop the space between a label
-   and its trailing "->" span; the gap puts it back. */
 .button {
-  gap: 0.3em;
   border-radius: var(--radius-md);
   font-family: var(--font-ui);
   font-weight: var(--weight-semibold);
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
 }
 
-/* Primary: the same -1px lift and hover shadow as cards. */
 .button.is-primary:hover,
 .button.is-primary:focus-visible {
   transform: translateY(var(--lift-hover));
@@ -594,13 +370,6 @@ a.content-card__tag--link:focus-visible {
   flex-wrap: wrap;
   gap: 0.86rem;
   margin-top: 1.55rem;
-}
-
-.surface-panel {
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-panel);
 }
 
 .site-footer {
@@ -645,41 +414,12 @@ a.content-card__tag--link:focus-visible {
 
 .site-footer .site-brand {
   margin-right: 0;
-}
-
-.site-footer .level {
-  align-items: center;
-  margin-bottom: 0;
-}
-
-.site-footer .level-left,
-.site-footer .level-right {
-  gap: 0.8rem;
-}
-
-.site-footer .level-item {
-  color: var(--color-text-muted);
-  font-size: var(--step--1);
-}
-
-.site-footer .level-item strong {
-  color: var(--color-text-strong);
-}
-
-.site-footer__legal {
-  margin-top: 0.9rem;
-  text-align: right;
+  padding-left: 0; /* the item's own padding would push it off the text edge */
 }
 
 .site-footer__legal p {
   color: var(--color-text-muted);
   margin: 0;
-}
-
-@media (max-width: 1023px) {
-  .site-footer__legal {
-    text-align: center;
-  }
 }
 
 .detail-page {
@@ -770,6 +510,21 @@ a.content-card__tag--link:focus-visible {
   line-height: 1.2;
 }
 
+/* Bulma lightens headings inside .content. */
+.content :is(h2, h3, h4) {
+  font-weight: var(--weight-display);
+  color: var(--color-text-strong);
+}
+
+/* Inline code. Bulma's default is crimson. */
+:not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text-strong);
+  font-size: 0.95em;
+}
+
 /* ProseHeading.vue lays a heading and its copy-link button out in a row,
    where margins no longer collapse, so the wrapper carries the spacing. */
 .detail-page__prose .content .prose-heading > :is(h2, h3) {
@@ -798,13 +553,9 @@ a.content-card__tag--link:focus-visible {
   font-family: var(--font-mono);
 }
 
-/* Data table recipe — dense, bordered, mono numerics read like a spec sheet.
-   Primarily surfaces on /work/buefy, where a plain markdown table renders
-   through ContentRenderer. */
 .detail-page__prose .content table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-mono);
   font-size: var(--text-small);
   margin: 1.5rem 0;
 }
@@ -818,9 +569,7 @@ a.content-card__tag--link:focus-visible {
 
 .detail-page__prose .content th {
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
 }
 
 .detail-page__prose .content td {
@@ -830,17 +579,6 @@ a.content-card__tag--link:focus-visible {
 .detail-page__prose .content tbody tr:last-child th,
 .detail-page__prose .content tbody tr:last-child td {
   border-bottom: none;
-}
-
-/* Form labels are read, not scanned, so they use the body face. */
-.field .label {
-  font-family: var(--font-body);
-  font-size: var(--step--1);
-  font-weight: var(--weight-semibold);
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--color-text-strong);
-  margin-bottom: 0.4rem;
 }
 
 .input,
@@ -870,21 +608,13 @@ a.content-card__tag--link:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Everything that transitions/transforms on hover, focus, or press —
-     the navbar underline reveal, card hover/focus lift, button press, and
-     the sitewide light/dark transition — is small (opacity/translateY-scale
-     only) but still real motion, so it's neutralized here too. */
   .navbar,
   .footer,
   .site-navbar .navbar-item.is-nav-link::after,
-  .content-card,
-  .button,
-  a.content-card__tag--link {
+  .button {
     transition: none;
   }
 
-  .content-card:hover,
-  .content-card:focus-within,
   .button:active,
   .button.is-primary:hover,
   .button.is-primary:focus-visible {
@@ -903,22 +633,26 @@ a.content-card__tag--link:focus-visible {
   }
 
   .site-navbar .navbar-brand {
+    align-items: center;
+    min-height: var(--navbar-height);
     padding-left: 0.2rem;
   }
 
+  .site-navbar .navbar-burger {
+    color: var(--color-text-strong);
+  }
+
+  /* The bar is sticky, so an open menu taller than the screen would have no
+     way to reach its last items. */
   .site-navbar .navbar-menu {
+    max-height: calc(100dvh - var(--navbar-height));
+    overflow-y: auto;
     border-top: 1px solid var(--color-border);
     background: color-mix(in srgb, var(--color-base) 95%, transparent);
   }
 
   .site-navbar .navbar-item.is-nav-link::after {
     display: none;
-  }
-
-  .site-footer .level {
-    align-items: center;
-    flex-direction: column;
-    gap: 0.8rem;
   }
 
   .site-footer .level-left,
@@ -928,14 +662,6 @@ a.content-card__tag--link:focus-visible {
     flex-wrap: wrap;
   }
 
-  .content-card__body {
-    padding: 1.2rem;
-  }
-
-  .content-card__summary {
-    line-clamp: 4;
-    -webkit-line-clamp: 4;
-  }
 }
 
 @media print {

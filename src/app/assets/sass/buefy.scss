@@ -6,17 +6,20 @@ $buefy-custom-colors: (
   "accent": hsl(175deg, 77%, 26%),
 ) !default;
 
-@use "@fortawesome/fontawesome-free/scss/_variables" with (
+@use "sass:map";
+@use "sass:string";
+@use "@fortawesome/fontawesome-free/scss/_variables" as fa with (
   $font-path: "/fonts"
 );
 
-@use "@fortawesome/fontawesome-free/scss/fontawesome" as *;
-@use "@fortawesome/fontawesome-free/scss/regular" as *;
-@use "@fortawesome/fontawesome-free/scss/solid" as *;
-@use "@fortawesome/fontawesome-free/scss/brands" as *;
+@use "@fortawesome/fontawesome-free/scss/core";
+@use "@fortawesome/fontawesome-free/scss/solid";
+@use "@fortawesome/fontawesome-free/scss/sizing";
 
 
-@forward "bulma/sass" with (
+// Only the parts this site uses. A Bulma or Buefy feature that looks unstyled
+// probably needs its module added here, followed by `npm run build:bulma`.
+@forward "bulma/sass/utilities" with (
   // $primary was the old royal-blue (#1D4FD7-equivalent), retired per the
   // reconciliation pass — blue is ink/structure now, teal is the one accent.
   // This mirrors --bulma-primary-h/-s/-l's light-theme value in tokens.css,
@@ -33,5 +36,33 @@ $buefy-custom-colors: (
     $custom-colors: $buefy-custom-colors,
 );
 
-// Import Buefy styles
-@use "buefy/src/scss/buefy";
+@use "bulma/sass/themes";
+@use "bulma/sass/base";
+@use "bulma/sass/elements/button";
+@use "bulma/sass/elements/content";
+@use "bulma/sass/elements/delete";
+@use "bulma/sass/elements/icon";
+@use "bulma/sass/elements/tag";
+@use "bulma/sass/elements/title";
+@use "bulma/sass/form";
+@use "bulma/sass/components/navbar";
+@use "bulma/sass/grid/columns";
+@use "bulma/sass/layout/container";
+@use "bulma/sass/layout/section";
+@use "bulma/sass/helpers/typography";
+@use "bulma/sass/helpers/visibility";
+
+@use "buefy/src/scss/components/form" as buefy-form;
+@use "buefy/src/scss/components/icon" as buefy-icon;
+@use "buefy/src/scss/components/navbar" as buefy-navbar;
+@use "buefy/src/scss/components/switch";
+@use "buefy/src/scss/components/tag" as buefy-tag;
+@use "buefy/src/scss/components/taginput";
+
+// The icons in use, instead of all 2,000. The last two are the ones Buefy's
+// inputs show for a success or an error.
+@each $name in (sun, moon, circle-half-stroke, magnifying-glass, copy, link, triangle-exclamation, check, exclamation-circle) {
+  .fa-#{$name} {
+    --fa: #{string.unquote('"#{map.get(fa.$icons, $name)}"')};
+  }
+}

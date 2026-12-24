@@ -69,17 +69,9 @@ plain Vue 3 plugin, not a Nuxt-aware one.
 
 ## Plugin registration pattern
 
-[buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) is the only plugin currently in the
-project and is the template for adding another Vue-level plugin:
-
-```ts
-import Buefy from 'buefy'
-import '/assets/styles/buefy.css'
-
-export default defineNuxtPlugin((nuxtApp) => {
-    nuxtApp.vueApp.use(Buefy, {})
-})
-```
+[buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) is the only plugin. It loads the global
+stylesheets in order and registers nothing; Buefy components are imported where they are used (see
+the `buefy` skill).
 
 Anything auto-imported/registered app-wide (a Vue plugin, a directive, a third-party library that
 needs `app.use()`) goes in `app/plugins/` as a `defineNuxtPlugin` — don't call `app.use()` from
@@ -88,8 +80,8 @@ needs `app.use()`) goes in `app/plugins/` as a `defineNuxtPlugin` — don't call
 ## Vendor chunking
 
 The `vite.build.rollupOptions.output.manualChunks` function in `nuxt.config.ts` hand-splits
-vendor code into named chunks (`fontawesome`, `ui-vendor` for buefy/bulma, `content-vendor`,
-`vue-vendor`, and a catch-all `vendor`). **If you add a new
+vendor code into named chunks (`content-vendor`,
+`vue-vendor`, and a catch-all `vendor`). Buefy is left out, so its form controls load only with the page that uses them. **If you add a new
 substantial dependency**, add a matching `id.includes("your-package")` branch here — otherwise it
 silently falls into the generic `vendor` chunk instead of its own cacheable chunk. This only
 matters for larger libraries; small utility packages are fine falling through to `vendor`.

@@ -3,6 +3,7 @@
        content page loads Nuxt Content's in-browser database, which can take a
        moment, so this shows that something is happening. -->
   <NuxtLoadingIndicator color="var(--color-accent)" :height="2" :throttle="150" />
+  <NuxtRouteAnnouncer />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
@@ -111,7 +112,6 @@ useHead({
             sameAs: [
               'https://github.com/wesdevpro',
               'https://www.linkedin.com/in/wesdevpro',
-              'https://github.com/buefy/buefy',
             ],
           },
         ],
