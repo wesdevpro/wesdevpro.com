@@ -35,7 +35,7 @@ faq:
   - question: "How do you decide whether I need custom software at all?"
     answer: "I start by looking for an existing product that solves the problem, because buying is usually cheaper than building. I only recommend custom software when the off-the-shelf options force your team into a worse process, cost more over a few years than a build would, or can't connect to the systems you already run."
   - question: "How long does a custom software project take?"
-    answer: "It depends on the scope, so I don't quote a number before the first call. Small internal tools can be done in a few weeks, while larger systems are split into phases that each deliver something usable. You get a specific timeline in the written scope before any work starts, and I tell you early if anything changes it."
+    answer: "It depends on the scope, so I don't quote a number before the first call. Larger systems are split into phases that each deliver something usable. You get a specific timeline in the written scope before any work starts, and I tell you early if anything changes it."
   - question: "Will I be locked in to working with you?"
     answer: "No. The code, the hosting accounts, and the documentation are yours from the start. I build on mainstream technology rather than anything exotic, so another developer can take over without needing me. You can keep me on for changes later, but that is your choice, not a requirement of the project."
   - question: "How do you handle AI and sensitive business data?"

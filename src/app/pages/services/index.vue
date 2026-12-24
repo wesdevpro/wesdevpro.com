@@ -58,7 +58,7 @@ const faqItems = [
   },
   {
     question: 'Is accessibility part of the build?',
-    answer: 'Yes, as a baseline, not an add-on. That means semantic HTML, keyboard navigation, sufficient color contrast in both light and dark themes, and alt text on every meaningful image. I test with a keyboard and a screen reader before calling a page done, not just by eye.',
+    answer: 'Yes, as a baseline, not an add-on. That means semantic HTML, keyboard navigation, sufficient color contrast in both light and dark themes, and alt text on every meaningful image. I test with a keyboard before calling a page done, not just by eye.',
   },
   {
     question: 'Do you work with businesses outside South Carolina?',
