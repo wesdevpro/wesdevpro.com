@@ -41,7 +41,7 @@ Written for this repo. They win over every vendored skill, and `AGENTS.md` route
 | [buefy](buefy/SKILL.md) | Using the Buefy (Vue 3) component library and Bulma theming in this repo |
 | [seo](seo/SKILL.md) | Per-page meta tags, sitemap/robots, structured data, and how content frontmatter feeds SEO |
 | [writing](writing/SKILL.md) | Voice and prose rules for blog posts, case studies, and page copy |
-| [wesdevpro-style](wesdevpro-style/SKILL.md) | The design system: tokens, type voices, signatures, component recipes, review checklist |
+| [wesdevpro-style](wesdevpro-style/SKILL.md) | The design system: tokens, typefaces, component guide, review checklist |
 | [wesdevpro-code-deslop](wesdevpro-code-deslop/SKILL.md) | Removing generated-code slop from a diff without changing behavior |
 | [wesdevpro-design-deslop](wesdevpro-design-deslop/SKILL.md) | Auditing a surface for template design, and telling slop from authored patterns |
 | [wesdevpro-content-deslop](wesdevpro-content-deslop/SKILL.md) | Auditing existing copy: banned words, unsourced claims, generated-prose tells |
@@ -91,7 +91,7 @@ Full commit hashes: web-quality-skills `afa8da942115f2961fdbfa80807ea0b232ff6c00
 
 ## Considered and left out
 
-Impeccable (bans the eyebrow that is this brand's first signature, needs a downloaded native
+Impeccable (needs a downloaded native
 binary, telemetry on by default, uploads audit reports when signed in); the Superpowers plugin
 (its session hook injects a skill-forcing prompt into every session) and its individual skills
 (covered by `wesdevpro-production-readiness` and the owner's installed TDD, debugging and review

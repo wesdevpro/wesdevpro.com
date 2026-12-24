@@ -2,8 +2,9 @@
 
 ## Instruction Source
 
-Treat `.github/copilot-instructions.md` as the canonical repository instruction set.
-This playbook extends that file and must stay consistent with it.
+`AGENTS.md` in the repository root comes first and wins on conflict.
+`.github/copilot-instructions.md` is the detailed reference, and this playbook must stay
+consistent with both.
 For visual and content modernization work, also apply `.github/website-style-sheet.md`.
 
 ## Mission
@@ -52,9 +53,10 @@ for example `npm run dev` or `npx eslint .`. Commands that change `node_modules`
 
 Before proposing review, run relevant checks in this order when possible:
 
-1. `npm run dev`
-2. Lint check (`npx eslint .` or project lint script)
-3. Additional production validation when warranted (`npm run build`, affected route/content verification)
+1. `npm run lint`
+2. `npm run generate`
+3. `npm run check`
+4. A look at the affected pages in a browser, in both themes
 
 If environment limits prevent full execution, clearly state:
 
@@ -72,7 +74,7 @@ If environment limits prevent full execution, clearly state:
 
 ## Theming and Styling Rules
 
-- Respect existing token strategy in `colors.css` and Sass setup in `buefy.scss`.
+- Respect existing token strategy in `tokens.css` and Sass setup in `buefy.scss`.
 - Keep Bulma/Buefy class usage coherent with existing components.
 - Avoid ad hoc color constants when a theme token already exists.
 

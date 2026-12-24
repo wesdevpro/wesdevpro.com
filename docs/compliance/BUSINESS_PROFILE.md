@@ -25,8 +25,7 @@ This lists what the repository and the live configuration establish, and what th
 | Source repository | `github.com/wesdevpro/wesdevpro.com`, **public**, no LICENSE file | `gh repo view` |
 | Target audience | US small businesses, with an emphasis on South Carolina | `app.vue:66-69` (areaServed) |
 | Age restriction | None stated. The content is aimed at business owners, not children. | Content review |
-| Planned entity | **wesdevpro will be a South Carolina LLC, to be formed "very soon".** The exact registered name is not yet known. | Owner, 2026-12-07 |
-| Client: community theater | **The Orangeburg Part-time Players**, Orangeburg, SC. A 501(c)(3) with tax exemption issued Oct. 1984; files Form 990-EZ; tax year 2025 revenue $55,360. wesdevpro is building their website. Assumed to be the "BlueBird Theatre" entry in `content/work/bluebird-theatre.md` (OWNER CONFIRMATION REQUIRED). | Owner, 2026-12-07; [ProPublica Nonprofit Explorer](https://projects.propublica.org/nonprofits/organizations/570779352), read 2026-12-07 |
+| Who the site represents | **Today:** Wesley Ford's personal brand. **Once formed:** wesdevpro LLC, a South Carolina LLC planned "very soon". This is the official site for both. The exact registered name is not yet known. | Owner, 2026-12-07 |
 
 ## 2. Owner questionnaire
 
@@ -35,7 +34,6 @@ Answer these in one pass. Each answer unblocks the findings listed with it in [A
 ### Identity and liability
 1. ~~**Legal entity.**~~ **Answered 2026-12-07:** a South Carolina LLC is planned soon. Still open: the exact registered name (for example "wesdevpro LLC") and the formation date. (LC-01)
 2. **Copyright holder.** Until the LLC is formed, should the footer read "© Wesley Ford"? After formation it becomes the LLC's exact name. (LC-01)
-2a. **Orangeburg Part-time Players engagement.** Is it paid, discounted, or donated work? Is there a written agreement yet, and in whose name: you personally, or the LLC once formed? Is "BlueBird Theatre" their name for the venue or the project, or a placeholder? (LC-07, LC-22)
 3. **Local business license.** Do you hold a business license from your SC city or county? (LC-01, informational)
 4. **Employment.** Does your full-time employment agreement have an IP-assignment, moonlighting, or outside-activity clause? Has your employer approved your client work in writing? (LC-02)
 

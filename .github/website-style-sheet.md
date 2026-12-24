@@ -24,7 +24,7 @@ Use it as the shared style baseline for implementation tasks, design decisions, 
 - Improve readability by tuning shades, opacity, and surface contrast instead of changing hue identity.
 - Avoid pure black on pure white extremes for large reading surfaces.
 - Ensure text/background contrast remains accessible.
-- Update tokens in one place first (`src/app/assets/styles/colors.css`) before component-level overrides.
+- Update tokens in one place first (`src/app/assets/styles/tokens.css`) before component-level overrides.
 
 ## Typography Guidance
 
@@ -45,13 +45,6 @@ Use it as the shared style baseline for implementation tasks, design decisions, 
 - Blog posts should support readable article layouts with TOC, publish/update dates, and author context.
 - Project pages should emphasize outcomes, role, and technical decisions.
 - Maintain consistent internal linking between related posts and projects.
-
-## Modernization Priorities
-
-1. Establish foundational pages: Home, About, Projects, Blog, Contact.
-2. Improve readability and visual hierarchy before advanced animations.
-3. Implement full blog SEO capabilities (taxonomy, structured metadata, sitemap/RSS support).
-4. Refine color comfort and contrast after base layout and typography improvements are in place.
 
 ## Change Control
 

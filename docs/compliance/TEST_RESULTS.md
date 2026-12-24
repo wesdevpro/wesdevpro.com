@@ -1,6 +1,6 @@
 # Test Results
 
-**Date:** 2026-12-07. Only tests actually run are marked as passed. Node isn't on the Windows PATH this session, and by standing preference the owner runs npm commands. So **no npm script, build or browser test was executed during this audit.**
+**Date:** 2026-12-07. Only tests actually run are marked as passed. Node isn't on the Windows PATH this session, and by standing preference the owner runs npm commands. So no npm script, build or browser test was executed *during the audit itself*. Results from CI and the browser probe that followed are under "Executed after commit".
 
 ## Executed
 
@@ -16,24 +16,22 @@
 | E8 | Secret scan of tracked files | `git ls-files` plus a credential-pattern `grep` | **Pass**: none |
 | E9 | Repository visibility | `gh repo view` | Public, no LICENSE |
 
-E3 to E5 test the patterns, not `check-dist.mjs` itself.
+E3 to E5 tested the patterns before the script itself had run. C1 below covers the script.
 
-## Owner to run (not executed)
+## Executed after commit
 
-```sh
-cd src
-npm run lint
-npm run generate
-npm run check    # must still print "0 problems", with the new rules active
-```
+| # | Test | Method | Result |
+|---|---|---|---|
+| C1 | `npm run lint`, `build`, `generate` and `check` (with the new rules) | GitHub Actions "Website Build Test" on `f69ff91` and `ce81c49` | **Pass** on both |
+| C2 | CSP violations and console errors, every page plus client-side navigation, with the enforced CSP | Headless Chrome probe (docs/QA_REPORT.md, section 2c) | **Pass**: 0 findings after the contact-form fix |
+| C3 | `/third-party-notices.txt` and `/fonts/licenses/FontAwesome-Free-LICENSE.txt` served in production | `curl -I` against https://wesdevpro.com, 2026-12-07 | **Pass**: 200, `text/plain; charset=UTF-8` |
+
+## Still to run (owner)
 
 | # | Test | Expected |
 |---|---|---|
-| O1 | `npm run lint` | Clean (`check-dist.mjs` and `contact.vue` were edited) |
-| O2 | `npm run generate` then `npm run check` | 0 problems |
 | O3 | Negative test of the guard: temporarily add `<script src="https://www.googletagmanager.com/gtag/js">` via `useHead` in `app.vue`, regenerate, run check | FAIL lines for the unregistered host and the tracker signature. Revert afterwards. |
-| O4 | `/contact`: the submit hint shows the privacy link; keyboard focus order is unchanged | Pass |
-| O5 | `/third-party-notices.txt` and `/fonts/licenses/FontAwesome-Free-LICENSE.txt` load on the deploy preview | 200, `text/plain` |
+| O4 | `/contact`: the submit hint shows the privacy link; keyboard focus order is unchanged. The form was rebuilt in `ce81c49`, so recheck. | Pass |
 | O6 | Production storage check (COOKIE_INVENTORY.md, "Production verification") | No cookies; only the two localStorage key families |
 | O7 | Production network check: third-party hosts | Only the Cloudflare beacon (if enabled) and GitHub avatars |
 | O8 | Accessibility matrix and Lighthouse | Per docs/QA_REPORT.md, sections 3-4 |

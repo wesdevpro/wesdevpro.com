@@ -13,16 +13,16 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 - [ ] Every heading is Space Grotesk, weight 600/700, `letter-spacing: -0.02em`.
 - [ ] Body, nav, buttons, inputs are Inter; body line-height 1.7, prose 1.72, `text-wrap: pretty`.
 - [ ] Inconsolata appears only in code and worked arithmetic, never in labels or metadata.
-- [ ] No fourth (script/serif/display) face anywhere — the emphasis word reuses Inconsolata, not a new family.
+- [ ] No fourth (script/serif/display) face anywhere.
 - [ ] Title Case on headings/nav/buttons; sentence case in body.
 - [ ] Sizes come from the `--step-*` clamps or the editorial reading scale (`--text-*`), not one-off values.
 
-## Signatures
+## Generated-design marks
 
 - [ ] Sections open with a plain heading: no label above it, no uppercase, no slash.
 - [ ] No tag pills, link arrows, card grids or cards inside cards.
 - [ ] No decorative motif, badge shape or ornament.
-- [ ] `.emphasis` (the mono-word-in-headline treatment) appears **at most once per page**. Twice is a bug.
+- [ ] No headline singles out one word in another color or typeface.
 
 ## Color
 
@@ -55,7 +55,7 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 ## Content & assets
 
 - [ ] First person, no emoji, no exclamation marks, no hype.
-- [ ] Forward CTAs use the ASCII arrow `->`.
+- [ ] Links and buttons carry no arrow and say where they go.
 - [ ] The mark SVG is unmodified and unrecolored. `NavBrand` composes the mark alongside a live-text wordmark (Space Grotesk) rather than the flattened lockup image — fixed brand-ink hex in light mode, site ink/accent tokens in dark mode, no background chip. Icons are Font Awesome `fas`/`fab`, functional only.
 
 ## Editorial

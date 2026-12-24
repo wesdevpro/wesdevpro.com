@@ -15,7 +15,7 @@ it reaches the site.
 - **One conversion:** a qualified project inquiry from a small-business owner. Its headline
   metric is qualified inquiries per month, then inquiry-to-project rate. Traffic is not the
   goal.
-- **One path:** any page → "Start a Project ->" → `/contact` → an email composed in the
+- **One path:** any page → "Start a Project" → `/contact` → an email composed in the
   visitor's own mail app (`mailto:`), with a copy-and-send fallback. No backend stores
   anything. `?service=<slug>` and `?need=` preselect fields.
 - **Message order** on any page: outcome, how, proof, risk reversal, action
@@ -63,7 +63,7 @@ depends on a fact, an offer, or a tracking capability that does not exist.
 
 ## Levers
 
-- **CTA clarity:** one primary action per view, the label "Start a Project ->" or a specific
+- **CTA clarity:** one primary action per view, the label "Start a Project" or a specific
   destination, and a service-preselecting link where the page is about one service.
 - **Friction:** the form asks for three required fields. Adding a required field needs a
   reason stronger than curiosity; the mailto handoff is the largest known friction, and its
@@ -71,7 +71,7 @@ depends on a fact, an offer, or a tracking capability that does not exist.
 - **Risk reversal:** written scope before work, the client owns code and accounts, built to
   be handed over. These are real and belong near the action.
 - **Proof placement:** a dated, sourced figure or a real case study next to the claim it
-  supports, with `ProofStat` or `CaseStudyCard`.
+  supports, with `ProofStat` or `WorkItem`.
 - **Objections:** answered in prose or in the `/services` FAQ, in the buyer's terms.
 - **Qualification:** copy that helps a poor-fit visitor self-select out is working, not
   leaking.

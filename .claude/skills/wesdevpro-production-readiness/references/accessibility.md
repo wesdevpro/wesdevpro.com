@@ -12,12 +12,11 @@ quietly break.
 | Link color comes from the `a` rule in `styles.css`, which loads after `buefy.css` | `styles.css` | Moving the rule into `tokens.css`, where Bulma's default blue overrides it |
 | Links inside `p`, `li`, `td`, `dd`, `blockquote`, `figcaption` are underlined | `styles.css` | A scoped `text-decoration: none` on prose links |
 | Every interactive element shows the 2px `--focus-ring` at 2px offset, including `.input`, `.textarea`, `.select select` | `styles.css`, `tokens.css` | Bulma's `outline: none` outranking the global rule on a new control |
-| Pointer targets are at least 24x24 CSS px | e.g. `AuthorCard.vue` links | Small inline icon links |
+| Pointer targets are at least 24x24 CSS px | every link and button | Small inline icon links |
 | "Skip to content" link is the first focus stop and targets `#main-content` | `layouts/default.vue` | A new layout or wrapper without it |
 | Form fields are native controls with `<label for>`, `aria-invalid`, `aria-describedby` to a visible message; status regions take focus | `pages/contact.vue` | Swapping in `b-field`/`b-input`, which render empty on the server |
 | One `<h1>` per page, headings in order, sections labelled via `SectionHeader`'s `title-id` | every page | A decorative heading level chosen for size |
-| Every `<img>` has `alt`; decorative ones `alt=""`; figures have a separate caption | `MediaFrame.vue`, `Figure.vue` | Alt text copied from the caption |
-| Inline SVG diagrams carry `role="img"`, `<title>`, `<desc>` | `SystemsDiagram.vue` | A new diagram without them |
+| Every `<img>` has `alt`; decorative ones `alt=""`; figures have a separate caption | `MediaFrame.vue`, `CaseFigure.vue` | Alt text copied from the caption |
 | All motion is off under `prefers-reduced-motion`, including the page crossfade | `styles.css` and each animated component | A new transition without the media query |
 | Theme choice is user-controlled and both themes pass contrast | `ThemeToggle.vue`, `tokens.css` | A color added to one theme block only |
 

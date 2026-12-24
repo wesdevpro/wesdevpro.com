@@ -1,13 +1,13 @@
 # Implementation Log
 
-**Date:** 2026-12-07. **Mode:** audit, then implement. Only safe, reversible technical changes were made. No legal text was published. Nothing was deployed or committed. No dependencies were added.
+**Date:** 2026-12-07. **Mode:** audit, then implement. Only safe, reversible technical changes were made. No legal text was published. No dependencies were added. The owner committed and pushed the changes in `f69ff91`, so they're live. A later commit, `ce81c49`, enforced the CSP and rebuilt the contact form.
 
 ## Files changed
 
 | File | Change | Finding | Revert |
 |---|---|---|---|
 | `src/scripts/check-dist.mjs` | Added `ALLOWED_THIRD_PARTY_HOSTS`, `TRACKER_PATTERN` and `thirdPartyHosts()`. `check()` now fails a page that loads from an unregistered third-party host, contains a known tracker signature, or has no link to `/privacy`. | LC-10, LC-20 | Remove the added block and the three checks |
-| `src/app/pages/contact.vue:147` | The submit hint now ends with "The privacy notice covers what happens after you send it.", linking to `/privacy` | LC-13 | Delete the sentence |
+| `src/app/pages/contact.vue:152` (line 147 before `ce81c49`) | The submit hint now ends with "The privacy notice covers what happens after you send it.", linking to `/privacy` | LC-13 | Delete the sentence |
 | `src/public/fonts/licenses/FontAwesome-Free-LICENSE.txt` | **New.** Copied unchanged from `node_modules/@fortawesome/fontawesome-free/LICENSE.txt` (v7.3.1) | LC-05 | Delete the file |
 | `src/public/third-party-notices.txt` | **New.** Plain-text notices for the principal open-source components shipped to browsers, served at `/third-party-notices.txt` | LC-19 / THIRD_PARTY_NOTICES.md | Delete the file |
 | `docs/compliance/*.md` | **New.** 12 audit deliverables | n/a | n/a |

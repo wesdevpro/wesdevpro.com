@@ -20,7 +20,7 @@ FAQ answers, and JSON-LD text.
    - every banned word and phrase from the brand guidelines, case-insensitive;
    - em dashes in visitor-facing text (code comments are exempt);
    - exclamation marks, emoji, "we"/"our" as the business voice, third-person "Wesley";
-   - `→` where a CTA should use `->`; "Learn more", "Click here", "Get started" as labels.
+   - an arrow (`→` or `->`) on a link or button; "Learn more", "Click here", "Get started" as labels.
 3. **Claim audit.** List every factual claim: numbers, dates, client names, outcomes, stack
    details, credentials, prices, reply times, guarantees. Each one needs a source in the repo
    (a case study, `docs/QA_REPORT.md`, a dated figure with its origin) or a public one that

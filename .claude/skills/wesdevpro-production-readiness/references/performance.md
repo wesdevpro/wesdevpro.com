@@ -10,11 +10,10 @@ TBT 0 to 56ms (215ms on `/contact`), Performance 96 to 100. Known remaining weig
 | Mechanism | Where | Keep it by |
 |---|---|---|
 | Fully static HTML from `nuxt generate` | `nitro.preset: "netlify-static"` | No runtime server, no client-only rendering of above-the-fold content |
-| Three self-hosted variable fonts, latin subset, `font-display: swap`, preloaded | `public/fonts/`, `@font-face` in `tokens.css`, `app.head.link` in `nuxt.config.ts` | No fourth font file, no Google Fonts link (the CSP blocks it), preload list equal to the faces used above the fold |
-| Explicit `width`/`height` on every image; `loading="lazy"` below the fold, eager only for the LCP image | `MediaFrame.vue` (`eager` prop), `AuthorCard.vue`, `NavBrand.vue` | Any new `<img>` gets both dimensions; at most one eager image per page |
-| Hero illustration is inline SVG, not a raster | `SystemsDiagram.vue` | Keep diagrams as token-driven SVG |
+| Three self-hosted variable fonts, latin subset, `font-display: swap`, the two used above the fold preloaded | `public/fonts/`, `@font-face` in `tokens.css`, `app.head.link` in `nuxt.config.ts` | No fourth font file, no Google Fonts link (the CSP blocks it), preload list equal to the faces used above the fold |
+| Explicit `width`/`height` on every image; `loading="lazy"` below the fold, eager only for the LCP image | `MediaFrame.vue` (`eager` prop), `WorkItem.vue`, `NavBrand.vue` | Any new `<img>` gets both dimensions; at most one eager image per page |
 | Immutable one-year cache on hashed assets | `/_nuxt/*` header in `netlify.toml` | Don't move assets out of `_nuxt` or weaken the header |
-| Named vendor chunks | `manualChunks` in `nuxt.config.ts` | A large new dependency gets its own branch |
+| Named vendor chunks | `manualChunks` in `nuxt.config.ts` | A large new dependency gets its own branch. Buefy stays out: import its components one file at a time |
 | One third-party script, deferred | Cloudflare beacon in `app.vue` | Any second script is a compliance and performance decision, not a code change |
 | Direct 200 on every canonical URL | `autoSubfolderIndex: false` | Internal links and canonicals stay slashless |
 | `inlineStyles: false`, `cssMinify: "esbuild"` | `nuxt.config.ts` | Both work around upstream build failures; read the comments before touching |

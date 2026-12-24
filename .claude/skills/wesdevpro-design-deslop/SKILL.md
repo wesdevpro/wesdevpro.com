@@ -5,8 +5,7 @@ description: Audit a wesdevpro.com page, component, or design diff for generic A
 
 # Design deslop
 
-The house style is editorial and engineered: paper, ink, one teal accent, three type voices,
-two signatures. Its rules live in the `wesdevpro-style` skill; this skill is the audit that
+The house style is editorial and engineered: paper, ink, one teal accent and three typefaces. Its rules live in the `wesdevpro-style` skill; this skill is the audit that
 finds where a surface drifted from them toward a default template, and removes only that.
 
 ## Steps
@@ -30,13 +29,13 @@ adding decoration.
 
 | Tell | Here it usually means | Fix toward |
 |---|---|---|
-| Three equal cards in a row, each an icon, a heading and one line | A section with no content yet | `ProblemSolutionList`, prose at measure, or cut the section |
+| Three equal cards in a row, each an icon, a heading and one line | A section with no content yet | `.ruled` rows, prose at measure, or cut the section |
 | Bento grid of mixed tiles | Layout standing in for hierarchy | The 12-column grid with a prose column and a margin column |
 | Gradient, glow, blur, glass panel, radial wash | Decoration | Flat fill, 1px hairline, `--shadow-card` |
-| Pills, badges, chips used as ornament; an icon on every heading | Filler | The mono `.label`; icons only where they act |
+| Pills, badges, chips used as ornament; an icon on every heading | Filler | Plain text; icons only where they act |
 | Everything centered in one column | Template default | Asymmetric placement on the grid |
 | Uniform section padding, top to bottom | No stated importance | Padding that varies by weight |
-| A fourth typeface, or all-Inter with no mono voice | Lost type system | Space Grotesk, Inter, Inconsolata |
+| A fourth typeface, or all-Inter headings | Lost type system | Space Grotesk, Inter, Inconsolata |
 | Teal on many small elements | Diffuse accent | Fewer, larger placements |
 | Rounded-everything, soft wide shadows, hover scale | SaaS kit defaults | 3/6/10px radii, -1px lift |
 | Scroll reveals, looping or decorative motion | Motion as ornament | Motion only as the response to an action |
@@ -51,9 +50,8 @@ A pattern is **authored**, and stays, when any of these holds:
 
 - `wesdevpro-style` or `docs/BRAND_GUIDELINES.md` names it. Named exceptions include the
   navbar and mobile-menu translucency with `backdrop-filter`, `--gradient-media` on cover
-  placeholders, the single mono emphasis word per page, the pill on avatars and the theme
-  toggle, the fixed brand hex in `NavBrand`, the denser mono-forward `/buefy` page, and the
-  page crossfade and step transitions.
+  placeholders, the pill on avatars and the theme toggle, the fixed brand hex in `NavBrand`,
+  and the page crossfade and step transitions.
 - It does a job a visitor would miss: it carries state, conveys order, groups related
   controls, or is the affordance for an action.
 - A comment or a doc records an owner decision for it.
