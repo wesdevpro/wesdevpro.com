@@ -9,7 +9,7 @@
 | `public/images/wesdevpro-banner.jpg` | Yes | Default OG image | Owner's brand | OWNER CONFIRMATION REQUIRED | n/a | Confirm self-made |
 | `public/images/logo.png` | Yes | JSON-LD logo | Owner's brand | Owner (presumed) | n/a | Confirm |
 | `public/images/buefy-banner.png` | Yes | `/work/buefy` | Buefy project | Buefy project (MIT code; the brand mark isn't explicitly licensed) | Used to identify the project you maintain | Low risk |
-| `public/images/work/imagine-land-works/*.webp` | Yes | Homepage | Screenshots of imaginelandworks.com, taken 2026-12-24 | Client (site content and logo); site built by the owner | OWNER CONFIRMATION REQUIRED | Confirm the client agrees to be shown |
+| `public/images/work/imagine-land-works/*.webp` | Yes | Homepage | Screenshots of imaginelandworks.com, taken 2026-12-24 | Client (site content and logo); site built by the owner | Shown with the client's agreement | OK (confirmed by the owner 2026-12-24) |
 | `public/favicon.ico`, `favicon.svg` | Yes | Site icon | Owner's brand | Owner (presumed) | n/a | Confirm |
 | `public/NoAvatar.svg`, `app/assets/images/NoAvatar.svg` | Yes | Author fallback | UNKNOWN | UNKNOWN | UNKNOWN | Low (generic glyph); confirm or replace |
 | `app/assets/images/wesdevpro-profile-logo.svg`, `wesdevpro-text.svg` | Yes | `NavBrand.vue` | Owner's brand | Owner (presumed) | n/a | Confirm |

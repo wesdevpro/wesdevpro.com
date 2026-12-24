@@ -3,7 +3,7 @@
     <div class="home-about">
       <p>I'm a software engineer in South Carolina. I work full-time in financial technology, where software has to be correct and secure before it ships. I take on a small number of client projects alongside it.</p>
       <p>There is no account manager between us. If something changes the price or the schedule, I tell you when I find it, and we agree on it before I keep going.</p>
-      <p>You own the code, the domain, the hosting and every account. I document what I build so another developer can take it over.</p>
+      <p>At handover you get the code and the accounts, and the written scope lists exactly what is included. I document what I build so another developer can take it over.</p>
       <p class="home-about__links">
         <NuxtLink to="/about">Read more about me</NuxtLink>
         <NuxtLink to="/services#process">See how a project runs</NuxtLink>

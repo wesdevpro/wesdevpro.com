@@ -10,6 +10,7 @@ Branch `feat/homepage-real-work`. No dependency changes.
 - **Imagine Land Works:** the Work page card and the case study show the client's home page, and the case study describes the price estimator.
 - **Accessibility:** form fields have a visible border, the keyboard focus ring shows on the contact band, and the calculator announces every change to screen readers.
 - **Design:** the homepage no longer uses slash labels, numbered services or a highlighted headline word. The header button and the contact band drop their arrows on every page.
+- **Ownership:** the homepage and service pages all say the code and accounts pass to the client at handover, as listed in the written scope.
 - **Photo:** the unused portrait is deleted from the repository.
 
 ## Unreleased: copy and code cleanup (2026-12-24)
