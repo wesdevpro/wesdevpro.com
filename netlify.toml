@@ -4,7 +4,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "26"
   # The Cloudflare Web Analytics token is the cfBeaconToken default in
   # src/nuxt.config.ts. NUXT_PUBLIC_CF_BEACON_TOKEN in the Netlify UI
   # overrides it; leave that unset.
