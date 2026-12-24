@@ -19,7 +19,7 @@
       <p>Other people's applications run on it, so an update must not break them. I also have to live with decisions made years before I showed up. Every shortcut comes back as somebody else's bug report.</p>
 
       <p class="about__actions">
-        <NuxtLink to="/contact" class="button is-primary is-medium">Start a Project</NuxtLink>
+        <NuxtLink to="/contact" class="button is-primary is-medium">Discuss Your Project</NuxtLink>
         <a href="https://github.com/wesdevpro" rel="me noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/wesdevpro" rel="me noopener">LinkedIn</a>
       </p>

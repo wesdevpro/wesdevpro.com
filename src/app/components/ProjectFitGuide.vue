@@ -55,7 +55,7 @@
                   <q>{{ need.starter }}</q>
                 </p>
                 <div class="fit-result__actions">
-                  <NuxtLink :to="contactLink" class="button is-primary">Start a Project</NuxtLink>
+                  <NuxtLink :to="contactLink" class="button is-primary">Discuss Your Project</NuxtLink>
                   <NuxtLink v-if="service" :to="service.path" class="button is-light">Read About {{ service.title }}</NuxtLink>
                 </div>
                 <button type="button" class="fit-guide__back" @click="reset">Start Over</button>

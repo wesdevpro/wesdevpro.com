@@ -30,9 +30,10 @@ Publish only what exists today. Future directions such as maintenance plans, pac
 | "I build AI tools and automation for small businesses." (previous) | High | Medium | Medium | It leads with "AI", which the owner chose not to sell as a standalone service, and it attracts tire-kickers. |
 | "Custom software, integrations, and websites for small businesses." | High | Low | Medium | Accurate but reads as a list of services. |
 | "I build software that takes the repetitive work off your team's plate." (previous) | High | High | High | It names an outcome, but doesn't say who is speaking or that websites are part of the work. |
-| **"I'm Wesley Ford. I build software and websites for small businesses."** | High | High | High | **Selected.** A person, what they do and who for, in one breath. |
+| "I'm Wesley Ford. I build software and websites for small businesses." (previous) | High | High | Medium | It introduces a person, so the site read as a portfolio instead of a business. |
+| **"Software built around your business."** | Medium | Medium | High | **Selected, December 2026.** It leads with the customer. On its own it could belong to another firm, so the supporting line must name what is sold, who it's for, and who does the work. |
 
-**Supporting line (selected):** "If your team retypes the same information every week, or your website is hard to update, I can help. You talk to me from the first call to launch, and I write the code."
+**Supporting line (selected):** "Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them."
 
 The brief's line stays useful as an internal north star, but not as copy.
 
@@ -42,7 +43,7 @@ The brief's line stays useful as an internal north star, but not as copy.
 2. **How:** custom software, systems integration, web development.
 3. **Proof:** Buefy maintainership (dated download figures), professional engineering, the Imagine Land Works site.
 4. **Risk reversal:** written scope first, you own everything, built to be handed over.
-5. **Action:** "Start a Project".
+5. **Action:** "Discuss Your Project", with "Explore Services" beside it on the homepage.
 
 ### AI messaging rule
 
@@ -52,7 +53,8 @@ AI is a tool I use, not a product I sell. Mention it inside services and example
 
 These rules apply alongside `.claude/skills/writing/SKILL.md` and `wesdevpro-style/references/voice.md`:
 
-- **First person singular**, always. Direct address ("you") for the reader.
+- **Business first, then "I".** Describe services, deliverables and process with the business, the software or "you" as the subject. Use "I" where Wesley is personally accountable or speaks from experience: About, case studies, the blog, and what happens to a message. Never "we", which implies a team.
+- **The name** is lowercase "wesdevpro". Don't start a sentence with it.
 - **Plain English.** Explain it the way you would to a business owner across a table. Name the technology only when it helps the buyer decide.
 - **Understated.** No hype, no exclamation marks, no superlatives, no emoji.
 - **Complete sentences,** of medium length. No fragment bullet lists in prose.
@@ -81,11 +83,11 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 
 | Element | Rule |
 |---|---|
-| Color | Paper (warm off-white, about 75%), ink (near-black and logo navy, about 20%), teal accent (about 5%, concentrated). Light and dark themes come from one token set. |
+| Color | Paper (warm off-white) for reading, ink (near-black) for text, teal for actions. The logo's navy fills the homepage hero and the closing contact band, the same in both themes. |
 | Type | Space Grotesk for headings, Inter for body and UI, Inconsolata for code and worked arithmetic only. No fourth face. |
 | Headings | A plain heading, with no label above it. No uppercase labels, slash prefixes, numbering that isn't a sequence, tag pills or trailing arrows (removed December 2026). |
-| Identity | The diamond logo, teal, and screenshots of real work. Nothing decorative stands in for them. |
-| Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients. The closing contact band is the same dark teal in both themes. |
+| Identity | The diamond logo at large scale on navy, on the homepage and share cards. Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
+| Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients. |
 | Motion | 140 to 240ms, `cubic-bezier(0.2,0,0,1)`, no loops, no parallax. Reduced motion is respected. |
 | Icons | Font Awesome, functional only. |
 

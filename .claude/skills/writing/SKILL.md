@@ -28,16 +28,14 @@ itself.
 
 ## 1. Point of view — the one house rule
 
-**Write in first person ("I"), always.** This is Wesley's personal site, and the on-page copy
-already establishes that voice —
-[about.vue](../../../src/app/pages/about.vue): *"I am Wesley Ford... I currently work in
-fintech..."*, [wesdevpro.com.md](../../../src/content/projects/wesdevpro.com.md): *"wesdevpro.com
-is the central platform for **my** engineering brand."*
+**The business comes first on service pages; "I" is for accountability.** wesdevpro is a business
+that Wesley Ford runs, so services, deliverables and process are described with the business, the
+software or "you" as the subject. Write "Your website, customer list, and accounting share data",
+not "I connect your tools".
 
-Some past content drifted into third person (`Wesley's interest in development began...` in
-the since-deleted `introduction-post.md`; `Wesley helped create Analyst...` in `analyst.md`). That drift is a defect
-to fix when touched, not a second acceptable style — don't extend it into new content, and prefer
-converting a paragraph to first person over leaving it inconsistent when editing nearby text.
+Use "I" where Wesley is personally accountable or speaks from experience: About, case studies, blog
+posts, and what happens to a message. Never "we", which implies a team, and never third person about
+Wesley in a post. Don't start a sentence with the lowercase name "wesdevpro".
 
 ## 2. Sentence structure
 
@@ -141,7 +139,7 @@ honest gap, especially in a personal/professional-brand piece where the details 
 
 ## Self-check before finishing
 
-- [ ] First person throughout
+- [ ] Business or "you" as the subject for services; "I" for accountability and experience; never "we"
 - [ ] Every sentence has a subject and a verb
 - [ ] No more than 0-2 short sentences per paragraph
 - [ ] No section header is a preview/pronouncement with nothing under it yet

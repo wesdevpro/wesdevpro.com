@@ -1,6 +1,6 @@
 # Copy voice
 
-First person, understated in delivery, confident in substance. Leads with the outcome for a small business, then how, then proof. The point of view is **integration**: making parts work together so a team stops retyping, chasing, and working around gaps.
+Understated in delivery, confident in substance. Leads with the outcome for a small business, then how, then proof. The point of view is **integration**: making parts work together so a team stops retyping, chasing, and working around gaps.
 
 **Precedence:** `docs/BRAND_GUIDELINES.md` and the `writing` skill win over this file on wording. Their banned-word list is stricter than anything here, and `npm run check` fails a build with an em dash in visible text.
 
@@ -12,7 +12,7 @@ Talk about the work the business stops doing by hand, not about features.
 
 ## Rules
 
-- **First person singular:** "I build", "I'm Wesley Ford", "I work full-time in financial technology". Never "we". The reader is "you".
+- **Business first, then "I":** the business, the software or "you" is the subject for services and process. "I" is for accountability and experience. Never "we".
 - **No hype:** no exclamation marks, no superlatives, no growth-marketing language, no emoji. Calm delivery, sharp substance.
 - **Subject split, not a color rule:** most copy is about custom software, integrations, and websites for small businesses; Buefy maintainership and fintech engineering appear as proof of range and care. This has no relationship to the color system's paper/ink/accent split (`SKILL.md`).
 - **Casing:** Title Case for page titles, section headings, nav items, button labels. Sentence case for body and subtitles.
@@ -22,20 +22,19 @@ Talk about the work the business stops doing by hand, not about features.
 - **Links and buttons:** specific labels with no arrow, such as "Read about my work on Buefy".
 - **Vocabulary:** integrate, connect, automate, hand over, maintain, document, written scope, across the stack. Out: seamless, dependable, clear, clarity, reliability, maintainability, leveraging, and the rest of the banned list in `docs/BRAND_GUIDELINES.md`.
 - **Hedges:** don't lean on "genuinely", "honestly", or "actually". The sentence should carry the weight on its own.
-- **Contact framing:** email `wes@wesdevpro.com`, framed as "Start a Project" for small businesses. Not "Let's Connect", and not a job-seeker's "open to roles".
+- **Contact framing:** email `wes@wesdevpro.com`, framed as "Discuss Your Project" for small businesses. Not "Let's Connect", and not a job-seeker's "open to roles".
 - **Facts:** never invent clients, numbers, testimonials, prices, reply times, or certifications. A figure carries its date and source or it doesn't appear.
 
 ## Examples
 
-- Hero (live): "I build software that takes the repetitive work off your team's plate."
-- Hero subtitle (live): "I build custom tools, connect the systems you already use, and make websites that bring in inquiries."
-- Contact (live): "Tell me about the business and what it needs."
+- Hero: "Software built around your business."
+- Hero subtitle: "Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them."
 
 ## Off-brand — rewrite on sight
 
 - "🚀 Let's build something amazing!" → "Tell me what you need built."
 - "Blazing-fast, world-class solutions" → say what the software does for the business, in one sentence.
-- "We help teams..." (agency plural) → first person, singular.
+- "We help teams..." (agency plural) → say what the customer gets.
 - "Learn more" (vague) → name the destination: "Read about my work on Buefy".
 
 ## Banned register — luxury vocabulary

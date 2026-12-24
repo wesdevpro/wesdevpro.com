@@ -3,7 +3,7 @@
     <div class="wrap contact-layout">
       <div class="contact-layout__intro">
         <SectionHeader
-          title="Start a Project"
+          title="Discuss Your Project"
           subtitle="Tell me what your business does and what you need. A few sentences is enough."
           level="h1"
         />
@@ -395,9 +395,9 @@ async function editMessage() {
 }
 
 useSeoMeta({
-  title: 'Contact: Start a Project',
+  title: 'Contact: Discuss Your Project',
   description: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. You get a written scope and price before any work starts.',
-  ogTitle: 'Contact: Start a Project · wesdevpro',
+  ogTitle: 'Contact: Discuss Your Project · wesdevpro',
   ogDescription: 'Tell me about your business and what you need built: custom software, a systems integration, or a website. You get a written scope and price before any work starts.',
   ...ogImageMeta(),
 })

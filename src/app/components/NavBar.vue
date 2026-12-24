@@ -5,7 +5,7 @@
          <!-- Phones and tablets: the menu collapses behind the burger, so the
               primary CTA sits in the always-visible brand bar instead. -->
          <div class="navbar-item site-navbar__cta-item site-navbar__cta-item--touch is-hidden-desktop">
-            <NuxtLink to="/contact" class="button is-primary is-small site-navbar__cta">Start a Project</NuxtLink>
+            <NuxtLink to="/contact" class="button is-primary is-small site-navbar__cta"><span class="site-navbar__cta-long">Discuss Your Project</span><span class="site-navbar__cta-short">Contact</span></NuxtLink>
          </div>
       </template>
       <!-- Buefy's own burger is a link with a button role; a real button
@@ -27,7 +27,7 @@
       <template #end>
          <SiteSearch />
          <b-navbar-item tag="div" class="site-navbar__cta-item is-hidden-touch">
-            <NuxtLink to="/contact" class="button is-primary site-navbar__cta">Start a Project</NuxtLink>
+            <NuxtLink to="/contact" class="button is-primary site-navbar__cta">Discuss Your Project</NuxtLink>
          </b-navbar-item>
          <ThemeToggle />
       </template>
@@ -41,7 +41,7 @@ import { BNavbar, BNavbarItem } from "buefy/dist/esm/navbar";
 </script>
 
 <style scoped>
-/* The primary CTA lives in the nav so "Start a Project" is one tap away on
+/* The primary CTA lives in the nav so contact is one tap away on
    every page: in the menu on desktop, in the brand bar on touch screens. */
 .site-navbar__cta-item {
   padding-block: 0;
@@ -55,6 +55,21 @@ import { BNavbar, BNavbarItem } from "buefy/dist/esm/navbar";
 .site-navbar__cta-item--touch {
   margin-left: auto;
   padding-right: 0;
+}
+
+.site-navbar__cta-short {
+  display: none;
+}
+
+/* The full label doesn't fit next to the logo and burger on narrow phones. */
+@media (max-width: 379px) {
+  .site-navbar__cta-long {
+    display: none;
+  }
+
+  .site-navbar__cta-short {
+    display: inline;
+  }
 }
 
 /* Under 360px the logo, button and burger need more room than the bar has,

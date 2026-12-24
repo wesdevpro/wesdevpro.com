@@ -23,8 +23,9 @@ chips, sidenotes and highlighted words were deleted in December 2026; don't rebu
 - **Labels:** `.label` is Inter, semibold, sentence case. Never uppercase or monospace.
 - **Captions:** alt text describes the image for someone who can't see it. The caption says what it
   shows and why it matters. Neither replaces the other.
-- **Accent band:** full-width teal with `--color-band` and `--color-on-band`, the same in both
-  themes. One per page.
+- **Navy bands:** the homepage hero and the closing contact band use `--color-band`,
+  `--color-on-band` and `.button.on-band`, the same in both themes. Add `.bleed` so a section with
+  its own background reaches the window edges.
 - **Quotes:** no name until there is a real quote from a real person.
 - **Questions:** native `<details>`, so they work without JavaScript. Answers run 40 to 80 words.
 - **Logo:** `NavBrand` sets the diamond mark beside "wesdevpro" as live text in Space Grotesk. In the

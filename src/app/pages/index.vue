@@ -1,8 +1,9 @@
 <template>
   <div class="home-page">
     <HomeHero />
-    <HomeWork />
     <HomeServices />
+    <HomeWork />
+    <HomePrinciples />
     <HomeCalculator />
     <HomeAbout />
     <ContactHero />
@@ -11,10 +12,10 @@
 
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Custom Software and Automation for Small Businesses',
-  description: 'I build custom software, connect the systems you already use, and build websites that make it easy for customers to reach you. Based in South Carolina.',
-  ogTitle: 'Custom Software and Automation for Small Businesses · wesdevpro',
-  ogDescription: 'I build custom software, systems integrations, and websites for small businesses, and you work directly with me, the engineer who builds them.',
+  title: 'Custom Software and Websites for Small Businesses',
+  description: 'Custom applications, connected business systems, and websites for small businesses. You get a written scope and price first. Based in South Carolina.',
+  ogTitle: 'Custom Software and Websites for Small Businesses · wesdevpro',
+  ogDescription: 'Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them.',
   ...ogImageMeta(),
 })
 

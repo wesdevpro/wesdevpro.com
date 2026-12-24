@@ -36,7 +36,7 @@ const heading = computed(() => (isNotFound.value ? 'Page Not Found' : 'Something
 const links = [
   { to: '/services', label: 'Services', body: 'Custom software, systems integration, and websites for small businesses.' },
   { to: '/work', label: 'Work', body: 'Client work and the Buefy open source case study.' },
-  { to: '/contact', label: 'Start a Project', body: 'Tell me what you need built.' },
+  { to: '/contact', label: 'Discuss Your Project', body: 'Tell me what you need built.' },
   { to: '/', label: 'Home Page', body: 'Start from the beginning.' },
 ]
 

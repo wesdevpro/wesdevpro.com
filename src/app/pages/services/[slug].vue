@@ -6,7 +6,7 @@
           <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
           <SectionHeader :title="service.headline || service.title" :subtitle="service.summary" level="h1" />
           <p v-if="service.whoFor" class="service-hero__who">{{ service.whoFor }}</p>
-          <NuxtLink :to="contactHref" class="button is-primary is-medium">Start a Project</NuxtLink>
+          <NuxtLink :to="contactHref" class="button is-primary is-medium">Discuss Your Project</NuxtLink>
         </div>
         <figure v-if="service.image" class="service-hero__figure">
           <img
