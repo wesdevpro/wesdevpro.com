@@ -1,6 +1,6 @@
 <template>
   <header class="section-header">
-    <p class="section-header__eyebrow">{{ eyebrow }}</p>
+    <p v-if="eyebrow" class="section-header__eyebrow">{{ eyebrow }}</p>
     <component :is="level" :id="titleId" class="title section-header__title">{{ title }}</component>
     <p v-if="subtitle" class="section-header__subtitle">{{ subtitle }}</p>
   </header>
@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 interface Props {
-  eyebrow: string
+  eyebrow?: string
   title: string
   subtitle?: string
   level?: 'h1' | 'h2'
@@ -17,6 +17,7 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
+  eyebrow: undefined,
   subtitle: undefined,
   titleId: undefined,
   level: 'h2',

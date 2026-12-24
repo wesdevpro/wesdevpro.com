@@ -20,7 +20,7 @@
       <template #end>
          <SiteSearch />
          <b-navbar-item tag="div" class="site-navbar__cta-item is-hidden-touch">
-            <NuxtLink to="/contact" class="button is-primary site-navbar__cta">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
+            <NuxtLink to="/contact" class="button is-primary site-navbar__cta">Start a Project</NuxtLink>
          </b-navbar-item>
          <ThemeToggle />
       </template>

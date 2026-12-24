@@ -1,12 +1,10 @@
 <template>
   <div class="home-page">
     <HomeHero />
-    <HomeProof />
-    <!-- The problem made concrete: pick a job and do the arithmetic. -->
-    <WorkflowBench />
+    <HomeWork />
     <HomeServices />
-    <HomeFeaturedWork />
-    <HomeWhyMe />
+    <HomeCalculator />
+    <HomeAbout />
     <ContactHero />
   </div>
 </template>

@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 defineProps<{
-  eyebrow: string
+  eyebrow?: string
   title: string
   subtitle?: string
   titleId: string

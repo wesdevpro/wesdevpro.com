@@ -33,8 +33,6 @@ withDefaults(defineProps<Props>(), {
   color: var(--color-text-strong);
 }
 
-/* the large tile — deliberately not --text-display, which is reserved for
-   the homepage hero headline (once per site, see checklist.md) */
 .proof-stat--big .proof-stat__value {
   font-size: var(--text-h1);
   line-height: 1;

@@ -56,7 +56,7 @@ chose.
   explicitly and new entries default to on; the switch shows what the site
   does.
 - **concept**: adds the Concept label and keeps the entry off the homepage
-  (`HomeFeaturedWork.vue`).
+  (`HomeWork.vue`).
 - **offline**: hides the entry everywhere, and its page returns 404
   (`useContent.ts`). The build reads the flag and leaves offline entries out
   of the sitemap and robots rules (`nuxt.config.ts`), so no config edit is

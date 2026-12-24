@@ -2,12 +2,11 @@
     <AccentBand>
         <div class="home-contact">
             <div class="home-contact__message">
-              <p class="eyebrow">Contact</p>
               <h2 class="title is-2">{{ title }}</h2>
               <p class="subtitle is-5">{{ subtitle }}</p>
             </div>
             <div class="home-contact__action">
-              <NuxtLink :to="href" class="button is-primary is-medium home-contact__cta">{{ ctaLabel }} <span aria-hidden="true">-&gt;</span></NuxtLink>
+              <NuxtLink :to="href" class="button is-primary is-medium home-contact__cta">{{ ctaLabel }}</NuxtLink>
               <p class="home-contact__secondary">
                 Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
               </p>
@@ -28,7 +27,7 @@ withDefaults(defineProps<{
   title: 'Tell me what you need built.',
   // TODO(wesley): if you want to commit to a reply time or a free first call,
   // say so here. Neither is promised anywhere on the site yet.
-  subtitle: 'Describe the problem in a few sentences. I read every message myself, and the reply comes from me, not a sales team.',
+  subtitle: 'Describe the problem in a few sentences. I read every message myself and write the reply.',
   href: '/contact',
   ctaLabel: 'Start a Project',
 })

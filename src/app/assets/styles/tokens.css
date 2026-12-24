@@ -111,7 +111,8 @@
   --color-accent-soft:     #DCE9E7;
   --color-on-accent:       #FAF8F4;  /* type reversed out of accent bands */
   --color-link:            #00537F;  /* sits between logo navy and logo teal */
-  --color-focus:           #4D9993;
+  --color-focus:           #0F756D;
+  --color-border-control:  #7D7A73;  /* form fields: 3:1 on every surface they sit on (WCAG 1.4.11) */
 
   --color-primary-soft: var(--color-accent-soft); /* primary no longer has a distinct identity from accent */
   --color-shadow: color-mix(in srgb, var(--color-ink) 10%, transparent); /* alpha kept — compositing is the point (D6) */
@@ -179,6 +180,7 @@
     --color-on-accent:       #06231F;  /* dark type on bright teal — do NOT reverse white out of #2DD2BC, it's too bright to carry it */
     --color-link:            #5CC8DA;  /* 4.7:1 on dark surface-3 (WCAG AA) */
     --color-focus:           #64DECD;
+    --color-border-control:  #8C9094;
 
     --color-primary-soft: var(--color-accent-soft);
     --color-shadow: color-mix(in srgb, black 35%, transparent);
@@ -239,7 +241,8 @@
   --color-accent-soft:     #DCE9E7;
   --color-on-accent:       #FAF8F4;
   --color-link:            #00537F;
-  --color-focus:           #4D9993;
+  --color-focus:           #0F756D;
+  --color-border-control:  #7D7A73;  /* form fields: 3:1 on every surface they sit on (WCAG 1.4.11) */
 
   --color-primary-soft: var(--color-accent-soft);
   --color-shadow: color-mix(in srgb, var(--color-ink) 10%, transparent);
@@ -288,6 +291,7 @@
   --color-on-accent:       #06231F;
   --color-link:            #5CC8DA;  /* 4.7:1 on dark surface-3 (WCAG AA) */
   --color-focus:           #64DECD;
+  --color-border-control:  #8C9094;
 
   --color-primary-soft: var(--color-accent-soft);
   --color-shadow: color-mix(in srgb, black 35%, transparent);
@@ -343,7 +347,6 @@
   --text-h3:         1.5rem;    /* 24px */
   --text-h2:         2rem;      /* 32px */
   --text-h1:         2.75rem;   /* 44px  max on any article page */
-  --text-display:    3.5rem;    /* 56px  homepage hero only, once per site */
 
   /* --- Weights -------------------------------------------- */
   --weight-regular: 400; /* @kind other */

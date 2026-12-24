@@ -1,7 +1,7 @@
 ---
 title: Web Development
 headline: A Website That Explains What You Do and Makes It Easy to Hire You
-summary: "I design and build fast, accessible websites for small businesses, with a contact path that reaches you and search basics done properly."
+summary: "I design and build fast, accessible websites for small businesses, with clear pages, basic search setup, and an easy way for customers to reach you."
 seoTitle: Small Business Website Design in South Carolina
 whoFor: "For small businesses that need a real website, not a template with a logo swapped in. That includes businesses with no site yet, businesses whose current site is slow or hard to update, and businesses that get visitors but very few inquiries."
 problems:

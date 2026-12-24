@@ -1,12 +1,16 @@
 <template>
   <SplitSection
-    eyebrow="Services"
-    title="What I Build"
-    subtitle="Three kinds of work, each scoped and priced in writing before anything starts."
+    title="Services"
+    subtitle="You get the scope and price in writing before I start."
     title-id="home-services-title"
     class="home-services"
   >
-    <ServiceRows v-if="services" :services="services" />
+    <ul class="ruled">
+      <li v-for="service in services" :key="service.path">
+        <h3 class="home-services__title"><NuxtLink :to="service.path">{{ service.title }}</NuxtLink></h3>
+        <p>{{ service.summary }}</p>
+      </li>
+    </ul>
   </SplitSection>
 </template>
 
@@ -15,3 +19,18 @@
 // pages can't drift apart.
 const { data: services } = await useServices()
 </script>
+
+<style scoped>
+.home-services {
+  border-top: var(--border-hairline);
+}
+
+.home-services__title {
+  margin-bottom: var(--space-3xs);
+  font-size: var(--step-2);
+}
+
+.home-services p {
+  max-width: var(--measure-prose);
+}
+</style>

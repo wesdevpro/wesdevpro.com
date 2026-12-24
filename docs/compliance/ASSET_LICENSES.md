@@ -9,6 +9,7 @@
 | `public/images/wesdevpro-banner.jpg` | Yes | Default OG image | Owner's brand | OWNER CONFIRMATION REQUIRED | n/a | Confirm self-made |
 | `public/images/logo.png` | Yes | JSON-LD logo | Owner's brand | Owner (presumed) | n/a | Confirm |
 | `public/images/buefy-banner.png` | Yes | `/work/buefy` | Buefy project | Buefy project (MIT code; the brand mark isn't explicitly licensed) | Used to identify the project you maintain | Low risk |
+| `public/images/work/imagine-land-works/*.webp` | Yes | Homepage | Screenshots of imaginelandworks.com, taken 2026-12-24 | Client (site content and logo); site built by the owner | OWNER CONFIRMATION REQUIRED | Confirm the client agrees to be shown |
 | `public/favicon.ico`, `favicon.svg` | Yes | Site icon | Owner's brand | Owner (presumed) | n/a | Confirm |
 | `public/NoAvatar.svg`, `app/assets/images/NoAvatar.svg` | Yes | Author fallback | UNKNOWN | UNKNOWN | UNKNOWN | Low (generic glyph); confirm or replace |
 | `app/assets/images/wesdevpro-profile-logo.svg`, `wesdevpro-text.svg` | Yes | `NavBrand.vue` | Owner's brand | Owner (presumed) | n/a | Confirm |
@@ -18,7 +19,6 @@
 | `app/assets/images/tower.png` | **Repo only** | Nothing | **UNKNOWN** | UNKNOWN | UNKNOWN | **Delete or document** |
 | `app/assets/images/background.svg`, `hero-desk.svg` | **Repo only** | Nothing | **UNKNOWN**: possibly an illustration library | UNKNOWN | UNKNOWN | **Delete or document** |
 | `app/assets/images/LinkedIn-Banner.jpg` | **Repo only** | Nothing | Probably the owner's | Owner (presumed) | n/a | Delete if unused |
-| `app/assets/images/Me.jpg` | **Repo only** | Nothing (headshot removed 2026-12-07) | Owner's photo | Owner, or the photographer if professionally taken (UNKNOWN) | n/a | Delete if unused; check photographer rights before reuse |
 | `app/assets/images/brand-logo.png`, `full-logo.png`, `wesdevpro-full-logo*.svg` | **Repo only** | Nothing | Owner's brand | Owner (presumed) | n/a | Fine to keep |
 | `app/assets/images/github_logo.png` | **Repo only** | Nothing | GitHub, Inc. | GitHub (trademark) | GitHub's logo usage terms | **Delete** |
 | `.claude/skills/wesdevpro-style/assets/*.svg` | Repo only | Agent styling reference | Owner's brand | Owner | n/a | OK |
