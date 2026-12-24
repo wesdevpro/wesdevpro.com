@@ -8,7 +8,7 @@
         :meta="articleMeta"
       />
 
-      <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="`${visiblePost.name} banner`" eager />
+      <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" eager />
 
       <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
         <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
@@ -99,7 +99,6 @@ const relatedServices = computed(() =>
   (services.value ?? []).filter((service) => visiblePost.value && service.relatedWork?.includes(visiblePost.value.path))
 )
 
-
 const nextWork = computed(() => {
   const list = allWork.value
   if (!list || list.length < 2 || !visiblePost.value) return null
@@ -124,7 +123,7 @@ const articleMeta = computed(() => {
   // A handful of entries carry a known-placeholder date (dateVerified: false)
   // until a real one is confirmed — don't render it as if it were real.
   if (visiblePost.value.date && visiblePost.value.dateVerified !== false) {
-    items.push({ label: 'Updated', value: formatDate(visiblePost.value.date) })
+    items.push({ label: 'Published', value: formatDate(visiblePost.value.date) })
   }
   if (visiblePost.value.liveUrl) items.push({ label: 'Live Site', value: visiblePost.value.liveUrl.replace(/^https?:\/\//, ''), href: visiblePost.value.liveUrl })
   if (visiblePost.value.repoUrl) items.push({ label: 'Repository', value: 'View source', href: visiblePost.value.repoUrl })
@@ -148,7 +147,7 @@ function seoDescription(description?: string, concept?: boolean) {
 
 const ogImage = computed(() => ogImageMeta(
   visiblePost.value?.coverImage || DEFAULT_OG_IMAGE,
-  visiblePost.value?.coverImage ? `${visiblePost.value.name} cover image` : undefined,
+  visiblePost.value?.coverAlt ?? (visiblePost.value?.coverImage ? `${visiblePost.value.name} cover image` : undefined),
 ))
 
 useSeoMeta({

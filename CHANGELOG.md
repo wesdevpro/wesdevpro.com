@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: case studies with evidence (2026-12-24)
+
+Branch `feat/case-study-evidence`. No dependency changes.
+
+- **Imagine Land Works:** the case study shows the price estimator and the ZIP code check, and describes the service pages, town pages, guides and quote request form. Every feature was checked on the live site.
+- **Buefy:** the case study says who did what in the Vue 3 migration, crediting Kikuo Emoto for much of the component code. It adds the release record and one real bug fix, and drops an incorrect line about the Composition API.
+- **Case study pages:** the entry date is labelled "Published" instead of "Updated", cover images can carry their own description, and figures have captions.
+
 ## Unreleased: homepage built around real work (2026-12-24)
 
 Branch `feat/homepage-real-work`. No dependency changes.
