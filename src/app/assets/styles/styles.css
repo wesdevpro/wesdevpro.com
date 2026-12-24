@@ -109,7 +109,7 @@ pre:focus-visible,
 }
 
 /* Bulma's arrow takes the page's link color, too dark on the dark theme. */
-.select:not(.is-multiple, .is-loading)::after {
+.select:not(.is-multiple):not(.is-loading)::after {
   border-color: var(--color-text-strong);
 }
 

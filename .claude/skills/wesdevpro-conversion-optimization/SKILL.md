@@ -15,9 +15,9 @@ it reaches the site.
 - **One conversion:** a qualified project inquiry from a small-business owner. Its headline
   metric is qualified inquiries per month, then inquiry-to-project rate. Traffic is not the
   goal.
-- **One path:** any page → "Discuss Your Project" → `/contact` → an email composed in the
-  visitor's own mail app (`mailto:`), with a copy-and-send fallback. No backend stores
-  anything. `?service=<slug>` and `?need=` preselect fields.
+- **One path:** any page → "Discuss Your Project" → `/contact` → a form sent through the
+  Cloudflare Worker in `worker/` to Wesley's inbox, with a prefilled email as the fallback.
+  Neither the site nor the Worker stores anything. `?service=<slug>` and `?need=` preselect fields.
 - **Message order** on any page: outcome, how, proof, risk reversal, action
   (`docs/BRAND_GUIDELINES.md`, section 2).
 - **Proof that exists:** Buefy maintainership with dated download figures, professional
@@ -66,8 +66,7 @@ depends on a fact, an offer, or a tracking capability that does not exist.
 - **CTA clarity:** one primary action per view, the label "Discuss Your Project" or a specific
   destination, and a service-preselecting link where the page is about one service.
 - **Friction:** the form asks for three required fields. Adding a required field needs a
-  reason stronger than curiosity; the mailto handoff is the largest known friction, and its
-  replacement is a roadmap item, not a quick fix.
+  reason stronger than curiosity.
 - **Risk reversal:** written scope before work, the client owns code and accounts, built to
   be handed over. These are real and belong near the action.
 - **Proof placement:** a dated, sourced figure or a real case study next to the claim it

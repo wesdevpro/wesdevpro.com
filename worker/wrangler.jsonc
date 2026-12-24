@@ -1,0 +1,18 @@
+{
+  // The contact form's endpoint. See README.md before deploying.
+  "name": "wesdevpro-contact",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "forms.wesdevpro.com", "custom_domain": true }],
+  // The binding can only write to this inbox, whatever the code does.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "wes@wesdevpro.com",
+      "allowed_sender_addresses": ["forms@wesdevpro.com"]
+    }
+  ],
+  // Error codes only. Invocation logs would record visitors' requests.
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } }
+}

@@ -120,6 +120,10 @@ export default defineNuxtConfig({
       // keep the site on "Enable with JS Snippet installation" so automatic
       // injection doesn't count every visit twice.
       cfBeaconToken: "4ec03eed5f5745a2b45f00c631455d49",
+      // The contact form's Worker (worker/README.md) and its Turnstile site
+      // key, which is public by design.
+      contactEndpoint: "https://forms.wesdevpro.com/",
+      turnstileSiteKey: "",
       // Google Search Console verification tag value. Leave empty when the
       // site is verified by DNS instead (preferred).
       googleSiteVerification: "",
