@@ -1,5 +1,5 @@
 <template>
-  <SplitSection eyebrow="Common Questions" title="Frequently Asked Questions" title-id="faq-title" class="faq-section">
+  <SplitSection title="Common Questions" title-id="faq-title" class="faq-section">
     <div class="faq-list">
       <details v-for="item in items" :key="item.question" class="faq-item">
         <summary>{{ item.question }}</summary>
@@ -19,7 +19,6 @@ defineProps<{ items: FaqItem[] }>()
 </script>
 
 <style scoped>
-/* /services only, not Home — see the Density minimums for answer length (40-80 words). */
 .faq-list {
   border-top: var(--border-hairline);
 }
@@ -42,20 +41,12 @@ defineProps<{ items: FaqItem[] }>()
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
-.faq-item summary::after { /* reuse the eyebrow slash, rotated as a disclosure marker */
-  content: var(--label-marker);
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  transform: rotate(90deg);
-  transition: transform var(--dur-fast) var(--ease-standard);
+.faq-item summary::after {
+  content: "+";
+  color: var(--color-text-muted);
 }
 .faq-item[open] summary::after {
-  transform: rotate(0deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .faq-item summary::after {
-    transition: none;
-  }
+  content: "\2212"; /* minus sign */
 }
 .faq-item p {
   padding-bottom: var(--space-md);

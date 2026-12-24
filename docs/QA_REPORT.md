@@ -42,7 +42,7 @@ npm run preview
 Likely first-run issues to watch for:
 - **Lint needs `.nuxt/`:** `eslint.config.mjs` imports `.nuxt/eslint.config.mjs`, which `npm ci` creates via Nuxt's `prepare` postinstall. If lint says the file is missing, run `npx nuxt prepare` first. (`ProblemItem` was moved to `app/types/problem.ts` so no file imports a type from a `.vue` file.)
 - **`scripts/check-dist.mjs` globals:** a `/* global */` comment is included in case the Nuxt ESLint config flags `process`.
-- **Content schema:** a service with a malformed `problems` or `faq` item fails the content build with a Zod error naming the file.
+- **Content schema:** a service with a malformed `faq` item fails the content build with a Zod error naming the file.
 
 ## 2a. Static checks of the built `dist/` (executed 2026-12-05)
 

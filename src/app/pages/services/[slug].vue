@@ -1,94 +1,53 @@
 <template>
   <div v-if="service" class="service-page">
-    <section class="section service-hero">
-      <div class="wrap service-hero__grid">
-        <div class="service-hero__main">
+    <section class="section">
+      <div class="wrap service-hero" :class="{ 'service-hero--image': service.image }">
+        <div>
           <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
-          <SectionHeader
-            :eyebrow="service.title"
-            :title="service.headline || service.title"
-            :subtitle="service.summary"
-            level="h1"
-          />
-          <div class="service-hero__actions">
-            <NuxtLink :to="contactHref" class="button is-primary is-medium">Start a Project <span aria-hidden="true">-&gt;</span></NuxtLink>
-            <NuxtLink to="/work" class="button is-light is-medium">Explore My Work <span aria-hidden="true">-&gt;</span></NuxtLink>
+          <SectionHeader :title="service.headline || service.title" :subtitle="service.summary" level="h1" />
+          <p v-if="service.whoFor" class="service-hero__who">{{ service.whoFor }}</p>
+          <NuxtLink :to="contactHref" class="button is-primary is-medium">Start a Project</NuxtLink>
+        </div>
+        <figure v-if="service.image" class="service-hero__figure">
+          <img
+            class="home-shot"
+            :src="service.image.src"
+            :alt="service.image.alt"
+            :width="service.image.width"
+            :height="service.image.height"
+            fetchpriority="high"
+          >
+          <figcaption>{{ service.image.caption }}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <WorkflowBench v-if="slug === 'systems-integration'" />
+
+    <section class="section">
+      <div class="wrap service-body">
+        <div class="detail-page__prose service-body__prose">
+          <div class="content">
+            <ContentRenderer :value="service" />
           </div>
         </div>
-        <aside v-if="service.whoFor" class="service-who">
-          <p class="label label--accent">Who It's For</p>
-          <p>{{ service.whoFor }}</p>
+        <aside class="service-body__aside" aria-labelledby="service-included-title">
+          <h2 id="service-included-title" class="service-body__title">What's Included</h2>
+          <ul>
+            <li v-for="item in service.includes" :key="item">{{ item }}</li>
+          </ul>
+          <template v-if="service.excludes?.length">
+            <h3 class="service-body__subtitle">Priced Separately</h3>
+            <ul>
+              <li v-for="item in service.excludes" :key="item">{{ item }}</li>
+            </ul>
+          </template>
+          <p><NuxtLink to="/services#process">See how a project runs</NuxtLink></p>
         </aside>
       </div>
     </section>
 
-    <SplitSection eyebrow="Problems I Solve" title="What This Fixes" title-id="service-fixes-title" class="service-fixes">
-      <div class="content service-intro__prose">
-        <ContentRenderer :value="service" />
-      </div>
-      <ProblemSolutionList v-if="service.problems?.length" :items="service.problems" />
-    </SplitSection>
-
-    <section v-if="service.includes?.length" class="section service-deliverables" aria-labelledby="service-deliverables-title">
-      <div class="wrap service-deliverables__grid">
-        <div class="service-deliverables__main">
-          <SectionHeader eyebrow="Deliverables" title="What You Get" title-id="service-deliverables-title" />
-          <ul class="service-list">
-            <li v-for="item in service.includes" :key="item">{{ item }}</li>
-          </ul>
-        </div>
-        <div v-if="service.excludes?.length" class="service-deliverables__aside">
-          <p class="label">Scoped Separately</p>
-          <ul class="service-list service-list--muted">
-            <li v-for="item in service.excludes" :key="item">{{ item }}</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <SplitSection
-      v-if="service.useCases?.length"
-      eyebrow="Use Cases"
-      title="Typical Projects"
-      subtitle="These are typical examples of the work, not descriptions of specific client engagements."
-      title-id="service-use-cases-title"
-    >
-      <div class="use-cases">
-        <article v-for="useCase in service.useCases" :key="useCase.title" class="use-case">
-          <h3 class="use-case__title">{{ useCase.title }}</h3>
-          <p class="use-case__body">{{ useCase.body }}</p>
-        </article>
-      </div>
-    </SplitSection>
-
-    <WorkflowBench v-if="hasWorkflows" :service="slug" />
-
-    <ProcessSection />
-
     <FaqSection v-if="faqItems.length" :items="faqItems" />
-
-    <section v-if="relatedWork?.length" class="section" aria-labelledby="service-related-title">
-      <div class="wrap">
-        <SectionHeader eyebrow="Related Work" title="Projects Like This" title-id="service-related-title" />
-        <div class="related-work">
-          <CaseStudyCard
-            v-for="project in relatedWork"
-            :key="project.path"
-            :name="project.name"
-            :description="project.description"
-            :cover-image="project.coverImage"
-            :path="project.path"
-            :date="project.date"
-            :date-verified="project.dateVerified !== false"
-            :client="project.client"
-            :tags="project.tags"
-            :repo-url="project.repoUrl"
-            :concept="!!project.concept"
-            title-tag="h3"
-          />
-        </div>
-      </div>
-    </section>
 
     <ContactHero
       :title="`Talk to me about ${service.title.toLowerCase()}.`"
@@ -112,16 +71,7 @@ if (!service.value) {
 const slug = computed(() => route.path.split('/').pop())
 const contactHref = computed(() => `/contact?service=${slug.value}`)
 
-// The workflow bench appears on services that have illustrative workflows.
-const hasWorkflows = computed(() => workflows.some((item) => item.service.slug === slug.value))
-
 const faqItems = computed(() => service.value?.faq ?? [])
-
-const { data: visibleWork } = await useVisibleWork()
-const relatedWork = computed(() => {
-  const paths = service.value?.relatedWork ?? []
-  return (visibleWork.value ?? []).filter((item) => paths.includes(item.path))
-})
 
 // Each service has its own 1200x630 share card (public/images/og-<slug>.png).
 const ogImage = computed(() => ogImageMeta(`/images/og-${slug.value}.png`))
@@ -181,132 +131,93 @@ useHead(() => {
 </script>
 
 <style scoped>
-.service-hero__grid {
+.service-hero {
   display: grid;
   gap: var(--space-xl) var(--grid-gutter);
-  align-items: end;
+  align-items: center;
 }
 
-.service-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: var(--space-md);
+.service-hero__who {
+  max-width: var(--measure-lede);
+  margin-bottom: var(--space-md);
 }
 
-.service-who {
-  padding-top: var(--space-sm);
-  border-top: var(--keyline-width) solid var(--color-ink-deep);
-}
-
-.service-who p:last-child {
-  margin: 0.35rem 0 0;
-}
-
-.service-fixes {
-  padding-top: 0;
-}
-
-.service-intro__prose {
-  max-width: var(--measure-prose);
-  margin-bottom: var(--space-lg);
-}
-
-.service-deliverables {
-  border-top: var(--border-hairline);
-  border-bottom: var(--border-hairline);
-  background: var(--surface-raised);
-}
-
-.service-deliverables__grid {
-  display: grid;
-  gap: var(--space-xl) var(--grid-gutter);
-}
-
-.service-list {
-  list-style: none;
+.service-hero__figure {
   margin: 0;
-  padding: 0;
 }
 
-.service-list li {
-  position: relative;
-  padding: 0.6rem 0 0.6rem 1.4rem;
-  border-top: var(--border-hairline);
-}
-
-.service-list li::before {
-  content: var(--label-marker);
-  position: absolute;
-  left: 0;
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-}
-
-.service-list--muted li {
+.service-hero__figure figcaption {
+  margin-top: var(--figure-gap);
+  font-size: var(--step--1);
+  font-style: normal;
+  text-align: left;
   color: var(--color-text-muted);
 }
 
-.service-list--muted li::before {
-  color: var(--color-text-muted);
-}
-
-.use-cases {
+.service-body {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-lg) var(--space-xl);
+  gap: var(--space-xl) var(--grid-gutter);
 }
 
-/* A hairline rule above each use case. A left-side keyline here read as a
-   third signature next to the eyebrow slash and the top keyline. */
-.use-case {
-  border-top: var(--border-hairline);
-  padding-top: var(--space-sm);
+.service-body__prose {
+  min-width: 0;
 }
 
-.use-case__title {
-  margin-bottom: 0.4rem;
+.service-body__prose :deep(.content > div > .prose-heading:first-child) {
+  margin-top: 0;
+}
+
+/* These tables hold sentences, not figures, so they use the body face. */
+.service-body__prose .content :deep(table) {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+
+.service-body__prose .content :deep(th) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.service-body__prose .content :deep(:is(th, td):first-child) {
+  width: 40%;
+  padding-left: 0;
+}
+
+.service-body__title {
+  margin-bottom: var(--space-sm);
+  font-size: var(--step-2);
+}
+
+.service-body__subtitle {
+  margin: var(--space-md) 0 var(--space-2xs);
   font-size: var(--step-1);
 }
 
-.use-case__body {
-  margin: 0;
-  color: var(--color-text-muted);
+.service-body__aside ul {
+  margin: 0 0 var(--space-md);
+  padding-left: 1.2rem;
+  list-style: disc;
 }
 
-.related-work {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  gap: var(--space-lg);
+.service-body__aside li + li {
+  margin-top: var(--space-2xs);
 }
 
 @media (min-width: 1024px) {
-  .service-hero__grid,
-  .service-deliverables__grid {
+  .service-hero--image {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-body {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   }
 
-  .service-hero__main {
-    grid-column: 1 / span 8;
-  }
-
-  .service-who {
-    grid-column: 9 / span 4;
-  }
-
-  .service-deliverables__main {
+  .service-body__prose {
     grid-column: 1 / span 7;
   }
 
-  .service-deliverables__aside {
+  .service-body__aside {
     grid-column: 9 / span 4;
-    padding-top: calc(var(--step-4) * 2.6);
-  }
-}
-
-@media (max-width: 768px) {
-  .use-cases {
-    grid-template-columns: 1fr;
   }
 }
 </style>

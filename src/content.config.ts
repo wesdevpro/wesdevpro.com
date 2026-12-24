@@ -75,16 +75,16 @@ export default defineContentConfig({
         summary: z.string().optional(), // one-sentence outcome, used on cards and in meta descriptions
         seoTitle: z.string().optional(), // <title> for /services/<slug>, without the site suffix
         whoFor: z.string().optional(),
-        problems: z.array(z.object({
-          problem: z.string(),
-          solution: z.string(),
-        })).optional(),
+        // The screenshot beside the page heading; leave out for a text heading.
+        image: z.object({
+          src: z.string(),
+          alt: z.string(),
+          caption: z.string(),
+          width: z.number(),
+          height: z.number(),
+        }).optional(),
         includes: z.array(z.string()).optional(), // typical deliverables
         excludes: z.array(z.string()).optional(),
-        useCases: z.array(z.object({
-          title: z.string(),
-          body: z.string(),
-        })).optional(),
         faq: z.array(z.object({
           question: z.string(),
           answer: z.string(),

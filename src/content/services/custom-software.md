@@ -1,53 +1,56 @@
 ---
 title: Custom Software
-headline: Software Built Around the Way Your Business Already Works
-summary: "I build internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly, so your team stops working around the gaps."
+headline: Custom Software for Small Businesses
+summary: "I build internal tools, customer portals, and automations for the jobs off-the-shelf software handles badly."
 seoTitle: Custom Business Software for Small Businesses
-whoFor: "For businesses that have outgrown spreadsheets and email threads, or that pay for three tools when one built for the job would do. If your team keeps a process alive by copying data between screens, this is the service that replaces that work."
-problems:
-  - problem: "Your team runs a core process out of a shared spreadsheet that only one person fully understands."
-    solution: "I turn that process into a small web application with real records, permissions, and a history of who changed what."
-  - problem: "Staff spend hours each week retyping the same information into different places."
-    solution: "I build the tool so information is entered once and reaches every screen and report that needs it."
-  - problem: "You want to use AI on routine work, but you don't want it sending anything without a person checking it first."
-    solution: "I add AI where it saves real time, such as sorting requests or drafting replies, and keep a person approving the result before it goes anywhere."
-  - problem: "An old custom system still runs part of the business, and nobody wants to touch it."
-    solution: "I map what it does today, then rebuild or stabilize it in plain, documented code that another developer could take over."
+whoFor: "For businesses that have outgrown spreadsheets and email threads, or that pay for several tools when one built for the job would do."
 includes:
-  - "A written scope that says what the software will do, what it won't do, and what it costs before I write any code"
-  - "A web application your team can use from a browser, built on mainstream, well-supported technology"
-  - "AI features where they earn their place, with a person reviewing the output before anything is sent or saved"
-  - "Automated tests on the parts of the system that handle money, customer data, or anything else that must not break"
-  - "Handover documentation, the source code, and every account, so you own all of it outright"
+  - "A written scope that says what the software will do, what it won't do, and what it costs"
+  - "A web application your team uses in a browser"
+  - "Automated tests on the parts that handle money, customer data, or anything else that must not break"
+  - "The source code, accounts, and documentation listed in the scope, passed to you at handover"
 excludes:
-  - "Licensing fees for any third-party services the software depends on"
-  - "Native iOS or Android apps, which I scope separately if a browser-based tool won't do"
-useCases:
-  - title: "Intake and Job Tracking"
-    body: "A service business replaces a whiteboard and a spreadsheet with a simple tool that records each request, assigns it, and shows its status to anyone who needs it."
-  - title: "Customer Self-Service Portal"
-    body: "Customers log in to see their quotes, invoices, or project updates, which cuts down on the phone calls and emails asking for the same information."
-  - title: "Document Processing with Review"
-    body: "Incoming invoices or forms are read automatically and turned into draft records, and a staff member approves each one before it reaches the books."
-  - title: "Replacing a Fragile Legacy Tool"
-    body: "An internal system written years ago gets rebuilt on current technology, keeping the behavior the business depends on and dropping the parts nobody uses."
+  - "Fees for any third-party services the software depends on"
+  - "Native iOS or Android apps"
 faq:
-  - question: "How do you decide whether I need custom software at all?"
-    answer: "I start by looking for an existing product that solves the problem, because buying is usually cheaper than building. I only recommend custom software when the off-the-shelf options force your team into a worse process, cost more over a few years than a build would, or can't connect to the systems you already run."
-  - question: "How long does a custom software project take?"
-    answer: "It depends on the scope, so I don't quote a number before the first call. Larger systems are split into phases that each deliver something usable. You get a specific timeline in the written scope before any work starts, and I tell you early if anything changes it."
   - question: "Will I be locked in to working with you?"
-    answer: "No. You get the code, the hosting accounts, and the documentation at handover, and the written scope lists exactly what is included. I build on mainstream technology rather than anything exotic, so another developer can take over without needing me. You can keep me on for changes later, but that is your choice, not a requirement of the project."
+    answer: "No. You get the code, the hosting accounts, and the documentation at handover, and the written scope lists exactly what is included. I build on widely used technology, so another developer can take over. You can keep me on for changes later if you want to."
   - question: "How do you handle AI and sensitive business data?"
-    answer: "I only send data to an AI service when the task needs it, and I choose providers whose terms say they don't train on your data. Sensitive fields can be stripped out or kept on your own systems. Anything the AI produces is a draft that a person on your team reviews before it is sent or saved."
+    answer: "I only send data to an AI service when the task needs it, and I choose providers whose terms say they don't train on your data. Sensitive fields can be stripped out or kept on your own systems. A person on your team reviews anything the AI writes before it is sent or saved."
 relatedWork:
   - /work/buefy
 order: 1
 ---
 
-Most small businesses don't need a large software platform. They need one piece of software that does a specific job the way their team works, and that someone can still maintain five years from now. That is the kind of software I build.
+## Check Whether You Can Buy It First
 
-I keep the technology mainstream and the scope written down. You know what is being built, what it costs, and who owns it before I start, and you own all of it when I hand it over.
+Buying is usually cheaper than building, so I start by looking for a product that already does the job. If one fits, I'll tell you to buy it.
+
+Building makes sense when the products you can buy:
+
+- force your team into a worse way of working
+- cost more over a few years than a build would
+- can't connect to the systems you already run
+
+## Software I Can Build
+
+These are typical examples, not client projects.
+
+**Job tracking.** A small tool records each request, assigns it, and shows its status. It replaces the whiteboard, or the spreadsheet only one person understands.
+
+**A customer portal.** Customers log in to see their quotes, invoices, or project updates instead of calling to ask.
+
+**Document processing.** Software reads incoming invoices or forms and fills in a draft record. Someone on your team approves it before it reaches the books. You can [estimate the time this would save](/services/systems-integration#workflow-examples).
+
+**Replacing an old system.** I map what the system does today, then repair or rebuild it in documented code. It keeps what the business depends on and drops the parts nobody uses.
+
+## Fixing Software Other People Depend On
+
+I'm the lead maintainer of Buefy, a free library of interface parts that developers use in their own applications. When something breaks there, it breaks in other people's products.
+
+One recent bug could freeze every dialog on a page until the visitor reloaded it. [The fix](https://github.com/buefy/buefy/pull/4442) was a few lines. I added three tests that fail without it, so the same bug can't come back unnoticed.
+
+You can read more [about my work on Buefy](/work/buefy), including who else built it.
 
 <!-- TODO(wesley): set a starting price anchor once decided, then add
      startingPrice to the frontmatter above. -->

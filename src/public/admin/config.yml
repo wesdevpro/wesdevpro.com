@@ -154,22 +154,20 @@ collections:
       - { name: summary, label: Summary, widget: text, required: false, hint: "One sentence. Used on cards and as the meta description." }
       - { name: seoTitle, label: SEO title, widget: string, required: false, hint: "The <title>, without the site name." }
       - { name: whoFor, label: Who it is for, widget: text, required: false }
-      - name: problems
-        label: Problems
-        widget: list
+      - name: image
+        label: Heading image
+        widget: object
+        collapsed: true
         required: false
+        hint: "A screenshot beside the page heading. Only use one the client has approved."
         fields:
-          - { name: problem, label: Problem, widget: text }
-          - { name: solution, label: Solution, widget: text }
+          - { name: src, label: Path, widget: string, hint: "A path under /images/." }
+          - { name: alt, label: Description for screen readers, widget: string }
+          - { name: caption, label: Caption, widget: string }
+          - { name: width, label: Width, widget: number, value_type: int }
+          - { name: height, label: Height, widget: number, value_type: int }
       - { name: includes, label: Includes, widget: list, required: false }
       - { name: excludes, label: Excludes, widget: list, required: false }
-      - name: useCases
-        label: Use cases
-        widget: list
-        required: false
-        fields:
-          - { name: title, label: Title, widget: string }
-          - { name: body, label: Body, widget: text }
       - name: faq
         label: FAQ
         widget: list

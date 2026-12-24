@@ -5,35 +5,30 @@
         <div class="split__aside">
           <div class="split__aside-inner">
             <SectionHeader
-              eyebrow="Services"
               title="Software, Integrations, and Websites for Small Businesses"
-              subtitle="Three kinds of work, each scoped and priced in writing before anything starts. You work directly with me, the engineer who builds it."
+              subtitle="You get the scope and price in writing before I start, and you work directly with me."
               level="h1"
             />
           </div>
         </div>
         <div class="split__body">
-          <ServiceRows v-if="services" :services="services" heading-level="h2" detailed />
+          <ServiceRows v-if="services" :services="services" />
         </div>
       </div>
     </section>
 
     <ProjectFitGuide />
 
-    <SplitSection
-      eyebrow="Where AI Fits"
-      title="AI Is a Tool I Use, Not a Product I Sell"
-      title-id="services-ai-title"
-      class="services-ai"
-    >
+    <ProcessSection />
+
+    <SplitSection title="Where AI Fits" title-id="services-ai-title" class="services-ai">
       <div class="services-ai__body">
-        <p>I don't sell AI as a separate service, because it is rarely the whole answer. I add it inside custom software and integrations when it saves real time, such as sorting a busy inbox, reading invoices into draft records, or drafting routine replies.</p>
-        <p>Every AI feature I build keeps a person in the loop. The AI produces a draft, and someone on your team approves it before anything is sent, saved, or charged. I also keep sensitive data out of AI services unless the task needs it.</p>
-        <NuxtLink to="/#automation-examples">Try the Automation Calculator <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <p>I use AI inside custom software and integrations when it saves real time. It can sort a busy inbox, read invoices into draft records, or draft routine replies.</p>
+        <p>Someone on your team approves each draft before anything is sent, saved, or charged. I keep sensitive data out of AI services unless the task needs it.</p>
+        <p><NuxtLink to="/services/systems-integration#workflow-examples">See five examples in the Automation Calculator</NuxtLink></p>
       </div>
     </SplitSection>
 
-    <ProcessSection />
     <FaqSection :items="faqItems" />
     <ContactHero />
   </div>
@@ -49,20 +44,24 @@ const { data: services } = await useServices()
 // maintenance?" once those terms are decided.
 const faqItems = [
   {
+    question: 'How long does a project take?',
+    answer: 'It depends on the size of the job, so I don\'t quote a number before we talk. You get an estimate in the written scope before any work starts. Larger projects are split into phases that each deliver something you can use. If something changes the estimate, I tell you when I find it.',
+  },
+  {
     question: 'What happens if I\'m unavailable during the project?',
-    answer: 'I build in checkpoints, not one long silent stretch, so a slow week on your end doesn\'t stall things. I keep working on what I can and flag anything that\'s blocked. If you go quiet for an extended period, I pause the engagement rather than let it drift, and pick back up whenever you\'re ready.',
+    answer: 'I keep working on what I can and tell you what is waiting on you. If you go quiet for a long stretch, I pause the project and pick it back up when you\'re ready.',
   },
   {
     question: 'Who owns the code and content?',
-    answer: 'You do. At handover you get the source code, every account, and the content itself. The written scope lists exactly what is included. Nothing stays locked to me or to a platform you\'d need my help to leave. If you want another developer to take over later, they can, without calling me first.',
+    answer: 'You do. At handover you get the source code, the accounts, and the content, and the written scope lists exactly what is included. If you want another developer to take over later, they can do that without calling me first.',
   },
   {
     question: 'Is accessibility part of the build?',
-    answer: 'Yes, as a baseline, not an add-on. That means semantic HTML, keyboard navigation, sufficient color contrast in both light and dark themes, and alt text on every meaningful image. I test with a keyboard before calling a page done, not just by eye.',
+    answer: 'Yes, on every project. I build with semantic HTML, keyboard navigation, readable color contrast, and alt text on every meaningful image. I test each page with a keyboard before I call it done.',
   },
   {
     question: 'Do you work with businesses outside South Carolina?',
-    answer: 'Yes. I\'m based in South Carolina, but the work itself happens over video calls, email, and shared documents, so location rarely matters. Every client gets the same written scope, the same checkpoints along the way, and the same handover at the end, wherever the business happens to be.',
+    answer: 'Yes. I\'m based in South Carolina, but the work happens over video calls, email, and shared documents. The scope, checkpoints, and handover are the same wherever you are.',
   },
 ]
 
