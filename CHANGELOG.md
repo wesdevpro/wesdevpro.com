@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: business messaging and support terms (2026-12-24)
+
+Branch `feat/business-messaging`. No dependency changes.
+
+- **Services:** new answers on pricing, maintenance, repairs after launch, and reaching me during the workday. Pages describe what the customer gets instead of what I do.
+- **Web Development:** the Imagine Land Works page moved from the top to an example section, below the offer.
+- **About:** explains that wesdevpro is the business and that I'm the only person in it.
+- **Design:** Services, Work and About open with the homepage's navy and logo. Every case study and post ends with the contact band. Section headings share one size, dividing lines match the content width, and case study pictures are as wide as the text.
+- **Buefy case study on phones:** the download figures no longer appear twice in a row.
+- **Content manager:** the service "Heading image" field is gone, because no page uses it now.
+
 ## Unreleased: business-first homepage (2026-12-24)
 
 Branch `feat/business-homepage`. No dependency changes.

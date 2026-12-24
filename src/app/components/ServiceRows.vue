@@ -2,9 +2,11 @@
   <ul class="ruled">
     <li v-for="service in services" :key="service.path">
       <h2 class="service-row__title"><NuxtLink :to="service.path">{{ service.title }}</NuxtLink></h2>
-      <p>{{ service.summary }}</p>
-      <p v-if="service.whoFor" class="service-row__who">{{ service.whoFor }}</p>
-      <p v-if="service.startingPrice">Starting at {{ service.startingPrice }}</p>
+      <div>
+        <p>{{ service.summary }}</p>
+        <p v-if="service.whoFor" class="service-row__who">{{ service.whoFor }}</p>
+        <p v-if="service.startingPrice">Starting at {{ service.startingPrice }}</p>
+      </div>
     </li>
   </ul>
 </template>
@@ -34,5 +36,22 @@ p {
 
 .service-row__who {
   color: var(--color-text-muted);
+}
+
+/* The same four and eight columns as the split sections below it. */
+@media (min-width: 1024px) {
+  li {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+
+  .service-row__title {
+    grid-column: 1 / span 4;
+  }
+
+  li > div {
+    grid-column: 5 / span 8;
+  }
 }
 </style>

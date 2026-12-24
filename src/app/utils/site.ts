@@ -72,3 +72,9 @@ export function formatDate(date: string | Date, month: 'short' | 'long' = 'long'
     timeZone: 'UTC',
   })
 }
+
+/** The contact page, with the service chosen when a page relates to only one. */
+export function contactPath(services: { path: string }[]) {
+  const [only, ...others] = services
+  return only && !others.length ? `/contact?service=${only.path.split('/').pop()}` : '/contact'
+}

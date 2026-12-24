@@ -1,72 +1,77 @@
 <template>
-  <article v-if="visiblePost" class="detail-page case section">
-    <div class="wrap">
-      <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
-      <header class="detail-page__header case__header">
-        <h1 class="detail-page__title">{{ visiblePost.name }}</h1>
-        <p class="detail-page__description">{{ visiblePost.description }}</p>
-      </header>
+  <div v-if="visiblePost">
+    <article class="detail-page case section">
+      <div class="wrap">
+        <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
+        <header class="detail-page__header case__header">
+          <h1 class="detail-page__title">{{ visiblePost.name }}</h1>
+          <p class="detail-page__description">{{ visiblePost.description }}</p>
+        </header>
 
-      <div class="case__intro">
-        <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" eager />
-        <dl class="case__facts">
-          <div v-for="item in articleMeta" :key="item.label">
-            <dt class="label">{{ item.label }}</dt>
-            <dd>
-              <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.value }}</a>
-              <template v-else>{{ item.value }}</template>
-            </dd>
-          </div>
-        </dl>
+        <div class="case__intro">
+          <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" eager />
+          <dl class="case__facts">
+            <div v-for="item in articleMeta" :key="item.label">
+              <dt class="label">{{ item.label }}</dt>
+              <dd>
+                <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.value }}</a>
+                <template v-else>{{ item.value }}</template>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
+          <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
+        </div>
+
+        <div class="case__body">
+          <section class="detail-page__prose case__prose">
+            <div class="content">
+              <ContentRenderer :value="visiblePost" />
+            </div>
+          </section>
+
+          <!-- Figures stay beside the prose on desktop, always with their date
+               and source. -->
+          <aside v-if="visiblePost.stat" class="case__aside" aria-label="In numbers">
+            <div class="case__aside-inner">
+              <p class="label">In Numbers</p>
+              <ProofStat big :value="visiblePost.stat.value" :label="visiblePost.stat.label" />
+              <ProofStat v-if="visiblePost.secondaryStat" :value="visiblePost.secondaryStat.value" :label="visiblePost.secondaryStat.label" />
+              <p v-if="visiblePost.stat.asOf" class="case__aside-note">
+                Measured {{ formatDate(visiblePost.stat.asOf, 'short') }}<template v-if="visiblePost.stat.source"> from the {{ visiblePost.stat.source }}</template>.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="case__end">
+          <PullQuote
+            v-if="visiblePost.testimonial"
+            class="detail-page__testimonial"
+            :attribution="[visiblePost.testimonial.author, visiblePost.testimonial.business].filter(Boolean).join(', ')"
+          >
+            {{ visiblePost.testimonial.quote }}
+          </PullQuote>
+
+          <p v-for="service in relatedServices" :key="service.path">
+            <NuxtLink :to="service.path">Read about {{ service.title.toLowerCase() }}</NuxtLink>
+          </p>
+
+          <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
+            <NuxtLink :to="nextWork.path" class="detail-page__more-link">
+              Next: {{ nextWork.name }}
+            </NuxtLink>
+            <NuxtLink to="/work" class="detail-page__more-link detail-page__more-link--secondary">
+              All Work
+            </NuxtLink>
+          </nav>
+        </div>
       </div>
-
-      <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
-        <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
-      </div>
-
-      <div class="case__body">
-        <section class="detail-page__prose case__prose">
-          <div class="content">
-            <ContentRenderer :value="visiblePost" />
-          </div>
-        </section>
-
-        <!-- Figures stay beside the prose on desktop, always with their date
-             and source. -->
-        <aside v-if="visiblePost.stat" class="case__aside" aria-label="In numbers">
-          <div class="case__aside-inner">
-            <p class="label">In Numbers</p>
-            <ProofStat big :value="visiblePost.stat.value" :label="visiblePost.stat.label" />
-            <ProofStat v-if="visiblePost.secondaryStat" :value="visiblePost.secondaryStat.value" :label="visiblePost.secondaryStat.label" />
-            <p v-if="visiblePost.stat.asOf" class="case__aside-note">
-              Measured {{ formatDate(visiblePost.stat.asOf, 'short') }}<template v-if="visiblePost.stat.source"> from the {{ visiblePost.stat.source }}</template>.
-            </p>
-          </div>
-        </aside>
-      </div>
-
-      <div class="case__end">
-        <PullQuote
-          v-if="visiblePost.testimonial"
-          class="detail-page__testimonial"
-          :attribution="[visiblePost.testimonial.author, visiblePost.testimonial.business].filter(Boolean).join(', ')"
-        >
-          {{ visiblePost.testimonial.quote }}
-        </PullQuote>
-
-        <NextStepPanel :services="relatedServices" />
-
-        <nav v-if="nextWork" class="detail-page__more" aria-label="More work">
-          <NuxtLink :to="nextWork.path" class="detail-page__more-link">
-            Next: {{ nextWork.name }}
-          </NuxtLink>
-          <NuxtLink to="/work" class="detail-page__more-link detail-page__more-link--secondary">
-            All Work
-          </NuxtLink>
-        </nav>
-      </div>
-    </div>
-  </article>
+    </article>
+    <ContactHero title="Want something like this for your business?" :href="contactPath(relatedServices)" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -259,6 +264,14 @@ useHead(() => {
   margin: 0;
   font-size: var(--step--1);
   color: var(--color-text-muted);
+}
+
+/* The case study's own text already gives these figures, so small screens,
+   where the box would land right below them, leave it out. */
+@media (max-width: 1023px) {
+  .case__aside {
+    display: none;
+  }
 }
 
 .case__end {

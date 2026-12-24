@@ -129,7 +129,7 @@ changed.
 
 #### Optional objects
 
-`testimonial`, `stat`, `secondaryStat` and a service's `image` are optional, but their inner
+`testimonial`, `stat` and `secondaryStat` are optional, but their inner
 fields are required by the schema when the object is present. Decap
 validates required inner fields even when the object is empty, which made
 every case study unsaveable, so the inner fields are marked optional in

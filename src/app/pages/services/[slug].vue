@@ -1,27 +1,12 @@
 <template>
   <div v-if="service" class="service-page">
-    <section class="section">
-      <div class="wrap service-hero" :class="{ 'service-hero--image': service.image }">
-        <div>
-          <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
-          <SectionHeader :title="service.headline || service.title" :subtitle="service.summary" level="h1" />
-          <p v-if="service.whoFor" class="service-hero__who">{{ service.whoFor }}</p>
-          <NuxtLink :to="contactHref" class="button is-primary is-medium">Discuss Your Project</NuxtLink>
-        </div>
-        <figure v-if="service.image" class="service-hero__figure">
-          <img
-            class="home-shot"
-            v-bind="responsiveImage(service.image.src, '(min-width: 1024px) 50vw, 100vw')"
-            :src="service.image.src"
-            :alt="service.image.alt"
-            :width="service.image.width"
-            :height="service.image.height"
-            fetchpriority="high"
-          >
-          <figcaption>{{ service.image.caption }}</figcaption>
-        </figure>
-      </div>
-    </section>
+    <PageBand :title="service.headline || service.title" :subtitle="service.summary">
+      <template #breadcrumbs>
+        <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
+      </template>
+      <p v-if="service.whoFor" class="service-hero__who">{{ service.whoFor }}</p>
+      <NuxtLink :to="contactHref" class="button is-medium on-band service-hero__action">Discuss Your Project</NuxtLink>
+    </PageBand>
 
     <WorkflowBench v-if="slug === 'systems-integration'" />
 
@@ -51,7 +36,7 @@
     <FaqSection v-if="faqItems.length" :items="faqItems" />
 
     <ContactHero
-      :title="`Talk to me about ${service.title.toLowerCase()}.`"
+      :title="`Ask about ${service.title.toLowerCase()}.`"
       :href="contactHref"
     />
   </div>
@@ -79,9 +64,9 @@ const ogImage = computed(() => ogImageMeta(`/images/og-${slug.value}.png`))
 
 useSeoMeta({
   title: () => service.value?.seoTitle || service.value?.title || 'Service',
-  description: () => service.value?.summary || 'A service I offer.',
+  description: () => service.value?.summary || 'A service from wesdevpro.',
   ogTitle: () => `${service.value?.seoTitle || service.value?.title || 'Service'} · wesdevpro`,
-  ogDescription: () => service.value?.summary || 'A service I offer.',
+  ogDescription: () => service.value?.summary || 'A service from wesdevpro.',
   ogImage: () => ogImage.value.ogImage,
   ogImageAlt: () => ogImage.value.ogImageAlt,
   ogImageWidth: () => ogImage.value.ogImageWidth,
@@ -132,27 +117,13 @@ useHead(() => {
 </script>
 
 <style scoped>
-.service-hero {
-  display: grid;
-  gap: var(--space-xl) var(--grid-gutter);
-  align-items: center;
-}
-
 .service-hero__who {
   max-width: var(--measure-lede);
-  margin-bottom: var(--space-md);
+  margin: var(--space-sm) 0 0;
 }
 
-.service-hero__figure {
-  margin: 0;
-}
-
-.service-hero__figure figcaption {
-  margin-top: var(--figure-gap);
-  font-size: var(--step--1);
-  font-style: normal;
-  text-align: left;
-  color: var(--color-text-muted);
+.service-hero__action {
+  margin-top: var(--space-md);
 }
 
 .service-body {
@@ -194,10 +165,6 @@ useHead(() => {
 }
 
 @media (min-width: 1024px) {
-  .service-hero--image {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .service-body {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   }
@@ -207,7 +174,10 @@ useHead(() => {
   }
 
   .service-body__aside {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-lg));
     grid-column: 9 / span 4;
+    align-self: start;
   }
 }
 </style>

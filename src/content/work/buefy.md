@@ -29,6 +29,8 @@ Buefy gives developers ready-made buttons, forms, tables, dialogs, and other int
 
 It isn't client work. It is the best public record of how I look after software that other people depend on, because every change is on GitHub for anyone to read.
 
+If your staff rely on a system every day, you need the same care: change it in small steps, test each one, and keep the parts that already work.
+
 ## The Problem
 
 Buefy was built for Vue 2, a framework that stopped getting security fixes at the end of 2023. Vue 3 changed enough of the internals that libraries written for Vue 2 stopped working. Without a new version, every application using Buefy would have been stuck on an unsupported framework or facing a rewrite of its interface.
@@ -60,8 +62,6 @@ If someone closed a dialog and reopened it right away, every dialog on the page 
 [The fix, on GitHub](https://github.com/buefy/buefy/pull/4442), was a few lines. I also added three tests that fail without it, so the same bug can't come back unnoticed. The library had about 1,000 automated tests when that change went in.
 
 ## What This Means for a Business
-
-If your staff rely on a system every day, you need the same care: change it in small steps, test each one, and keep the parts that already work.
 
 ## The Numbers
 

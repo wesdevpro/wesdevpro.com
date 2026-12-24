@@ -3,7 +3,7 @@
     <div class="wrap">
       <SectionHeader
         title="What You Can Hire wesdevpro For"
-        subtitle="Every project starts with a scope and a price in writing."
+        subtitle="You get the scope and price in writing before any work starts."
         title-id="home-services-title"
       />
       <ul class="ruled">

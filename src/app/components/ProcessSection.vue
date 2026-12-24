@@ -21,32 +21,32 @@ const steps = [
   {
     step: 1,
     title: 'First Conversation',
-    body: 'You tell me how the work happens today and what you want to change. If I am not the right fit, or a tool you can buy would do the job, I say so.',
+    body: 'You explain how the work happens today and what you want to change. If a tool you can buy would do the job, or wesdevpro isn\'t the right fit, you hear that first.',
   },
   {
     step: 2,
     title: 'Scope and Price',
-    body: 'I write down what I will build, what is left out, how long it should take, and what it costs. Nothing starts until you agree to it.',
+    body: 'You get a document that says what will be built, what is left out, how long it should take, and what it costs. Nothing starts until you agree to it.',
   },
   {
     step: 3,
     title: 'Build',
-    body: 'I build in short stages and show you working pieces along the way. If something changes the scope or the timeline, I tell you when I find it.',
+    body: 'The work happens in short stages, and you see working pieces along the way. If something changes the scope or the timeline, you hear about it when it\'s found.',
   },
   {
     step: 4,
     title: 'Testing',
-    body: 'I test with your real data. Anything on the web gets checked on phones and with a keyboard. You review it too, because you know the business.',
+    body: 'The software is tested with your real data. Anything on the web is checked on phones and with a keyboard. You review it too, because you know the business.',
   },
   {
     step: 5,
     title: 'Launch',
-    body: 'It goes live at a time that suits your business, with a way to undo it if anything goes wrong. The scope says how long I keep watching it after launch.',
+    body: 'It goes live at a time that suits your business, with a way to undo it if anything goes wrong. The scope says how long it\'s watched after launch.',
   },
   {
     step: 6,
     title: 'Handover',
-    body: 'You get the source code, accounts, and documentation listed in the scope. I walk you through the routine changes you can make yourself.',
+    body: 'You get the source code, accounts, and documentation listed in the scope. You also get a walkthrough of the routine changes you can make yourself.',
   },
 ]
 </script>

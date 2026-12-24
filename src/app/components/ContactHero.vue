@@ -41,7 +41,8 @@ withDefaults(defineProps<{
 }
 
 .home-contact .title {
-  max-width: 20ch;
+  max-width: 24ch;
+  font-size: var(--step-3);
 }
 
 .home-contact .subtitle {

@@ -15,6 +15,7 @@ chips, sidenotes and highlighted words were deleted in December 2026; don't rebu
 | Screenshot with a caption | `CaseFigure`; `MediaFrame` for a case study cover |
 | Code | `CodeSample` |
 | Questions and answers | `FaqSection` |
+| Page header on Services, Work and About | `PageBand` |
 | Closing contact band | `ContactHero`, which wraps `AccentBand` |
 
 ## Rules
@@ -23,7 +24,7 @@ chips, sidenotes and highlighted words were deleted in December 2026; don't rebu
 - **Labels:** `.label` is Inter, semibold, sentence case. Never uppercase or monospace.
 - **Captions:** alt text describes the image for someone who can't see it. The caption says what it
   shows and why it matters. Neither replaces the other.
-- **Navy bands:** the homepage hero and the closing contact band use `--color-band`,
+- **Navy bands:** the homepage hero, `PageBand` and the closing contact band use `--color-band`,
   `--color-on-band` and `.button.on-band`, the same in both themes. Add `.bleed` so a section with
   its own background reaches the window edges.
 - **Quotes:** no name until there is a real quote from a real person.

@@ -18,7 +18,7 @@ These guidelines sit on top of the `wesdevpro-style` skill (`.claude/skills/wesd
 
 ### Current vs future
 
-Publish only what exists today. Future directions such as maintenance plans, packages, SaaS and additional team members live in [BUSINESS_GROWTH_ROADMAP.md](BUSINESS_GROWTH_ROADMAP.md) until they are real.
+Publish only what exists today. Maintenance may be described as optional and agreed in writing, never as a plan with a price or a response time. Repairs after launch are "as the scope says", with no published period. Future directions such as priced maintenance plans, packages, SaaS and additional team members live in [BUSINESS_GROWTH_ROADMAP.md](BUSINESS_GROWTH_ROADMAP.md) until they are real.
 
 ## 2. Messaging
 
@@ -83,7 +83,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 
 | Element | Rule |
 |---|---|
-| Color | Paper (warm off-white) for reading, ink (near-black) for text, teal for actions. The logo's navy fills the homepage hero and the closing contact band, the same in both themes. |
+| Color | Paper (warm off-white) for reading, ink (near-black) for text, teal for actions. The logo's navy fills the homepage hero, the page headers on Services, Work and About, and the closing contact band, the same in both themes. |
 | Type | Space Grotesk for headings, Inter for body and UI, Inconsolata for code and worked arithmetic only. No fourth face. |
 | Headings | A plain heading, with no label above it. No uppercase labels, slash prefixes, numbering that isn't a sequence, tag pills or trailing arrows (removed December 2026). |
 | Identity | The diamond logo at large scale on navy, on the homepage and share cards. Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
@@ -104,8 +104,8 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `FaqSection` | Disclosure FAQ. Don't repeat an answer that another service page already gives. |
 | `WorkItem` | One project as a picture beside its description, on the homepage and /work. |
 | `MediaFrame` | A bordered 16:9 image, used for case study covers. |
-| `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of home, services, work and blog index pages. |
-| `NextStepPanel` | The closing section on case studies and blog posts, with related service links and a service-preselecting contact link. |
+| `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of every page except contact, privacy and the error page. |
+| `PageBand` | The navy page header on Services, each service, Work and About: heading, subtitle and the cropped logo (hidden on phones). |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
 | `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
 | `MigrationChanges` (content component) | The Vue 2 to Vue 3 comparison inside the Buefy case study, used in Markdown as `::migration-changes`. |
