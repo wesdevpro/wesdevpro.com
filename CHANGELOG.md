@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased: homepage built around real work (2026-12-24)
+
+Branch `feat/homepage-real-work`. No dependency changes.
+
+- **Hero:** a fixed headline that introduces Wesley by name replaces the changing word and its Pause control. A screenshot of the Imagine Land Works price estimator replaces the systems diagram.
+- **Order:** work comes straight after the hero, then services, the calculator, working with Wesley, and contact. The separate credentials section is gone; its dated npm figures sit with Buefy.
+- **Calculator:** the homepage shows one example, the invoice one. All five examples, with their steps, remain on the Custom Software and Systems Integration pages.
+- **Imagine Land Works:** the Work page card and the case study show the client's home page, and the case study describes the price estimator.
+- **Accessibility:** form fields have a visible border, the keyboard focus ring shows on the contact band, and the calculator announces every change to screen readers.
+- **Design:** the homepage no longer uses slash labels, numbered services or a highlighted headline word. The header button and the contact band drop their arrows on every page.
+- **Ownership:** the homepage and service pages all say the code and accounts pass to the client at handover, as listed in the written scope.
+- **Photo:** the unused portrait is deleted from the repository.
+
 ## Unreleased: copy and code cleanup (2026-12-24)
 
 Branch `chore/deslop-phase-1`. No dependency changes.

@@ -1,10 +1,10 @@
 <template>
-  <section :id="service ? 'workflow-examples' : 'automation-examples'" class="section bench" :class="{ 'section--lead': !service }" aria-labelledby="bench-title">
+  <section id="workflow-examples" class="section bench" aria-labelledby="bench-title">
     <div class="wrap">
       <div class="bench__head">
         <SectionHeader
-          :eyebrow="service ? 'Try It' : 'Where the Week Goes'"
-          :title="service ? 'Do the Arithmetic for Your Week' : 'Pick a Job Your Team Does by Hand'"
+          eyebrow="Try It"
+          title="Do the Arithmetic for Your Week"
           subtitle="Step through what changes when it is automated, then put in your own numbers to see what it costs your week today."
           title-id="bench-title"
         />
@@ -95,72 +95,10 @@
             </template>
           </div>
 
-          <div class="calc">
-            <fieldset class="calc__inputs">
-              <legend class="calc__legend">Your Numbers</legend>
-              <p class="calc__hint">Start from the example or change any number to match your week.</p>
-              <div v-for="field in fields" :key="field.key" class="calc__field">
-                <label class="calc__label" :for="`calc-${item.id}-${field.key}`">{{ field.label(item) }}</label>
-                <input
-                  :id="`calc-${item.id}-${field.key}`"
-                  v-model="values[item.id]![field.key]"
-                  class="input calc__input"
-                  type="text"
-                  inputmode="decimal"
-                  autocomplete="off"
-                  :aria-invalid="errorFor(item.id, field) ? 'true' : undefined"
-                  :aria-describedby="errorFor(item.id, field) ? `calc-${item.id}-${field.key}-error` : undefined"
-                >
-                <p v-if="errorFor(item.id, field)" :id="`calc-${item.id}-${field.key}-error`" class="calc__error">
-                  {{ errorFor(item.id, field) }}
-                </p>
-              </div>
-              <button type="button" class="button is-light is-small" @click="resetValues(item)">Reset to Example</button>
-            </fieldset>
-
-            <div class="calc__result">
-              <p class="label">The Arithmetic</p>
-              <template v-if="results[item.id]">
-                <dl class="calc__rows">
-                  <div class="calc__row">
-                    <dt>By hand today</dt>
-                    <dd>
-                      <span class="calc__math">{{ fmt(results[item.id]!.perWeek) }} × {{ fmt(results[item.id]!.manual) }} min</span>
-                      <strong>{{ duration(results[item.id]!.beforeMinutes) }} a week</strong>
-                    </dd>
-                    <span class="calc__bar" aria-hidden="true"><span :style="{ width: '100%' }" /></span>
-                  </div>
-                  <div class="calc__row">
-                    <dt>Checking the result after</dt>
-                    <dd>
-                      <span class="calc__math">{{ fmt(results[item.id]!.perWeek) }} × {{ fmt(results[item.id]!.review) }} min</span>
-                      <strong>{{ duration(results[item.id]!.afterMinutes) }} a week</strong>
-                    </dd>
-                    <span class="calc__bar calc__bar--after" aria-hidden="true"><span :style="{ width: barWidth(results[item.id]!) }" /></span>
-                  </div>
-                </dl>
-                <p class="calc__summary" aria-live="polite">
-                  <template v-if="results[item.id]!.savedMinutes > 0">
-                    About <strong>{{ duration(results[item.id]!.savedMinutes) }} a week</strong> back, or roughly
-                    <strong>{{ hoursPerYear(results[item.id]!.savedMinutes) }} hours a year</strong> over {{ WORKING_WEEKS }} working weeks.
-                  </template>
-                  <template v-else>
-                    With these numbers, automating this would not save time. Not every task is worth automating, and I'll tell you when yours isn't.
-                  </template>
-                </p>
-              </template>
-              <p v-else class="calc__summary" aria-live="polite">Fix the highlighted number to see the arithmetic.</p>
-              <p class="calc__caveat">
-                An estimate from the numbers above, not a measured result. It leaves out the cost of building and running the automation, which depends on how the work happens today. That is what the first conversation is for.
-              </p>
-            </div>
-          </div>
+          <AutomationCalculator class="bench__calc" :workflow="item" />
 
           <p class="bench__next">
             <NuxtLink :to="`/contact?service=${item.service.slug}`">Tell Me About Yours <span aria-hidden="true">-&gt;</span></NuxtLink>
-            <template v-if="!service">
-              {{ ' ' }}<span class="bench__or">or read about <NuxtLink :to="`/services/${item.service.slug}`">{{ item.service.title.toLowerCase() }}</NuxtLink>.</span>
-            </template>
           </p>
         </div>
       </div>
@@ -170,94 +108,15 @@
 </template>
 
 <script setup lang="ts">
-import type { Workflow } from '~/utils/workflows'
-
 const props = defineProps<{
-  /** Show only this service's workflows (used on service pages). */
-  service?: string
+  /** Service slug: only this service's workflows are shown. */
+  service: string
 }>()
 
-const items = computed(() => (props.service ? workflows.filter((item) => item.service.slug === props.service) : workflows))
+const items = computed(() => workflows.filter((item) => item.service.slug === props.service))
 
-// Static, simulated examples. No network calls and no AI API: this section
-// explains the shape of the work and does the arithmetic in the browser.
-const WORKING_WEEKS = 48
-
-type FieldKey = 'perWeek' | 'manualMinutes' | 'reviewMinutes'
-interface Field {
-  key: FieldKey
-  label: (item: Workflow) => string
-  max: number
-}
-
-const fields: Field[] = [
-  { key: 'perWeek', label: (item) => `${capitalize(item.estimate.unit[1])} a week`, max: 2000 },
-  { key: 'manualMinutes', label: (item) => `Minutes each ${item.estimate.unit[0]} takes by hand`, max: 480 },
-  { key: 'reviewMinutes', label: () => 'Minutes for a person to check the result', max: 480 },
-]
-
-function capitalize(text: string) {
-  return text.charAt(0).toUpperCase() + text.slice(1)
-}
-
-function defaultsFor(item: Workflow): Record<FieldKey, string> {
-  return {
-    perWeek: String(item.estimate.perWeek),
-    manualMinutes: String(item.estimate.manualMinutes),
-    reviewMinutes: String(item.estimate.reviewMinutes),
-  }
-}
-
-// Kept per workflow, so switching tabs doesn't lose what the visitor typed.
-const values = reactive<Record<string, Record<FieldKey, string>>>(Object.fromEntries(workflows.map((item) => [item.id, defaultsFor(item)])))
-
-function resetValues(item: Workflow) {
-  values[item.id] = defaultsFor(item)
-}
-
-function parse(raw: string, max: number): number | null {
-  const text = raw.trim().replace(/,/g, '')
-  if (!/^\d+(\.\d+)?$/.test(text)) return null
-  const value = Number(text)
-  return value <= max ? value : null
-}
-
-function errorFor(id: string, field: Field) {
-  if (parse(values[id]![field.key], field.max) !== null) return ''
-  return `Enter a number from 0 to ${field.max.toLocaleString('en-US')}.`
-}
-
-const results = computed(() => Object.fromEntries(workflows.map((item) => {
-  const [perWeek, manual, review] = fields.map((field) => parse(values[item.id]![field.key], field.max))
-  if (perWeek == null || manual == null || review == null) return [item.id, null]
-  const beforeMinutes = perWeek * manual
-  const afterMinutes = perWeek * review
-  return [item.id, { perWeek, manual, review, beforeMinutes, afterMinutes, savedMinutes: beforeMinutes - afterMinutes }]
-})))
-
-type Result = NonNullable<(typeof results.value)[string]>
-
-function fmt(value: number) {
-  return value.toLocaleString('en-US', { maximumFractionDigits: 1 })
-}
-
-function duration(minutes: number) {
-  if (minutes < 60) return `${fmt(minutes)} min`
-  return `${fmt(minutes / 60)} h`
-}
-
-function hoursPerYear(minutes: number) {
-  return Math.round((minutes * WORKING_WEEKS) / 60).toLocaleString('en-US')
-}
-
-function barWidth(result: Result) {
-  if (result.beforeMinutes === 0) return '0%'
-  return `${Math.min(100, (result.afterMinutes / result.beforeMinutes) * 100)}%`
-}
-
-// Shared with SystemsDiagram.vue in the hero, which selects a workflow when
-// one of its input nodes is clicked.
-const activeId = useState<string>(props.service ? `activeDemo:${props.service}` : 'activeDemo', () => items.value[0]!.id)
+// Static, simulated examples: no network calls and no AI API.
+const activeId = ref(items.value[0]!.id)
 const active = computed({
   get: () => Math.max(0, items.value.findIndex((item) => item.id === activeId.value)),
   set: (index: number) => {
@@ -523,139 +382,15 @@ function onKeydown(event: KeyboardEvent, index: number) {
   margin-top: var(--space-md);
 }
 
-/* Calculator */
-.calc {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-lg);
+.bench__calc {
   margin-top: var(--space-lg);
   padding-top: var(--space-lg);
   border-top: var(--border-hairline);
 }
 
-.calc__inputs {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.calc__legend {
-  margin-bottom: var(--space-3xs);
-  font-family: var(--font-display);
-  font-size: var(--step-1);
-  font-weight: var(--weight-display);
-  color: var(--color-text-strong);
-}
-
-.calc__hint {
-  margin-bottom: var(--space-sm);
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
-}
-
-.calc__field {
-  margin-bottom: var(--space-sm);
-}
-
-.calc__label {
-  display: block;
-  margin-bottom: var(--space-3xs);
-  font-size: var(--step--1);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-strong);
-}
-
-.calc__input {
-  max-width: 10rem;
-  font-family: var(--font-mono);
-  font-size: var(--step-0);
-}
-
-.calc__input[aria-invalid="true"] {
-  border-color: var(--color-ink-deep);
-  box-shadow: inset 0 0 0 1px var(--color-ink-deep);
-}
-
-.calc__error {
-  margin: var(--space-3xs) 0 0;
-  font-size: var(--step--1);
-  color: var(--color-ink-deep);
-  font-weight: var(--weight-semibold);
-}
-
-.calc__rows {
-  margin: var(--space-2xs) 0 var(--space-md);
-}
-
-.calc__row {
-  padding-block: var(--space-xs);
-  border-bottom: var(--border-hairline);
-}
-
-.calc__row dt {
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
-}
-
-.calc__row dd {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-sm);
-  margin: 0;
-}
-
-.calc__math {
-  font-family: var(--font-mono);
-  color: var(--color-text);
-}
-
-.calc__row strong {
-  font-family: var(--font-display);
-  font-size: var(--step-1);
-  color: var(--color-text-strong);
-}
-
-.calc__bar {
-  display: block;
-  height: 6px;
-  margin-top: var(--space-2xs);
-  border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
-}
-
-.calc__bar > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-border-strong);
-  transition: width var(--dur-slow) var(--ease-standard);
-}
-
-.calc__bar--after > span {
-  background: var(--color-accent);
-}
-
-.calc__summary {
-  font-size: var(--step-0);
-  color: var(--color-text-strong);
-}
-
-.calc__caveat {
-  margin: var(--space-2xs) 0 0;
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
-}
-
 .bench__next {
   margin: var(--space-lg) 0 0;
   font-weight: var(--weight-semibold);
-}
-
-.bench__or {
-  font-weight: var(--weight-regular);
-  color: var(--color-text-muted);
 }
 
 @media (min-width: 1024px) {
@@ -690,8 +425,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 }
 
 @media (max-width: 900px) {
-  .flow,
-  .calc {
+  .flow {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -705,8 +439,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 @media (prefers-reduced-motion: reduce) {
   .bench__tab,
   .flow__steps li,
-  .flow__data--out,
-  .calc__bar > span {
+  .flow__data--out {
     transition: none;
   }
 

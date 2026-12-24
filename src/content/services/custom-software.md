@@ -37,7 +37,7 @@ faq:
   - question: "How long does a custom software project take?"
     answer: "It depends on the scope, so I don't quote a number before the first call. Larger systems are split into phases that each deliver something usable. You get a specific timeline in the written scope before any work starts, and I tell you early if anything changes it."
   - question: "Will I be locked in to working with you?"
-    answer: "No. The code, the hosting accounts, and the documentation are yours from the start. I build on mainstream technology rather than anything exotic, so another developer can take over without needing me. You can keep me on for changes later, but that is your choice, not a requirement of the project."
+    answer: "No. You get the code, the hosting accounts, and the documentation at handover, and the written scope lists exactly what is included. I build on mainstream technology rather than anything exotic, so another developer can take over without needing me. You can keep me on for changes later, but that is your choice, not a requirement of the project."
   - question: "How do you handle AI and sensitive business data?"
     answer: "I only send data to an AI service when the task needs it, and I choose providers whose terms say they don't train on your data. Sensitive fields can be stripped out or kept on your own systems. Anything the AI produces is a draft that a person on your team reviews before it is sent or saved."
 relatedWork:

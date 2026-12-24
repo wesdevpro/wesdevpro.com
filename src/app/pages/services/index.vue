@@ -29,7 +29,7 @@
       <div class="services-ai__body">
         <p>I don't sell AI as a separate service, because it is rarely the whole answer. I add it inside custom software and integrations when it saves real time, such as sorting a busy inbox, reading invoices into draft records, or drafting routine replies.</p>
         <p>Every AI feature I build keeps a person in the loop. The AI produces a draft, and someone on your team approves it before anything is sent, saved, or charged. I also keep sensitive data out of AI services unless the task needs it.</p>
-        <NuxtLink to="/#automation-examples">Try the Workflow Examples <span aria-hidden="true">-&gt;</span></NuxtLink>
+        <NuxtLink to="/#automation-examples">Try the Automation Calculator <span aria-hidden="true">-&gt;</span></NuxtLink>
       </div>
     </SplitSection>
 
@@ -54,7 +54,7 @@ const faqItems = [
   },
   {
     question: 'Who owns the code and content?',
-    answer: 'You do. At handover you get the source code, every account, and the content itself, and nothing stays locked to me or to a platform you\'d need my help to leave. If you want another developer to take over later, they can, without calling me first.',
+    answer: 'You do. At handover you get the source code, every account, and the content itself. The written scope lists exactly what is included. Nothing stays locked to me or to a platform you\'d need my help to leave. If you want another developer to take over later, they can, without calling me first.',
   },
   {
     question: 'Is accessibility part of the build?',

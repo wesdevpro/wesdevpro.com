@@ -102,8 +102,8 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `CaseStudyCard`, `MediaFrame` | Work listings. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of home, services, work and blog index pages. |
 | `NextStepPanel` | The closing CTA on case studies and blog posts, with related service links and a service-preselecting contact link. |
-| `SystemsDiagram` | Hero illustration. Its input nodes open the matching workflow in `WorkflowBench`. |
-| `WorkflowBench` | Homepage demonstration: pick a job, step through it, and enter your own numbers to see the time it costs. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
+| `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
+| `WorkflowBench` | Service page demonstration: pick a job, step through it, and enter your own numbers to see the time it costs. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
 | `MigrationChanges` (content component) | The Vue 2 to Vue 3 comparison inside the Buefy case study, used in Markdown as `::migration-changes`. |
 | `ProofStat` | Large figure plus label. Always paired with a measurement date. |
 | `ArticleHeader`, `PullQuote`, `Standfirst`, `Figure`, `Sidenote`, `DataTable`, `CodeSample` | Editorial furniture for case studies and posts. |

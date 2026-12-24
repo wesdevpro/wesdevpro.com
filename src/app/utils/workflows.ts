@@ -1,5 +1,5 @@
-// Illustrative workflows for the workflow bench on the homepage
-// (components/WorkflowBench.vue) and the systems diagram in the hero.
+// Illustrative workflows for the calculator on the homepage and the
+// examples on the service pages (components/WorkflowBench.vue).
 // Every name, number and message is invented to show the shape of the
 // work; none of it describes a client project. The `estimate` values are
 // starting points the visitor can change, and the bench shows them as

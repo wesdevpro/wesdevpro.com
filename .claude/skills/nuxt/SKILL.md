@@ -46,8 +46,6 @@ Shared code (both auto-imported by Nuxt):
   definition of sort order and the `offline` rule; never re-query and re-sort a collection inline.
 - `app/composables/useTagFilter.ts`: `?tag=` filtering for listing pages (reads the query only
   after mount, so prerendered markup and hydration agree).
-- `useState('activeDemo')`: the selected automation demo, shared by `SystemsDiagram.vue` and
-  `HomeAutomationDemos.vue`.
 
 Auto-imported utils are reliable in `<script setup>`. In templates, compute a value in the script
 (e.g. `const dateLabel = computed(() => formatDate(...))`) rather than calling the util inline.

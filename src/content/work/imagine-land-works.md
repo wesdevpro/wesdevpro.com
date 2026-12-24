@@ -5,6 +5,7 @@ client: "Imagine Land Works"
 sector: "Landscaping and land clearing"
 tags: ["client-work", "website", "small-business"]
 liveUrl: "https://imaginelandworks.com"
+coverImage: "/images/work/imagine-land-works/home.webp"
 date: "01-01-2026"
 dateVerified: false
 order: 1
@@ -14,8 +15,8 @@ order: 1
 TODO(wesley): this case study follows docs/CASE_STUDY_TEMPLATE.md but only
 contains facts already confirmed. It is under the 600-word density minimum
 until these are supplied:
-- coverImage and screenshots (desktop and mobile). Add them under
-  public/images/work/imagine-land-works/ and wire the frontmatter fields.
+- more screenshots (mobile, service pages) for the `screenshots` field, in
+  public/images/work/imagine-land-works/.
 - the real engagement date, then remove `dateVerified: false`
 - `stack:` frontmatter with the technologies actually used
 - the Approach and Implementation sections below (pages, structure, how the
@@ -32,7 +33,11 @@ For a local service business, the website is often the first thing a customer se
 
 ## What I Built
 
-I built a public website for Imagine Land Works that presents the company as the insured operation it is and gives a prospective customer a direct path to get in touch. The site is live at [imaginelandworks.com](https://imaginelandworks.com).
+I built a public website for Imagine Land Works that presents the company as the insured operation it is and gives a prospective customer a direct path to get in touch. Each service has its own page, and so do the towns the company covers.
+
+The home page has a price estimator. A visitor picks a service and a lot size and sees a rough price range right away, with a note that the real price depends on terrain, density, and access. From there, one button leads to a request for an exact quote.
+
+The site is live at [imaginelandworks.com](https://imaginelandworks.com).
 
 <!--
 TODO(wesley): The Approach. How did you decide what the site needed? Which

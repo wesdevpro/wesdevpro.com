@@ -219,15 +219,6 @@ a:hover {
   padding-bottom: var(--section-y);
 }
 
-/* Padding follows weight: the flagship gets more room, a ruled band less. */
-.section--lead {
-  padding-block: calc(var(--section-y) * 1.4);
-}
-
-.section--quiet {
-  padding-block: calc(var(--section-y) * 0.7);
-}
-
 /* Matches the width of whatever content sits below it — these are listing
    pages (card grids, two-column bio) that span the full container, not
    narrow article prose, so constraining the header to a narrow editorial
@@ -544,28 +535,13 @@ a.content-card__tag--link:focus-visible {
   font-size: 0.84rem;
 }
 
-.home-hero .title {
-  font-size: var(--text-display); /* the one site-wide use — homepage hero only */
-  line-height: var(--leading-heading);
-  max-width: 18ch;
-}
-
-@media (max-width: 900px) {
-  .home-hero .title {
-    font-size: clamp(2rem, 1.7rem + 1.2vw, var(--text-h1));
-  }
-}
-
-.home-hero .subtitle {
-  max-width: 52ch;
-  margin-top: var(--space-md);
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 768px) {
-  .home-hero .subtitle {
-    font-size: var(--step-1);
-  }
+/* Screenshots of real projects on the homepage. */
+.home-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-emphasis);
+  border-radius: var(--radius-lg);
 }
 
 /* Bulma buttons are flex containers, which drop the space between a label
@@ -914,14 +890,14 @@ a.content-card__tag--link:focus-visible {
 .textarea,
 .select select {
   border-radius: var(--radius-md);
-  border-color: var(--color-border);
+  border-color: var(--color-border-control);
   transition: border-color var(--dur-fast) var(--ease-standard);
 }
 
 .input:hover,
 .textarea:hover,
 .select select:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--color-text-muted);
 }
 
 /* Bulma's `.input:focus { outline: none }` outranks the global
@@ -993,10 +969,6 @@ a.content-card__tag--link:focus-visible {
     justify-content: center;
     width: 100%;
     flex-wrap: wrap;
-  }
-
-  .home-hero .column:last-child {
-    margin-top: 1.75rem;
   }
 
   .content-card__body {
