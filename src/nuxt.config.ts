@@ -123,7 +123,7 @@ export default defineNuxtConfig({
       // The contact form's Worker (in its own repository) and its Turnstile site
       // key, which is public by design.
       contactEndpoint: "https://forms.wesdevpro.com/",
-      turnstileSiteKey: "",
+      turnstileSiteKey: "0x4AAAAAAHBuK-o1DugSMdX8",
       // Google Search Console verification tag value. Leave empty when the
       // site is verified by DNS instead (preferred).
       googleSiteVerification: "",
