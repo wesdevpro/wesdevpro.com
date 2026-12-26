@@ -1,36 +1,47 @@
 <template>
   <div>
-    <div class="control">
-      <input
-        :id="id"
-        ref="inputEl"
-        v-model="text"
-        class="input"
-        type="email"
-        name="email"
-        autocomplete="email"
-        maxlength="254"
-        :required="!added.length"
-        :aria-required="added.length ? undefined : 'true'"
-        :aria-invalid="invalid ? 'true' : undefined"
-        :aria-describedby="describedby"
-        @keydown.enter="onEnter"
-        @keydown.delete="onBackspace"
-      >
+    <!-- Buefy's tag input markup and tags around a native input. The whole
+         b-taginput renders nothing on the server, and the field would be
+         missing until JavaScript loads. -->
+    <div class="taginput control">
+      <div class="taginput-container input is-focusable" :class="{ 'is-invalid': invalid }" @click.self="focus">
+        <!-- Buefy's close button ignores Enter and Space. -->
+        <BTag
+          v-for="email in added"
+          :key="email"
+          closable
+          :aria-close-label="`Remove ${email}`"
+          @close="remove(email)"
+          @keydown.enter.prevent="remove(email)"
+          @keydown.space.prevent="remove(email)"
+        >{{ email }}</BTag>
+        <div class="autocomplete control">
+          <input
+            :id="id"
+            ref="inputEl"
+            v-model="text"
+            class="input"
+            type="email"
+            name="email"
+            autocomplete="email"
+            maxlength="254"
+            :required="!added.length"
+            :aria-required="added.length ? undefined : 'true'"
+            :aria-invalid="invalid ? 'true' : undefined"
+            :aria-describedby="describedby"
+            @keydown.enter="onEnter"
+            @keydown.delete="onBackspace"
+          >
+        </div>
+      </div>
     </div>
-    <ul v-if="added.length" class="email-list" aria-label="Added email addresses">
-      <li v-for="email in added" :key="email" class="email-list__item">
-        <span>{{ email }}</span>
-        <button type="button" class="email-list__remove" :aria-label="`Remove ${email}`" @click="remove(email)">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </li>
-    </ul>
     <p class="is-sr-only" role="status">{{ announcement }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
+import { BTag } from 'buefy/dist/esm/tag'
+
 // An email field that takes more than one address. Enter or a comma adds what
 // was typed to the list. Typing a single address and moving on still works.
 defineProps<{ id: string; invalid: boolean; describedby?: string }>()
@@ -41,7 +52,8 @@ const text = defineModel<string>('text', { required: true })
 const inputEl = ref<HTMLInputElement | null>(null)
 const announcement = ref('')
 
-defineExpose({ focus: () => inputEl.value?.focus() })
+const focus = () => inputEl.value?.focus()
+defineExpose({ focus })
 
 /** All at once: the parent holds the list, so a second change in the same tick
  *  would start from the old one and lose the first. */
@@ -90,52 +102,60 @@ function onBackspace(event: KeyboardEvent) {
 function remove(email: string) {
   added.value = added.value.filter((item) => item !== email)
   announcement.value = `Removed ${email}`
-  inputEl.value?.focus()
+  focus()
 }
 </script>
 
 <style scoped>
-.email-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs);
-  margin-top: var(--space-2xs);
+/* .taginput is repeated to outrank Buefy's own rules for the box. */
+.taginput .taginput-container.is-focusable {
+  border-color: var(--color-border-control);
+  box-shadow: none;
 }
 
-.email-list__item {
-  display: flex;
-  align-items: center;
-  max-width: 100%;
-  padding: 0.2rem 0 0.2rem 0.6rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  font-size: var(--step--1);
+.taginput .taginput-container.is-focusable:hover {
+  border-color: var(--color-text-muted);
+}
+
+.taginput .taginput-container.is-focusable.is-invalid {
+  border-color: var(--color-text-strong);
+  box-shadow: inset 0 0 0 1px var(--color-text-strong);
+}
+
+/* The box shows the focus, like the form's other fields, so the input inside
+   it doesn't. */
+.taginput .taginput-container.is-focusable:has(.input:focus-visible) {
+  border-color: var(--color-accent);
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.taginput-container .input:focus-visible {
+  outline: none;
+}
+
+/* Long addresses wrap, so the whole address can be checked. */
+.taginput .taginput-container > .tag {
+  max-width: calc(100% - 0.55rem);
+  height: auto;
+  min-height: var(--bulma-taginput-height);
+  background-color: var(--color-surface-2);
+  color: var(--color-text-strong);
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
-.email-list__remove {
-  flex: none;
-  width: 2rem;
-  min-height: 2rem;
-  color: var(--color-text-muted);
-  font-size: 1.25em;
-  line-height: 1;
-  cursor: pointer;
+.taginput-container :deep(.delete) {
+  --bulma-delete-dimensions: 1.5rem;
+  --bulma-delete-color: currentColor;
+  background-color: transparent;
 }
 
-.email-list__remove:hover {
-  color: var(--color-text-strong);
+.taginput-container :deep(.delete:hover) {
+  background-color: var(--color-surface-3);
 }
 
-.email-list__remove:focus-visible {
+.taginput-container :deep(.delete:focus-visible) {
   outline: var(--focus-ring);
-  outline-offset: calc(var(--focus-offset) * -1);
-}
-
-@media (pointer: coarse) {
-  .email-list__remove {
-    width: 2.75rem;
-    min-height: 2.75rem;
-  }
 }
 </style>
