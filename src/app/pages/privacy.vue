@@ -14,7 +14,9 @@
         <p>I use Cloudflare Web Analytics to count page views and see which pages are useful. It does not use cookies or local storage, and it does not build a profile of you across other websites. I see aggregate numbers, such as how many people visited a page and which country or referring site they came from, never individual visitors.</p>
 
         <h2>The Contact Form</h2>
-        <p>The contact form does not send or store anything on this site. When you submit it, it opens your own email app with the message filled in, including the page or site you arrived from, and you decide whether to send it. If you do, I receive it like any other email and use it only to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
+        <p>When you send the form, your name, the email addresses you enter, your message, and any optional details go to my email inbox, along with the page or site you came from. Cloudflare handles the form and passes it to Microsoft, which runs my email. The form doesn't keep a copy of its own.</p>
+        <p>I use what you send to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
+        <p>To block spam, the form uses Cloudflare Turnstile. It loads only when you start filling in the form. It checks technical details such as your IP address and browser type to tell people from bots. Cloudflare explains this in its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile privacy addendum</a>. If you'd rather not use the form, email me instead.</p>
 
         <h2>Services This Site Relies On</h2>
         <p>The site is hosted on Netlify, which keeps standard server logs, such as IP addresses and requested pages, for security and operations. Fonts and images are served from this site, not from a third party. Netlify and Cloudflare each handle that data under their own privacy policies.</p>
@@ -28,7 +30,7 @@
 
 <script setup lang="ts">
 // TODO(wesley): review this notice before launch. It describes the site as
-// built (Cloudflare Web Analytics, Netlify, mailto contact; fonts and the
+// built (Cloudflare Web Analytics, Netlify, the contact form's Worker; fonts and the
 // author image are self-hosted).
 // Update it whenever any of those change, and bump UPDATED.
 const appConfig = useAppConfig()
@@ -37,9 +39,9 @@ const updatedLabel = formatDate(UPDATED)
 
 useSeoMeta({
   title: 'Privacy Notice',
-  description: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that opens your own email app.',
+  description: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that goes straight to my inbox.',
   ogTitle: 'Privacy Notice · wesdevpro',
-  ogDescription: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that opens your own email app.',
+  ogDescription: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that goes straight to my inbox.',
   ...ogImageMeta(),
 })
 </script>

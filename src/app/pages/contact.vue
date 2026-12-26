@@ -7,11 +7,11 @@
           subtitle="Tell me what your business does and what you need. A few sentences is enough."
           level="h1"
         />
-        <p>You can skip the form and email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+        <p>Prefer email? Write to me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
       </div>
 
       <div class="contact-panel">
-        <form v-show="!submitted" novalidate @submit.prevent="onSubmit">
+        <form v-if="status !== 'sent'" novalidate :aria-busy="status === 'sending'" @submit.prevent="onSubmit" @focusin.once="warmUp">
           <!--
             Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
             inside Nuxt's server render those components came out as empty
@@ -32,12 +32,28 @@
                 type="text"
                 name="name"
                 autocomplete="name"
+                maxlength="120"
                 required
                 aria-required="true"
                 :aria-invalid="fieldErrors.name ? 'true' : undefined"
                 :aria-describedby="fieldErrors.name ? 'contact-name-error' : undefined"
               >
             </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="contact-email">Email</label>
+            <p id="contact-email-hint" class="contact-field-hint">To add another address, press Enter or type a comma.</p>
+            <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
+            <EmailListInput
+              id="contact-email"
+              ref="emailEl"
+              v-model:added="form.emails"
+              v-model:text="form.email"
+              :invalid="Boolean(fieldErrors.email)"
+              :describedby="fieldErrors.email ? 'contact-email-error contact-email-hint' : 'contact-email-hint'"
+              @malformed="fieldErrors.email = EMAIL_HELP"
+            />
           </div>
 
           <div class="field">
@@ -74,51 +90,10 @@
 
           <details class="contact-details">
             <summary>Add more details (optional)</summary>
-            <div class="columns contact-optional">
-              <div class="column">
-                <div class="field">
-                  <label class="label" for="contact-business">Business name</label>
-                  <div class="control">
-                    <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization">
-                  </div>
-                </div>
-              </div>
-              <div class="column">
-                <div class="field">
-                  <label class="label" for="contact-website">Current website</label>
-                  <div class="control">
-                    <input id="contact-website" v-model="form.website" class="input" type="url" name="website" autocomplete="url" placeholder="example.com">
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="columns contact-optional">
-              <div class="column">
-                <div class="field">
-                  <label class="label" for="contact-budget">Budget range</label>
-                  <div class="control is-expanded">
-                    <div class="select is-fullwidth">
-                      <select id="contact-budget" v-model="form.budget" name="budget">
-                        <option value="" disabled hidden>Select a range</option>
-                        <option v-for="option in budgetOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="column">
-                <div class="field">
-                  <label class="label" for="contact-timeline">Timeline</label>
-                  <div class="control is-expanded">
-                    <div class="select is-fullwidth">
-                      <select id="contact-timeline" v-model="form.timeline" name="timeline">
-                        <option value="" disabled hidden>Select a timeline</option>
-                        <option v-for="option in timelineOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
+            <div class="field">
+              <label class="label" for="contact-business">Business name</label>
+              <div class="control">
+                <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization" maxlength="160">
               </div>
             </div>
 
@@ -135,34 +110,31 @@
             </div>
           </details>
 
+          <div ref="captchaEl" class="contact-captcha" />
+
+          <div role="alert">
+            <div v-if="sendError" class="contact-send-error">
+              <p><strong>{{ sendError }}</strong> Your text is still here. Try again, or email it to me instead.</p>
+              <p><a :href="mailtoHref">Open this message in your email app</a></p>
+              <p>No email app? Copy your message and send it to {{ appConfig.contactEmail }}. <CopyButton :text="() => composed.body" label="Copy your message" /></p>
+            </div>
+          </div>
+
           <!-- Disabled until the page can handle the click. Before then a
                submit would put the visitor's message in the page address. -->
-          <button type="submit" class="button is-primary is-medium" :disabled="!ready">Write the Email</button>
+          <button type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="status === 'sending' ? 'true' : undefined">
+            <span v-if="status === 'sending'" class="contact-spinner" aria-hidden="true" />
+            <span>{{ status === 'sending' ? 'Sending' : 'Send Message' }}</span>
+          </button>
+          <p class="is-sr-only" role="status">{{ status === 'sending' ? 'Sending your message' : '' }}</p>
           <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
-          <p class="contact-submit-hint">This opens your email app with the message filled in, and you press send. Nothing is stored on this site. The <NuxtLink to="/privacy">privacy notice</NuxtLink> covers what happens after you send it.</p>
+          <p class="contact-submit-hint">Your message goes to my inbox, along with the page or site you came from. Cloudflare Turnstile checks for spam. The <NuxtLink to="/privacy">privacy notice</NuxtLink> has the details.</p>
         </form>
 
-        <div v-if="submitted" class="contact-form__success">
-          <h2 ref="successEl" class="contact-form__success-title" tabindex="-1">Your message isn't sent yet. Press send in your email app.</h2>
-          <p>If no email app opened, or you use webmail, start a new email and copy these into it.</p>
-          <dl class="contact-copy__fields">
-            <div>
-              <dt>To</dt>
-              <dd>{{ appConfig.contactEmail }} <CopyButton :text="appConfig.contactEmail" label="Copy the email address" /></dd>
-            </div>
-            <div>
-              <dt>Subject</dt>
-              <dd>{{ composed.subject }} <CopyButton :text="composed.subject" label="Copy the subject" /></dd>
-            </div>
-          </dl>
-          <label class="label contact-copy__label" for="contact-composed">Message</label>
-          <textarea id="contact-composed" class="textarea contact-copy__text" readonly :value="composed.body" rows="10" />
-          <div class="contact-copy__actions">
-            <button type="button" class="button is-primary" @click="copyMessage">{{ copyLabel }}</button>
-            <button type="button" class="button is-light" @click="openMail">Open Email App Again</button>
-            <button type="button" class="button is-light" @click="editMessage">Edit Message</button>
-          </div>
-          <p class="contact-copy__status" aria-live="polite">{{ copyStatus }}</p>
+        <div v-else class="contact-form__success">
+          <h2 ref="successEl" class="contact-form__success-title" tabindex="-1">Your message was sent.</h2>
+          <p>I'll read it and reply to <strong>{{ emails.join(', ') }}</strong>.</p>
+          <p>If {{ emails.length > 1 ? 'an address' : 'that address' }} is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
         </div>
       </div>
 
@@ -180,20 +152,13 @@
 
 <script setup lang="ts">
 const appConfig = useAppConfig()
+const { contactEndpoint } = useRuntimeConfig().public
 const route = useRoute()
 
 const serviceOptions = [
   { value: 'custom-software', label: 'Custom software' },
   { value: 'systems-integration', label: 'Systems integration' },
   { value: 'web-development', label: 'Web development' },
-  { value: 'not-sure', label: 'Not sure yet' },
-]
-
-const budgetOptions = [
-  { value: 'under-2k', label: 'Under $2,000' },
-  { value: '2k-5k', label: '$2,000 to $5,000' },
-  { value: '5k-10k', label: '$5,000 to $10,000' },
-  { value: '10k-plus', label: '$10,000 or more' },
   { value: 'not-sure', label: 'Not sure yet' },
 ]
 
@@ -209,51 +174,66 @@ const sourceOptions = [
   { value: 'other', label: 'Somewhere else' },
 ]
 
-const timelineOptions = [
-  { value: 'asap', label: 'As soon as possible' },
-  { value: '1-3-months', label: 'Within one to three months' },
-  { value: '3-plus-months', label: 'Three months or more' },
-  { value: 'exploring', label: 'Just exploring' },
-]
-
 const form = reactive({
   name: '',
+  emails: [] as string[],
+  email: '',
   needs: '',
-  business: '',
-  website: '',
   service: '',
-  budget: '',
-  timeline: '',
+  business: '',
   source: '',
 })
 
-// Where the visitor arrived from, added to the composed email (which they
-// see before sending). Vue Router keeps the previous in-site path in
+// Where the visitor arrived from, sent with the message (the hint under the
+// button says so). Vue Router keeps the previous in-site path in
 // history.state.back; for a first page view, an external referrer's
-// hostname or a utm_source tag is used instead. Nothing is stored or sent
-// anywhere except in the email the visitor chooses to send.
+// hostname or a utm_source tag is used instead.
 const arrivedFrom = ref('')
 
-// Some mail clients truncate or reject mailto: links over roughly 2,000
+// The email fallback. Some mail clients truncate or reject mailto: links over roughly 2,000
 // characters, counted after encoding (a line break is six, an emoji twelve).
-// The copy fallback always carries the full text.
-const NEEDS_MAX = 1500
+// The copy button always carries the full text.
+const NEEDS_MAX = 4000
 const MAILTO_MAX = 1950
 const SHORTENED_NOTE = '\n\n[Shortened to fit. The full message can be copied from the website.]'
 
-const submitted = ref(false)
+const SEND_TIMEOUT_MS = 20000
+// The Worker's limits. The second counts the addresses joined together.
+const EMAILS_MAX = 5
+const EMAILS_MAX_LENGTH = 254
+
+const status = ref<'idle' | 'sending' | 'sent'>('idle')
+const sendError = ref('')
 const ready = ref(false)
 const fieldErrors = reactive({
   name: '',
+  email: '',
   needs: '',
 })
 const nameEl = ref<HTMLInputElement | null>(null)
+const emailEl = ref<{ focus: () => void } | null>(null)
 const needsEl = ref<HTMLTextAreaElement | null>(null)
+const captchaEl = ref<HTMLElement | null>(null)
+const captcha = useTurnstile(captchaEl, 'contact')
 const starter = useContactStarter()
 
-// An error goes away as soon as its field is filled in.
+/** The added addresses plus whatever is still in the field. */
+const emails = computed(() => [...new Set([...form.emails, form.email.trim()])].filter(Boolean))
+
+const emailProblem = computed(() => {
+  if (!emails.value.length) return 'Enter your email address.'
+  if (!emails.value.every((email) => EMAIL_PATTERN.test(email))) return EMAIL_HELP
+  if (emails.value.length > EMAILS_MAX) return `Remove some addresses. The form takes up to ${EMAILS_MAX}.`
+  if (emails.value.join(', ').length > EMAILS_MAX_LENGTH) return 'These addresses are too long together. Remove one and add it to your message.'
+  return ''
+})
+
+// An error goes away as soon as its field is right.
 watch(() => form.name, (value) => {
   if (value.trim()) fieldErrors.name = ''
+})
+watch(emailProblem, (problem) => {
+  if (!problem) fieldErrors.email = ''
 })
 watch(() => form.needs, (value) => {
   if (value.trim()) fieldErrors.needs = ''
@@ -298,8 +278,6 @@ onMounted(() => {
 })
 
 const successEl = ref<HTMLElement | null>(null)
-const copyStatus = ref('')
-const copyLabel = ref('Copy Message')
 
 function labelFor(options: { value: string; label: string }[], value: string) {
   return options.find((o) => o.value === value)?.label
@@ -309,11 +287,9 @@ const composed = computed(() => {
   const service = labelFor(serviceOptions, form.service)
   const details = [
     `Name: ${form.name.trim()}`,
+    emails.value.length > 1 ? `Reply to: ${emails.value.join(', ')}` : '',
     form.business.trim() ? `Business: ${form.business.trim()}` : '',
-    form.website.trim() ? `Website: ${form.website.trim()}` : '',
     service ? `Service: ${service}` : '',
-    form.budget ? `Budget: ${labelFor(budgetOptions, form.budget)}` : '',
-    form.timeline ? `Timeline: ${labelFor(timelineOptions, form.timeline)}` : '',
     form.source ? `Heard about me via: ${labelFor(sourceOptions, form.source)}` : '',
     arrivedFrom.value ? `Came from: ${arrivedFrom.value}` : '',
   ].filter(Boolean)
@@ -348,21 +324,20 @@ const mailtoHref = computed(() => {
   return start + body + note
 })
 
-function openMail() {
-  window.location.href = mailtoHref.value
+/** Starts the spam check while the visitor types, so sending doesn't wait. */
+function warmUp() {
+  captcha.start().catch(() => {}) // onSubmit tries again and reports it
 }
 
-// TODO(wesley): replace the mailto handoff with a POST to a Cloudflare
-// Worker endpoint once one exists (under consideration, not built yet).
-// That form will need an email field again; today the visitor's own email
-// already carries their address.
-// Until then nothing is sent from this site: the visitor's own email app
-// sends the message, so no spam protection or data storage is needed here.
 async function onSubmit() {
+  if (status.value === 'sending') return
+  sendError.value = ''
+
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
+  fieldErrors.email = emailProblem.value
   fieldErrors.needs = form.needs.trim() ? '' : 'Tell me what you need.'
 
-  const invalid = fieldErrors.name ? nameEl.value : fieldErrors.needs ? needsEl.value : null
+  const invalid = fieldErrors.name ? nameEl.value : fieldErrors.email ? emailEl.value : fieldErrors.needs ? needsEl.value : null
   if (invalid) {
     // After the error renders, so a screen reader reads it with the field.
     await nextTick()
@@ -370,28 +345,49 @@ async function onSubmit() {
     return
   }
 
-  openMail()
-  submitted.value = true
+  status.value = 'sending'
+  let token = ''
+  try {
+    token = await captcha.getToken()
+  } catch {
+    fail('The spam check didn\'t finish.')
+    return
+  }
+
+  try {
+    // Form encoding, because JSON would add a second request to every send.
+    const response = await fetch(contactEndpoint, {
+      method: 'POST',
+      body: new URLSearchParams({
+        name: form.name,
+        email: emails.value.join(', '),
+        message: form.needs,
+        service: labelFor(serviceOptions, form.service) ?? '',
+        business: form.business,
+        source: labelFor(sourceOptions, form.source) ?? '',
+        cameFrom: arrivedFrom.value.slice(0, 200),
+        token,
+      }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    })
+    if (!response.ok) {
+      fail(response.status === 403 ? 'The spam check didn\'t pass.' : 'Your message wasn\'t sent.')
+      return
+    }
+  } catch {
+    fail('I can\'t confirm that your message was sent.')
+    return
+  }
+
+  status.value = 'sent'
   await nextTick()
   successEl.value?.focus()
 }
 
-async function copyMessage() {
-  try {
-    await navigator.clipboard.writeText(composed.value.body)
-    copyLabel.value = 'Copied'
-    copyStatus.value = 'The message is copied. Paste it into a new email.'
-  } catch {
-    copyStatus.value = 'Copying is blocked in this browser. Select the text in the box above and copy it by hand.'
-  }
-}
-
-async function editMessage() {
-  submitted.value = false
-  copyStatus.value = ''
-  copyLabel.value = 'Copy Message'
-  await nextTick()
-  needsEl.value?.focus()
+function fail(reason: string) {
+  sendError.value = reason
+  status.value = 'idle'
+  captcha.reset()
 }
 
 useSeoMeta({
@@ -452,18 +448,6 @@ useSeoMeta({
   }
 }
 
-.contact-optional {
-  margin-bottom: 0;
-}
-
-/* Stacked on phones, each column's own padding would double the gap
-   between the two fields of a pair. */
-@media (max-width: 768px) {
-  .contact-optional > .column + .column {
-    padding-top: 0;
-  }
-}
-
 .contact-field-error,
 .contact-field-hint {
   margin: 0 0 var(--space-2xs);
@@ -495,6 +479,10 @@ useSeoMeta({
   font-size: var(--step-1);
 }
 
+.contact-form__success p + p {
+  margin-top: var(--space-2xs);
+}
+
 .contact-form__success-title:focus {
   outline: none;
 }
@@ -504,41 +492,48 @@ useSeoMeta({
   outline-offset: var(--focus-offset);
 }
 
-.contact-copy__fields {
-  margin: var(--space-sm) 0 0;
+.contact-captcha:not(:empty) {
+  margin-bottom: var(--space-sm);
 }
 
-.contact-copy__fields dt {
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-strong);
+/* Wide enough for both labels, so the button keeps its size while sending. */
+.contact-submit {
+  min-width: 11.5rem;
 }
 
-.contact-copy__fields dd {
-  margin: 0 0 var(--space-2xs);
-  overflow-wrap: anywhere;
+.contact-spinner {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.6em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: contact-spin 800ms linear infinite;
 }
 
-.contact-copy__label {
-  display: block;
-  margin: 1rem 0 0.4rem;
+@keyframes contact-spin {
+  to { transform: rotate(1turn); }
 }
 
-.contact-copy__text {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+/* The label alone says it's sending. */
+@media (prefers-reduced-motion: reduce) {
+  .contact-spinner {
+    display: none;
+  }
 }
 
-.contact-copy__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+.contact-send-error {
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm);
+  border: 1px solid var(--color-text-strong);
+  border-radius: var(--radius-md);
 }
 
-.contact-copy__status {
-  margin-top: 0.5rem;
-  font-size: var(--step--1);
-  color: var(--color-text-muted);
+.contact-send-error p {
+  margin-bottom: var(--space-2xs);
 }
 
+.contact-send-error p:last-child {
+  margin-bottom: 0;
+}
 </style>

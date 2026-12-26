@@ -47,6 +47,8 @@ CI (Node 26) runs lint, build, generate and check on pushes and PRs to `main`.
 
 - **No production server.** Every route is prerendered. `src/server/` handlers (RSS feed,
   `/.well-known/mcp.json`, `/api/mcp/*`) only serve their build-time response.
+- **Contact form:** the page posts to a Cloudflare Worker that lives in a separate private
+  repository and is deployed by Wesley.
 - **Routing:** the crawler finds linked pages. An unlinked route must be added to
   `nitro.prerender.routes` in `src/nuxt.config.ts`. Redirects go in `routeRules` there with
   `prerender: false`, never in `netlify.toml`.

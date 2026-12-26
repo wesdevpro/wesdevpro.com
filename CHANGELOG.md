@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased: contact form that sends directly (2026-12-24)
+
+Branch `feat/direct-inquiry`. No npm dependency changes. Needs the contact form Worker deployed first.
+
+- **Contact:** the form now sends your message from the page instead of opening your email app. It asks for an email address, and the website, budget and timeline questions are gone.
+- **More than one email address:** press Enter or type a comma to add another, up to five. My reply goes to all of them.
+- **While sending:** the button shows a spinning ring, or just "Sending" if you've turned animations off.
+- **If sending fails:** your text stays, and you can try again, open the message in your email app, or copy it.
+- **Spam protection:** Cloudflare Turnstile, loaded only when you start filling in the form.
+- **Privacy notice:** explains where the message goes and what Turnstile checks.
+- **Dark theme:** the arrow on dropdown menus is visible.
+
 ## Unreleased: robots and sitemap updates (2026-12-24)
 
 Branch `chore/seo-modules`. Updates `@nuxtjs/robots` to 7.3.1 and `@nuxtjs/sitemap` to 9.4.1.

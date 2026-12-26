@@ -4,7 +4,7 @@
 
 - Analytics, advertising or another third-party script is added. `npm run check` will fail and point you back here.
 - An embed is added: video, maps, a scheduling widget, CAPTCHA, chat.
-- The contact flow changes. **The planned Cloudflare Worker backend counts.** At that point the site starts storing and sending data itself, so you'll need a processor entry, a retention rule, spam protection (Turnstile) and an updated privacy notice.
+- The contact flow changes: a new field, a stored copy of inquiries (a Microsoft List or CRM counts), or a different sender than the contact form's Cloudflare Worker.
 - A newsletter or any marketing email starts (CAN-SPAM).
 - Testimonials or reviews are added (FTC Endorsement Guides, Consumer Reviews Rule).
 - Payments, accounts or subscriptions are introduced.

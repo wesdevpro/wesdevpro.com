@@ -6,7 +6,8 @@
 
 | # | Mechanism | Data | Purpose | Where collected | Stored where | Recipients | Retention | Deletion | Notice / consent | Risk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| D1 | Contact form (`/contact`) | Name, email, project description. Optional: business name, website, service, budget, timeline, "how did you hear." Plus "Came from" (previous on-site path, a `utm_source` value, or the referrer hostname). | Reply to the inquiry | `src/app/pages/contact.vue:223-318` | **Nowhere on the site.** The form builds a `mailto:` link, and the visitor's own email app sends it. | The visitor's email provider; the owner's email provider (UNKNOWN, Q11) | UNKNOWN (Q12) | On request by email. Manual. | Inline hint plus a link to `/privacy` (added); the visitor sees the full message before sending | Low. The data is visible to the visitor before sending. "Came from" is disclosed in `/privacy`. |
+| D1 | Contact form (`/contact`), changed 2026-12-24 | Name, email, message. Optional: service, business name, "how did you hear." Plus "Came from" (previous on-site path, a `utm_source` value, or the referrer hostname). | Reply to the inquiry | `src/app/pages/contact.vue`, and the Worker in its own repository | **Not stored by the site or the Worker.** It arrives as an email. | Cloudflare (Worker); Microsoft 365 (the owner's mailbox) | UNKNOWN (Q12) | On request by email. Manual. | Hint under the button plus a link to `/privacy` | Low. "Came from" is disclosed beside the button and in `/privacy`. |
+| D7 | Turnstile spam check, added 2026-12-24 | IP address, TLS fingerprint, user agent and other browser signals, per Cloudflare's [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/) | Block spam | `src/app/composables/useTurnstile.ts`, only once a visitor starts the form | Cloudflare | Cloudflare | Per Cloudflare | Not controllable by the owner | Hint under the button plus `/privacy` | Low |
 | D2 | Direct email to wes@wesdevpro.com | Whatever the sender writes | Correspondence | Footer, contact page, CTA band | Owner's mailbox | Email provider | UNKNOWN (Q12) | Manual | `/privacy` | Low |
 | D3 | Hosting logs (Netlify) | IP address, user agent, requested URL, timestamp, referrer | Security and operations | Every request | Netlify | Netlify (processor and independent controller under its own terms) | Per Netlify (UNVERIFIED, Q13) | Not controllable by the owner | `/privacy` mentions Netlify logs | Low |
 | D4 | Cloudflare Web Analytics (only if the token is set) | Page URL, referrer, user agent, country derived from IP, performance timings. Per Cloudflare's docs: no cookies, no localStorage, no fingerprinting (UNVERIFIED; re-check the [Cloudflare docs](https://developers.cloudflare.com/web-analytics/)). | Aggregate traffic counts | `src/app/app.vue:99-110` | Cloudflare | Cloudflare | Per Cloudflare | n/a (aggregate) | `/privacy` | Low. **Not present in the local build.** Production status UNKNOWN (Q10). |
@@ -37,8 +38,8 @@ The `/api/mcp/*` and `/.well-known/mcp.json` files are prerendered static JSON d
 
 ## Data minimization notes
 
-- The contact form's optional fields are clearly marked optional, and only three are required. That's appropriate.
-- "Came from" is a modest attribution aid, and the visitor can see and edit it before sending. Keep it.
+- The contact form's optional fields are clearly marked optional, and only name, email and message are required. That's appropriate.
+- "Came from" is a modest attribution aid, and it is disclosed beside the button. Keep it.
 - The biggest open item is **D1/D2 retention**. Choose a period (Q12), state it in the privacy notice, and actually purge.
 
 ## Privacy rights workflow
