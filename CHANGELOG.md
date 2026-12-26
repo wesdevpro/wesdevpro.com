@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: record of inquiries (2026-12-25)
+
+Branch `docs/inquiry-record`.
+
+- **Privacy notice:** says that I keep a record of each inquiry in Microsoft 365, and why.
+
 ## Unreleased: contact form that sends directly (2026-12-24)
 
 Branch `feat/direct-inquiry`. No npm dependency changes. Needs the contact form Worker deployed first.
