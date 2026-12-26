@@ -128,7 +128,11 @@
 
           <!-- Disabled until the page can handle the click. Before then a
                submit would put the visitor's message in the page address. -->
-          <button type="submit" class="button is-primary is-medium" :disabled="!ready" :aria-disabled="status === 'sending' ? 'true' : undefined">{{ status === 'sending' ? 'Sending' : 'Send Message' }}</button>
+          <button type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="status === 'sending' ? 'true' : undefined">
+            <span v-if="status === 'sending'" class="contact-spinner" aria-hidden="true" />
+            <span>{{ status === 'sending' ? 'Sending' : 'Send Message' }}</span>
+          </button>
+          <p class="is-sr-only" role="status">{{ status === 'sending' ? 'Sending your message' : '' }}</p>
           <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
           <p class="contact-submit-hint">Your message goes to my inbox, along with the page or site you came from. Cloudflare Turnstile checks for spam. The <NuxtLink to="/privacy">privacy notice</NuxtLink> has the details.</p>
         </form>
@@ -482,6 +486,32 @@ useSeoMeta({
 
 .contact-captcha:not(:empty) {
   margin-bottom: var(--space-sm);
+}
+
+/* Wide enough for both labels, so the button keeps its size while sending. */
+.contact-submit {
+  min-width: 11.5rem;
+}
+
+.contact-spinner {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.6em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: contact-spin 800ms linear infinite;
+}
+
+@keyframes contact-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* The label alone says it's sending. */
+@media (prefers-reduced-motion: reduce) {
+  .contact-spinner {
+    display: none;
+  }
 }
 
 .contact-send-error {

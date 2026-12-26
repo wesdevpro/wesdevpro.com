@@ -5,6 +5,7 @@
 Branch `feat/direct-inquiry`. No npm dependency changes. Needs the contact form Worker deployed first.
 
 - **Contact:** the form now sends your message from the page instead of opening your email app. It asks for an email address, and the website, budget and timeline questions are gone.
+- **While sending:** the button shows a spinning ring, or just "Sending" if you've turned animations off.
 - **If sending fails:** your text stays, and you can try again, open the message in your email app, or copy it.
 - **Spam protection:** Cloudflare Turnstile, loaded only when you start filling in the form.
 - **Privacy notice:** explains where the message goes and what Turnstile checks.
