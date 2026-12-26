@@ -4,7 +4,7 @@
 
 Branch `docs/inquiry-record`.
 
-- **Privacy notice:** says that I keep a record of each inquiry in Microsoft 365, and why.
+- **Privacy notice:** says that I keep a record of each inquiry in Microsoft 365, why, and that I delete it after 12 months if it doesn't become a project.
 
 ## Unreleased: contact form that sends directly (2026-12-24)
 

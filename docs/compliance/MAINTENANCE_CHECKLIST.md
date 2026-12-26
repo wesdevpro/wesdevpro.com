@@ -18,7 +18,8 @@
 | When | Task |
 |---|---|
 | Every deploy | CI runs lint, generate and `npm run check`. The check includes the third-party host, tracker and privacy-link guard. |
-| Quarterly | Production storage and network check (COOKIE_INVENTORY.md, "Production verification"). Purge inquiry emails past the retention period. |
+| Monthly | Delete the record and emails of inquiries that closed without a project more than 12 months ago. The privacy notice promises it. |
+| Quarterly | Production storage and network check (COOKIE_INVENTORY.md, "Production verification"). |
 | Every 6 months | Re-read `/privacy` against reality. Re-check the AI providers' training terms (LC-11). Spot-check accessibility with a keyboard and a screen reader on the home and contact pages. |
 | Yearly | Re-verify the legal applicability rows marked UNVERIFIED or Medium in LEGAL_REQUIREMENTS.md: state privacy laws, the CCPA threshold (next CPI adjustment due 2027), and the SC legislature. Refresh THIRD_PARTY_NOTICES.md and `public/third-party-notices.txt` from the lockfile. Review the case studies with the clients concerned. |
 
