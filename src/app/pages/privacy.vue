@@ -15,7 +15,7 @@
 
         <h2>The Contact Form</h2>
         <p>When you send the form, your name, the email addresses you enter, your message, and any optional details go to my email inbox, along with the page or site you came from. Cloudflare handles the form and passes it to Microsoft, which runs my email. The form doesn't keep a copy of its own.</p>
-        <p>I also keep a record of each inquiry in Microsoft 365, to follow up and to see which services people ask about and how they found me.</p>
+        <p>I also keep a record of each inquiry in Microsoft 365, to follow up and to see which services people ask about and how they found me. If an inquiry doesn't become a project, I delete the record and our emails about it after 12 months.</p>
         <p>I use what you send to reply to you about your inquiry. You can ask me to delete our correspondence and my record of it at any time.</p>
         <p>To block spam, the form uses Cloudflare Turnstile. It loads only when you start filling in the form. It checks technical details such as your IP address and browser type to tell people from bots. Cloudflare explains this in its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile privacy addendum</a>. If you'd rather not use the form, email me instead.</p>
 
