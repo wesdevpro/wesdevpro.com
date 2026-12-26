@@ -43,23 +43,17 @@
 
           <div class="field">
             <label class="label" for="contact-email">Email</label>
+            <p id="contact-email-hint" class="contact-field-hint">To add another address, press Enter or type a comma.</p>
             <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
-            <div class="control">
-              <input
-                id="contact-email"
-                ref="emailEl"
-                v-model="form.email"
-                class="input"
-                type="email"
-                name="email"
-                autocomplete="email"
-                maxlength="254"
-                required
-                aria-required="true"
-                :aria-invalid="fieldErrors.email ? 'true' : undefined"
-                :aria-describedby="fieldErrors.email ? 'contact-email-error' : undefined"
-              >
-            </div>
+            <EmailListInput
+              id="contact-email"
+              ref="emailEl"
+              v-model:added="form.emails"
+              v-model:text="form.email"
+              :invalid="Boolean(fieldErrors.email)"
+              :describedby="fieldErrors.email ? 'contact-email-error contact-email-hint' : 'contact-email-hint'"
+              @malformed="fieldErrors.email = EMAIL_HELP"
+            />
           </div>
 
           <div class="field">
@@ -139,8 +133,8 @@
 
         <div v-else class="contact-form__success">
           <h2 ref="successEl" class="contact-form__success-title" tabindex="-1">Your message was sent.</h2>
-          <p>I'll read it and reply to <strong>{{ form.email.trim() }}</strong>.</p>
-          <p>If that address is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+          <p>I'll read it and reply to <strong>{{ emails.join(', ') }}</strong>.</p>
+          <p>If {{ emails.length > 1 ? 'an address' : 'that address' }} is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
         </div>
       </div>
 
@@ -182,6 +176,7 @@ const sourceOptions = [
 
 const form = reactive({
   name: '',
+  emails: [] as string[],
   email: '',
   needs: '',
   service: '',
@@ -203,7 +198,9 @@ const MAILTO_MAX = 1950
 const SHORTENED_NOTE = '\n\n[Shortened to fit. The full message can be copied from the website.]'
 
 const SEND_TIMEOUT_MS = 20000
-const EMAIL_PATTERN = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/
+// The Worker's limits. The second counts the addresses joined together.
+const EMAILS_MAX = 5
+const EMAILS_MAX_LENGTH = 254
 
 const status = ref<'idle' | 'sending' | 'sent'>('idle')
 const sendError = ref('')
@@ -214,18 +211,29 @@ const fieldErrors = reactive({
   needs: '',
 })
 const nameEl = ref<HTMLInputElement | null>(null)
-const emailEl = ref<HTMLInputElement | null>(null)
+const emailEl = ref<{ focus: () => void } | null>(null)
 const needsEl = ref<HTMLTextAreaElement | null>(null)
 const captchaEl = ref<HTMLElement | null>(null)
 const captcha = useTurnstile(captchaEl, 'contact')
 const starter = useContactStarter()
 
+/** The added addresses plus whatever is still in the field. */
+const emails = computed(() => [...new Set([...form.emails, form.email.trim()])].filter(Boolean))
+
+const emailProblem = computed(() => {
+  if (!emails.value.length) return 'Enter your email address.'
+  if (!emails.value.every((email) => EMAIL_PATTERN.test(email))) return EMAIL_HELP
+  if (emails.value.length > EMAILS_MAX) return `Remove some addresses. The form takes up to ${EMAILS_MAX}.`
+  if (emails.value.join(', ').length > EMAILS_MAX_LENGTH) return 'These addresses are too long together. Remove one and add it to your message.'
+  return ''
+})
+
 // An error goes away as soon as its field is right.
 watch(() => form.name, (value) => {
   if (value.trim()) fieldErrors.name = ''
 })
-watch(() => form.email, (value) => {
-  if (EMAIL_PATTERN.test(value.trim())) fieldErrors.email = ''
+watch(emailProblem, (problem) => {
+  if (!problem) fieldErrors.email = ''
 })
 watch(() => form.needs, (value) => {
   if (value.trim()) fieldErrors.needs = ''
@@ -279,6 +287,7 @@ const composed = computed(() => {
   const service = labelFor(serviceOptions, form.service)
   const details = [
     `Name: ${form.name.trim()}`,
+    emails.value.length > 1 ? `Reply to: ${emails.value.join(', ')}` : '',
     form.business.trim() ? `Business: ${form.business.trim()}` : '',
     service ? `Service: ${service}` : '',
     form.source ? `Heard about me via: ${labelFor(sourceOptions, form.source)}` : '',
@@ -324,9 +333,8 @@ async function onSubmit() {
   if (status.value === 'sending') return
   sendError.value = ''
 
-  const email = form.email.trim()
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
-  fieldErrors.email = !email ? 'Enter your email address.' : EMAIL_PATTERN.test(email) ? '' : 'Enter an email address like name@example.com.'
+  fieldErrors.email = emailProblem.value
   fieldErrors.needs = form.needs.trim() ? '' : 'Tell me what you need.'
 
   const invalid = fieldErrors.name ? nameEl.value : fieldErrors.email ? emailEl.value : fieldErrors.needs ? needsEl.value : null
@@ -352,7 +360,7 @@ async function onSubmit() {
       method: 'POST',
       body: new URLSearchParams({
         name: form.name,
-        email,
+        email: emails.value.join(', '),
         message: form.needs,
         service: labelFor(serviceOptions, form.service) ?? '',
         business: form.business,

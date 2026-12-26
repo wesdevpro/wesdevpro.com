@@ -14,7 +14,7 @@
         <p>I use Cloudflare Web Analytics to count page views and see which pages are useful. It does not use cookies or local storage, and it does not build a profile of you across other websites. I see aggregate numbers, such as how many people visited a page and which country or referring site they came from, never individual visitors.</p>
 
         <h2>The Contact Form</h2>
-        <p>When you send the form, your name, email address, message, and any optional details go to my email inbox, along with the page or site you came from. Cloudflare handles the form and passes it to Microsoft, which runs my email. The form doesn't keep a copy of its own.</p>
+        <p>When you send the form, your name, the email addresses you enter, your message, and any optional details go to my email inbox, along with the page or site you came from. Cloudflare handles the form and passes it to Microsoft, which runs my email. The form doesn't keep a copy of its own.</p>
         <p>I use what you send to reply to you about your inquiry. You can ask me to delete our correspondence at any time.</p>
         <p>To block spam, the form uses Cloudflare Turnstile. It loads only when you start filling in the form. It checks technical details such as your IP address and browser type to tell people from bots. Cloudflare explains this in its <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile privacy addendum</a>. If you'd rather not use the form, email me instead.</p>
 
