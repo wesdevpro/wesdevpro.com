@@ -45,8 +45,12 @@ const faqItems = [
     answer: 'It depends on the size of the job. The written scope gives you an estimate before any work starts. Larger projects are split into phases that each deliver something you can use. If something changes the estimate, I tell you when I find it.',
   },
   {
-    question: 'What happens if I\'m unavailable during the project?',
+    question: 'What if my team gets busy during the project?',
     answer: 'I keep working on what I can and tell you what is waiting on you. If you go quiet for a long stretch, I pause the project and pick it back up when you\'re ready.',
+  },
+  {
+    question: 'What if you can\'t finish the project?',
+    answer: 'We agree on that in writing before work starts, because the right answer depends on the project. The agreement says what happens to the code, the accounts, and any money you\'ve already paid.',
   },
   {
     question: 'Who owns the code and content?',

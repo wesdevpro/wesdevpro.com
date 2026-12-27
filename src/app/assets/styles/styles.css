@@ -26,7 +26,7 @@ a:hover {
 /* Links inside running text are underlined so they don't rely on color
    alone (WCAG 1.4.1, Lighthouse link-in-text-block). Buttons, nav and
    cards keep their own treatment. */
-:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.level-item) {
+:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.level-item):not(.fit-option) {
   text-decoration-line: underline;
 }
 

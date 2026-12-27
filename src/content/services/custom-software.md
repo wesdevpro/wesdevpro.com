@@ -34,7 +34,7 @@ Building makes sense when the products you can buy:
 
 ## What Can Be Built
 
-There's no custom software case study for a client to show yet, so these are examples of what can be built.
+At my day job I build internal tools, both the screens people use and the systems behind them. These are examples of what can be built for you, not client projects.
 
 **Job tracking.** A small tool records each request, assigns it, and shows its status. It replaces the whiteboard, or the spreadsheet only one person understands.
 

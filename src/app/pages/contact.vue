@@ -43,7 +43,7 @@
 
           <div class="field">
             <label class="label" for="contact-email">Email</label>
-            <p id="contact-email-hint" class="contact-field-hint">To add another address, press Enter or type a comma.</p>
+            <p id="contact-email-hint" class="contact-field-hint">To copy someone else on my reply, add their address after a comma.</p>
             <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
             <EmailListInput
               id="contact-email"

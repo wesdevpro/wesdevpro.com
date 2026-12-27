@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: corrections from the site review (2026-12-27)
+
+Branch `fix/review-corrections`. No dependency changes.
+
+- **Services questions:** the one about a quiet spell is now clearly about your team, and a new one covers what happens if I can't finish a project.
+- **Custom Software and Systems Integration:** the examples say they aren't client projects, and Custom Software mentions the internal tools I build at my day job.
+- **Contact:** the note above the email field says what a second address is for.
+- **Menu:** Services, Work and Blog stay marked on the pages inside them.
+- **Buefy case study:** an empty heading is gone.
+- **Design:** the service finder's answers look the same in both steps, and the logo in the page headers no longer touches the edges on About or sits behind text on tablets.
+
 ## Unreleased: record of inquiries (2026-12-25)
 
 Branches `docs/inquiry-record` and `docs/inquiry-retention`.

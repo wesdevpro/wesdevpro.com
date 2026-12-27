@@ -63,12 +63,13 @@ defineProps<{ title: string; subtitle?: string }>()
   color: var(--color-on-band);
 }
 
-/* Phones keep the words only. */
+/* Phones and small tablets keep the words only: the text would run into the
+   diamond. */
 .page-band__mark {
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .page-band__mark {
     display: block;
     position: absolute;
@@ -80,9 +81,9 @@ defineProps<{ title: string; subtitle?: string }>()
     position: absolute;
     top: 50%;
     left: 0;
-    width: 30rem;
+    width: auto;
     max-width: none;
-    height: auto;
+    height: min(150%, 30rem); /* smaller on a short band, so the inner diamond fits */
     transform: translateY(-50%);
   }
 }
