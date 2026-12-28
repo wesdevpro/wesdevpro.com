@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased: less about AI (2026-12-27)
+## Unreleased: what AI work changes (2026-12-27)
 
 Branch `fix/services-ai-section`. No dependency changes.
 
-- **Services and homepage:** the "Where AI Fits" section and the "People Approve What AI Writes" row are gone. They described a tool instead of what a customer gets. How AI and sensitive data are handled is still answered on Custom Software.
+- **Services:** "Where AI Fits" is replaced by "Your Team Checks the Work Instead of Typing It", which says what a customer's team gets from AI work.
+- **Homepage:** the "People Approve What AI Writes" row is gone. The approval promise is in the new Services section.
 
 ## Unreleased: price and fit (2026-12-27)
 
