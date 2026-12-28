@@ -1,7 +1,5 @@
-/* Font-family, --step-*, and --radius-* tokens now live in tokens.css (loaded first).
-   Global element defaults (html, body, headings, p/li, small, :focus-visible) are
-   also covered by tokens.css's base layer — only Bulma-specific classes not reached
-   by that framework-agnostic layer are extended here. */
+/* tokens.css holds the tokens and the element defaults. This file holds the
+   rules that have to come after buefy.css. */
 
 /* Heading weight, restated after buefy.css: Bulma's reset sets headings to
    normal weight and, loading after tokens.css, won for every heading
@@ -26,14 +24,13 @@ a:hover {
 /* Links inside running text are underlined so they don't rely on color
    alone (WCAG 1.4.1, Lighthouse link-in-text-block). Buttons, nav and
    cards keep their own treatment. */
-:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.level-item):not(.fit-option) {
+:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.fit-option) {
   text-decoration-line: underline;
 }
 
 /* body is deliberately not here: transitioning its background on a theme
    switch can leave Chromium painting the old theme (see tokens.css). */
-.navbar,
-.footer {
+.navbar {
   transition: background-color var(--dur-slow) var(--ease-standard), color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
 }
 
@@ -62,7 +59,7 @@ a:hover {
   z-index: 100;
   background: color-mix(in srgb, var(--color-base) 80%, transparent);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-hairline);
 }
 
 .site-navbar {
@@ -223,14 +220,6 @@ pre:focus-visible,
   padding-bottom: var(--section-y);
 }
 
-/* Matches the width of whatever content sits below it — these are listing
-   pages (card grids, two-column bio) that span the full container, not
-   narrow article prose, so constraining the header to a narrow editorial
-   column made it look cramped next to wider content. Asymmetry comes from
-   the subtitle's own reading-width cap (.lede / __subtitle, below), not
-   from squeezing the whole header block. The true off-center 2-8 column
-   treatment belongs to ArticleHeader, for genuine narrow-prose case-study
-   pages with a margin column alongside them. */
 .section-header {
   margin-bottom: var(--section-header-gap);
 }
@@ -410,10 +399,10 @@ h2.section-header__title {
 }
 
 .site-footer {
-  border-top: 1px solid var(--color-border);
+  border-top: var(--border-hairline);
   margin-top: 2rem;
   padding: 1.25rem 3.5rem 1.5rem; /* main's 2rem + .section's 1.5rem */
-  background: var(--color-surface-2); /* flat hex, not a color-mix soft fill — D6 */
+  background: var(--color-surface-2);
 }
 
 /* Phones: main drops its 2rem side padding, so text runs 24px from the
@@ -465,7 +454,7 @@ h2.section-header__title {
 }
 
 .detail-page__header {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg);
   padding-bottom: var(--space-lg);
   border-bottom: var(--border-hairline);
 }
@@ -646,7 +635,6 @@ h2.section-header__title {
 
 @media (prefers-reduced-motion: reduce) {
   .navbar,
-  .footer,
   .site-navbar .navbar-item.is-nav-link::after,
   .button {
     transition: none;
@@ -684,19 +672,12 @@ h2.section-header__title {
   .site-navbar .navbar-menu {
     max-height: calc(100dvh - var(--navbar-height));
     overflow-y: auto;
-    border-top: 1px solid var(--color-border);
+    border-top: var(--border-hairline);
     background: color-mix(in srgb, var(--color-base) 95%, transparent);
   }
 
   .site-navbar .navbar-item.is-nav-link::after {
     display: none;
-  }
-
-  .site-footer .level-left,
-  .site-footer .level-right {
-    justify-content: center;
-    width: 100%;
-    flex-wrap: wrap;
   }
 
 }

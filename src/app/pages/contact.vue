@@ -1,5 +1,5 @@
 <template>
-  <section class="section page-contact">
+  <section class="section">
     <div class="wrap contact-layout">
       <div class="contact-layout__intro">
         <SectionHeader

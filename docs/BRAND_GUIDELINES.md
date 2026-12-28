@@ -104,7 +104,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `FaqSection` | Disclosure FAQ. Don't repeat an answer that another service page already gives. |
 | `WorkItem` | One project as a picture beside its description, on the homepage and /work. |
 | `MediaFrame` | A bordered 16:9 image, used for case study covers. |
-| `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of every page except contact, privacy and the error page. |
+| `ContactHero` (in `AccentBand`) | The closing CTA band. Its title and link are props. Used at the end of every page except contact, privacy and the error page. |
 | `HomeHero` | The homepage's first screen: the offer, with the cropped logo beside it on wide screens. |
 | `PageBand` | The navy page header on Services, each service, Work and About: heading, subtitle and the cropped logo (hidden on phones). |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |

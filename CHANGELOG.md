@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: code cleanup (2026-12-28)
+
+Branch `refactor/remove-dead-code`. Nothing visible changes. The stylesheet every page loads is 12% smaller, because two unused Buefy colors are gone, along with dead selectors, unused tokens, stale comments and an unused font file.
+
 ## Unreleased: copy and search details (2026-12-28)
 
 Branch `fix/copy-and-search-details`. No dependency changes.

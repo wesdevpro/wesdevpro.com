@@ -28,14 +28,13 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 
 - [ ] Paper (warm off-white) carries the bulk of surface area; ink (near-black / logo navy) carries text and structure; teal is the one accent, concentrated rather than scattered — not a diffuse decorative tint on every card.
 - [ ] Text uses `--color-text` / `--color-text-strong` / `--color-text-muted`, never raw opacity on ink.
-- [ ] No `color-mix()` in any border, background, or fill declaration — only in shadows, hover/overlay compositing, and the media-placeholder gradient. The known, permitted exceptions: `--color-shadow`, `--gradient-media`, and the sticky-navbar/mobile-menu translucency that pairs with `backdrop-filter: blur()` (a functional glass effect, not a decorative tint). A plain background tint with no blur pairing (e.g. the footer) does not qualify — flatten it.
-- [ ] `--color-on-accent` is correct per theme: light text reversed out of teal in **light** mode, dark text reversed out of teal in **dark** mode (`#2DD2BC` is too bright to carry white).
+- [ ] No `color-mix()` in any border, background, or fill declaration — only in shadows and hover/overlay compositing. The known, permitted exceptions: `--color-shadow` and the sticky-navbar/mobile-menu translucency that pairs with `backdrop-filter: blur()` (a functional glass effect, not a decorative tint). A plain background tint with no blur pairing (e.g. the footer) does not qualify — flatten it.
 
 ## Surfaces & depth
 
 - [ ] No ambient radial wash, no gradient sheen on panels or heroes, no textures or patterns.
-- [ ] The only gradient present is `--gradient-media` on cover-image placeholders.
-- [ ] Cards: 1px hairline border, 10px radius, flat fill, `0 1px 2px` resting.
+- [ ] No gradients.
+- [ ] Cards: 1px hairline border, 10px radius, flat fill.
 - [ ] Hover: border tint + `0 3px 10px` + `translateY(-1px)`. No `-5px`, no scale.
 - [ ] No wide soft shadows (`0 20px 45px` and friends) anywhere.
 

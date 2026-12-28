@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3'
+import { SITE_URL } from '~~/app/utils/site'
 
-export interface McpPageEntry {
+interface McpPageEntry {
   id: string
   path: string
   title: string
@@ -9,7 +10,7 @@ export interface McpPageEntry {
   tags?: string[]
 }
 
-export const mcpPageSchema = {
+const mcpPageSchema = {
   type: 'object',
   properties: {
     id: { type: 'string' },
@@ -184,7 +185,7 @@ export async function buildMcpManifest(event: H3Event) {
     schema_version: '1.0',
     name: 'wesdevpro.com',
     description: 'Wesley Ford (wesdevpro): custom software, systems integration, and websites for small businesses. Machine-readable manifest of this site\'s pages and content-lookup actions.',
-    site_url: 'https://wesdevpro.com',
+    site_url: SITE_URL,
     generated_at: new Date().toISOString(),
     pages,
     actions: [

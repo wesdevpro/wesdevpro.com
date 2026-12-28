@@ -67,13 +67,7 @@
 
 <script setup lang="ts">
 // Static, simulated examples: no network calls and no AI API.
-const activeId = ref(workflows[0]!.id)
-const active = computed({
-  get: () => Math.max(0, workflows.findIndex((item) => item.id === activeId.value)),
-  set: (index: number) => {
-    activeId.value = workflows[index]!.id
-  },
-})
+const active = ref(0)
 const tabEls = ref<HTMLButtonElement[]>([])
 
 // WAI-ARIA tabs pattern. The list wraps on small screens, so both arrow
@@ -161,7 +155,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
   font-size: var(--step-0);
 }
 
-/* Before / steps / after */
 .flow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

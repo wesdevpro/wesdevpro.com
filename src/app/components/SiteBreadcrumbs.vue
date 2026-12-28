@@ -16,7 +16,7 @@
 <script setup lang="ts">
 // One component for the visible trail and its BreadcrumbList schema, so
 // the two can never disagree. The last item is the current page.
-export interface Crumb {
+interface Crumb {
   label: string
   to: string
 }

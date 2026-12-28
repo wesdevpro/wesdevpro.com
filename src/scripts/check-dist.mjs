@@ -36,7 +36,7 @@ async function walk(dir) {
 // updating that inventory and the privacy notice in the same change, and
 // re-checking whether consent is now required.
 const ALLOWED_THIRD_PARTY_HOSTS = new Map([
-  ['static.cloudflareinsights.com', 'Cloudflare Web Analytics beacon (cookieless), only when NUXT_PUBLIC_CF_BEACON_TOKEN is set'],
+  ['static.cloudflareinsights.com', 'Cloudflare Web Analytics beacon (cookieless)'],
   ['challenges.cloudflare.com', 'Turnstile spam check, loaded on /contact once a visitor starts the form'],
 ])
 

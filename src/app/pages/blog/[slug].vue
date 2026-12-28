@@ -49,12 +49,9 @@
 <script setup lang="ts">
 const route = useRoute()
 
-// Keyed by route.path (not a static 'post' string) and watching the route:
-// useAsyncData's cache is global across the whole app, keyed by the string
-// you give it. A static key here previously collided with work/[slug].vue's
-// own useAsyncData('post', ...) — and, since Vue Router reuses this same
-// component instance across /blog/a -> /blog/b navigations, even two
-// different blog posts could show stale cached data without `watch`.
+// useAsyncData keys are shared by the whole app, and Vue Router reuses this
+// component between posts. The path as key, plus the watch, keeps one page
+// from showing another's data.
 const { data: post } = await useAsyncData(`blog-post:${route.path}`, () =>
   queryCollection('blog')
     .path(route.path)
@@ -93,7 +90,7 @@ function isoDate(date: string | Date) {
 }
 
 const published = computed(() =>
-  post.value?.date ? { iso: isoDate(post.value.date), label: formatDate(post.value.date) } : null,
+  post.value ? { iso: isoDate(post.value.date), label: formatDate(post.value.date) } : null,
 )
 
 // Only show "Updated" when it is a different day from the publish date.
@@ -108,8 +105,7 @@ const minutes = computed(() => readingMinutes(post.value?.body))
 
 // Table of contents from the h2/h3 headings Nuxt Content already collected.
 // Shown only for posts long enough to need one.
-interface TocLink { id: string; text: string; depth: number; children?: TocLink[] }
-const tocLinks = computed<TocLink[]>(() => (post.value?.body as { toc?: { links?: TocLink[] } } | undefined)?.toc?.links ?? [])
+const tocLinks = computed(() => post.value?.body.toc?.links ?? [])
 const showToc = computed(() => tocLinks.value.length >= 3 && minutes.value >= 3)
 
 // A post's category points readers at the service it relates to.
@@ -144,7 +140,7 @@ useSeoMeta({
   ogImageWidth: () => ogImage.value.ogImageWidth,
   ogImageHeight: () => ogImage.value.ogImageHeight,
   ogType: 'article',
-  articlePublishedTime: () => (post.value?.date ? isoDate(post.value.date) : undefined),
+  articlePublishedTime: () => (post.value ? isoDate(post.value.date) : undefined),
   // Also what @nuxtjs/sitemap reads for this URL's <lastmod>.
   articleModifiedTime: () => (post.value ? isoDate(post.value.updated || post.value.date) : undefined),
   articleAuthor: () => (author.value?.name ? [author.value.name] : undefined),
@@ -166,7 +162,7 @@ useHead(() => {
           '@id': `${url}#article`,
           headline: post.value.title,
           description: post.value.description,
-          datePublished: post.value.date ? isoDate(post.value.date) : undefined,
+          datePublished: isoDate(post.value.date),
           dateModified: isoDate(post.value.updated || post.value.date),
           // Search engines need an absolute URL here; coverImage is site-relative.
           image: ogImage.value.ogImage,

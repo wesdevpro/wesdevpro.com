@@ -1,7 +1,7 @@
 <template>
    <footer class="site-footer">
       <div class="wrap">
-         <div class="columns is-multiline is-variable is-6 site-footer__grid">
+         <div class="columns is-multiline is-6 site-footer__grid">
             <div class="column is-12-tablet is-4-desktop">
                <NavBrand compact />
                <p class="site-footer__blurb">Custom software, systems integration, and websites for small businesses, built by one engineer in South Carolina.</p>

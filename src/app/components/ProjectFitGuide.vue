@@ -1,7 +1,7 @@
 <template>
   <section id="fit-guide" class="section" aria-labelledby="fit-guide-title">
     <div class="wrap">
-      <div class="columns is-variable is-8">
+      <div class="columns is-8">
         <div class="column is-5">
           <SectionHeader
             title="Find the Right Service"
@@ -19,7 +19,7 @@
                 <p class="fit-step__count">Question 1 of 2</p>
                 <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">What do you need help with?</h3>
                 <ul class="fit-options">
-                  <li v-for="option in paths" :key="option.key">
+                  <li v-for="option in PROJECT_FIT_PATHS" :key="option.key">
                     <a
                       :href="option.service ? `/services/${option.service}` : '/contact'"
                       class="fit-option"
@@ -41,7 +41,7 @@
                     </button>
                   </li>
                 </ul>
-                <button type="button" class="fit-guide__back" @click="goBack">Back</button>
+                <button type="button" class="fit-guide__back" @click="reset">Back</button>
               </div>
 
               <div v-else-if="step === 3 && path" key="step-3" class="fit-step fit-result">
@@ -69,10 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FitNeed, FitPath } from '~/utils/projectFit'
-
 const { data: services } = await useServices()
-const paths = PROJECT_FIT_PATHS
 
 const step = ref<1 | 2 | 3>(1)
 const path = ref<FitPath | null>(null)
@@ -97,10 +94,6 @@ const contactLink = computed(() => {
 // away when reduced motion zeroes the transition).
 let focusOnEnter = false
 
-function focusHeading() {
-  focusOnEnter = true
-}
-
 function onStepEntered() {
   if (!focusOnEnter) return
   focusOnEnter = false
@@ -111,26 +104,20 @@ function choosePath(chosen: FitPath) {
   path.value = chosen
   need.value = null
   step.value = chosen.needs.length ? 2 : 3
-  focusHeading()
+  focusOnEnter = true
 }
 
 function chooseNeed(chosen: FitNeed) {
   need.value = chosen
   step.value = 3
-  focusHeading()
-}
-
-function goBack() {
-  step.value = 1
-  path.value = null
-  focusHeading()
+  focusOnEnter = true
 }
 
 function reset() {
   step.value = 1
   path.value = null
   need.value = null
-  focusHeading()
+  focusOnEnter = true
 }
 </script>
 

@@ -119,11 +119,6 @@ useHead({
   ],
 })
 
-// Cloudflare Web Analytics: cookieless, so no consent banner is needed.
-// It renders whenever cfBeaconToken is non-empty. The token has a default
-// in nuxt.config.ts, so every build sends it unless
-// NUXT_PUBLIC_CF_BEACON_TOKEN is set to an empty string. See
-// docs/SEO_STRATEGY.md (measurement plan) and the CSP in netlify.toml.
 // Google Search Console HTML-tag verification. DNS verification is
 // preferred (it covers every subdomain and survives redesigns); this is the
 // fallback when DNS access is inconvenient. Set NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION
@@ -133,6 +128,11 @@ if (siteVerification) {
   useHead({ meta: [{ name: 'google-site-verification', content: siteVerification }] })
 }
 
+// Cloudflare Web Analytics: cookieless, so no consent banner is needed.
+// It renders whenever cfBeaconToken is non-empty. The token has a default
+// in nuxt.config.ts, so every build sends it unless
+// NUXT_PUBLIC_CF_BEACON_TOKEN is set to an empty string. See
+// docs/SEO_STRATEGY.md (measurement plan) and the CSP in netlify.toml.
 const beaconToken = config.public.cfBeaconToken
 if (beaconToken) {
   useHead({

@@ -1,14 +1,7 @@
 <script lang="ts" setup>
 import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
 
-withDefaults(
-   defineProps<{
-      compact?: boolean
-   }>(),
-   {
-      compact: false,
-   },
-)
+defineProps<{ compact?: boolean }>()
 </script>
 
 <template>
@@ -25,14 +18,14 @@ withDefaults(
         source font can't be recovered from that file (Illustrator exports
         outline the glyphs to paths, stripping all font metadata), so the
         wordmark is reproduced in Space Grotesk, the site's own display
-        voice, rather than guessed at from an SVG. Since this is live text
-        built this session (not a fixed brand asset), it's theme-aware:
+        voice, rather than guessed at from an SVG. Since this is live text,
+        it's theme-aware:
         the logo's own fixed ink (navy/teal) on light surfaces, but the
         site's own ink/accent tokens in dark mode — no background chip
         needed to keep it legible.
       -->
       <span class="site-brand__word" aria-hidden="true">wesdev<span class="site-brand__word--accent">pro</span></span>
-      <span class="visually-hidden">wesdevpro</span>
+      <span class="is-sr-only">wesdevpro</span>
    </NuxtLink>
 </template>
 
@@ -48,25 +41,11 @@ withDefaults(
    color: #006089;
 }
 
-[data-theme="dark"] .site-brand__word,
-.theme-dark .site-brand__word {
+[data-theme="dark"] .site-brand__word {
    color: var(--color-ink);
 }
 
-[data-theme="dark"] .site-brand__word--accent,
-.theme-dark .site-brand__word--accent {
+[data-theme="dark"] .site-brand__word--accent {
    color: var(--color-accent);
-}
-
-.visually-hidden {
-   position: absolute;
-   width: 1px;
-   height: 1px;
-   padding: 0;
-   margin: -1px;
-   overflow: hidden;
-   clip: rect(0, 0, 0, 0);
-   white-space: nowrap;
-   border: 0;
 }
 </style>

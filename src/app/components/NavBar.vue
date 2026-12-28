@@ -1,5 +1,5 @@
 <template>
-   <b-navbar class="site-navbar" wrapper-class="wrap site-navbar__inner" :close-on-click="true" :mobile-burger="true" centered>
+   <b-navbar class="site-navbar" wrapper-class="wrap site-navbar__inner" centered>
       <template #brand>
          <NavBrand />
          <!-- Phones and tablets: the menu collapses behind the burger, so the
@@ -18,11 +18,11 @@
       <template #start>
          <!-- Every path starts with "/", so the default active class would
               mark Home on every page; only the exact match counts here. -->
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/'" active-class="site-navbar__home-prefix">Home</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/services'" v-bind="sectionAttrs('/services')">Services</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/work'" v-bind="sectionAttrs('/work')">Work</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/about'">About</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/blog'" v-bind="sectionAttrs('/blog')">Blog</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" to="/" active-class="site-navbar__home-prefix">Home</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" to="/services" v-bind="sectionAttrs('/services')">Services</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" to="/work" v-bind="sectionAttrs('/work')">Work</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" to="/about">About</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" to="/blog" v-bind="sectionAttrs('/blog')">Blog</b-navbar-item>
       </template>
       <template #end>
          <SiteSearch />

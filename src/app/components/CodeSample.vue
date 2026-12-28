@@ -10,8 +10,6 @@ const pre = useTemplateRef<HTMLPreElement>('pre')
 </script>
 
 <style scoped>
-/* Primarily for /buefy. Treated as a figure — captionable via the same
-   Figure/figcaption pattern if needed. */
 /* Inline-size containment: the longest code line scrolls inside the sample
    instead of widening whatever grid or flex column holds it. */
 .code-sample {

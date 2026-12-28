@@ -1,11 +1,5 @@
 @charset "utf-8";
 
-$buefy-custom-colors: (
-  "secondary": hsl(210deg, 30%, 90%),
-  // --color-accent (#0F756D), the one brand teal.
-  "accent": hsl(175deg, 77%, 26%),
-) !default;
-
 @use "sass:map";
 @use "sass:string";
 @use "@fortawesome/fontawesome-free/scss/_variables" as fa with (
@@ -20,20 +14,14 @@ $buefy-custom-colors: (
 // Only the parts this site uses. A Bulma or Buefy feature that looks unstyled
 // probably needs its module added here, followed by `npm run build:bulma`.
 @forward "bulma/sass/utilities" with (
-  // $primary was the old royal-blue (#1D4FD7-equivalent), retired per the
-  // reconciliation pass — blue is ink/structure now, teal is the one accent.
-  // This mirrors --bulma-primary-h/-s/-l's light-theme value in tokens.css,
-  // which is what actually renders (the runtime custom property wins over
-  // whatever Sass bakes in here); kept in sync so a `build:bulma` rebuild
-  // doesn't reintroduce the old blue as this file's baked-in default.
-  // The rest mirror tokens.css light-theme values in HSL, so nothing Bulma
-  // bakes in falls back to the retired royal blue or a cool tint:
-  // --color-base #FAF8F4, --color-text #2A2F35, --color-link #00537F.
+  // The light-theme values from tokens.css, in HSL. The custom properties
+  // there win at runtime; these keep Bulma's baked-in defaults on palette.
+  // --color-accent #0F756D, --color-base #FAF8F4, --color-text #2A2F35,
+  // --color-link #00537F.
   $primary: hsl(175deg, 77%, 26%),
   $background: hsl(40deg, 38%, 97%),
   $text: hsl(213deg, 12%, 19%),
   $link: hsl(201deg, 100%, 25%),
-    $custom-colors: $buefy-custom-colors,
 );
 
 @use "bulma/sass/themes";

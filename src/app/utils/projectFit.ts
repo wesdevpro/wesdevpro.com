@@ -7,7 +7,7 @@
 // visitor's own message, which they can edit before sending. No promises of
 // price, timing, or results.
 
-export type FitServiceSlug = 'custom-software' | 'systems-integration' | 'web-development'
+type FitServiceSlug = 'custom-software' | 'systems-integration' | 'web-development'
 
 export interface FitNeed {
   key: string

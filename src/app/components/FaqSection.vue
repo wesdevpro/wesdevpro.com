@@ -1,5 +1,5 @@
 <template>
-  <SplitSection title="Common Questions" title-id="faq-title" class="faq-section">
+  <SplitSection title="Common Questions" title-id="faq-title">
     <div class="faq-list">
       <details v-for="item in items" :key="item.question" class="faq-item">
         <summary>{{ item.question }}</summary>
