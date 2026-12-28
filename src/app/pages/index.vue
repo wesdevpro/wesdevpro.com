@@ -4,8 +4,8 @@
     <HomeServices />
     <HomeWork />
     <HomePrinciples />
-    <HomeCalculator />
     <HomeAbout />
+    <HomeCalculator />
     <ContactHero />
   </div>
 </template>

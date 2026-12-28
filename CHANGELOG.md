@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: homepage for business owners (2026-12-27)
+
+Branch `feat/home-buyer-order`. No dependency changes.
+
+- **Homepage order:** "Who You Work With" comes before the Automation Calculator.
+- **Availability:** the homepage says I'm not on call during the workday, and what to do if a project may need urgent help.
+- **Buefy on the homepage:** says what the library is and why it matters to a business, with one download figure instead of two. The Vue 3 move, and Kikuo Emoto's credit for it, are on the About page and in the case study.
+- **Services:** the list says who each service is for, instead of repeating the homepage's descriptions.
+
 ## Unreleased: corrections from the site review (2026-12-27)
 
 Branch `fix/review-corrections`. No dependency changes.
