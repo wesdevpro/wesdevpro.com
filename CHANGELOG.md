@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: less about AI (2026-12-27)
+
+Branch `fix/services-ai-section`. No dependency changes.
+
+- **Services and homepage:** the "Where AI Fits" section and the "People Approve What AI Writes" row are gone. They described a tool instead of what a customer gets. How AI and sensitive data are handled is still answered on Custom Software.
+
 ## Unreleased: price and fit (2026-12-27)
 
 Branch `feat/price-and-fit`. No dependency changes.

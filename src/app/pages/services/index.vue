@@ -15,14 +15,6 @@
 
     <ProcessSection />
 
-    <SplitSection title="Where AI Fits" title-id="services-ai-title" class="is-ruled">
-      <div class="services-page__prose">
-        <p>AI goes into custom software and integrations when it saves real time. It can sort a busy inbox, read invoices into draft records, or draft routine replies.</p>
-        <p>Someone on your team approves what the AI writes before it goes to a customer or into your books. Data goes to an AI service only when the task needs it, and only to providers whose terms say they don't train on it.</p>
-        <p><NuxtLink to="/services/systems-integration#workflow-examples">See five examples in the Automation Calculator</NuxtLink></p>
-      </div>
-    </SplitSection>
-
     <SplitSection title="When wesdevpro Fits, and When It Doesn't" title-id="services-fit-title" class="is-ruled">
       <div class="services-page__prose">
         <p>It's a good fit if you want to talk to the person who builds the software, see the scope and price in writing first, and own the code at the end.</p>
