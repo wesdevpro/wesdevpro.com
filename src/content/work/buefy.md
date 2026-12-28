@@ -9,6 +9,7 @@ repoUrl: "https://github.com/buefy/buefy"
 coverImage: "/images/buefy-banner.png"
 coverWidth: 950
 coverHeight: 500
+coverAlt: "Buefy logo above the line const buefy = vue + bulma, with the Vue and Bulma logos."
 collaborators: ["kikuo", "buefy-vue3-development-team"]
 stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"] # verified against buefy/buefy package.json, 2026-12-05
 # Measured from the public npm downloads API (api.npmjs.org), summed across
@@ -55,7 +56,7 @@ The Vue 3 version first shipped as a separate package in July 2023, so people co
 
 ## Keeping It Working
 
-Most of the job comes after the big release. There were fourteen 3.x releases between August 2025 and December 2026, and most of the changes in them are small repairs like this one.
+Most of the job comes after the big release. There were twenty 3.x releases on npm between August 2025 and December 28, 2026, and most of the changes in them are small repairs like this one.
 
 If someone closed a dialog and reopened it right away, every dialog on the page could stop working until they reloaded it. The button did nothing, and the page could no longer be scrolled. The closing animation was finishing twice, and the second finish removed the dialog that had just been reopened.
 

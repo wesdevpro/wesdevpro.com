@@ -27,7 +27,6 @@
       <div class="services-page__prose">
         <p>It's a good fit if you want to talk to the person who builds the software, see the scope and price in writing first, and own the code at the end.</p>
         <p>It isn't if you need someone on call during the workday, or several people on your project at once. One person does the work, so only a few projects run at a time.</p>
-        <p>If a product you can buy already does the job, that is the better choice, and I'll tell you so.</p>
       </div>
     </SplitSection>
 
@@ -87,9 +86,9 @@ const faqItems = [
 ]
 
 useSeoMeta({
-  title: 'Custom Software, Integration, and Web Services',
+  title: 'Custom Software, Integrations, and Websites',
   description: 'Custom business software, systems integration and workflow automation, and websites for small businesses, from an independent engineer in South Carolina.',
-  ogTitle: 'Custom Software, Integration, and Web Services · wesdevpro',
+  ogTitle: 'Custom Software, Integrations, and Websites · wesdevpro',
   ogDescription: 'Custom business software, systems integration and workflow automation, and websites for small businesses, each scoped in writing.',
   ...ogImageMeta(),
 })
@@ -105,7 +104,7 @@ useHead(() => ({
             '@type': 'CollectionPage',
             '@id': absoluteUrl('/services#webpage'),
             url: absoluteUrl('/services'),
-            name: 'Custom Software, Integration, and Web Services',
+            name: 'Custom Software, Integrations, and Websites',
             isPartOf: { '@id': absoluteUrl('/#website') },
             mainEntity: {
               '@type': 'ItemList',

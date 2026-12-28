@@ -40,9 +40,9 @@ const updatedLabel = formatDate(UPDATED)
 
 useSeoMeta({
   title: 'Privacy Notice',
-  description: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that goes straight to my inbox.',
+  description: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that goes to my inbox.',
   ogTitle: 'Privacy Notice · wesdevpro',
-  ogDescription: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that goes straight to my inbox.',
+  ogDescription: 'How wesdevpro.com handles data: cookieless analytics, no accounts, and a contact form that goes to my inbox.',
   ...ogImageMeta(),
 })
 </script>

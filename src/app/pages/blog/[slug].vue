@@ -16,8 +16,8 @@
           </div>
         </header>
 
-        <div class="post-layout" :class="{ 'post-layout--with-toc': tocLinks.length >= 3 }">
-          <PostToc v-if="tocLinks.length >= 3" :links="tocLinks" class="post-layout__toc" />
+        <div class="post-layout" :class="{ 'post-layout--with-toc': showToc }">
+          <PostToc v-if="showToc" :links="tocLinks" class="post-layout__toc" />
 
           <div class="post-layout__body">
             <section class="detail-page__prose">
@@ -107,9 +107,10 @@ const words = computed(() => countWords(post.value?.body))
 const minutes = computed(() => readingMinutes(post.value?.body))
 
 // Table of contents from the h2/h3 headings Nuxt Content already collected.
-// Shown only for posts with at least three sections.
+// Shown only for posts long enough to need one.
 interface TocLink { id: string; text: string; depth: number; children?: TocLink[] }
 const tocLinks = computed<TocLink[]>(() => (post.value?.body as { toc?: { links?: TocLink[] } } | undefined)?.toc?.links ?? [])
+const showToc = computed(() => tocLinks.value.length >= 3 && minutes.value >= 3)
 
 // A post's category points readers at the service it relates to.
 const CATEGORY_SERVICE: Record<string, string> = {
@@ -130,7 +131,7 @@ const relatedServices = computed(() => {
 
 const ogImage = computed(() => ogImageMeta(
   post.value?.coverImage || DEFAULT_OG_IMAGE,
-  post.value?.coverImage ? `${post.value.title} cover image` : undefined,
+  post.value?.coverAlt,
 ))
 
 useSeoMeta({
@@ -199,6 +200,10 @@ useHead(() => {
 
 .detail-page--post .detail-page__header > * {
   max-width: 52rem;
+}
+
+.post-layout__service {
+  margin-top: var(--space-md);
 }
 
 @media (min-width: 1024px) {

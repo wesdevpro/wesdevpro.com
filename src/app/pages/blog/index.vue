@@ -40,9 +40,9 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Writing on Software',
-  description: 'Articles by Wesley Ford on building software and maintaining Buefy, an open source library of interface components for Vue.',
+  description: "Articles I've written about building software and maintaining Buefy, an open source library of interface components for Vue.",
   ogTitle: 'Writing on Software · wesdevpro',
-  ogDescription: 'Articles by Wesley Ford on building software and maintaining Buefy, an open source library of interface components for Vue.',
+  ogDescription: "Articles I've written about building software and maintaining Buefy, an open source library of interface components for Vue.",
   ...ogImageMeta(),
 })
 

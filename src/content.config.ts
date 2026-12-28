@@ -24,6 +24,7 @@ export default defineContentConfig({
         date: z.coerce.date(),
         updated: z.coerce.date().optional(), // feeds BlogPosting dateModified
         coverImage: z.string().optional(),
+        coverAlt: z.string().optional(), // describes coverImage in the share tags
         author: z.string(),
       }),
     }),

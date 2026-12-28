@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: copy and search details (2026-12-28)
+
+Branch `fix/copy-and-search-details`. No dependency changes.
+
+- **Systems Integration:** the made-up contact form example is about a fence, so its budget can't be read as the price of a website.
+- **Search and share text:** shorter titles on Services and Custom Software, and a first-person description on About. The structured data only lists skills the site mentions.
+- **Buefy case study and article:** the release count is current, and the article says which date it means.
+- **Repeated text:** sentences that appeared on two pages now appear on one. The article has no table of contents, because it's a one-minute read.
+
 ## Unreleased: Buefy 3.4.0 (2026-12-28)
 
 Branch `chore/buefy-3-4`. Updates Buefy from 3.1.1 to 3.4.0.
