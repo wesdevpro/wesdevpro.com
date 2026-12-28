@@ -13,6 +13,7 @@ includes:
 excludes:
   - "Writing and photography, unless we add them to the scope"
   - "Managing paid advertising"
+priceFactors: "How much has to be custom, and sometimes the number of pages or who writes the text. More visitors can raise what the hosting company charges you, but not my price."
 faq:
   - question: "Do you use a website builder or write custom code?"
     answer: "It depends on what you need to do after launch. If you want to edit pages often, a content management system may suit you. If the site changes rarely and speed matters most, a lighter custom site is better. You hear the tradeoff before we pick."
