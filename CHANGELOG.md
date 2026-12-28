@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: website price note (2026-12-28)
+
+Branch `feat/website-price-note`. No dependency changes.
+
+- **Web Development:** the page says what raises the price, and that more visitors only affect the hosting cost.
+
 ## Unreleased: homepage logo (2026-12-28)
 
 Branch `fix/home-hero-logo`. No dependency changes.
