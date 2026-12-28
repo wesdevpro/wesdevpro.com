@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: Buefy 3.4.0 (2026-12-28)
+
+Branch `chore/buefy-3-4`. Updates Buefy from 3.1.1 to 3.4.0.
+
+- **Contact form:** Buefy now removes an email address with Enter or Space itself, so the site's own handling is gone.
+- **Buefy demo:** the switch shows its focus glow and hover fade, which browsers ignored before.
+
 ## Unreleased: website price note (2026-12-28)
 
 Branch `feat/website-price-note`. No dependency changes.

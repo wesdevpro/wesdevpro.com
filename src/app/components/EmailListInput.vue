@@ -5,15 +5,12 @@
          missing until JavaScript loads. -->
     <div class="taginput control">
       <div class="taginput-container input is-focusable" :class="{ 'is-invalid': invalid }" @click.self="focus">
-        <!-- Buefy's close button ignores Enter and Space. -->
         <BTag
           v-for="email in added"
           :key="email"
           closable
           :aria-close-label="`Remove ${email}`"
           @close="remove(email)"
-          @keydown.enter.prevent="remove(email)"
-          @keydown.space.prevent="remove(email)"
         >{{ email }}</BTag>
         <div class="autocomplete control">
           <input
