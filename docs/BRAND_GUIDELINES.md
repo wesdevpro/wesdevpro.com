@@ -47,7 +47,7 @@ The brief's line stays useful as an internal north star, but not as copy.
 
 ### AI messaging rule
 
-AI is a tool I use, not a product I sell. Mention it inside services and examples, always with these two promises: someone on the client's team approves AI output before it goes to a customer or into the books, and sensitive data stays out unless the task needs it. Never say "AI-powered" as a badge.
+AI work is part of custom software and systems integration. Sell it by the job it does and what changes for the customer's team, never as a product or a badge. The pitch lives in one section on Services, and the data promise in one Custom Software question, so don't repeat either on other pages. Where AI output reaches a customer or the books, the copy says a person approves it first. If a subscription the customer already pays for is enough, say so (owner decisions, 2026-12-27). Never say "AI-powered" as a badge.
 
 ## 3. Voice
 

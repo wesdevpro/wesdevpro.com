@@ -15,11 +15,11 @@
 
     <ProcessSection />
 
-    <SplitSection title="Where AI Fits" title-id="services-ai-title" class="is-ruled">
+    <SplitSection title="Your Team Checks the Work Instead of Typing It" title-id="services-ai-title" class="is-ruled">
       <div class="services-page__prose">
-        <p>AI goes into custom software and integrations when it saves real time. It can sort a busy inbox, read invoices into draft records, or draft routine replies.</p>
-        <p>Someone on your team approves what the AI writes before it goes to a customer or into your books. Data goes to an AI service only when the task needs it, and only to providers whose terms say they don't train on it.</p>
-        <p><NuxtLink to="/services/systems-integration#workflow-examples">See five examples in the Automation Calculator</NuxtLink></p>
+        <p>Some jobs are mostly reading and retyping: supplier invoices, website inquiries, the same questions answered again. AI can do the reading. The invoice arrives as a draft bill, and the inquiry arrives as a customer record with a reply drafted. Someone on your team approves each one before it reaches a customer or your books.</p>
+        <p>Checking still takes time, so the <NuxtLink to="/services/systems-integration#workflow-examples">Automation Calculator</NuxtLink> counts it. If an AI subscription you already pay for would do the job, I'll tell you that instead.</p>
+        <p><NuxtLink to="/services/custom-software#faq-title">How AI and sensitive data are handled</NuxtLink></p>
       </div>
     </SplitSection>
 
