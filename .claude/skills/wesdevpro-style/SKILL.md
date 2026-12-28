@@ -14,7 +14,7 @@ Paper, ink, and teal — reading-first, **editorial and engineered**. Magazine s
 
 The brand's enemy is looking **templated / default** (stock Bulma + Inter SaaS page), and the marks of generated design count as templated. Until December 2026 this skill prescribed two "signatures", a teal `/` with an uppercase mono label above every section and a teal keyline on cards. The owner removed both. Don't bring them back.
 
-What carries the identity now: the logo's navy (homepage hero, page headers, closing band), the diamond at large scale on the page headers and share cards, teal for actions, and plain headings that say something. Screenshots and figures are evidence, below the offer. A client's branding never fills the first screen.
+What carries the identity now: the diamond logo at large scale on its own navy (homepage hero and page headers on wide screens, and share cards), teal for actions, and plain headings that say something. Screenshots and figures are evidence, below the offer. A client's branding never fills the first screen.
 
 Don't use: labels above headings, uppercase or monospace labels, slash prefixes, `·` separators, tag pills, arrows on links, grids of feature cards, cards inside cards, numbering for things that aren't a sequence, or one highlighted word in a headline.
 

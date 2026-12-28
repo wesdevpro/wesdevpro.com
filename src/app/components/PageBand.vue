@@ -15,8 +15,8 @@
 <script setup lang="ts">
 import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
 
-// The page heading on Services, Work and About: the homepage hero's navy, with
-// the logo cropped by the band.
+// The page heading on Services, Work and About: the homepage hero's navy and
+// cropped logo at a smaller size.
 defineProps<{ title: string; subtitle?: string }>()
 </script>
 
