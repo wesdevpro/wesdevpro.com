@@ -10209,10 +10209,10 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
   outline: none;
 }
 .switch input[type=checkbox]:focus + .check, .switch input[type=checkbox]:active + .check {
-  box-shadow: 0 0 0.5em rgba(var(--bulma-switch-background-color), 0.8);
+  box-shadow: 0 0 0.5em color-mix(in srgb, var(--bulma-switch-background-color) 80%, transparent);
 }
 .switch input[type=checkbox]:focus:checked + .check, .switch input[type=checkbox]:active:checked + .check {
-  box-shadow: 0 0 0.5em rgba(var(--bulma-switch-background-color), 0.8);
+  box-shadow: 0 0 0.5em color-mix(in srgb, var(--bulma-switch-active-background-color) 80%, transparent);
 }
 .switch.has-left-label {
   flex-direction: row-reverse;
@@ -10224,10 +10224,10 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
   padding-inline-start: var(--bulma-control-padding-horizontal);
 }
 .switch:hover input[type=checkbox] + .check {
-  box-shadow: 0 0 0.5em rgba(var(--bulma-switch-background-color), 0.8);
+  background: color-mix(in srgb, var(--bulma-switch-background-color) 90%, transparent);
 }
 .switch:hover input[type=checkbox]:checked + .check {
-  box-shadow: 0 0 0.5em rgba(var(--bulma-switch-background-color), 0.8);
+  background: color-mix(in srgb, var(--bulma-switch-active-background-color) 90%, transparent);
 }
 .switch.is-rounded input[type=checkbox] + .check {
   border-radius: var(--bulma-radius-rounded);
@@ -10254,7 +10254,7 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
 }
 .switch.is-outlined:hover input[type=checkbox] + .check {
   background: transparent;
-  border-color: rgba(var(--bulma-grey-light), 0.9);
+  border-color: color-mix(in srgb, var(--bulma-grey-light) 90%, transparent);
 }
 .switch.is-outlined:hover input[type=checkbox]:checked + .check {
   background: transparent;

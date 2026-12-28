@@ -21,7 +21,7 @@
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/robots": "^7.3.1",
     "@nuxtjs/sitemap": "^9.4.1",
-    "buefy": "^3.1.1",
+    "buefy": "^3.4.0",
     "nuxt": "^4.7.1",
     "vue": "^3.5.48",
     "vue-router": "^5.7.5"
@@ -43,5 +43,9 @@
     "readdir-glob": {
       "minimatch": "^11.0.10"
     }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true
   }
 }
