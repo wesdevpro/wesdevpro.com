@@ -1,5 +1,5 @@
 <template>
-  <div v-if="service" class="service-page">
+  <div v-if="service">
     <PageBand :title="service.headline || service.title" :subtitle="service.summary">
       <template #breadcrumbs>
         <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />

@@ -1,5 +1,3 @@
-import type { Ref } from 'vue'
-
 /**
  * Client-side tag filtering for a listing page, kept in the URL as ?tag=
  * so a filtered view can be linked and the back button works.

@@ -1,6 +1,5 @@
-// Shared content queries. The sort order and the offline rule used to be
-// repeated in every component that listed work, services or posts; keeping them
-// here means a new rule (or a new flag) changes in one place.
+// Shared content queries, so the sort order and the offline rule live in one
+// place.
 //
 // The useAsyncData keys are fixed strings on purpose: every caller wants
 // the same list, so they share one cached result per page render.

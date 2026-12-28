@@ -2,7 +2,7 @@
 // nitro.prerender.routes, since only a <link rel="alternate"> points here).
 // Built from the same `blog` collection the pages use, so it can't drift.
 
-const SITE_URL = 'https://wesdevpro.com'
+import { SITE_URL } from '~~/app/utils/site'
 
 function escapeXml(value: string): string {
   return value

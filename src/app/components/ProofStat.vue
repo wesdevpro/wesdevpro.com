@@ -1,5 +1,5 @@
 <template>
-  <div v-if="value !== undefined && value !== null && value !== ''" class="proof-stat" :class="{ 'proof-stat--big': big }">
+  <div class="proof-stat" :class="{ 'proof-stat--big': big }">
     <p class="proof-stat__value">{{ value }}</p>
     <p class="label proof-stat__label">{{ label }}</p>
   </div>
@@ -8,14 +8,11 @@
 <script setup lang="ts">
 interface Props {
   label: string
-  value?: string | number
+  value: string
   big?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
-  value: undefined,
-  big: false,
-})
+defineProps<Props>()
 </script>
 
 <style scoped>

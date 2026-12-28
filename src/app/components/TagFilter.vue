@@ -1,6 +1,6 @@
 <template>
   <div v-if="tags.length > 1" class="tag-filter">
-    <p :id="labelId" class="label">{{ label }}</p>
+    <p :id="labelId" class="label">Filter by Topic</p>
     <div class="tag-filter__chips" role="group" :aria-labelledby="labelId">
       <button
         type="button"
@@ -35,12 +35,9 @@ interface Props {
   resultCount: number
   /** Singular and plural nouns for the status message, e.g. ['post', 'posts']. */
   noun: [string, string]
-  label?: string
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  label: 'Filter by Topic',
-})
+const props = defineProps<Props>()
 
 const emit = defineEmits<{ select: [tag: string | null] }>()
 

@@ -1,5 +1,5 @@
 <template>
-  <div class="navbar-item site-search-item">
+  <div class="navbar-item">
     <button
       ref="triggerEl"
       type="button"

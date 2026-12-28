@@ -77,13 +77,9 @@
 <script setup lang="ts">
 const route = useRoute()
 
-// Keyed by route.path (not a static 'post' string) and watching the route:
-// useAsyncData's cache is global across the whole app, keyed by the string
-// you give it. A static key here previously collided with blog/[slug].vue's
-// own useAsyncData('post', ...) — navigating between a work case study and
-// a blog post (or between two work entries, since Vue Router reuses this
-// same component instance across param-only changes) could show stale
-// cached data from a different page without a unique key + `watch`.
+// useAsyncData keys are shared by the whole app, and Vue Router reuses this
+// component between entries. The path as key, plus the watch, keeps one page
+// from showing another's data.
 const { data: post } = await useAsyncData(`work-post:${route.path}`, () =>
   queryCollection('work')
     .path(route.path)
@@ -137,7 +133,7 @@ const articleMeta = computed(() => {
   }
   // A handful of entries carry a known-placeholder date (dateVerified: false)
   // until a real one is confirmed — don't render it as if it were real.
-  if (visiblePost.value.date && visiblePost.value.dateVerified !== false) {
+  if (visiblePost.value.dateVerified !== false) {
     items.push({ label: visiblePost.value.client ? 'Launched' : 'Case study published', value: formatDate(visiblePost.value.date) })
   }
   if (visiblePost.value.liveUrl) items.push({ label: 'Live Site', value: visiblePost.value.liveUrl.replace(/^https?:\/\//, ''), href: visiblePost.value.liveUrl })
@@ -207,7 +203,7 @@ useHead(() => {
           mainEntityOfPage: url,
           image: ogImage.value.ogImage,
           // A client entry's date is the site's launch, not the article's.
-          ...(work.date && work.dateVerified !== false && !work.client ? { datePublished: new Date(work.date).toISOString() } : {}),
+          ...(work.dateVerified !== false && !work.client ? { datePublished: new Date(work.date).toISOString() } : {}),
           author: { '@id': absoluteUrl('/about#person') },
           publisher: { '@id': absoluteUrl('/#organization') },
           isPartOf: { '@id': absoluteUrl('/#website') },
@@ -309,10 +305,10 @@ useHead(() => {
 .detail-page__screenshots {
   display: grid;
   gap: var(--space-md);
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-lg);
 }
 
 .detail-page__testimonial {
-  margin-top: 2rem;
+  margin-top: var(--space-lg);
 }
 </style>

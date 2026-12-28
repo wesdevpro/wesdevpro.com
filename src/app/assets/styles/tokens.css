@@ -1,17 +1,15 @@
-/* wesdevpro design system — complete token layer (single file).
-   Drop into your project and link/import it once, before any component CSS.
-   Values are verbatim from the design system; do not round them. */
+/* Design tokens, light and dark.
+   Loaded first, before buefy.css and styles.css (plugins/buefy-plugin.ts). */
 
-
-/* ==== fonts.css ==== */
-/* wesdevpro webfonts — the three-voice system
- * Space Grotesk  → display / headings (engineered grotesque, monospace lineage)
+/* Webfonts
+ * Space Grotesk  → display / headings
  * Inter          → body & UI
- * Inconsolata    → mono · the signature voice (eyebrows, labels, metadata, code)
+ * Inconsolata    → labels, metadata, code
  * Self-hosted from public/fonts/: one variable WOFF2 per family, Latin subset
  * only (the site is English; other scripts fall back to the system stacks
  * below). Same files Google Fonts serves, under the SIL Open Font License
- * (texts in public/fonts/licenses/). nuxt.config.ts preloads all three.
+ * (texts in public/fonts/licenses/). nuxt.config.ts preloads Space Grotesk
+ * and Inter.
  * The weight ranges cover every weight the tokens use (400 to 800).
  */
 @font-face {
@@ -39,16 +37,11 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-
-/* ==== colors.css ==== */
 /* ============================================================
    wesdevpro · Color system — paper / ink / accent (three-role model)
-   Reconciliation pass: teal is promoted to the sole accent; blue is
-   reclassified as ink/structure and no longer carries a distinct
-   brand identity. Surfaces, text, and borders are flat hex, tuned
-   against the warm paper base rather than derived via color-mix off
-   a cool navy-tinted recipe (that recipe picked up a muddy cast once
-   the base went warm).
+   Teal is the only accent; blue is ink and structure. Surfaces, text and
+   borders are flat hex tuned against the warm paper base, because mixing
+   them from navy gives a muddy cast.
 
    Cascade order is deliberate:
      1. :root                       → light defaults (+ derived/semantic tokens)
@@ -59,43 +52,28 @@
 
 :root {
   /* --- Bulma/Buefy channel mirror --------------------------
-     The old royal-blue primary (formerly --bulma-primary-h/-s/-l: 224deg/76%/48%)
-     is retired — deleted from the token layer per the reconciliation pass.
-     Blue is ink/structure now, not an accent, so Bulma's --bulma-primary
-     mirrors the same channels as --bulma-accent (teal): this keeps every
-     is-primary Buefy component (buttons, focus, active states — the full
-     tint/shade ramp generated in buefy.css) on the new accent without
-     touching that compiled file. */
-  --bulma-primary-h: 175deg;   /* @kind other */ /* teal ~ #0f756d — mirrors --bulma-accent */
+     Bulma's --bulma-primary carries the teal of --color-accent, so every
+     is-primary Buefy component (buttons, focus, active states, the whole
+     tint and shade ramp in buefy.css) follows the theme without touching
+     that compiled file. */
+  --bulma-primary-h: 175deg; /* teal ~ #0f756d */
   --bulma-primary-s: 77%;
   --bulma-primary-l: 26%;
 
-  --bulma-secondary-h: 208deg; /* @kind other */ /* steel blue ~ #34597a — Bulma-internal plumbing only, not a brand role */
-  --bulma-secondary-s: 40%;
-  --bulma-secondary-l: 34%;
-
-  --bulma-accent-h: 175deg;    /* @kind other */ /* deep teal ~ #0f756d */
-  --bulma-accent-s: 77%;
-  --bulma-accent-l: 26%;
-
-  --bulma-text-h: 222deg;      /* @kind other */ /* ink navy ~ #0f1a2e */
+  --bulma-text-h: 222deg; /* ink navy ~ #0f1a2e */
   --bulma-text-s: 47%;
   --bulma-text-l: 11%;
 
-  --bulma-background-h: 0deg;  /* @kind other */ /* white */
-  --bulma-background-s: 0%;
   --bulma-background-l: 100%;
 
   /* --- Resolved brand colors (theme-independent recipe, Bulma-facing) --- */
   --bulma-primary: hsl(var(--bulma-primary-h), var(--bulma-primary-s), var(--bulma-primary-l));
-  --bulma-secondary: hsl(var(--bulma-secondary-h), var(--bulma-secondary-s), var(--bulma-secondary-l));
-  --bulma-accent: hsl(var(--bulma-accent-h), var(--bulma-accent-s), var(--bulma-accent-l));
 
   /* --- Paper / Ink / Accent (light) ------------------------ */
   --color-base:            #FAF8F4;  /* warm off-white paper, not cream, not stark white */
   --color-surface-2:       #F0EDE7;
   --color-surface-3:       #DDD8CF;
-  --color-surface-1:       color-mix(in srgb, var(--color-base) 96%, var(--color-surface-2)); /* not a named D2 role — re-based on the new flat paper tones instead of the old navy-tinted recipe */
+  --color-surface-1:       color-mix(in srgb, var(--color-base) 96%, var(--color-surface-2));
 
   --color-ink:             #14181C;  /* near-black, faint cool cast */
   --color-ink-deep:        #002F5A;  /* logo navy — deep headings, structural (non-accent) keyline */
@@ -106,53 +84,39 @@
   --color-border:          #E3DED5;
   --color-border-strong:   #C9C2B6;
 
-  --color-accent:          #0F756D;  /* unchanged value, promoted role */
+  --color-accent:          #0F756D;
   --color-accent-soft:     #DCE9E7;
-  --color-on-accent:       #FAF8F4;  /* type reversed out of accent bands */
   --color-link:            #00537F;  /* sits between logo navy and logo teal */
   --color-focus:           #0F756D;
   --color-border-control:  #7D7A73;  /* form fields: 3:1 on every surface they sit on (WCAG 1.4.11) */
 
-  --color-primary-soft: var(--color-accent-soft); /* primary no longer has a distinct identity from accent */
+  --color-primary-soft: var(--color-accent-soft);
   --color-band:            #002F5A;  /* the logo's navy: homepage hero and closing contact band, the same in both themes */
   --color-on-band:         #FAF8F4;  /* 12.7:1 on the band */
   --color-on-band-muted:   #D5E1E8;
   --color-on-band-border:  #8FB0C2;  /* 3:1 or more on the band (WCAG 1.4.11) */
-  --color-shadow: color-mix(in srgb, var(--color-ink) 10%, transparent); /* alpha kept — compositing is the point (D6) */
+  --color-shadow: color-mix(in srgb, var(--color-ink) 10%, transparent); /* keeps its alpha so it darkens whatever is under it */
 
   /* --- Semantic aliases (theme-independent) --------------- */
   --text-strong: var(--color-text-strong);
-  --text-muted: var(--color-text-muted);
 
   --surface-card: var(--color-surface-1);
   --surface-raised: var(--color-surface-2);
   --surface-sunken: var(--color-surface-3);
-
-  --border-strong: var(--color-border-strong);
 
 }
 
 /* ---- Dark token recipe, shared by media-query + explicit dark ---- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bulma-primary-h: 172deg; /* @kind other */ /* bright teal ~ #2ed3bd — mirrors --bulma-accent */
+    --bulma-primary-h: 172deg; /* bright teal ~ #2ed3bd */
     --bulma-primary-s: 65%;
     --bulma-primary-l: 50%;
 
-    --bulma-secondary-h: 211deg; /* @kind other */ /* lighter steel ~ #7693af — Bulma-internal plumbing only */
-    --bulma-secondary-s: 29%;
-    --bulma-secondary-l: 56%;
-
-    --bulma-accent-h: 172deg; /* @kind other */ /* bright teal ~ #2ed3bd */
-    --bulma-accent-s: 65%;
-    --bulma-accent-l: 50%;
-
-    --bulma-text-h: 210deg; /* @kind other */ /* near white */
+    --bulma-text-h: 210deg; /* near white */
     --bulma-text-s: 40%;
     --bulma-text-l: 98%;
 
-    --bulma-background-h: 220deg; /* @kind other */ /* neutral gray, not near-black navy */
-    --bulma-background-s: 6%;
     --bulma-background-l: 16%;
 
     /* Gray, not black — a near-black navy read as too heavy/harsh. */
@@ -172,7 +136,6 @@
 
     --color-accent:          #2DD2BC;
     --color-accent-soft:     #0D302E;
-    --color-on-accent:       #06231F;  /* dark type on bright teal — do NOT reverse white out of #2DD2BC, it's too bright to carry it */
     --color-link:            #5CC8DA;  /* 4.7:1 on dark surface-3 (WCAG AA) */
     --color-focus:           #64DECD;
     --color-border-control:  #8C9094;
@@ -182,7 +145,7 @@
 
     /* Buefy's own is-primary "invert" text color is a build-time Sass
        decision baked into buefy.css as a fixed lightness (100% = white),
-       correct for the old dark blue but illegible on this theme's bright
+       fine on a dark color but illegible on this theme's bright
        teal (#2DD2BC). Override the lightness channel here — it feeds
        --bulma-button-color-l, --bulma-notification-color-l,
        --bulma-tag-color-l, --bulma-table-color, and --bulma-file-cta-color-l
@@ -195,26 +158,15 @@
 }
 
 /* ---- Explicit light theme — beats the media query above ---- */
-[data-theme="light"],
-.theme-light {
-  --bulma-primary-h: 175deg; /* @kind other */
+[data-theme="light"] {
+  --bulma-primary-h: 175deg;
   --bulma-primary-s: 77%;
   --bulma-primary-l: 26%;
 
-  --bulma-secondary-h: 208deg; /* @kind other */
-  --bulma-secondary-s: 40%;
-  --bulma-secondary-l: 34%;
-
-  --bulma-accent-h: 175deg; /* @kind other */
-  --bulma-accent-s: 77%;
-  --bulma-accent-l: 26%;
-
-  --bulma-text-h: 222deg; /* @kind other */
+  --bulma-text-h: 222deg;
   --bulma-text-s: 47%;
   --bulma-text-l: 11%;
 
-  --bulma-background-h: 0deg; /* @kind other */
-  --bulma-background-s: 0%;
   --bulma-background-l: 100%;
 
   --color-base:            #FAF8F4;
@@ -233,7 +185,6 @@
 
   --color-accent:          #0F756D;
   --color-accent-soft:     #DCE9E7;
-  --color-on-accent:       #FAF8F4;
   --color-link:            #00537F;
   --color-focus:           #0F756D;
   --color-border-control:  #7D7A73;  /* form fields: 3:1 on every surface they sit on (WCAG 1.4.11) */
@@ -243,26 +194,15 @@
 }
 
 /* ---- Explicit dark theme — wins over everything ---- */
-[data-theme="dark"],
-.theme-dark {
-  --bulma-primary-h: 172deg; /* @kind other */
+[data-theme="dark"] {
+  --bulma-primary-h: 172deg;
   --bulma-primary-s: 65%;
   --bulma-primary-l: 50%;
 
-  --bulma-secondary-h: 211deg; /* @kind other */
-  --bulma-secondary-s: 29%;
-  --bulma-secondary-l: 56%;
-
-  --bulma-accent-h: 172deg; /* @kind other */
-  --bulma-accent-s: 65%;
-  --bulma-accent-l: 50%;
-
-  --bulma-text-h: 210deg; /* @kind other */
+  --bulma-text-h: 210deg;
   --bulma-text-s: 40%;
   --bulma-text-l: 98%;
 
-  --bulma-background-h: 220deg; /* @kind other */
-  --bulma-background-s: 6%;
   --bulma-background-l: 16%;
 
   --color-base:            #26282A;
@@ -281,7 +221,6 @@
 
   --color-accent:          #2DD2BC;
   --color-accent-soft:     #0D302E;
-  --color-on-accent:       #06231F;
   --color-link:            #5CC8DA;  /* 4.7:1 on dark surface-3 (WCAG AA) */
   --color-focus:           #64DECD;
   --color-border-control:  #8C9094;
@@ -293,19 +232,10 @@
   --bulma-primary-invert-l: 10%;
 }
 
-
-/* ==== typography.css ==== */
 /* ============================================================
-   wesdevpro · Typography — the three-voice system
-
-   DISPLAY  Space Grotesk  → headings, hero, section titles.
-            Engineered grotesque with a monospace lineage; it's
-            the "crafted / distinctive" voice and the cure for the
-            all-Inter "default" tell.
-   BODY/UI  Inter          → paragraphs, controls, nav, buttons.
-   MONO     Inconsolata    → eyebrows, labels, metadata, tags, code.
-            THE SIGNATURE VOICE — the engineer's register that makes
-            the brand un-templated. Use it for short, structural text.
+   Typography
+   Space Grotesk for headings, Inter for text and controls,
+   Inconsolata for short labels, metadata and code.
    ============================================================ */
 
 :root {
@@ -319,15 +249,15 @@
   --font-display: var(--font-family-display); /* headings */
   --font-ui: var(--font-family-ui);           /* controls, nav, buttons */
   --font-body: var(--font-family-reading);    /* paragraphs */
-  --font-mono: var(--font-family-code);        /* signature: eyebrows, labels, code */
+  --font-mono: var(--font-family-code);        /* labels, metadata, code */
 
   /* --- Fluid type scale (Utopia-style clamps) ------------- */
-  --step--1: clamp(0.86rem, 0.85rem + 0.04vw, 0.9rem); /* @kind other */   /* fine print, captions */
-  --step-0: clamp(1rem, 0.97rem + 0.16vw, 1.08rem); /* @kind other */       /* body */
-  --step-1: clamp(1.13rem, 1.08rem + 0.24vw, 1.26rem); /* @kind other */    /* lede, large body */
-  --step-2: clamp(1.35rem, 1.26rem + 0.43vw, 1.58rem); /* @kind other */    /* card title / h4 */
-  --step-3: clamp(1.66rem, 1.52rem + 0.69vw, 2.05rem); /* @kind other */    /* h3 */
-  --step-4: clamp(2.02rem, 1.82rem + 1.04vw, 2.62rem); /* @kind other */    /* h1 / section title */
+  --step--1: clamp(0.86rem, 0.85rem + 0.04vw, 0.9rem);   /* fine print, captions */
+  --step-0: clamp(1rem, 0.97rem + 0.16vw, 1.08rem);       /* body */
+  --step-1: clamp(1.13rem, 1.08rem + 0.24vw, 1.26rem);    /* lede, large body */
+  --step-2: clamp(1.35rem, 1.26rem + 0.43vw, 1.58rem);    /* card title / h4 */
+  --step-3: clamp(1.66rem, 1.52rem + 0.69vw, 2.05rem);    /* h3 */
+  --step-4: clamp(2.02rem, 1.82rem + 1.04vw, 2.62rem);    /* h1 / section title */
 
   /* --- Editorial reading scale ------------------------------
      Body is the anchor; headings derive from it. Fixed sizes, not fluid
@@ -335,50 +265,40 @@
      replacing it — other recipes (section header, tags) still reference it. */
   --text-caption:    0.8125rem; /* 13px  Inconsolata, captions and metadata */
   --text-small:      0.9375rem; /* 15px  labels, tags, fine print */
-  --text-lead:       1.375rem;  /* 22px  standfirst / deck */
   --text-h3:         1.5rem;    /* 24px */
   --text-h1:         2.75rem;   /* 44px  max on any article page */
 
   /* --- Weights -------------------------------------------- */
-  --weight-regular: 400; /* @kind other */
-  --weight-medium: 500; /* @kind other */
-  --weight-semibold: 600; /* @kind other */
-  --weight-nav: 650; /* @kind other */
-  --weight-bold: 700; /* @kind other */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-nav: 650;
+  --weight-bold: 700;
 
   /* Display weights skew lighter — Space Grotesk reads heavy. */
-  --weight-display: 600; /* @kind other */
-  --weight-display-strong: 700; /* @kind other */
-  /* (display weights skew lighter — Space Grotesk reads heavy) */
+  --weight-display: 600;
+  --weight-display-strong: 700;
 
   /* --- Line heights --------------------------------------- */
   /* --leading-tight is h3 and smaller; h1/h2 read looser via --leading-heading
-     (see the base.css h1-h6 split below). */
-  --leading-tight: 1.25; /* @kind other */ /* h3 and smaller */
-  --leading-heading: 1.15; /* @kind other */ /* h1 and h2 */
-  --leading-snug: 1.18; /* @kind other */
-  --leading-body: 1.7; /* @kind other */
-  --leading-prose: 1.72; /* @kind other */
-  --leading-lead: 1.55; /* @kind other */
+     (see the h1-h6 rules below). */
+  --leading-tight: 1.25; /* h3 and smaller */
+  --leading-heading: 1.15; /* h1 and h2 */
+  --leading-snug: 1.18;
+  --leading-body: 1.7;
+  --leading-prose: 1.72;
 
   /* --- Letter spacing ------------------------------------- */
-  --tracking-display: -0.02em; /* @kind other */
-  --tracking-nav: 0.01em; /* @kind other */
-
-  /* --- Signature marker (logo's < / > motif) -------------- */
+  --tracking-display: -0.02em;
+  --tracking-nav: 0.01em;
 }
 
-
-/* ==== spacing.css ==== */
 /* ============================================================
-   wesdevpro · Spacing, radii & layout
-   Radii tightened for a precise, engineered base — the standout
-   budget is spent on signatures (mono labels, keyline cards),
-   not on softness.
+   Spacing, radii and layout
    ============================================================ */
 
 :root {
-  /* --- Radii (tight & intentional) ------------------------ */
+  /* --- Radii --------------------------- */
   --radius-sm: 0.1875rem; /* 3px  · tags, code chips, small inputs */
   --radius-md: 0.375rem;  /* 6px  · buttons, inputs */
   --radius-lg: 0.625rem;  /* 10px · cards, panels, media */
@@ -394,14 +314,13 @@
   --space-xl: 3rem;      /* 48 */
 
   /* --- Section rhythm (fluid) ----------------------------- */
-  --section-y: clamp(2.6rem, 2.1rem + 1.8vw, 4.8rem); /* @kind spacing */
-  --section-header-gap: clamp(1.45rem, 1.2rem + 1.1vw, 2.5rem); /* @kind spacing */
+  --section-y: clamp(2.6rem, 2.1rem + 1.8vw, 4.8rem);
+  --section-header-gap: clamp(1.45rem, 1.2rem + 1.1vw, 2.5rem);
 
   /* --- Layout containers ---------------------------------- */
   --measure-prose: 68ch;          /* long-form reading width */
-  --measure-lede: 58ch;           /* subtitle / lede width — existing section-header .lede pattern */
-  --measure-lead: 54ch;           /* standfirst / deck width — distinct from --measure-lede above */
-  --measure-caption: 44ch;        /* figure caption width */
+  --measure-lede: 58ch;           /* subtitle / lede width */
+  --measure-lead: 54ch;           /* standfirst / deck width */
 
   --navbar-height: 4.75rem;
 
@@ -414,17 +333,13 @@
   --grid-max: 1280px;
 }
 
-
-/* ==== effects.css ==== */
 /* ============================================================
-   wesdevpro · Effects — elevation, borders, signatures, motion
-   Border-led & flat. The old soft "marketing float" shadows are
-   gone; depth now comes from hairline borders and a teal keyline.
+   Elevation, borders and motion
+   Depth comes from hairline borders and the keyline, not shadows.
    ============================================================ */
 
 :root {
   /* --- Elevation (flat, border-led) ----------------------- */
-  --shadow-card: 0 1px 2px var(--color-shadow);        /* resting card */
   --shadow-card-hover: 0 3px 10px var(--color-shadow); /* hovered card */
   --shadow-soft: 0 1px 3px var(--color-shadow);        /* inline media */
 
@@ -432,10 +347,7 @@
   --border-hairline: 1px solid var(--color-border);
   --border-emphasis: 1px solid var(--color-border-strong);
 
-  /* --- SIGNATURE: spec-sheet keyline ---------------------- */
-  /* A 2px top rule turns a card into a "component spec". Teal is the
-     signature/craft accent; ink is the structural (non-accent) variant —
-     there is no second brand color anymore, just accent vs. structure. */
+  /* --- Keyline: the teal rule on featured panels ---------- */
   --keyline-width: 2px;
 
   /* --- Focus ---------------------------------------------- */
@@ -443,30 +355,18 @@
   --focus-offset: 2px;
 
   /* --- Motion (precise, not bouncy) ----------------------- */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
-  --dur-fast: 140ms;  /* @kind other */
-  --dur-base: 180ms;  /* @kind other */
-  --dur-slow: 240ms;  /* @kind other */
-  --lift-hover: -1px; /* @kind other */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 140ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+  --lift-hover: -1px;
 
   /* --- Figure & caption ------------------------------------ */
   --figure-gap: 0.75rem;         /* figure to caption */
-  --caption-border-top: 1px;     /* hairline, pairs with --color-border */
-  --figure-radius: var(--radius-lg);
-
-  /* --- Surfaces are flat; gradients reserved for real imagery --- */
-  /* Kept: media placeholder for blog covers — the logo's own navy→teal wash.
-     Built from --color-ink-deep/--color-accent directly rather than the
-     Bulma primary/accent channels above, since --bulma-primary now mirrors
-     teal too (D1) — deriving from those would collapse this to teal→teal. */
 }
 
-
-/* ==== base.css ==== */
 /* ============================================================
-   wesdevpro · Base / element defaults
-   Brand reading defaults + the signature ambient page gradient.
-   Consumers get sensible body type and links out of the box.
+   Element defaults
    ============================================================ */
 
 html {

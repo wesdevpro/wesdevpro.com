@@ -24,9 +24,7 @@ interface Props {
   eager?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
-  eager: false,
-})
+defineProps<Props>()
 </script>
 
 <style scoped>

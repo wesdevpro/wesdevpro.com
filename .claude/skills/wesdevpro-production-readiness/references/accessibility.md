@@ -8,7 +8,7 @@ quietly break.
 | Invariant | Where | How it breaks |
 |---|---|---|
 | Muted text is 4.5:1 or better on every surface: light `--color-text-muted` on `surface-3`, dark likewise | `tokens.css` | Lightening the token, or putting muted text on a new, darker or lighter surface |
-| Text on the teal band is full-strength `--color-on-accent` (light text in light mode, dark text in dark mode) | `AccentBand.vue`, `tokens.css` | Dimming it with `opacity`, or reversing white out of dark-mode teal |
+| Text on the navy band uses `--color-on-band` or `--color-on-band-muted` at full strength | `AccentBand.vue`, `tokens.css` | Dimming it with `opacity` |
 | Link color comes from the `a` rule in `styles.css`, which loads after `buefy.css` | `styles.css` | Moving the rule into `tokens.css`, where Bulma's default blue overrides it |
 | Links inside `p`, `li`, `td`, `dd`, `blockquote`, `figcaption` are underlined | `styles.css` | A scoped `text-decoration: none` on prose links |
 | Every interactive element shows the 2px `--focus-ring` at 2px offset, including `.input`, `.textarea`, `.select select` | `styles.css`, `tokens.css` | Bulma's `outline: none` outranking the global rule on a new control |

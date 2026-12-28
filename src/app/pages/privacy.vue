@@ -1,10 +1,7 @@
 <template>
-  <section class="section page-privacy">
+  <section class="section">
     <div class="wrap">
-      <header class="section-header">
-        <h1 class="title section-header__title">Privacy Notice</h1>
-        <p class="section-header__subtitle">This site collects as little as it can. Last updated {{ updatedLabel }}.</p>
-      </header>
+      <SectionHeader title="Privacy Notice" :subtitle="`This site collects as little as it can. Last updated ${updatedLabel}.`" level="h1" />
 
       <div class="content privacy-prose">
         <h2>What This Site Doesn't Do</h2>

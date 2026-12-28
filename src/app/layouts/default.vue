@@ -13,7 +13,7 @@
 .skip-link {
   position: absolute;
   top: -3rem;
-  left: var(--space-md, 1rem);
+  left: var(--space-md);
   /* Above the sticky navbar (z-index 100). */
   z-index: 110;
   padding: 0.6em 1em;
@@ -21,11 +21,11 @@
   color: var(--color-text-strong);
   border: var(--border-hairline);
   border-radius: var(--radius-sm);
-  transition: top var(--dur-fast, 140ms) var(--ease-standard, ease);
+  transition: top var(--dur-fast) var(--ease-standard);
 }
 
 .skip-link:focus {
-  top: var(--space-md, 1rem);
+  top: var(--space-md);
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }

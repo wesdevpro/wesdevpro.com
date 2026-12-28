@@ -3,10 +3,12 @@
         <div class="home-contact">
             <div class="home-contact__message">
               <h2 class="title is-2">{{ title }}</h2>
-              <p class="subtitle is-5">{{ subtitle }}</p>
+              <!-- TODO(wesley): if you want to commit to a reply time or a free first
+                   call, say so here. Neither is promised anywhere on the site yet. -->
+              <p class="subtitle is-5">Describe the problem in a few sentences. I read every message myself and write the reply.</p>
             </div>
             <div class="home-contact__action">
-              <NuxtLink :to="href" class="button is-medium on-band">{{ ctaLabel }}</NuxtLink>
+              <NuxtLink :to="href" class="button is-medium on-band">Discuss Your Project</NuxtLink>
               <p class="home-contact__secondary">
                 Prefer email? <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>
               </p>
@@ -20,16 +22,10 @@ const appConfig = useAppConfig()
 
 withDefaults(defineProps<{
   title?: string
-  subtitle?: string
   href?: string
-  ctaLabel?: string
 }>(), {
   title: 'Tell me what you need built.',
-  // TODO(wesley): if you want to commit to a reply time or a free first call,
-  // say so here. Neither is promised anywhere on the site yet.
-  subtitle: 'Describe the problem in a few sentences. I read every message myself and write the reply.',
   href: '/contact',
-  ctaLabel: 'Discuss Your Project',
 })
 </script>
 
@@ -65,7 +61,7 @@ withDefaults(defineProps<{
   }
 }
 
-.home-contact :deep(a:not(.button)) {
+.home-contact a:not(.button) {
   color: var(--color-on-band);
 }
 

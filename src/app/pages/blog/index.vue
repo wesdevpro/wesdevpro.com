@@ -1,6 +1,6 @@
 <template>
   <div>
-    <section class="blog-index section">
+    <section class="section">
       <div class="wrap">
         <SectionHeader
           title="Writing on Software"

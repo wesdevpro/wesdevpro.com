@@ -1,4 +1,3 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 import { readdirSync, readFileSync } from "node:fs";
 
 // Work entries with `offline: true` in their frontmatter 404 (work/[slug].vue's
@@ -102,10 +101,7 @@ export default defineNuxtConfig({
     },
   },
   site: {
-    // No canonical site URL was configured anywhere before this — sitemap/canonical
-    // tags were relying on deploy-platform auto-detection that never had a deploy
-    // config to detect. Needed for @nuxtjs/sitemap and canonical tags to resolve to
-    // the real domain instead of a fallback/localhost value.
+    // The sitemap and canonical tags are built from this address.
     url: "https://wesdevpro.com",
     name: "wesdevpro",
     description:
@@ -175,24 +171,13 @@ export default defineNuxtConfig({
     },
   },
   colorMode: {
-    preference: "system",
-    fallback: "light",
-    classSuffix: "",
     dataValue: "theme",
   },
   vite: {
     build: {
-      // Bulma 1.0.4's compiled CSS (via buefy.scss's `@forward "bulma/sass"`)
-      // ships a sidebar-component media query that uses a CSS custom property
-      // inside the media condition itself — e.g.
-      // `@media (max-width: calc(var(--bulma-sidebar-mobile-breakpoint) - 1px))`
-      // — which is invalid per the CSS spec (media features can't depend on
-      // custom properties). This was always present in the bulma dependency
-      // (unpinned via that `@forward`, unrelated to this rebuild's changes);
-      // it only started hard-failing once a newer Vite pulled in lightningcss
-      // as the default CSS minifier, which validates strictly where esbuild's
-      // minifier doesn't. Pinning back to esbuild avoids the failure without
-      // patching Bulma's own output or pinning it to an older version.
+      // Some Bulma modules (the sidebar, for one) use a custom property inside
+      // a media query, which fails the build in Vite's default minifier.
+      // buefy.scss loads none of them today; esbuild keeps that from mattering.
       cssMinify: "esbuild",
       rollupOptions: {
         output: {
@@ -218,7 +203,7 @@ export default defineNuxtConfig({
               return "content-vendor";
             }
 
-            if (id.includes("vue") || id.includes("vue-router")) {
+            if (id.includes("vue")) {
               return "vue-vendor";
             }
 

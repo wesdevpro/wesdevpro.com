@@ -13,7 +13,7 @@
         <nav class="split__body" aria-label="Where to go instead">
           <ul class="ruled error-page__links">
             <li v-for="link in links" :key="link.to">
-              <NuxtLink :to="link.to" class="error-page__link" @click="handleClick">{{ link.label }}</NuxtLink>
+              <NuxtLink :to="link.to" class="error-page__link" @click="clearError()">{{ link.label }}</NuxtLink>
               <p>{{ link.body }}</p>
             </li>
           </ul>
@@ -30,7 +30,7 @@ const props = defineProps<{
   error: NuxtError
 }>()
 
-const isNotFound = computed(() => props.error?.statusCode === 404)
+const isNotFound = computed(() => props.error.statusCode === 404)
 const heading = computed(() => (isNotFound.value ? 'Page Not Found' : 'Something Went Wrong'))
 
 const links = [
@@ -47,10 +47,6 @@ useSeoMeta({
     : 'Something went wrong loading this page.'),
   robots: 'noindex',
 })
-
-function handleClick() {
-  clearError()
-}
 </script>
 
 <style scoped>

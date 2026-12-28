@@ -54,7 +54,7 @@ async function checkRedirects() {
   for (const [from, to] of cases) {
     const { res } = await get(from)
     const location = (res.headers.get('location') || '').replace(base, '')
-    const target = to === '/' ? location : location.replace(/\/$/, '')
+    const target = location.replace(/\/$/, '')
     record(res.status === 301 && target === to, `redirect ${from}`, `${res.status} -> ${location || '(none)'}`)
   }
 }

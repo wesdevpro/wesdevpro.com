@@ -34,7 +34,7 @@ const props = withDefaults(
     /** Sits over the top-right corner of a positioned parent. */
     overlay?: boolean
   }>(),
-  { icon: 'fa-copy', iconOnly: false, copiedText: 'Copied', overlay: false },
+  { icon: 'fa-copy', copiedText: 'Copied' },
 )
 
 const RESET_MS = 2000

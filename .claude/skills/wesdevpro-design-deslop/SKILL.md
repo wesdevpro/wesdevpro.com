@@ -49,8 +49,7 @@ adding decoration.
 A pattern is **authored**, and stays, when any of these holds:
 
 - `wesdevpro-style` or `docs/BRAND_GUIDELINES.md` names it. Named exceptions include the
-  navbar and mobile-menu translucency with `backdrop-filter`, `--gradient-media` on cover
-  placeholders, the pill on avatars and the theme toggle, the fixed brand hex in `NavBrand`,
+  navbar and mobile-menu translucency with `backdrop-filter`, the pill on avatars and the theme toggle, the fixed brand hex in `NavBrand`,
   and the page crossfade and step transitions.
 - It does a job a visitor would miss: it carries state, conveys order, groups related
   controls, or is the affordance for an action.

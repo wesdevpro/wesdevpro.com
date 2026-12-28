@@ -66,8 +66,6 @@
 </template>
 
 <script setup lang="ts">
-import type { Workflow } from '~/utils/workflows'
-
 const props = defineProps<{ workflow: Workflow }>()
 
 const WORKING_WEEKS = 48
