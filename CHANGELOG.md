@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: price and fit (2026-12-27)
+
+Branch `feat/price-and-fit`. No dependency changes.
+
+- **Custom Software and Systems Integration:** each page says what makes the price go up, next to what's included.
+- **Services:** a new section says when wesdevpro is a good fit and when it isn't.
+- **Content manager:** services have an optional "What raises the price" field.
+
 ## Unreleased: homepage for business owners (2026-12-27)
 
 Branch `feat/home-buyer-order`. No dependency changes.

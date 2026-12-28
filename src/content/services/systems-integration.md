@@ -13,6 +13,7 @@ includes:
 excludes:
   - "Buying or licensing the tools themselves"
   - "Replacing a core system, which is a custom software project"
+priceFactors: "The number of systems involved, the amount of old data to move, and how much has to be custom."
 faq:
   - question: "Do I need to switch tools for this to work?"
     answer: "Usually not. Most modern business software has an official way to connect to other tools, and I work with what you already use. If one of your tools can't be connected, I tell you before the work starts and explain the options."

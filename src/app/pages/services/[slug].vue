@@ -28,6 +28,10 @@
               <li v-for="item in service.excludes" :key="item">{{ item }}</li>
             </ul>
           </template>
+          <template v-if="service.priceFactors">
+            <h3 class="service-body__subtitle">What Raises the Price</h3>
+            <p>{{ service.priceFactors }}</p>
+          </template>
           <p><NuxtLink to="/services#process">See how a project runs</NuxtLink></p>
         </aside>
       </div>
@@ -164,6 +168,10 @@ useHead(() => {
   margin-top: var(--space-2xs);
 }
 
+.service-body__aside p + p {
+  margin-top: var(--space-sm);
+}
+
 @media (min-width: 1024px) {
   .service-body {
     grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
@@ -174,10 +182,17 @@ useHead(() => {
   }
 
   .service-body__aside {
-    position: sticky;
-    top: calc(var(--navbar-height) + var(--space-lg));
     grid-column: 9 / span 4;
     align-self: start;
+  }
+}
+
+/* Follows the text only where the whole panel fits. In a narrow column on a
+   short screen its last lines would be out of reach until the section ends. */
+@media (min-width: 1216px), (min-width: 1024px) and (min-height: 54rem) {
+  .service-body__aside {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-lg));
   }
 }
 </style>

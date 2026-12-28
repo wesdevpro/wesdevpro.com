@@ -12,6 +12,7 @@ includes:
 excludes:
   - "Fees for any third-party services the software depends on"
   - "Native iOS or Android apps"
+priceFactors: "The number of systems involved, the amount of old data to move, and how much has to be custom."
 faq:
   - question: "Will I be locked in to working with you?"
     answer: "No. At handover you get the code, the documentation, and the accounts listed in the scope. The software is built on widely used technology, so another developer can take over. If you want me to look after it instead, maintenance is optional and agreed in writing."

@@ -78,6 +78,7 @@ export default defineContentConfig({
         whoFor: z.string().optional(),
         includes: z.array(z.string()).optional(), // typical deliverables
         excludes: z.array(z.string()).optional(),
+        priceFactors: z.string().optional(), // what makes this service cost more, never an amount
         faq: z.array(z.object({
           question: z.string(),
           answer: z.string(),

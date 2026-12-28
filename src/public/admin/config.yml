@@ -157,6 +157,7 @@ collections:
       - { name: whoFor, label: Who it is for, widget: text, required: false }
       - { name: includes, label: Includes, widget: list, required: false }
       - { name: excludes, label: Excludes, widget: list, required: false }
+      - { name: priceFactors, label: What raises the price, widget: text, required: false, hint: "What makes the work cost more. Never an amount." }
       - name: faq
         label: FAQ
         widget: list
