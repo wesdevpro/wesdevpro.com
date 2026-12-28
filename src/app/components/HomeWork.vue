@@ -1,7 +1,7 @@
 <template>
   <section id="work" class="section home-work" aria-labelledby="home-work-title">
     <div class="wrap">
-      <SectionHeader title="Selected Work" subtitle="A client website and an open source library, with who did what." title-id="home-work-title" />
+      <SectionHeader title="Selected Work" subtitle="A client website and an open source library." title-id="home-work-title" />
 
       <WorkItem
         title="Imagine Land Works"
@@ -20,18 +20,18 @@
       </WorkItem>
 
       <WorkItem title="Buefy">
-        <p>Buefy is a free library of buttons, forms, tables, and other parts that developers use to build web applications. I'm its lead maintainer, and I managed its move from Vue 2 to Vue 3. My co-maintainer Kikuo Emoto wrote nearly all of that code. Other people's products run on this library, so each release has to keep them working.</p>
+        <p>Buefy is a free library of buttons, forms, tables, and other parts that developers use to build web applications. I'm its lead maintainer. Other people's products run on it, so each release has to keep them working. A system your staff rely on every day needs the same care.</p>
         <template #links>
           <NuxtLink to="/work/buefy">Read about my work on Buefy</NuxtLink>
         </template>
         <template v-if="buefy?.stat && buefy.secondaryStat && asOf" #aside>
           <dl class="home-work__figures">
-            <div v-for="figure in [buefy.secondaryStat, buefy.stat]" :key="figure.label">
-              <dt>{{ figure.label }}</dt>
-              <dd>{{ figure.value }}</dd>
+            <div>
+              <dt>{{ buefy.secondaryStat.label }}</dt>
+              <dd>{{ buefy.secondaryStat.value }}</dd>
             </div>
           </dl>
-          <p class="home-work__note">Measured {{ asOf }} from the {{ buefy.stat.source }}, where developers get the library. The counts include automated installs, and the all-time figure includes the years before I joined.</p>
+          <p class="home-work__note">Measured {{ asOf }} from the {{ buefy.stat.source }}, where developers get the library. The count includes automated installs.</p>
         </template>
       </WorkItem>
     </div>
@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-// The download figures and their measurement date live in the Buefy entry's
+// The download figure and its measurement date live in the Buefy entry's
 // frontmatter. Never show a figure here without its date.
 const { data: work } = await useVisibleWork()
 const buefy = computed(() => work.value?.find((item) => item.path === '/work/buefy'))
