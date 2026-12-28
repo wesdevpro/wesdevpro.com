@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: homepage example (2026-12-27)
+
+Branch `feat/home-hero`. No dependency changes.
+
+- **Homepage:** the first screen shows a website message becoming a customer record, in place of the large logo. The example is labelled as made up. Phones and small tablets show the words only, so the services start sooner.
+
 ## Unreleased: what AI work changes (2026-12-27)
 
 Branch `fix/services-ai-section`. No dependency changes.
