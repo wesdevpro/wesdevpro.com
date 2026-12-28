@@ -86,7 +86,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | Color | Paper (warm off-white) for reading, ink (near-black) for text, teal for actions. The logo's navy fills the homepage hero, the page headers on Services, Work and About, and the closing contact band, the same in both themes. |
 | Type | Space Grotesk for headings, Inter for body and UI, Inconsolata for code and worked arithmetic only. No fourth face. |
 | Headings | A plain heading, with no label above it. No uppercase labels, slash prefixes, numbering that isn't a sequence, tag pills or trailing arrows (removed December 2026). |
-| Identity | The logo's navy at the top of every main page. The diamond at large scale is on the page headers and share cards. The homepage shows an example of a job before and after instead, labelled as made up (owner decision, 2026-12-27). Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
+| Identity | The diamond logo at large scale on navy, on the homepage and page headers (wide screens) and share cards. The homepage tried a made-up example job in its place, and the owner chose the logo (2026-12-28). Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
 | Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients. |
 | Motion | 140 to 240ms, `cubic-bezier(0.2,0,0,1)`, no loops, no parallax. Reduced motion is respected. |
 | Icons | Font Awesome, functional only. |
@@ -105,7 +105,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `WorkItem` | One project as a picture beside its description, on the homepage and /work. |
 | `MediaFrame` | A bordered 16:9 image, used for case study covers. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title, subtitle and link are props. Used at the end of every page except contact, privacy and the error page. |
-| `HomeHero` | The homepage's first screen: the offer, and on wide screens a made-up website message beside the customer record it becomes. |
+| `HomeHero` | The homepage's first screen: the offer, with the cropped logo beside it on wide screens. |
 | `PageBand` | The navy page header on Services, each service, Work and About: heading, subtitle and the cropped logo (hidden on phones). |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
 | `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |

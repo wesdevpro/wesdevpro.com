@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: homepage logo (2026-12-28)
+
+Branch `fix/home-hero-logo`. No dependency changes.
+
+- **Homepage:** the large logo is back on wide screens, and the made-up example is gone. Phones and small tablets still show the words only.
+
 ## Unreleased: homepage example (2026-12-27)
 
 Branch `feat/home-hero`. No dependency changes.
