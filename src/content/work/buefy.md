@@ -61,8 +61,6 @@ If someone closed a dialog and reopened it right away, every dialog on the page 
 
 [The fix, on GitHub](https://github.com/buefy/buefy/pull/4442), was a few lines. I also added three tests that fail without it, so the same bug can't come back unnoticed. The library had about 1,000 automated tests when that change went in.
 
-## What This Means for a Business
-
 ## The Numbers
 
 | Measure                       | Value                                         |

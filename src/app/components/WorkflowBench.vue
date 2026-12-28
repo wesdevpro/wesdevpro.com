@@ -6,7 +6,7 @@
         subtitle="Pick a job your team does by hand, see what would change, and put in your own numbers."
         title-id="bench-title"
       />
-      <p class="bench__notice">There's no integration case study to show yet, so these are illustrations. Every name, message, and starting number is made up.</p>
+      <p class="bench__notice">These are illustrations, not client projects. Every name, message, and starting number is made up.</p>
 
       <div>
         <div class="bench__picker" role="tablist" aria-label="Common jobs done by hand">

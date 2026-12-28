@@ -19,10 +19,10 @@
          <!-- Every path starts with "/", so the default active class would
               mark Home on every page; only the exact match counts here. -->
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/'" active-class="site-navbar__home-prefix">Home</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/services'">Services</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/work'">Work</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/services'" v-bind="sectionAttrs('/services')">Services</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/work'" v-bind="sectionAttrs('/work')">Work</b-navbar-item>
          <b-navbar-item class="is-nav-link" tag="router-link" :to="'/about'">About</b-navbar-item>
-         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/blog'">Blog</b-navbar-item>
+         <b-navbar-item class="is-nav-link" tag="router-link" :to="'/blog'" v-bind="sectionAttrs('/blog')">Blog</b-navbar-item>
       </template>
       <template #end>
          <SiteSearch />
@@ -38,6 +38,13 @@
 // Per-component files: the package's main entry is one bundle that brings
 // every Buefy component with it.
 import { BNavbar, BNavbarItem } from "buefy/dist/esm/navbar";
+
+const route = useRoute();
+
+/** Keeps a section marked on the pages inside it. The router only marks the
+ *  section's own page, because the pages inside aren't nested routes. */
+const sectionAttrs = (section: string) =>
+   route.path.startsWith(`${section}/`) ? { class: "router-link-active", "aria-current": "true" as const } : {};
 </script>
 
 <style scoped>
