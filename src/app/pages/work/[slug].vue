@@ -212,7 +212,6 @@ useHead(() => {
           publisher: { '@id': absoluteUrl('/#organization') },
           isPartOf: { '@id': absoluteUrl('/#website') },
           inLanguage: 'en-US',
-          ...(work.tags?.length ? { keywords: work.tags.join(', ') } : {}),
           ...(about ? { about } : {}),
         }),
       },

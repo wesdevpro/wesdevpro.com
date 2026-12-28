@@ -90,10 +90,10 @@ out. We do install patios..."`,
     input: `Website form submission
 Name: Alex Chen
 Email: alex@example.com
-Service: Website redesign
+Service: Fence installation
 Budget: $5,000 to $10,000
-Message: Our site is five years
-old and hard to update.`,
+Message: We need about 200 feet
+of fence along the back lot.`,
     steps: [
       'The form submission is checked for spam and missing fields.',
       'A contact and a deal are created in the CRM with the source recorded.',
@@ -101,7 +101,7 @@ old and hard to update.`,
       'If nobody responds within a set time, a reminder goes out.',
     ],
     output: `CRM contact: Alex Chen
-Deal: Website redesign
+Deal: Fence installation
 Value range: $5k to $10k
 Source: Website form
 Owner notified: Yes

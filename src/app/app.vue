@@ -96,7 +96,6 @@ useHead({
             knowsAbout: [
               'Software engineering',
               'Financial technology',
-              'Payment integrations',
               'Systems integration',
               'Workflow automation',
               'Web development',

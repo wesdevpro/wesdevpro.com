@@ -69,6 +69,7 @@ collections:
       - { name: date, label: Published, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true }
       - { name: updated, label: Updated, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, picker_utc: true, required: false, hint: "Set only when the post changed in substance. Feeds dateModified." }
       - { name: coverImage, label: Cover image, widget: string, required: false, hint: "A path under /images/, e.g. /images/buefy-banner.png." }
+      - { name: coverAlt, label: Cover image description, widget: string, required: false, hint: "What the picture shows, for people who can't see it." }
       # The post page matches this against each author's `github` value.
       - { name: author, label: Author, widget: relation, collection: authors, value_field: github, search_fields: [name, github], display_fields: [name] }
       # Raw Markdown only: the rich editor rewrites MDC blocks such as

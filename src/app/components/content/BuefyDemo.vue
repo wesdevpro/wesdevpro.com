@@ -1,7 +1,6 @@
 <template>
   <figure class="buefy-demo">
     <figcaption class="buefy-demo__caption">
-      <span class="label">Try the Library</span>
       Real Buefy components, running on this page. Change a setting and the template below changes with it.
     </figcaption>
 
@@ -127,11 +126,6 @@ const code = computed(() => {
   margin-bottom: var(--space-sm);
   font-size: var(--step--1);
   color: var(--color-text-muted);
-}
-
-.buefy-demo__caption .label {
-  display: block;
-  margin-bottom: var(--space-3xs);
 }
 
 .buefy-demo__live {

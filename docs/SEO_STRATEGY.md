@@ -25,9 +25,9 @@ Sources:
 
 | Page | Primary target | Secondary | `<title>` (with " · wesdevpro" appended) |
 |---|---|---|---|
-| `/` | custom software for small businesses | small business automation, South Carolina software engineer | Custom Software and Automation for Small Businesses |
-| `/services` | small business software services | integration, web development | Custom Software, Integration, and Web Services |
-| `/services/custom-software` | custom business software | internal tools, custom software for small business | Custom Business Software for Small Businesses |
+| `/` | custom software for small businesses | small business automation, South Carolina software engineer | Custom Software and Websites for Small Businesses |
+| `/services` | small business software services | integration, web development | Custom Software, Integrations, and Websites |
+| `/services/custom-software` | custom business software | internal tools, custom software for small business | Custom Software for Small Businesses |
 | `/services/systems-integration` | systems integration for small business | workflow automation, connect CRM to website, automate invoice entry | Systems Integration and Workflow Automation |
 | `/services/web-development` | small business website design South Carolina | website developer Orangeburg SC, web development SC | Small Business Website Design in South Carolina |
 | `/work/buefy` | Buefy | Vue 3 migration, Vue component library | Buefy · Work |

@@ -28,7 +28,7 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Wesley Ford, Software Engineer in South Carolina',
-  description: "Wesley Ford runs wesdevpro and builds its custom software, systems integrations, and websites for small businesses, from South Carolina.",
+  description: "I'm Wesley Ford. I run wesdevpro and build its custom software, systems integrations, and websites for small businesses, from South Carolina.",
   ogTitle: 'Wesley Ford, Software Engineer · wesdevpro',
   ogDescription: "I'm Wesley Ford, a fintech software engineer and the lead maintainer of Buefy. I build custom software, integrations, and websites for small businesses.",
   ...ogImageMeta('/images/og-about.png'),
