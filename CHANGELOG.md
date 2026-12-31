@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: roadmap (2026-12-30)
+
+Branch `docs/small-business-roadmap`. Documentation only.
+
+- **Growth roadmap:** records the planned research into small-business positioning and workflow problems, and the finished business-first work. The contact form's Worker is listed as live.
+- **QA report:** the measurements before and after this series.
+
 ## Unreleased: steadier text while loading (2026-12-30)
 
 Branch `perf/font-fallback`. No new files to download and no dependency changes.

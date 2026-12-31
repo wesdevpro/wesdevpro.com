@@ -228,6 +228,39 @@ Everything in this section was executed against https://wesdevpro.com on 2026-12
 - Rich Results Test, LinkedIn Post Inspector and a screen reader pass (NVDA). These need a person or a Google account.
 - The manual matrix in section 3 (real devices, 320 to 1440px, touch, mail app on phone and desktop).
 
+## 4b. Interaction, motion and touch series (2026-12-30)
+
+Compares production at `6306de7` with the finished local branches. Everything ran on one Linux computer, before any deploy.
+
+**Browser tests:** Chromium, Firefox and a phone-size Chromium pass. WebKit can't start on this computer, so its first run is in CI.
+
+**Lighthouse 13, both builds in turn, five phone and three desktop runs per page.** The computer was busy (median load 9.4, median benchmark 1,795), so only 1 of 112 runs met the usual limits of load 8 and benchmark 2,200. The two builds had the same conditions, which makes the comparison fair, but repeat the absolute numbers on a quiet computer.
+
+| Page | Phone performance | Phone LCP | Desktop performance |
+|---|---|---|---|
+| `/` | 100 → 100 | 1.50s → 1.50s | 100 → 100 |
+| `/about` | 100 → 100 | 1.35s → 1.35s | 100 → 100 |
+| `/contact` | 100 → 100 | 1.35s → 1.35s | 100 → 100 |
+| `/services` | 100 → 100 | 1.50s → 1.50s | 100 → 100 |
+| `/services/systems-integration` | 100 → 100 | 1.50s → 1.50s | 100 → 100 |
+| `/work/buefy` | 97 → 96 | 2.40s → 2.48s | 100 → 100 |
+| `/blog/buefy-migration` | 99 → 99 | 1.50s → 1.50s | 100 → 100 |
+
+Accessibility, Best Practices and SEO were 100 in every run. CLS was 0.003 or less.
+
+**Other measurements:**
+
+| What | Before | After |
+|---|---|---|
+| Layout shift with fonts 1.2 seconds late, Buefy article at 1440px | 0.100 | 0.005 |
+| Longest pause while changing page, processor slowed 4 times, median of 5 | 283ms | 117ms |
+| JavaScript, compressed | 311,433 bytes | 312,901 bytes (+0.47%) |
+| CSS, compressed | 56,467 bytes | 57,186 bytes (+1.27%) |
+
+The CSS growth is the Inter stand-ins, the touch sizes, the large-text rules and the phone footer.
+
+**Still to check:** WebKit in CI, a real iPhone and Android phone, the real spam check, field INP once Cloudflare has enough visits, and the manual tasks in section 4a.
+
 ## 5. Structured data and headers
 
 | Check | Tool | Result |
@@ -239,5 +272,5 @@ Everything in this section was executed against https://wesdevpro.com on 2026-12
 
 ## 6. Known gaps
 
-- No automated tests. That was a deliberate choice (no new dependencies); `npm run check` covers the structural rules.
+- No unit tests. Browser tests cover behavior (`npm run test:e2e`), and `npm run check` covers the structural rules.
 - Real-user Core Web Vitals need Cloudflare analytics enabled and enough traffic.
