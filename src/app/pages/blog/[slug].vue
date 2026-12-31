@@ -174,7 +174,7 @@ useHead(() => {
               }
             : undefined,
           publisher: { '@id': absoluteUrl('/#organization') },
-          isPartOf: { '@id': absoluteUrl('/blog#webpage') },
+          isPartOf: { '@type': 'Blog', '@id': absoluteUrl('/blog#webpage') },
           articleSection: post.value.category,
           keywords: post.value.tags?.join(', '),
           inLanguage: 'en-US',

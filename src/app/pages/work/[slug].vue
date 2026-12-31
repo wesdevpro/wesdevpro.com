@@ -70,7 +70,7 @@
         </div>
       </div>
     </article>
-    <ContactHero title="Want something like this for your business?" :href="contactPath(relatedServices)" />
+    <ContactHero :title="visiblePost.client ? 'Want something like this for your business?' : undefined" :href="contactPath(relatedServices)" />
   </div>
 </template>
 
@@ -160,6 +160,10 @@ const ogImage = computed(() => ogImageMeta(
   visiblePost.value?.coverImage || DEFAULT_OG_IMAGE,
   visiblePost.value?.coverAlt ?? (visiblePost.value?.coverImage ? `${visiblePost.value.name} cover image` : undefined),
 ))
+// Same defaults as the Work index: a cover is 1600x900 unless the entry says otherwise.
+const ogImageSize = computed(() => (visiblePost.value?.coverImage
+  ? { width: visiblePost.value.coverWidth ?? 1600, height: visiblePost.value.coverHeight ?? 900 }
+  : { width: ogImage.value.ogImageWidth, height: ogImage.value.ogImageHeight }))
 
 useSeoMeta({
   title: () => seoTitle(visiblePost.value?.name, visiblePost.value?.concept),
@@ -168,8 +172,9 @@ useSeoMeta({
   ogDescription: () => seoDescription(visiblePost.value?.description, visiblePost.value?.concept),
   ogImage: () => ogImage.value.ogImage,
   ogImageAlt: () => ogImage.value.ogImageAlt,
-  ogImageWidth: () => ogImage.value.ogImageWidth,
-  ogImageHeight: () => ogImage.value.ogImageHeight,
+  ogImageWidth: () => ogImageSize.value.width,
+  ogImageHeight: () => ogImageSize.value.height,
+  ogType: 'article',
   twitterCard: 'summary_large_image',
 })
 

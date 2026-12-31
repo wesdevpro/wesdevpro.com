@@ -23,7 +23,7 @@
             <li v-for="item in service.includes" :key="item">{{ item }}</li>
           </ul>
           <template v-if="service.excludes?.length">
-            <h3 class="service-body__subtitle">Priced Separately</h3>
+            <h3 class="service-body__subtitle">Not Included</h3>
             <ul>
               <li v-for="item in service.excludes" :key="item">{{ item }}</li>
             </ul>
@@ -32,6 +32,7 @@
             <h3 class="service-body__subtitle">What Raises the Price</h3>
             <p>{{ service.priceFactors }}</p>
           </template>
+          <p>Nothing starts until you agree to a written scope that says what will be built, what is left out, how long it should take, and what it costs.</p>
           <p><NuxtLink to="/services#process">See how a project runs</NuxtLink></p>
         </aside>
       </div>

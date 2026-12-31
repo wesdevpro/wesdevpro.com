@@ -1,6 +1,6 @@
 ---
 name: Buefy
-description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I managed its move from Vue 2 to Vue 3."
+description: "Buefy is a free library of parts for building web applications. I'm the lead maintainer. I managed its move to Vue 3, and Kikuo Emoto wrote nearly all of the code."
 tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
 dateVerified: true
@@ -18,7 +18,7 @@ stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"] # verified a
 # Re-measure and update `asOf` before changing these numbers.
 stat:
   value: "19.7M"
-  label: "npm downloads, all-time"
+  label: "npm downloads, all-time, including automated installs"
   asOf: "2026-12-04"
   source: "npm registry"
 secondaryStat:
@@ -68,7 +68,6 @@ If someone closed a dialog and reopened it right away, every dialog on the page 
 | ----------------------------- | --------------------------------------------- |
 | npm downloads, all-time       | 19.7M (as of Dec 4, 2026)                     |
 | npm downloads, past 12 months | 1.99M (Dec 5, 2025 to Dec 4, 2026)            |
-| Pull requests I've had merged | 138 in the main repository (as of Dec 24, 2026) |
 | Source code                   | [buefy/buefy](https://github.com/buefy/buefy) |
 
 Download counts come from the public npm registry. They include automated installs, so they show how widely the package is installed, not how many people use it. The all-time figure covers the library's full history, including the years before I became a maintainer.

@@ -26,7 +26,7 @@ order: 2
 
 ## Common Connections
 
-These are typical examples, not client projects.
+These are typical examples of business process automation, not client projects.
 
 | Connection | What happens |
 | --- | --- |

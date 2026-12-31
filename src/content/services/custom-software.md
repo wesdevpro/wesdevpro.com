@@ -25,7 +25,7 @@ order: 1
 
 ## Check Whether You Can Buy It First
 
-Buying is usually cheaper than building, so I look for a product that already does the job first. If one fits, I'll tell you to buy it.
+Buying is usually cheaper than custom software development, so I look for a product that already does the job first. If one fits, I'll tell you to buy it.
 
 Building makes sense when the products you can buy:
 
@@ -35,7 +35,7 @@ Building makes sense when the products you can buy:
 
 ## What Can Be Built
 
-I build internal tools at my day job. These are examples of what can be built for you, not client projects.
+These are examples of what can be built for you, not client projects.
 
 **Job tracking.** A small tool records each request, assigns it, and shows its status. It replaces the whiteboard, or the spreadsheet only one person understands.
 

@@ -11,7 +11,7 @@ includes:
   - "Accessible pages, tested with a keyboard"
   - "A walkthrough of routine updates, plus the source code and accounts listed in the scope"
 excludes:
-  - "Writing and photography, unless we add them to the scope"
+  - "Writing and photography, unless the scope includes them"
   - "Managing paid advertising"
 priceFactors: "How much has to be custom, and sometimes the number of pages or who writes the text. More visitors can raise what the hosting company charges you, but not my price."
 faq:
@@ -38,19 +38,19 @@ Imagine Land Works clears land around Lakeland, Florida. Each of its nine servic
 ---
 src: /images/work/imagine-land-works/service-page.webp
 alt: "Land clearing page on the Imagine Land Works website, with a Get a Free Estimate button and a list of what the service includes."
-caption: "The land clearing page, one of nine service pages."
+caption: "The land clearing page, one of nine service pages, on December 24, 2026."
 width: 1440
 height: 900
 ---
 ::
 
-The cost of clearing land depends on the lot, the trees on it, and how easily equipment can reach it, so the home page has an estimator. Visitors choose a service and a lot size and see a rough price range before they call.
+The cost of clearing land depends on the lot, the trees on it, and how easily equipment can reach it, so the home page has an estimator. For land clearing, forestry mulching, and bush hogging, visitors choose a lot size and see a rough price range before they call.
 
 ::case-figure
 ---
 src: /images/work/imagine-land-works/estimator.webp
 alt: "Price estimator set to land clearing on a 2 acre lot, showing an estimated range of $9,000 to $16,000."
-caption: "The estimator set to land clearing on two acres. It says the figure is a ballpark and what can change it."
+caption: "The estimator set to land clearing on two acres, on December 24, 2026. It called the figure a ballpark and said what could change it. The wording has been updated since."
 width: 1280
 height: 920
 ---

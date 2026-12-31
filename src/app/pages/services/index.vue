@@ -60,6 +60,7 @@ const faqItems = [
     answer: 'We agree on that in writing before work starts, because the right answer depends on the project. The agreement says what happens to the code, the accounts, and any money you\'ve already paid.',
   },
   {
+    id: 'ownership',
     question: 'Who owns the code and content?',
     answer: 'You do. At handover you get the source code, the accounts, and the content, and the written scope lists exactly what is included. If you want another developer to take over later, they can do that without calling me first.',
   },
@@ -87,7 +88,7 @@ const faqItems = [
 
 useSeoMeta({
   title: 'Custom Software, Integrations, and Websites',
-  description: 'Custom business software, systems integration and workflow automation, and websites for small businesses, from an independent engineer in South Carolina.',
+  description: 'Small business software development from an independent engineer in South Carolina: custom software, systems integration and workflow automation, and websites.',
   ogTitle: 'Custom Software, Integrations, and Websites · wesdevpro',
   ogDescription: 'Custom business software, systems integration and workflow automation, and websites for small businesses, each scoped in writing.',
   ...ogImageMeta(),
