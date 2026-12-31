@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: security updates (2026-12-31)
+
+Branch `fix/security-updates`. No changes to page content or design.
+
+- **Build and development tools:** seven indirect packages move to versions without known vulnerabilities, which resolves all 47 open Dependabot alerts.
+- **Routine updates:** Nuxt Content 3.17.1 and Vue Router 5.7.7. The site's JavaScript grows by 1.2%.
+
 ## Unreleased: purple theme (2026-12-31)
 
 Branch `feat/night-theme`. No dependency changes.
