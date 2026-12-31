@@ -1,5 +1,58 @@
 # Changelog
 
+## Unreleased: design system notes (2026-12-30)
+
+Branch `docs/design-system`. Documentation only.
+
+- **`docs/DESIGN_SYSTEM.md`:** what each color, font, line and state is for, and what was retired and why.
+- **Style guides:** the second copy of the design tokens is gone. It still described the slash labels and teal card lines removed earlier in December.
+
+## Unreleased: final design review (2026-12-30)
+
+Branch `fix/review-round`. No dependency changes.
+
+- **Search** reads the words on each page, so "maintenance" and "invoice" find answers. Before, it knew only titles and summaries.
+- **Services page:** each row says what the service is, then who it is for.
+- **Tablets:** text in the navy and tan bands starts on the same edge as the rest of the page. It was 24px further in.
+- **Large browser text:** pages fit tablets and desktops at 200%, and the large logo no longer sits behind the words.
+- **Phones:** each row of calculator tabs has its own line. The "Page Not Found" list has space above it.
+- **Wording:** the Work page no longer promises credits that one case study doesn't give. The pull request count on the Buefy page links to its source.
+
+## Unreleased: more automatic checks (2026-12-30)
+
+Branch `test/more-checks`. No page changes, except on links inside articles.
+
+- **Build check:** `npm run check` also fails on broken links and anchors, repeated titles or descriptions, invalid structured data, and missing or wrongly sized share images.
+- **Browser tests:** 16 screen widths, phones held sideways, high-contrast mode, wider text spacing, and project links.
+- **Links in articles** no longer tell search engines to ignore them.
+
+## Unreleased: icons without a font (2026-12-30)
+
+Branch `perf/inline-icons`. No dependency changes.
+
+- **Icons are drawn in the page.** Pages with a copy or link button no longer download a 113KB icon font. The Buefy demo loads it only when it shows a success or error state.
+
+## Unreleased: visual polish (2026-12-30)
+
+Branch `fix/visual-polish`. No dependency changes.
+
+- **Work:** a project's title and picture open its case study. Titles are smaller than the section heading.
+- **Logo:** phones and tablets show part of the large logo at the top of the homepage and main pages.
+- **Header:** solid, with a larger contact label on phones. The phone menu underlines the current page.
+- **Lines:** doubled lines, lines between process steps and the last teal card lines are gone.
+- **Calculator:** numbers line up. When checking takes as long as the work, the prepared message says so and no longer asks to automate it.
+- **High-contrast mode:** buttons, fields and the current page keep visible edges.
+
+## Unreleased: facts and wording (2026-12-30)
+
+Branch `fix/facts-and-wording`. No dependency changes.
+
+- **Imagine Land Works:** the text matches the live site. Three of its nine services show a price range. Older pictures are dated.
+- **Services:** "Priced Separately" is now "Not Included", and every service page says that nothing starts before a written scope is agreed.
+- **Buefy:** the description credits Kikuo Emoto, and the download count says that it includes automated installs.
+- **Full-time job:** one sentence on the About page. Every fact about availability stays.
+- **Sharing:** case studies are marked as articles and declare their image size.
+
 ## Unreleased: agent instructions for Omarchy (2026-12-30)
 
 Branch `docs/omarchy-agents`. Documentation only.

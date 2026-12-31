@@ -138,7 +138,7 @@
   --color-surface-1:       color-mix(in srgb, var(--color-base) 96%, var(--color-surface-2));
 
   --color-ink:             #14181C;  /* near-black, faint cool cast */
-  --color-ink-deep:        #002F5A;  /* logo navy — deep headings, structural (non-accent) keyline */
+  --color-ink-deep:        #002F5A;  /* logo navy — deep headings */
   --color-text-strong:     var(--color-ink);
   --color-text:            #2A2F35;
   --color-text-muted:      #585C62;  /* 4.7:1 on surface-3, the darkest paper tone (WCAG AA) */
@@ -399,7 +399,7 @@
 
 /* ============================================================
    Elevation, borders and motion
-   Depth comes from hairline borders and the keyline, not shadows.
+   Depth comes from hairline borders, not shadows.
    ============================================================ */
 
 :root {
@@ -411,7 +411,7 @@
   --border-hairline: 1px solid var(--color-border);
   --border-emphasis: 1px solid var(--color-border-strong);
 
-  /* --- Keyline: the teal rule on featured panels ---------- */
+  /* --- Underline of the selected tab ---------------------- */
   --keyline-width: 2px;
 
   /* --- Focus ---------------------------------------------- */

@@ -44,7 +44,7 @@ Always pass `pack="fas"` (or `"far"`/`"fab"` as appropriate) explicitly:
 <b-icon pack="fas" icon="moon" size="is-small" />
 ```
 
-In anything that renders on the server, prefer plain Font Awesome markup (`<span class="icon is-small"><i class="fas fa-moon" /></span>`, which is what `<b-icon>` outputs): Buefy components have rendered as empty comments in Nuxt's server output. `ThemeToggle.vue` and `SiteSearch.vue` use that pattern.
+Outside a Buefy component, use `SiteIcon.vue`. It draws the icon as inline SVG, so the page doesn't download the icon font. `buefy.scss` keeps only the two icons Buefy's own form states need.
 
 ## Styling & theming — two separate layers
 

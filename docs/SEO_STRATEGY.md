@@ -40,7 +40,7 @@ Sources:
 
 - **Titles and descriptions:** unique per page, titles of about 60 characters or fewer, descriptions of 170 or fewer. `npm run check` enforces the description limit.
 - **Canonical:** one global tag in `app.vue`, with no trailing slashes. `og:url` and `og:site_name` are global too.
-- **Open Graph:** absolute `og:image` URLs. All pages currently share `/images/wesdevpro-banner.jpg` (open item: per-page images).
+- **Open Graph:** absolute `og:image` URLs. Service pages, About, case studies and posts have their own image, and other pages use `og-default.png`. `npm run check` confirms that each file exists and that any declared size is right.
 - **Structured data:**
   - Global `@graph`: `WebSite` and `Organization`/`ProfessionalService`.
   - `Person` on `/about`.
@@ -80,7 +80,7 @@ These will move local and buyer-intent rankings more than further on-page work:
 | Google Search Console | Free | Search queries, impressions, click-through rate, indexing and rich-result errors. **Owner to set up.** Verify via DNS (preferred), or set `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in Netlify to use the HTML-tag method. |
 | Your inbox | Free | **Qualified inquiries, the metric that matters.** Every inquiry from the form arrives with the subject "Project inquiry: ...". |
 
-Cloudflare Web Analytics doesn't track custom events such as button clicks. Until a Worker backend exists, count conversions from the inbox, not from clicks. Tagging the subject line makes that easy to filter.
+Cloudflare Web Analytics doesn't track custom events such as button clicks. Count conversions from the inbox, not from clicks. Tagging the subject line makes that easy to filter.
 
 **Attribution without tracking.** Every inquiry email composed by the contact form carries two lines for this:
 - `Heard about me via:` is the visitor's optional answer: search, recommendation, LinkedIn, GitHub/Buefy, directory, or other.

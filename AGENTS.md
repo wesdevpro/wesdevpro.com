@@ -61,7 +61,7 @@ the browser tests.
 - `npm run lint`: ESLint. One file: `npx eslint app/pages/about.vue`.
 - `npm run generate`: the static build Netlify deploys, written to `dist/`.
 - `npm run check`: checks the HTML in `dist/` (meta, headings, alt text, em dashes,
-  third-party hosts). Run `generate` first or it checks stale output.
+  links and anchors, structured data, share images, third-party hosts, unpublished work). Run `generate` first or it checks stale output.
 - `npm run test:build`, then `npm run test:e2e -- --project=chromium`: browser tests
   (Playwright and axe, in `tests/`). The test build's contact form posts to this computer,
   and the tests block every other outside request. Run `generate` again before `check`.
@@ -131,6 +131,7 @@ which gates ran with their results, and what remains uncertain.
 
 - `.github/copilot-instructions.md`: detailed Vue, Nuxt, Nuxt Content and OWASP-aligned
   security conventions for this repo.
+- `docs/DESIGN_SYSTEM.md`: what each token and pattern is for, why, and what was retired.
 - `docs/BRAND_GUIDELINES.md`: positioning, messaging, banned vocabulary.
 - `docs/SEO_STRATEGY.md`, `docs/CONTENT_ROADMAP.md`: page intent, keywords, measurement plan.
 - `docs/QA_REPORT.md`: the measured Lighthouse, accessibility and production baseline.

@@ -22,7 +22,7 @@ The second enemy is looking **empty**. An editorial layout promises content. A m
 
 ## Non-negotiables
 
-- **Tokens only.** No hardcoded hex, font names, radii, shadows, or durations. Everything references the custom properties in `references/tokens.css` — copy that file in and link it once, before component CSS.
+- **Tokens only.** No hardcoded hex, font names, radii, shadows, or durations. Everything references the custom properties in `src/app/assets/styles/tokens.css`. A surface outside this repo starts from a copy of that file.
 - **Three typefaces, no fourth.** Space Grotesk for headings (600, tracking `-0.02em`). Inter for body, nav, buttons, labels, tables and controls. Inconsolata for code and worked arithmetic only.
 - **Paper / ink / accent — the three-role color model.** Paper (warm off-white base, ~75% of any view) is what everything sits on. Ink (near-black text, logic navy for deep headings, ~20%) carries all reading and structure — it is not an accent and never was interchangeable with one. Teal is the **one** accent (~5% of area, but concentrated: fewer, larger, bolder placements — a primary CTA, a progress bar — rather than diffuse small touches on every card). A teal hover state on a link is correct; teal as a third-tier decorative tint on eight small elements per page is not.
 - **Flat and border-led.** Solid fills; hairline `1px` borders; `--shadow-soft` (`0 1px 3px`) on inline images, `--shadow-card-hover` (`0 3px 10px`) on dialogs. Buttons don't rise on hover; they move down 1px when pressed. No ambient radial washes, no gradient sheen, no `0 20px 45px` floats, no textures, no patterns. No gradients.
@@ -30,7 +30,7 @@ The second enemy is looking **empty**. An editorial layout promises content. A m
 - **Precise motion.** `cubic-bezier(0.2, 0, 0, 1)`, 140–180ms. No bounces, no infinite loops, no parallax, no hover scale, no scroll-triggered reveals. Motion confirms interaction; it never decorates. Pages, tabs, questions and calculator results change at once, with no fade or slide (owner decision, 2026-12-30). What remains is off under `prefers-reduced-motion`. The one loop allowed is the ring in the contact form's button while a message sends (owner decision, 2026-12-25).
 - **Both themes.** Light + dark from one recipe: `:root` → `@media (prefers-color-scheme: dark) :root` → `[data-theme="light"]` → `[data-theme="dark"]`, in that cascade order, so an explicit toggle beats the OS. The navy band (`--color-band`) is the same in both themes; text on it uses `--color-on-band` or `--color-on-band-muted`. In dark mode, text on teal is dark, because `#2DD2BC` is too bright to carry white.
 - **Focus always.** 2px teal-tinted outline (`--color-focus`) at 2px offset on every interactive element.
-- **Icons:** Font Awesome Free, self-hosted (compiled into `buefy.css`; a CDN link would be blocked by the CSP) — `fas` solid, `fab` for GitHub/LinkedIn. Small and functional only. No emoji, ever.
+- **Icons:** `SiteIcon.vue`, inline SVG drawn from Font Awesome Free. Add a path there for a new icon. Buefy's own components still use the self-hosted icon font. Small and functional only. No emoji, ever.
 - **Logos:** use the diamond mark SVG (`wesdevpro-profile-logo.svg`) in `assets/` unmodified — never redraw it. `NavBrand` composes that mark alongside a **live-text** wordmark (Space Grotesk, not an image) rather than the single flattened `wesdevpro-full-logo-no-sub.svg` lockup: `wesdevpro-text.svg` exists but its glyphs are Illustrator-outlined paths with no recoverable font, so the wordmark is reproduced in the site's own display voice instead of guessed at from vector shapes. In light mode the wordmark keeps the logo's fixed brand ink (`#002F5A` navy, `#006089` logo-teal) as literal hex — a deliberate, documented exception to "tokens only," since these are brand constants, never substituted for `--color-ink-deep` or `--color-accent`. In dark mode it switches to those same site tokens (`--color-ink` / `--color-accent`) instead — no background chip behind the logo; a pill/chip treatment was tried and rejected as a distracting light blob around the brand.
 
 ## Layout
@@ -57,7 +57,8 @@ Below the minimum, the section is not ready. Mark it `TODO` rather than shipping
 
 | File | Read it when |
 |---|---|
-| `references/tokens.css` | Always. The complete token layer — copy into the project as the global stylesheet base. |
+| `src/app/assets/styles/tokens.css` | Always. The only copy of the tokens. |
+| `docs/DESIGN_SYSTEM.md` | Choosing a token or changing a pattern: what each role is for, and why. |
 | `references/components.md` | Building any UI: which live component to reuse, and the rules the code can't show. |
 | `references/voice.md` | Writing any copy — headings, subtitles, CTAs, microcopy. |
 | `references/checklist.md` | Before declaring work done, and when auditing/refactoring an existing surface. |
@@ -66,7 +67,7 @@ Below the minimum, the section is not ready. Mark it `TODO` rather than shipping
 ## Working method
 
 1. **Recon before edits.** Find the global stylesheet entry, the existing theme-toggle logic, and where component styles live. Report the plan before large changes.
-2. **Tokens first.** Land `tokens.css` + the Google Fonts link, verify both themes resolve, then migrate components to reference tokens — don't restyle components while values are still hardcoded.
+2. **Tokens first.** Land `tokens.css` and the fonts, verify both themes resolve, then migrate components to reference tokens — don't restyle components while values are still hardcoded.
 3. **Stay in the host stack.** The production site is Nuxt 4 (Vue 3) + Bulma via Buefy; the tokens deliberately mirror `--bulma-*` channel names so Buefy components inherit them. Do not introduce Tailwind, another CSS framework, or a component-library swap to satisfy this style. In other stacks, express the same tokens natively (CSS vars, theme object, `@theme`) — the values are what matter.
 4. **Small reviewable commits**, one concern each: `tokens: color channels`, `type: heading scale`, `buttons: tight radius`.
 5. **Verify both themes** and run the checklist. No new console errors.
@@ -75,11 +76,7 @@ Below the minimum, the section is not ready. Mark it `TODO` rather than shipping
 
 ## Fonts
 
-```html
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;650;700;750;800&family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
-```
-
-(For surfaces outside this repo only. Icons on wesdevpro.com come from the self-hosted Font Awesome in `buefy.css`.)
-
-**In the wesdevpro.com repo, the fonts are self-hosted:** `src/public/fonts/*-latin-var.woff2`, with `@font-face` in `src/app/assets/styles/tokens.css` and preloads in `nuxt.config.ts`. Don't re-add the Google links there, or the CSP will block them. For other surfaces: `references/tokens.css` already `@import`s the Google Fonts CSS; the explicit `<link>` is faster and preferred in HTML. Self-host all three families for offline builds.
+Self-hosted: `src/public/fonts/*-latin-var.woff2`, with `@font-face` and size-matched stand-ins in
+`src/app/assets/styles/tokens.css` and preloads in `nuxt.config.ts`. The CSP blocks Google's servers, so
+don't add their links here. A surface outside this repo can copy the font files, or load the same three
+families from Google Fonts.

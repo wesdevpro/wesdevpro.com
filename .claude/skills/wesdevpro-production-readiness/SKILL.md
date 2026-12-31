@@ -30,7 +30,7 @@ Pick by what the change touched. Gates 1 to 3 are also what CI runs
 |---|---|---|---|
 | 1 | `npm run lint` | Any `.vue`, `.ts`, `.mjs` change | 0 errors; no new warnings |
 | 2 | `npm run generate` | Anything under `src/` | Exit 0; route count unchanged unless routes were added or removed on purpose |
-| 3 | `npm run check` | After every generate | `0 problems` (title, description ≤ 170, canonical, one `<h1>`, alt text, no em dash, no third-party host outside the allowlist, `/privacy` link) |
+| 3 | `npm run check` | After every generate | `0 problems` (title, description ≤ 170, canonical, one `<h1>`, alt text, no em dash, no third-party host outside the allowlist, no broken link or anchor, no repeated title or description, valid JSON-LD, share images exist, `/privacy` link) |
 | 3b | `npm run test:build`, then `npm run test:e2e -- --project=chromium --project=phone-chromium --project=firefox` | Any template, style or script change | All pass. WebKit runs only in CI. Never point these tests at a normal build |
 | 4 | Browser pass, `wesdevpro-visual-qa` | Any template, style, or copy change | Its acceptance list |
 | 5 | Lighthouse, mobile and desktop, median of 3 | Changes to fonts, images, CSS or JS weight, head tags, third-party scripts, or layout above the fold | At or above target on each touched page, and no category below the baseline table without a stated cause |
