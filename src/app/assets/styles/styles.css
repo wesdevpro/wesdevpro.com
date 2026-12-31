@@ -35,6 +35,11 @@ body {
   --bulma-easing: var(--ease-standard);
 }
 
+/* Bulma has its own font list, without the stand-ins in tokens.css. */
+body {
+  font-family: var(--font-body);
+}
+
 .title {
   color: var(--text-strong);
   font-family: var(--font-display);

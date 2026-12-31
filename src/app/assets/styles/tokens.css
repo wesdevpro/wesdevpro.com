@@ -37,6 +37,68 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Stand-ins while Inter loads, sized to Inter so text keeps its lines when
+   it arrives. Nothing is downloaded: Windows, macOS and iOS have Arial, Linux
+   has Liberation Sans, Android has Roboto. Bold needs its own size.
+   size-adjust is Inter's width over the local font's on this site's text. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 400 500;
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 107%;
+  ascent-override: 90.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  size-adjust: 101%;
+  ascent-override: 95.9%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback Android";
+  font-weight: 400 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 107.2%;
+  ascent-override: 90.4%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback Android";
+  font-weight: 600 800;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 107.5%;
+  ascent-override: 90.1%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+/* The same for Inconsolata. Without it, text after inline code wraps
+   differently for a moment if Inter arrives first. Every letter is half an em
+   wide in Inconsolata, 0.6em in most of these fonts and 0.55em in Consolas. */
+@font-face {
+  font-family: "Inconsolata Fallback";
+  font-weight: 400 700;
+  src: local("Menlo"), local("Menlo-Regular"), local("Liberation Mono"), local("Roboto Mono"), local("Droid Sans Mono");
+  size-adjust: 83.3%;
+  ascent-override: 103.1%;
+  descent-override: 22.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inconsolata Fallback Windows";
+  font-weight: 400 700;
+  src: local("Consolas");
+  size-adjust: 90.9%;
+  ascent-override: 94.5%;
+  descent-override: 20.9%;
+  line-gap-override: 0%;
+}
+
 /* ============================================================
    wesdevpro · Color system — paper / ink / accent (three-role model)
    Teal is the only accent; blue is ink and structure. Surfaces, text and
@@ -240,10 +302,10 @@
 
 :root {
   /* --- Families ------------------------------------------- */
-  --font-family-display: "Space Grotesk", "Inter", "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
-  --font-family-ui: "Inter", "Segoe UI", "SF Pro Text", "Roboto", "Helvetica Neue", "Arial", sans-serif;
-  --font-family-reading: "Inter", "Segoe UI", "SF Pro Text", "Roboto", "Helvetica Neue", "Arial", sans-serif;
-  --font-family-code: "Inconsolata", "Hack", "SF Mono", "Roboto Mono", "Source Code Pro", "Ubuntu Mono", monospace;
+  --font-family-display: "Space Grotesk", "Inter", "Inter Fallback", "Inter Fallback Android", "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+  --font-family-ui: "Inter", "Inter Fallback", "Inter Fallback Android", "Segoe UI", "SF Pro Text", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --font-family-reading: "Inter", "Inter Fallback", "Inter Fallback Android", "Segoe UI", "SF Pro Text", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --font-family-code: "Inconsolata", "Inconsolata Fallback", "Inconsolata Fallback Windows", "Hack", "SF Mono", "Roboto Mono", "Source Code Pro", "Ubuntu Mono", monospace;
 
   /* Semantic aliases */
   --font-display: var(--font-family-display); /* headings */
@@ -318,8 +380,10 @@
   --section-header-gap: clamp(1.45rem, 1.2rem + 1.1vw, 2.5rem);
 
   /* --- Layout containers ---------------------------------- */
-  --measure-prose: 68ch;          /* long-form reading width */
-  --measure-lede: 58ch;           /* subtitle / lede width */
+  /* In em, not ch: ch follows the font's own "0", so columns would change
+     width when Inter arrives. About 68 and 58 characters. */
+  --measure-prose: 42.85em;       /* long-form reading width */
+  --measure-lede: 36.55em;        /* subtitle / lede width */
   --measure-lead: 54ch;           /* standfirst / deck width */
 
   --navbar-height: 4.75rem;

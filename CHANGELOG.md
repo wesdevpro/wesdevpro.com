@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: steadier text while loading (2026-12-30)
+
+Branch `perf/font-fallback`. No new files to download and no dependency changes.
+
+- **Text stays put when the fonts arrive.** The device's own font is sized to match Inter until it loads. With fonts delayed by 1.2 seconds, layout shift on the Buefy article went from 0.100 to 0.005 on a desktop screen.
+- **Inline code too.** Its font has a stand-in of its own, so the text after a code word no longer jumps when the fonts arrive one by one.
+- **Column widths no longer depend on the font.** Some text columns are a few pixels wider or narrower.
+
 ## Unreleased: touch targets (2026-12-30)
 
 Branch `fix/touch-targets`. No dependency changes.

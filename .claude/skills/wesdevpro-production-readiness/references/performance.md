@@ -11,6 +11,7 @@ TBT 0 to 56ms (215ms on `/contact`), Performance 96 to 100. Known remaining weig
 |---|---|---|
 | Fully static HTML from `nuxt generate` | `nitro.preset: "netlify-static"` | No runtime server, no client-only rendering of above-the-fold content |
 | Three self-hosted variable fonts, latin subset, `font-display: swap`, the two used above the fold preloaded | `public/fonts/`, `@font-face` in `tokens.css`, `app.head.link` in `nuxt.config.ts` | No fourth font file, no Google Fonts link (the CSP blocks it), preload list equal to the faces used above the fold |
+| Size-matched stand-ins for Inter from fonts the device has, and text widths in `em` | `Inter Fallback` in `tokens.css`, `--font-*`, `--measure-prose`, `--measure-lede` | Text blocks keep their lines when Inter arrives. A `ch` width changes with the font. `tests/fonts.spec.ts` guards this |
 | Explicit `width`/`height` on every image; `loading="lazy"` below the fold, eager only for the LCP image | `MediaFrame.vue` (`eager` prop), `WorkItem.vue`, `NavBrand.vue` | Any new `<img>` gets both dimensions; at most one eager image per page |
 | Immutable one-year cache on hashed assets | `/_nuxt/*` header in `netlify.toml` | Don't move assets out of `_nuxt` or weaken the header |
 | Named vendor chunks | `manualChunks` in `nuxt.config.ts` | A large new dependency gets its own branch. Buefy stays out: import its components one file at a time |
