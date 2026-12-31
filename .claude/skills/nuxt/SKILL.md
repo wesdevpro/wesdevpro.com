@@ -61,17 +61,17 @@ From [nuxt.config.ts](../../../src/nuxt.config.ts):
   (drives `[data-theme]` selectors in `tokens.css`; see the buefy skill)
 - `@nuxtjs/robots`, `@nuxtjs/sitemap` — on defaults, with `site.url` set to
   `https://wesdevpro.com` in `nuxt.config.ts`
-- `experimental.viewTransition: true` — page crossfade on client-side navigation, styled in
-  `styles.css` and turned off under `prefers-reduced-motion`
+- No page transitions. `experimental.viewTransition` was removed in December 2026 because the
+  crossfade froze rendering on every navigation
 
 Buefy is **not** a Nuxt module — it's registered manually as a plugin (see below), because it's a
 plain Vue 3 plugin, not a Nuxt-aware one.
 
 ## Plugin registration pattern
 
-[buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) is the only plugin. It loads the global
-stylesheets in order and registers nothing; Buefy components are imported where they are used (see
-the `buefy` skill).
+[buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) loads the global stylesheets in
+order and registers nothing; Buefy components are imported where they are used (see the
+`buefy` skill). `page-focus.client.ts` moves keyboard focus after a page change.
 
 Anything auto-imported/registered app-wide (a Vue plugin, a directive, a third-party library that
 needs `app.use()`) goes in `app/plugins/` as a `defineNuxtPlugin` — don't call `app.use()` from

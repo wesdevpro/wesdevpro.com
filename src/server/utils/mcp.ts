@@ -27,6 +27,8 @@ interface StaticPageMeta {
   path: string
   title: string
   description: string
+  /** Its questions and answers, if it has any. */
+  questions: string
 }
 
 /**
@@ -69,6 +71,7 @@ async function scanStaticPages(): Promise<StaticPageMeta[]> {
       path: toRoutePath(relPath),
       title: unescapeQuotes(titleMatch[2]),
       description: unescapeQuotes(descriptionMatch?.[2] ?? ''),
+      questions: [...source.matchAll(/(?:question|answer): '((?:\\.|[^'\\])*)'/g)].map((match) => unescapeQuotes(match[1]!)).join(' '),
     })
   }
   return pages
@@ -127,6 +130,36 @@ async function getContentPages(event: H3Event): Promise<McpPageEntry[]> {
   }))
 
   return [...blogPages, ...workPages, ...servicePages]
+}
+
+/** Words in Markdown's parsed tree. Code samples and component settings are left out. */
+function bodyText(node: unknown): string {
+  if (typeof node === 'string') return node
+  if (!Array.isArray(node) || node[0] === 'pre' || node[0] === 'style' || node[0] === null) return ''
+  return node.slice(2).map(bodyText).join(' ')
+}
+
+/** The searchable words of each page, by path. */
+export async function getPageText(event: H3Event): Promise<Record<string, string>> {
+  const [posts, work, services] = await Promise.all([
+    queryCollection(event, 'blog').all(),
+    queryCollection(event, 'work').all(),
+    queryCollection(event, 'services').all(),
+  ])
+  const text: Record<string, string> = {}
+  for (const page of [...posts, ...work, ...services]) {
+    const { value = [] } = page.body as unknown as { value?: unknown[] }
+    text[page.path] = value.map(bodyText).join(' ')
+  }
+  for (const service of services) {
+    const faq = (service.faq ?? []).flatMap((item) => [item.question, item.answer])
+    text[service.path] = [service.whoFor, ...(service.includes ?? []), service.priceFactors, ...faq, text[service.path]].join(' ')
+  }
+  // Questions on static pages are written in the page itself.
+  for (const { path, questions } of await scanStaticPages()) {
+    if (questions) text[path] = questions
+  }
+  return text
 }
 
 export async function getAllPages(event: H3Event): Promise<McpPageEntry[]> {
@@ -235,7 +268,10 @@ export async function buildMcpManifest(event: H3Event) {
           type: 'object',
           properties: {
             query: { type: 'string' },
-            results: { type: 'array', items: mcpPageSchema },
+            results: {
+              type: 'array',
+              items: { ...mcpPageSchema, properties: { ...mcpPageSchema.properties, text: { type: 'string', description: 'The words on the page, where available.' } } },
+            },
           },
           required: ['query', 'results'],
         },

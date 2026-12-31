@@ -23,7 +23,7 @@
             <li v-for="item in service.includes" :key="item">{{ item }}</li>
           </ul>
           <template v-if="service.excludes?.length">
-            <h3 class="service-body__subtitle">Priced Separately</h3>
+            <h3 class="service-body__subtitle">Not Included</h3>
             <ul>
               <li v-for="item in service.excludes" :key="item">{{ item }}</li>
             </ul>
@@ -32,6 +32,7 @@
             <h3 class="service-body__subtitle">What Raises the Price</h3>
             <p>{{ service.priceFactors }}</p>
           </template>
+          <p>Nothing starts until you agree to a written scope that says what will be built, what is left out, how long it should take, and what it costs.</p>
           <p><NuxtLink to="/services#process">See how a project runs</NuxtLink></p>
         </aside>
       </div>
@@ -187,9 +188,10 @@ useHead(() => {
   }
 }
 
-/* Follows the text only where the whole panel fits. In a narrow column on a
-   short screen its last lines would be out of reach until the section ends. */
-@media (min-width: 1216px), (min-width: 1024px) and (min-height: 54rem) {
+/* Follows the text only where the window is tall enough for the whole panel,
+   which grows as its column narrows. Otherwise its last lines would be out of
+   reach until the section ends. */
+@media (min-width: 1280px) and (min-height: 53rem), (min-width: 1024px) and (min-height: 61rem) {
   .service-body__aside {
     position: sticky;
     top: calc(var(--navbar-height) + var(--space-lg));

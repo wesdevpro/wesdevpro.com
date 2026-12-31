@@ -60,6 +60,7 @@ const faqItems = [
     answer: 'We agree on that in writing before work starts, because the right answer depends on the project. The agreement says what happens to the code, the accounts, and any money you\'ve already paid.',
   },
   {
+    id: 'ownership',
     question: 'Who owns the code and content?',
     answer: 'You do. At handover you get the source code, the accounts, and the content, and the written scope lists exactly what is included. If you want another developer to take over later, they can do that without calling me first.',
   },
@@ -73,7 +74,7 @@ const faqItems = [
   },
   {
     question: 'Can I reach you during the workday?',
-    answer: 'I work full-time in financial technology, so I\'m not on call during the workday. If your project may need urgent help at certain times, tell me early. We agree on what is realistic in the scope, and I say so if I\'m not the right fit.',
+    answer: 'I have a full-time job, so I\'m not on call during the workday. If your project may need urgent help at certain times, tell me early. We agree on what is realistic in the scope, and I say so if I\'m not the right fit.',
   },
   {
     question: 'Is accessibility part of the build?',
@@ -87,7 +88,7 @@ const faqItems = [
 
 useSeoMeta({
   title: 'Custom Software, Integrations, and Websites',
-  description: 'Custom business software, systems integration and workflow automation, and websites for small businesses, from an independent engineer in South Carolina.',
+  description: 'Small business software development from an independent engineer in South Carolina: custom software, systems integration and workflow automation, and websites.',
   ogTitle: 'Custom Software, Integrations, and Websites · wesdevpro',
   ogDescription: 'Custom business software, systems integration and workflow automation, and websites for small businesses, each scoped in writing.',
   ...ogImageMeta(),

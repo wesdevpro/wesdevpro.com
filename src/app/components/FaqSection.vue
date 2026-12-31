@@ -1,7 +1,7 @@
 <template>
   <SplitSection title="Common Questions" title-id="faq-title">
-    <div class="faq-list">
-      <details v-for="item in items" :key="item.question" class="faq-item">
+    <div ref="list" class="faq-list">
+      <details v-for="item in items" :id="item.id" :key="item.question" class="faq-item">
         <summary>{{ item.question }}</summary>
         <p>{{ item.answer }}</p>
       </details>
@@ -11,11 +11,24 @@
 
 <script setup lang="ts">
 interface FaqItem {
+  /** An address for one question: /services#ownership opens it. */
+  id?: string
   question: string
   answer: string
 }
 
 defineProps<{ items: FaqItem[] }>()
+
+const route = useRoute()
+const list = useTemplateRef<HTMLElement>('list')
+
+function openLinked() {
+  const linked = [...list.value?.querySelectorAll('details') ?? []].find((item) => item.id && `#${item.id}` === route.hash)
+  if (linked) linked.open = true
+}
+
+onMounted(openLinked)
+watch(() => route.hash, openLinked)
 </script>
 
 <style scoped>

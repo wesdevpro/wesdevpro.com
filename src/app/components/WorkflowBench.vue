@@ -130,16 +130,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
   display: none;
 }
 
-.bench__panel:not([hidden]) {
-  animation: bench-in var(--dur-base) var(--ease-standard);
-}
-
-@keyframes bench-in {
-  from {
-    opacity: 0;
-  }
-}
-
 .bench__title {
   margin-bottom: var(--space-2xs);
   font-size: var(--step-2);
@@ -201,6 +191,17 @@ function onKeydown(event: KeyboardEvent, index: number) {
   }
 }
 
+/* The tabs wrap here, so each row needs a line of its own. */
+@media (max-width: 767px) {
+  .bench__picker {
+    border-bottom: 0;
+  }
+
+  .bench__tab:not(.is-active) {
+    border-bottom-color: var(--color-border-strong);
+  }
+}
+
 /* Forced colors paint transparent borders, which would mark every tab. */
 @media (forced-colors: active) {
   .bench__tab {
@@ -209,12 +210,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
 
   .bench__tab.is-active {
     border-bottom-color: Highlight;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bench__panel:not([hidden]) {
-    animation: none;
   }
 }
 </style>

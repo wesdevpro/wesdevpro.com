@@ -31,13 +31,13 @@ adding decoration.
 |---|---|---|
 | Three equal cards in a row, each an icon, a heading and one line | A section with no content yet | `.ruled` rows, prose at measure, or cut the section |
 | Bento grid of mixed tiles | Layout standing in for hierarchy | The 12-column grid with a prose column and a margin column |
-| Gradient, glow, blur, glass panel, radial wash | Decoration | Flat fill, 1px hairline, `--shadow-card` |
+| Gradient, glow, blur, glass panel, radial wash | Decoration | Flat fill, 1px hairline, no shadow |
 | Pills, badges, chips used as ornament; an icon on every heading | Filler | Plain text; icons only where they act |
 | Everything centered in one column | Template default | Asymmetric placement on the grid |
 | Uniform section padding, top to bottom | No stated importance | Padding that varies by weight |
 | A fourth typeface, or all-Inter headings | Lost type system | Space Grotesk, Inter, Inconsolata |
 | Teal on many small elements | Diffuse accent | Fewer, larger placements |
-| Rounded-everything, soft wide shadows, hover scale | SaaS kit defaults | 3/6/10px radii, -1px lift |
+| Rounded-everything, soft wide shadows, hover scale | SaaS kit defaults | 3/6/10px radii, no lift |
 | Scroll reveals, looping or decorative motion | Motion as ornament | Motion only as the response to an action |
 | A uniform three-up stat row; a stat with no date | Padding out proof | One large `ProofStat` with its measurement date |
 | Stock imagery, AI illustration, dashboard mock shown as real work | Invented proof | Real screenshots in `MediaFrame`, or labelled concept |
@@ -48,9 +48,7 @@ adding decoration.
 
 A pattern is **authored**, and stays, when any of these holds:
 
-- `wesdevpro-style` or `docs/BRAND_GUIDELINES.md` names it. Named exceptions include the
-  navbar and mobile-menu translucency with `backdrop-filter`, the pill on avatars and the theme toggle, the fixed brand hex in `NavBrand`,
-  and the page crossfade and step transitions.
+- `wesdevpro-style` or `docs/BRAND_GUIDELINES.md` names it. Named exceptions include the pill on avatars and the theme toggle, the fixed brand hex in `NavBrand`.
 - It does a job a visitor would miss: it carries state, conveys order, groups related
   controls, or is the affordance for an action.
 - A comment or a doc records an owner decision for it.

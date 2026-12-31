@@ -17,15 +17,15 @@
         :tabindex="tabIndexFor(index)"
         @click="choose(option.value)"
       >
-        <!-- Plain Font Awesome markup rather than <b-icon>: this renders on
-             the server, where Buefy components have come out empty before. -->
-        <span class="icon is-small" aria-hidden="true"><i :class="['fas', `fa-${option.icon}`]" /></span>
+        <SiteIcon :name="option.icon" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { IconName } from './SiteIcon.vue'
+
 type Preference = 'light' | 'dark' | 'system'
 
 const colorMode = useColorMode()
@@ -34,7 +34,7 @@ onMounted(() => {
   mounted.value = true
 })
 
-const options: { value: Preference; label: string; icon: string }[] = [
+const options: { value: Preference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Light theme', icon: 'sun' },
   { value: 'dark', label: 'Dark theme', icon: 'moon' },
   { value: 'system', label: 'Match system theme', icon: 'circle-half-stroke' },
@@ -122,6 +122,28 @@ function onKeydown(event: KeyboardEvent) {
 @media print {
   .theme-switch {
     display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .theme-switch__option {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}
+
+/* The desktop header has no room for bigger buttons, so only the area that
+   answers a tap grows. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .theme-switch__option {
+    position: relative;
+  }
+
+  .theme-switch__option::after {
+    content: "";
+    position: absolute;
+    inset-block: calc((2rem - var(--touch-target)) / 2);
+    inset-inline: 0;
   }
 }
 </style>

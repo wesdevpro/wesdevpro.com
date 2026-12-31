@@ -1,5 +1,5 @@
 Third-party software notices for wesdevpro.com
-Last updated: 2026-12-11
+Last updated: 2026-12-30
 
 This website includes the open source software listed below. Each
 component remains under its own license. Font licenses are published
@@ -44,6 +44,14 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------
+Font Awesome Free icons: Creative Commons Attribution 4.0 International
+------------------------------------------------------------------------
+
+The theme, search, copy and link icons are from Font Awesome Free 7 by
+Fonticons, Inc. (https://fontawesome.com). They are unchanged and used
+under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
 ------------------------------------------------------------------------
 pako: Zlib License (applies to portions derived from zlib)

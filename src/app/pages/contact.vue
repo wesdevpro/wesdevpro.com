@@ -110,31 +110,42 @@
             </div>
           </details>
 
+          <p v-if="isChallenging" ref="challengeEl" class="contact-challenge">Complete this check to send your message. It keeps spam out.</p>
           <div ref="captchaEl" class="contact-captcha" />
 
-          <div role="alert">
+          <!-- Disabled until the page can handle the click. Before then a
+               submit would put the visitor's message in the page address. -->
+          <button ref="submitEl" type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="status === 'sending' ? 'true' : undefined">
+            <span v-if="status === 'sending'" class="contact-spinner" aria-hidden="true" />
+            <span>{{ status === 'sending' ? 'Sending' : 'Send Message' }}</span>
+          </button>
+          <p class="is-sr-only" role="status">{{ progress }}</p>
+          <!-- Below the button, so the button doesn't move when sending fails. -->
+          <div ref="errorEl" role="alert">
             <div v-if="sendError" class="contact-send-error">
-              <p><strong>{{ sendError }}</strong> Your text is still here. Try again, or email it to me instead.</p>
+              <p><strong>{{ sendError.reason }}</strong> {{ sendError.advice }}</p>
               <p><a :href="mailtoHref">Open this message in your email app</a></p>
               <p>No email app? Copy your message and send it to {{ appConfig.contactEmail }}. <CopyButton :text="() => composed.body" label="Copy your message" /></p>
             </div>
           </div>
-
-          <!-- Disabled until the page can handle the click. Before then a
-               submit would put the visitor's message in the page address. -->
-          <button type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="status === 'sending' ? 'true' : undefined">
-            <span v-if="status === 'sending'" class="contact-spinner" aria-hidden="true" />
-            <span>{{ status === 'sending' ? 'Sending' : 'Send Message' }}</span>
-          </button>
-          <p class="is-sr-only" role="status">{{ status === 'sending' ? 'Sending your message' : '' }}</p>
           <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
           <p class="contact-submit-hint">Your message goes to my inbox, along with the page or site you came from. Cloudflare Turnstile checks for spam. The <NuxtLink to="/privacy">privacy notice</NuxtLink> has the details.</p>
         </form>
 
-        <div v-else class="contact-form__success">
-          <h2 ref="successEl" class="contact-form__success-title" tabindex="-1">Your message was sent.</h2>
-          <p>I'll read it and reply to <strong>{{ emails.join(', ') }}</strong>.</p>
-          <p>If {{ emails.length > 1 ? 'an address' : 'that address' }} is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+        <div v-else-if="sent" ref="sentEl" class="contact-sent">
+          <h2 id="contact-record" class="contact-sent__title">What You Sent</h2>
+          <div ref="recordEl" class="contact-sent__record" role="group" aria-labelledby="contact-record">
+            <dl>
+              <template v-for="[label, value] in sentRows" :key="label">
+                <dt>{{ label }}</dt>
+                <dd>{{ value }}</dd>
+              </template>
+            </dl>
+          </div>
+          <h2 ref="successEl" class="contact-sent__title" tabindex="-1" :aria-describedby="editedSince ? 'contact-edited' : undefined">Your message was sent.</h2>
+          <p>I'll read it and reply to <strong>{{ sent.email }}</strong>.</p>
+          <p>If {{ sent.email.includes(',') ? 'an address' : 'that address' }} is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+          <p v-if="editedSince" id="contact-edited">You changed the form after pressing Send, and I didn't get those changes. <a :href="mailtoHref">Email me the new version</a>. <CopyButton :text="() => composed.body" label="Copy the new version" /></p>
         </div>
       </div>
 
@@ -198,12 +209,15 @@ const MAILTO_MAX = 1950
 const SHORTENED_NOTE = '\n\n[Shortened to fit. The full message can be copied from the website.]'
 
 const SEND_TIMEOUT_MS = 20000
+
+const TRY_AGAIN = 'Your text is still here. Try again, or email it to me instead.'
+const CHECK_FIRST = 'It may have. Your text is still here, but email me to check before you send it again.'
 // The Worker's limits. The second counts the addresses joined together.
 const EMAILS_MAX = 5
 const EMAILS_MAX_LENGTH = 254
 
 const status = ref<'idle' | 'sending' | 'sent'>('idle')
-const sendError = ref('')
+const sendError = ref<{ reason: string; advice: string } | null>(null)
 const ready = ref(false)
 const fieldErrors = reactive({
   name: '',
@@ -214,8 +228,13 @@ const nameEl = ref<HTMLInputElement | null>(null)
 const emailEl = ref<{ focus: () => void } | null>(null)
 const needsEl = ref<HTMLTextAreaElement | null>(null)
 const captchaEl = ref<HTMLElement | null>(null)
+const challengeEl = ref<HTMLElement | null>(null)
+const sentEl = ref<HTMLElement | null>(null)
+const recordEl = ref<HTMLElement | null>(null)
+const submitEl = ref<HTMLButtonElement | null>(null)
+const errorEl = ref<HTMLElement | null>(null)
 const captcha = useTurnstile(captchaEl, 'contact')
-const starter = useContactStarter()
+const { isChallenging } = captcha
 
 /** The added addresses plus whatever is still in the field. */
 const emails = computed(() => [...new Set([...form.emails, form.email.trim()])].filter(Boolean))
@@ -239,11 +258,22 @@ watch(() => form.needs, (value) => {
   if (value.trim()) fieldErrors.needs = ''
 })
 
+// Fields work before the scripts load, and Vue then sets them back to empty.
+// Keep what the visitor already typed or chose. Not after a reload or Back:
+// Firefox refills fields then, and a message already sent would look unsent.
+let typedEarly: Partial<Record<'name' | 'email' | 'needs' | 'service' | 'business' | 'source', string>> = {}
+onBeforeMount(() => {
+  const early = document.querySelector<HTMLFormElement>('.contact-panel form')
+  const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  if (useNuxtApp().isHydrating && visit?.type === 'navigate' && early) typedEarly = Object.fromEntries(new FormData(early)) as typeof typedEarly
+})
+
 // Service pages link here as /contact?service=<slug>. Applied after mount,
 // because the prerendered HTML has no query string and setting it during
 // setup would make the server and client markup disagree.
 onMounted(() => {
   ready.value = true
+  Object.assign(form, typedEarly)
 
   const back = window.history.state?.back
   const utm = typeof route.query.utm_source === 'string' ? route.query.utm_source : ''
@@ -258,13 +288,13 @@ onMounted(() => {
   else if (referrerHost && referrerHost !== window.location.hostname) arrivedFrom.value = referrerHost
 
   const requested = route.query.service
-  if (typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
+  if (!form.service && typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
     form.service = requested
   }
 
   // The calculator leaves a sentence with the visitor's own numbers.
-  if (starter.value && !form.needs.trim()) form.needs = `${starter.value}\n\n`
-  starter.value = ''
+  const starter = takeContactStarter()
+  if (starter && !form.needs.trim()) form.needs = `${starter}\n\n`
 
   // The Project Fit Guide links here with ?need=<key>. Start the message
   // with the matching sentence, which the visitor can edit or delete. Never
@@ -282,6 +312,39 @@ const successEl = ref<HTMLElement | null>(null)
 function labelFor(options: { value: string; label: string }[], value: string) {
   return options.find((o) => o.value === value)?.label
 }
+
+/** What the Worker receives, apart from the spam check's token. */
+const inquiry = computed(() => ({
+  name: form.name,
+  email: emails.value.join(', '),
+  message: form.needs,
+  service: labelFor(serviceOptions, form.service) ?? '',
+  business: form.business,
+  source: labelFor(sourceOptions, form.source) ?? '',
+  cameFrom: arrivedFrom.value.slice(0, 200),
+}))
+
+/** The inquiry that arrived. The visitor may have changed the form since. */
+const sent = shallowRef<typeof inquiry.value | null>(null)
+const editedSince = computed(() => JSON.stringify(sent.value) !== JSON.stringify(inquiry.value))
+
+const sentRows = computed(() => {
+  if (!sent.value) return []
+  const { name, email, business, service, source, message } = sent.value
+  return [
+    ['Name', name],
+    ['Email', email],
+    ['Business name', business],
+    ['Service', service],
+    ['Heard about me from', source],
+    ['Message', message],
+  ].map(([label, value]) => [label, value!.trim()]).filter(([, value]) => value)
+})
+
+const progress = computed(() => {
+  if (status.value !== 'sending') return ''
+  return isChallenging.value ? 'Complete the spam check to send your message' : 'Sending your message'
+})
 
 const composed = computed(() => {
   const service = labelFor(serviceOptions, form.service)
@@ -331,7 +394,7 @@ function warmUp() {
 
 async function onSubmit() {
   if (status.value === 'sending') return
-  sendError.value = ''
+  sendError.value = null
 
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
   fieldErrors.email = emailProblem.value
@@ -346,48 +409,91 @@ async function onSubmit() {
   }
 
   status.value = 'sending'
+  // Taken now, because the form stays editable while the spam check runs.
+  const sending = inquiry.value
   let token = ''
   try {
     token = await captcha.getToken()
   } catch {
-    fail('The spam check didn\'t finish.')
-    return
+    return fail('The spam check didn\'t finish, so nothing was sent.', TRY_AGAIN)
   }
+  if (!navigator.onLine) return fail('You\'re offline, so nothing was sent.', TRY_AGAIN)
 
   try {
     // Form encoding, because JSON would add a second request to every send.
     const response = await fetch(contactEndpoint, {
       method: 'POST',
-      body: new URLSearchParams({
-        name: form.name,
-        email: emails.value.join(', '),
-        message: form.needs,
-        service: labelFor(serviceOptions, form.service) ?? '',
-        business: form.business,
-        source: labelFor(sourceOptions, form.source) ?? '',
-        cameFrom: arrivedFrom.value.slice(0, 200),
-        token,
-      }),
+      body: new URLSearchParams({ ...sending, token }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     })
-    if (!response.ok) {
-      fail(response.status === 403 ? 'The spam check didn\'t pass.' : 'Your message wasn\'t sent.')
-      return
-    }
+    if (response.status === 403) return fail('The spam check didn\'t pass, so nothing was sent.', TRY_AGAIN)
+    // The Worker refuses a message with a 4xx, before emailing anything. A 5xx
+    // can also mean that the email went out and the confirmation was lost.
+    if (response.status >= 400 && response.status < 500) return fail('Your message wasn\'t sent.', TRY_AGAIN)
+    if (!response.ok) throw new Error(`Reply ${response.status}`)
   } catch {
-    fail('I can\'t confirm that your message was sent.')
-    return
+    return fail('I can\'t confirm that your message arrived.', CHECK_FIRST)
   }
 
-  status.value = 'sent'
-  await nextTick()
-  successEl.value?.focus()
+  sent.value = sending
+  await showConfirmation()
 }
 
-function fail(reason: string) {
-  sendError.value = reason
+/** Brings something into view if it isn't there. Enter in the first field
+ *  sends the form while everything below it is still off the screen. */
+function reveal(element: HTMLElement | null) {
+  if (!element) return
+  const { top, bottom } = element.getBoundingClientRect()
+  const headerBottom = document.querySelector('.site-navbar')?.getBoundingClientRect().bottom ?? 0
+  if (top < headerBottom || bottom > window.innerHeight) element.scrollIntoView({ block: 'center', behavior: 'instant' })
+}
+
+// The visitor has to see the check to complete it.
+watch(() => status.value === 'sending' && isChallenging.value, (needed) => {
+  if (needed) reveal(challengeEl.value)
+}, { flush: 'post' })
+
+/** Puts the confirmation where the button was, so nothing the visitor is
+ *  looking at moves. The record of the message goes in the form's space: a
+ *  short one leaves room above it, a long one scrolls inside its box. */
+async function showConfirmation() {
+  const button = submitEl.value
+  if (!button?.form) return
+  const buttonTop = button.getBoundingClientRect().top
+  const formHeight = button.form.offsetHeight
+  status.value = 'sent'
+  await nextTick()
+  if (!sentEl.value || !recordEl.value || !successEl.value) return
+
+  sentEl.value.style.minHeight = `${formHeight}px`
+  const room = buttonTop - successEl.value.getBoundingClientRect().top
+  if (room >= 0) sentEl.value.style.paddingTop = `${room}px`
+  else {
+    recordEl.value.style.maxHeight = `${recordEl.value.offsetHeight + room}px`
+    recordEl.value.tabIndex = 0 // So the keyboard can scroll it.
+  }
+  successEl.value.focus({ preventScroll: true })
+  reveal(successEl.value)
+}
+
+// Leaving now could lose the message, and its result would never be shown.
+const LEAVE_WARNING = 'Your message is still sending. If you leave now, it might not arrive. Leave this page?'
+onBeforeRouteLeave(() => status.value !== 'sending' || window.confirm(LEAVE_WARNING))
+
+// The same for closing the tab or reloading, in the browser's own words.
+const warnBeforeUnload = (event: BeforeUnloadEvent) => event.preventDefault()
+watch(status, (now) => {
+  if (now === 'sending') window.addEventListener('beforeunload', warnBeforeUnload)
+  else window.removeEventListener('beforeunload', warnBeforeUnload)
+}, { flush: 'sync' })
+onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeUnload))
+
+async function fail(reason: string, advice: string) {
+  sendError.value = { reason, advice }
   status.value = 'idle'
   captcha.reset()
+  await nextTick()
+  errorEl.value?.scrollIntoView({ block: 'nearest' })
 }
 
 useSeoMeta({
@@ -474,22 +580,40 @@ useSeoMeta({
   box-shadow: inset 0 0 0 1px var(--color-text-strong);
 }
 
-.contact-form__success-title {
+.contact-sent__title {
   margin-bottom: var(--space-2xs);
   font-size: var(--step-1);
 }
 
-.contact-form__success p + p {
+.contact-sent p + p {
   margin-top: var(--space-2xs);
 }
 
-.contact-form__success-title:focus {
-  outline: none;
+.contact-sent__record {
+  overflow-y: auto;
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-sm);
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
 }
 
-.contact-form__success-title:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
+.contact-sent__record dt {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+
+.contact-sent__record dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.contact-sent__record dd + dt {
+  margin-top: var(--space-2xs);
+}
+
+.contact-challenge {
+  margin-bottom: var(--space-2xs);
 }
 
 .contact-captcha:not(:empty) {
@@ -523,7 +647,7 @@ useSeoMeta({
 }
 
 .contact-send-error {
-  margin-bottom: var(--space-md);
+  margin-top: var(--space-sm);
   padding: var(--space-sm);
   border: 1px solid var(--color-text-strong);
   border-radius: var(--radius-md);

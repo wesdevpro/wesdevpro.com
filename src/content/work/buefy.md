@@ -1,6 +1,6 @@
 ---
 name: Buefy
-description: "Buefy is an open source Vue component library. I'm the lead maintainer, and I managed its move from Vue 2 to Vue 3."
+description: "Buefy is a free library of parts for building web applications. I'm the lead maintainer. I managed its move to Vue 3, and Kikuo Emoto wrote nearly all of the code."
 tags: ["open-source", "vue3", "buefy", "migration"]
 date: "2025-09-07"
 dateVerified: true
@@ -18,7 +18,7 @@ stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"] # verified a
 # Re-measure and update `asOf` before changing these numbers.
 stat:
   value: "19.7M"
-  label: "npm downloads, all-time"
+  label: "npm downloads, all-time, including automated installs"
   asOf: "2026-12-04"
   source: "npm registry"
 secondaryStat:
@@ -40,7 +40,7 @@ Buefy was built for Vue 2, a framework that stopped getting security fixes at th
 
 The credit for the code belongs mostly to my co-maintainer, [Kikuo Emoto](https://github.com/kikuomax). He started the Vue 3 version in April 2021 and wrote nearly all of it, including the component tests and most of the conversion to TypeScript. The work happened in public, in the [buefy-next repository](https://github.com/ntohq/buefy-next).
 
-I joined in July 2023, mostly as project manager, with some development. I published the packages that developers installed, set up the tests to run on every pull request, and reviewed more than 200 pull requests. I also converted six of the components to TypeScript. Several other contributors sent fixes along the way.
+I joined in July 2023, mostly as project manager, with some development. I published the packages that developers installed, set up the tests to run on every pull request, and reviewed [more than 200 pull requests](https://github.com/ntohq/buefy-next/pulls?q=is%3Apr+reviewed-by%3Awesdevpro+-author%3Awesdevpro). I also converted six of the components to TypeScript. Several other contributors sent fixes along the way.
 
 The components kept their old structure, and the way developers use them stayed as close to the Vue 2 version as possible. A team upgrading its application had less of its own code to change.
 
@@ -68,7 +68,6 @@ If someone closed a dialog and reopened it right away, every dialog on the page 
 | ----------------------------- | --------------------------------------------- |
 | npm downloads, all-time       | 19.7M (as of Dec 4, 2026)                     |
 | npm downloads, past 12 months | 1.99M (Dec 5, 2025 to Dec 4, 2026)            |
-| Pull requests I've had merged | 138 in the main repository (as of Dec 24, 2026) |
 | Source code                   | [buefy/buefy](https://github.com/buefy/buefy) |
 
 Download counts come from the public npm registry. They include automated installs, so they show how widely the package is installed, not how many people use it. The all-time figure covers the library's full history, including the years before I became a maintainer.

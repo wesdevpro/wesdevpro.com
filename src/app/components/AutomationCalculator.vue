@@ -5,61 +5,65 @@
       <p class="calc__hint">Start from the example or change any number to match your week.</p>
       <div v-for="field in fields" :key="field.key" class="calc__field">
         <label class="calc__label" :for="`calc-${workflow.id}-${field.key}`">{{ field.label }}</label>
-        <input
-          :id="`calc-${workflow.id}-${field.key}`"
-          v-model="values[field.key]"
-          class="input calc__input"
-          type="text"
-          inputmode="decimal"
-          autocomplete="off"
-          :aria-invalid="errorFor(field) ? 'true' : undefined"
-          :aria-describedby="errorFor(field) ? `calc-${workflow.id}-${field.key}-error` : undefined"
-        >
-        <p v-if="errorFor(field)" :id="`calc-${workflow.id}-${field.key}-error`" class="calc__error">
-          {{ errorFor(field) }}
-        </p>
+        <div class="calc__control">
+          <input
+            :id="`calc-${workflow.id}-${field.key}`"
+            v-model="values[field.key]"
+            class="input calc__input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            :aria-invalid="hasError(field) ? 'true' : undefined"
+            :aria-describedby="hasError(field) ? `calc-${workflow.id}-${field.key}-error` : undefined"
+            @blur="onLeave(field)"
+          >
+          <p v-if="hasError(field)" :id="`calc-${workflow.id}-${field.key}-error`" class="calc__error">{{ helpFor(field) }}</p>
+        </div>
       </div>
-      <button type="button" class="button is-light is-small" @click="values = defaults()">Reset to Example</button>
+      <button type="button" class="button is-light is-small" @click="reset">Reset to Example</button>
     </fieldset>
 
-    <div class="calc__result">
+    <!-- While a number is missing, the last result keeps its space but is
+         hidden from everyone, so nothing below it moves. -->
+    <div class="calc__result" :class="{ 'is-incomplete': !result }">
       <p class="calc__legend">Result</p>
-      <template v-if="result">
-        <dl class="calc__rows">
-          <div class="calc__row">
-            <dt>By hand today</dt>
-            <dd>
-              <span class="calc__math">{{ fmt(result.perWeek) }} × {{ fmt(result.manual) }} min</span>
-              <strong>{{ duration(result.beforeMinutes) }} a week</strong>
-              <span class="calc__bar" aria-hidden="true"><span :style="{ width: '100%' }" /></span>
-            </dd>
-          </div>
-          <div class="calc__row">
-            <dt>Checking the result after</dt>
-            <dd>
-              <span class="calc__math">{{ fmt(result.perWeek) }} × {{ fmt(result.review) }} min</span>
-              <strong>{{ duration(result.afterMinutes) }} a week</strong>
-              <span class="calc__bar calc__bar--after" aria-hidden="true"><span :style="{ width: barWidth }" /></span>
-            </dd>
-          </div>
-        </dl>
-      </template>
-      <!-- One permanent live region, so screen readers announce each change. -->
-      <p class="calc__summary" aria-live="polite">
-        <template v-if="!result">Fix the highlighted number to see the result.</template>
-        <template v-else-if="result.savedMinutes > 0">
-          About <strong>{{ duration(result.savedMinutes) }} a week</strong> back, or roughly
-          <strong>{{ hoursPerYear(result.savedMinutes) }} hours a year</strong> over {{ WORKING_WEEKS }} working weeks.
-        </template>
-        <template v-else>
+      <dl class="calc__rows">
+        <div class="calc__row">
+          <dt>By hand today</dt>
+          <dd>
+            <span class="calc__math">{{ fmt(shown.perWeek) }} × {{ fmt(shown.manual) }} min</span>
+            <strong>{{ duration(shown.beforeMinutes) }} a week</strong>
+            <span class="calc__bar" aria-hidden="true"><span :style="{ width: '100%' }" /></span>
+          </dd>
+        </div>
+        <div class="calc__row">
+          <dt>Checking the result after</dt>
+          <dd>
+            <span class="calc__math">{{ fmt(shown.perWeek) }} × {{ fmt(shown.review) }} min</span>
+            <strong>{{ duration(shown.afterMinutes) }} a week</strong>
+            <span class="calc__bar calc__bar--after" aria-hidden="true"><span :style="{ width: barWidth }" /></span>
+          </dd>
+        </div>
+      </dl>
+      <div class="calc__summary">
+        <p v-if="shown.savedMinutes > 0" ref="summaryEl" class="calc__outcome">
+          About <strong>{{ duration(shown.savedMinutes) }} a week</strong> back, or roughly
+          <strong>{{ hoursPerYear(shown.savedMinutes) }} a year</strong> over {{ WORKING_WEEKS }} working weeks.
+        </p>
+        <p v-else ref="summaryEl" class="calc__outcome">
           With these numbers, automating this would not save time. Not every task is worth automating.
-        </template>
-      </p>
+        </p>
+        <p v-if="!result">{{ incomplete }}</p>
+      </div>
+      <!-- Separate from the summary, so a screen reader hears one finished
+           result and not every keystroke. -->
+      <p class="is-sr-only" role="status" aria-atomic="true">{{ announcement }}</p>
       <p class="calc__caveat">
         An estimate from the numbers above, not a measured result. It leaves out the cost of building and running the automation, which depends on how the work happens today. That is what the first conversation is for.
       </p>
-      <p v-if="result" class="calc__next">
-        <NuxtLink :to="`/contact?service=${workflow.service.slug}`" @click="starter = message">Start a message with these numbers</NuxtLink>
+      <!-- With nothing done each week there is nothing to ask about. -->
+      <p class="calc__next" :class="{ 'is-empty': !shown.perWeek }">
+        <NuxtLink :to="withContactStarter('/contact', { service: workflow.service.slug }, message)" :class="{ 'button is-light': shown.savedMinutes > 0 }">Start a message with these numbers</NuxtLink>
       </p>
     </div>
   </div>
@@ -92,14 +96,30 @@ const values = ref(defaults())
 
 function parse(field: Field): number | null {
   const text = values.value[field.key].trim().replace(/,/g, '')
-  if (!/^\d+(\.\d+)?$/.test(text)) return null
+  if (!/^(?:\d+\.?\d*|\.\d+)$/.test(text)) return null
   const value = Number(text)
   return value <= field.max ? value : null
 }
 
-function errorFor(field: Field) {
-  if (parse(field) !== null) return ''
-  return `Enter a number from 0 to ${field.max.toLocaleString('en-US')}.`
+// An error waits until the visitor leaves the field, so a half-typed number
+// isn't one. It goes as soon as the number is right.
+const fieldsWithErrors = ref<Field['key'][]>([])
+const hasError = (field: Field) => fieldsWithErrors.value.includes(field.key)
+const helpFor = (field: Field) => `Enter 0 to ${field.max.toLocaleString('en-US')}.`
+
+function onLeave(field: Field) {
+  if (parse(field) !== null || hasError(field)) return
+  fieldsWithErrors.value.push(field.key)
+  announcement.value = `${field.label}: ${helpFor(field)}`
+}
+
+watch(values, () => {
+  announcement.value = ''
+  fieldsWithErrors.value = fields.filter((field) => hasError(field) && parse(field) === null).map((field) => field.key)
+}, { deep: true })
+
+function reset() {
+  values.value = defaults()
 }
 
 const result = computed(() => {
@@ -110,18 +130,41 @@ const result = computed(() => {
   return { perWeek, manual, review, beforeMinutes, afterMinutes, savedMinutes: beforeMinutes - afterMinutes }
 })
 
-const starter = useContactStarter()
+type Result = NonNullable<typeof result.value>
+/** The last complete result. Every example starts with one. */
+const shown = computed<Result>((last) => result.value ?? last!)
+
+const incomplete = computed(() => {
+  const isBlank = fields.some((field) => !values.value[field.key].trim())
+  return fieldsWithErrors.value.length && !isBlank
+    ? 'Fix the highlighted number to see the result.'
+    : 'Enter all three numbers to see the result.'
+})
+
+const ANNOUNCE_AFTER_MS = 700
+const announcement = ref('')
+const summaryEl = ref<HTMLElement | null>(null)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+watch(result, (complete) => {
+  clearTimeout(timer)
+  if (complete) timer = setTimeout(() => { announcement.value = summaryEl.value?.textContent?.trim() ?? '' }, ANNOUNCE_AFTER_MS)
+})
+onBeforeUnmount(() => clearTimeout(timer))
 
 // In the visitor's voice: it lands in their message, where they can edit it.
 const message = computed(() => {
-  if (!result.value) return ''
-  const { perWeek, manual } = result.value
-  return `We handle about ${fmt(perWeek)} ${unit[perWeek === 1 ? 0 : 1]} a week, and each one takes about ${fmt(manual)} ${manual === 1 ? 'minute' : 'minutes'} by hand. I would like to automate that work.`
+  const { perWeek, manual, review, savedMinutes } = shown.value
+  const minutes = (value: number) => `${fmt(value)} ${value === 1 ? 'minute' : 'minutes'}`
+  const work = `We handle about ${fmt(perWeek)} ${unit[perWeek === 1 ? 0 : 1]} a week, and each one takes about ${minutes(manual)} by hand.`
+  return savedMinutes > 0
+    ? `${work} I would like to automate that work.`
+    : `${work} Checking an automated result would take about ${minutes(review)}, so the calculator shows no time saved. Is there something else that would help?`
 })
 
 const barWidth = computed(() => {
-  if (!result.value?.beforeMinutes) return '0%'
-  return `${Math.min(100, (result.value.afterMinutes / result.value.beforeMinutes) * 100)}%`
+  const { beforeMinutes, afterMinutes } = shown.value
+  return beforeMinutes ? `${Math.min(100, (afterMinutes / beforeMinutes) * 100)}%` : '0%'
 })
 
 function fmt(value: number) {
@@ -135,7 +178,8 @@ function duration(minutes: number) {
 }
 
 function hoursPerYear(minutes: number) {
-  return Math.round((minutes * WORKING_WEEKS) / 60).toLocaleString('en-US')
+  const hours = Math.round((minutes * WORKING_WEEKS) / 60)
+  return `${hours.toLocaleString('en-US')} ${hours === 1 ? 'hour' : 'hours'}`
 }
 </script>
 
@@ -179,8 +223,15 @@ function hoursPerYear(minutes: number) {
   color: var(--color-text-strong);
 }
 
+/* The error sits beside the field, so its arrival moves nothing. */
+.calc__control {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-xs);
+}
+
 .calc__input {
-  max-width: 10rem;
   font-family: var(--font-mono);
   font-size: var(--step-0);
 }
@@ -191,10 +242,16 @@ function hoursPerYear(minutes: number) {
 }
 
 .calc__error {
-  margin: var(--space-3xs) 0 0;
+  margin: 0;
   font-size: var(--step--1);
   color: var(--color-ink-deep);
   font-weight: var(--weight-semibold);
+}
+
+/* Figures that change as people type keep their width. */
+.calc__row strong,
+.calc__summary {
+  font-variant-numeric: tabular-nums;
 }
 
 .calc__rows {
@@ -215,6 +272,7 @@ function hoursPerYear(minutes: number) {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0 var(--space-sm);
   margin: 0;
 }
@@ -243,7 +301,6 @@ function hoursPerYear(minutes: number) {
   height: 100%;
   border-radius: inherit;
   background: var(--color-border-strong);
-  transition: width var(--dur-slow) var(--ease-standard);
 }
 
 .calc__bar--after > span {
@@ -260,9 +317,20 @@ function hoursPerYear(minutes: number) {
   }
 }
 
+/* The outcome and the message about a missing number share one cell. */
 .calc__summary {
+  display: grid;
   font-size: var(--step-0);
   color: var(--color-text-strong);
+}
+
+.calc__summary > p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.is-incomplete :is(.calc__math, .calc__row strong, .calc__bar > span, .calc__outcome, .calc__next) {
+  visibility: hidden;
 }
 
 .calc__caveat {
@@ -276,15 +344,14 @@ function hoursPerYear(minutes: number) {
   font-weight: var(--weight-semibold);
 }
 
+.calc__next.is-empty {
+  visibility: hidden;
+}
+
+
 @media (max-width: 900px) {
   .calc {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .calc__bar > span {
-    transition: none;
   }
 }
 </style>

@@ -83,14 +83,14 @@ const appConfig = useAppConfig()
    display: inline-flex;
    align-items: center;
    min-height: 24px;
-   color: var(--color-text);
    font-size: var(--text-small);
-   text-decoration: none;
+   text-decoration: none; /* a titled list of links; the link color marks them */
 }
 
 .site-footer__list a:hover,
 .site-footer__list a:focus-visible {
    color: var(--color-accent);
+   text-decoration: underline;
 }
 
 .site-footer__legal {
@@ -102,5 +102,40 @@ const appConfig = useAppConfig()
    gap: var(--space-3xs) var(--space-md);
    align-items: center;
    font-size: var(--text-small);
+}
+
+/* Two short lists side by side keep the footer from growing on phones. */
+@media (max-width: 768px) {
+   .site-footer__grid {
+      display: grid;
+      grid-template-columns: fit-content(60%) minmax(0, 1fr);
+      column-gap: 0.75rem;
+   }
+
+   .site-footer__grid > .column:first-child {
+      grid-column: 1 / -1;
+   }
+}
+
+/* With large text on a phone, two columns would be wider than the screen. */
+@media (max-width: 19.99em) {
+   .site-footer__grid {
+      grid-template-columns: minmax(0, 1fr);
+   }
+}
+
+@media (pointer: coarse) {
+   .site-footer__email,
+   .site-footer__list a,
+   .site-footer__legal a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+      padding-block: var(--space-3xs);
+   }
+
+   .site-footer__list li + li {
+      margin-top: 0;
+   }
 }
 </style>

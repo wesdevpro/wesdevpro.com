@@ -8,7 +8,7 @@
       aria-keyshortcuts="/ Control+K Meta+K"
       @click="open"
     >
-      <span class="icon is-small" aria-hidden="true"><i class="fas fa-magnifying-glass" /></span>
+      <SiteIcon name="magnifying-glass" />
       <span class="site-search-trigger__label">Search</span>
       <kbd class="site-search-trigger__kbd" aria-hidden="true">/</kbd>
     </button>
@@ -17,10 +17,12 @@
          browser returns focus to the trigger afterwards. Teleported to
          <body> because the navbar menu is display:none on touch screens
          while the burger is closed, which would hide the dialog with it.
-         Client-only: a closed dialog has nothing worth prerendering. -->
+         Client-only: a closed dialog has nothing worth prerendering.
+         Its taps stop here, or the navbar would count them as taps outside
+         and close the menu that search was opened from. -->
     <ClientOnly>
     <Teleport to="body">
-    <dialog ref="dialogEl" class="site-search" aria-labelledby="site-search-title" @close="onClose" @click="onBackdropClick">
+    <dialog ref="dialogEl" class="site-search" aria-labelledby="site-search-title" @close="onClose" @click.stop="onBackdropClick" @touchstart.stop.passive>
       <div class="site-search__panel">
         <div class="site-search__header">
           <h2 id="site-search-title" class="label">Search the Site</h2>
@@ -85,6 +87,7 @@ interface SearchEntry {
   description: string
   section: 'static' | 'blog' | 'work' | 'services'
   tags?: string[]
+  text?: string
 }
 
 const SECTION_LABELS: Record<SearchEntry['section'], string> = {
@@ -126,8 +129,13 @@ async function loadIndex() {
 }
 
 // Every word must match somewhere; title hits rank above tags, tags above
-// descriptions, and services and case studies break ties ahead of posts.
+// descriptions, descriptions above the page's text, and services and case studies break ties ahead of posts.
 const SECTION_WEIGHT: Record<SearchEntry['section'], number> = { services: 3, work: 2, static: 1, blog: 1 }
+
+/** "ai" should find "AI service", not "email". */
+function startsAWord(text = '', word: string) {
+  return ` ${text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')}`.includes(` ${word}`)
+}
 
 const results = computed<SearchEntry[]>(() => {
   const words = query.value.toLowerCase().split(/\s+/).filter(Boolean)
@@ -143,7 +151,8 @@ const results = computed<SearchEntry[]>(() => {
       for (const word of words) {
         if (title.includes(word)) score += title.startsWith(word) ? 6 : 4
         else if (tags.includes(word)) score += 3
-        else if (desc.includes(word)) score += 1
+        else if (desc.includes(word)) score += 2
+        else if (startsAWord(entry.text, word)) score += 1
         else return null
       }
       return { entry, score: score * 10 + SECTION_WEIGHT[entry.section] }
@@ -372,6 +381,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 @media (prefers-reduced-motion: reduce) {
   .site-search-trigger {
     transition: none;
+  }
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .site-search-trigger {
+    min-height: var(--touch-target);
+  }
+}
+
+@media (pointer: coarse) {
+  .site-search__close {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
   }
 }
 </style>

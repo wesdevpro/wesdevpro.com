@@ -11,9 +11,10 @@ a generated template, in code, design or copy, is a defect here.
 
 ## Hard rules
 
-- **npm:** Node is installed natively through mise. CI and Netlify use Node 26. `npm install`,
+- **npm:** CI and Netlify use Node 26. `npm install`,
   `npm ci`, `npm update` and anything else that changes `node_modules` or `package-lock.json` are Wesley's to run.
-  Diagnose, then hand him the command.
+  Diagnose, then hand him the command. The same goes for installing or updating
+  system packages and tools with `pacman`, `yay`, `omarchy`, `mise` or `playwright install`.
 - **Git and deploys:** commit, push, open a PR or deploy only when asked. Commits follow
   Conventional Commits, subject 50 characters or fewer. Leave unrelated uncommitted work alone.
 - **Owner sign-off first:** a new dependency, a third-party script, font, embed or API, any
@@ -28,9 +29,31 @@ a generated template, in code, design or copy, is a defect here.
 - **Scores are evidence:** never tune a page for an audit tool in a way a visitor would not
   benefit from.
 
+## Local machine
+
+Wesley's desktop runs Omarchy (Arch Linux with Hyprland) and zsh. CI runs on Ubuntu and Netlify on
+its own image, so never change their configuration to suit this machine.
+
+- **Node and npm** come from mise. If a shell says `npm: command not found`, it skipped mise: run
+  `mise exec -- npm run lint`. `/usr/bin/node` is a separate copy without npm. mise follows the
+  latest Node, so if `node -v` stops saying 26, report it with your results.
+- **zsh** treats an unmatched glob as an error. Quote patterns and route files:
+  `'--include=*.md'`, `'app/pages/blog/[slug].vue'`.
+- **Browsers:** `/usr/bin/chromium` and `/usr/bin/google-chrome-stable`. Playwright uses its own
+  Chromium and Firefox.
+- **WebKit** from Playwright can't start here because it needs Ubuntu's libraries. Its
+  suggested `playwright install-deps` is for Ubuntu and Debian, so don't pass it on. Leave the
+  `webkit` and `phone-webkit` projects to CI and report them as not run locally.
+- **Desktop settings:** work on this site never changes `~/.config`, Hyprland or Omarchy. If Wesley
+  asks for a desktop change, that is a separate task for the `omarchy` skill in `~/.claude/skills`,
+  which the OS manages.
+- **Older notes** that mention WSL, PowerShell, `/mnt/` or `C:/` describe the previous Windows
+  setup. Don't follow their paths or commands.
+
 ## Commands
 
-Run from `src/`. There is no unit test suite; the gates are lint, generate and check.
+Run from `src/`. There are no unit tests; the gates are lint, generate, check and
+the browser tests.
 
 - `npm run dev`: dev server. It does not compile Sass.
 - `npm run build:bulma`: compile `app/assets/sass/buefy.scss` to the committed `buefy.css`.
@@ -38,10 +61,16 @@ Run from `src/`. There is no unit test suite; the gates are lint, generate and c
 - `npm run lint`: ESLint. One file: `npx eslint app/pages/about.vue`.
 - `npm run generate`: the static build Netlify deploys, written to `dist/`.
 - `npm run check`: checks the HTML in `dist/` (meta, headings, alt text, em dashes,
-  third-party hosts). Run `generate` first or it checks stale output.
+  links and anchors, structured data, share images, third-party hosts, unpublished work). Run `generate` first or it checks stale output.
+- `npm run test:build`, then `npm run test:e2e -- --project=chromium`: browser tests
+  (Playwright and axe, in `tests/`). The test build's contact form posts to this computer,
+  and the tests block every other outside request. Run `generate` again before `check`.
+- `node scripts/snapshot-dist.mjs`: compares titles, links, structured data and sizes between
+  two builds. Usage is in the file.
 - `npm run check:preview -- <url>`: headers, redirects and caching on a deployed copy.
 
-CI (Node 26) runs lint, build, generate and check on pushes and PRs to `main`.
+CI (Node 26) runs lint, build, generate, check and the browser tests (Chromium, Firefox and
+WebKit) on pushes and PRs to `main`.
 
 ## Architecture
 
@@ -102,6 +131,7 @@ which gates ran with their results, and what remains uncertain.
 
 - `.github/copilot-instructions.md`: detailed Vue, Nuxt, Nuxt Content and OWASP-aligned
   security conventions for this repo.
+- `docs/DESIGN_SYSTEM.md`: what each token and pattern is for, why, and what was retired.
 - `docs/BRAND_GUIDELINES.md`: positioning, messaging, banned vocabulary.
 - `docs/SEO_STRATEGY.md`, `docs/CONTENT_ROADMAP.md`: page intent, keywords, measurement plan.
 - `docs/QA_REPORT.md`: the measured Lighthouse, accessibility and production baseline.

@@ -11,7 +11,7 @@
     </component>
     <CopyButton
       v-if="id"
-      icon="fa-link"
+      icon="link"
       icon-only
       copied-text="Link copied"
       :label="`Copy link to section: ${headingText}`"

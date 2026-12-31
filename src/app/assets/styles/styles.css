@@ -24,14 +24,20 @@ a:hover {
 /* Links inside running text are underlined so they don't rely on color
    alone (WCAG 1.4.1, Lighthouse link-in-text-block). Buttons, nav and
    cards keep their own treatment. */
-:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.fit-option) {
+:where(p, li, td, dd, blockquote, figcaption) a:where(:not(.button, .navbar-item, .fit-option)) {
   text-decoration-line: underline;
 }
 
-/* body is deliberately not here: transitioning its background on a theme
-   switch can leave Chromium painting the old theme (see tokens.css). */
-.navbar {
-  transition: background-color var(--dur-slow) var(--ease-standard), color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
+/* Bulma times its own parts (the menu icon, icons, tags, select arrows) at
+   294ms. Its theme blocks set that on :root, so body wins without !important. */
+body {
+  --bulma-duration: var(--dur-fast);
+  --bulma-easing: var(--ease-standard);
+}
+
+/* Bulma has its own font list, without the stand-ins in tokens.css. */
+body {
+  font-family: var(--font-body);
 }
 
 .title {
@@ -53,12 +59,14 @@ a:hover {
   text-wrap: pretty;
 }
 
-.navbar {
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: color-mix(in srgb, var(--color-base) 80%, transparent);
-  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  background: var(--color-base);
   border-bottom: var(--border-hairline);
 }
 
@@ -103,6 +111,12 @@ pre:focus-visible,
 .switch input[type="checkbox"]:focus-visible + .check {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
+}
+
+/* Page content that receives focus after a navigation (page-focus.client.ts)
+   or from the skip link. It isn't a control, so it shows no ring. */
+:is(main, section, h2)[tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* Bulma's arrow takes the page's link color, too dark on the dark theme. */
@@ -236,8 +250,14 @@ pre:focus-visible,
    main's 2rem side padding, which phones don't have. */
 @media (min-width: 769px) {
   .bleed {
-    margin-inline: -2rem;
-    padding-inline: 5rem; /* main's 2rem + .section's 3rem */
+    margin-inline: -32px; /* Bulma sets it in px, so it doesn't grow with large text */
+    padding-inline: calc(32px + 1.5rem); /* main's + .section's */
+  }
+}
+
+@media (min-width: 1024px) {
+  .bleed {
+    padding-inline: calc(32px + 3rem); /* .section's padding grows */
   }
 }
 
@@ -275,6 +295,16 @@ pre:focus-visible,
     position: sticky;
     top: calc(var(--navbar-height) + var(--space-lg));
   }
+}
+
+/* A ruled section already has a rule above; its list adds no outer rules. */
+.section.is-ruled .ruled > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.section.is-ruled .ruled > li:last-child {
+  border-bottom: 0;
 }
 
 /* Ruled list: rows separated by hairlines, the default for lists of
@@ -324,11 +354,16 @@ h2.section-header__title {
   line-height: var(--leading-prose);
 }
 
-/* Screenshots of real projects on the homepage. */
 .home-shot {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* One frame for every project screenshot. */
+.home-shot,
+.media-frame,
+.detail-page__prose .content img {
   border: var(--border-emphasis);
   border-radius: var(--radius-lg);
 }
@@ -340,12 +375,6 @@ h2.section-header__title {
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
 }
 
-.button.is-primary:hover,
-.button.is-primary:focus-visible {
-  transform: translateY(var(--lift-hover));
-  box-shadow: var(--shadow-card-hover);
-}
-
 /* Secondary (light) button recipe: raised paper fill, hairline border, ink
    text. Bulma's stock .is-light is a flat grey that isn't in the palette. */
 .button.is-light {
@@ -354,7 +383,6 @@ h2.section-header__title {
   color: var(--color-text-strong);
 }
 
-.button.is-light:hover,
 .button.is-light:focus-visible {
   border-color: var(--color-border-strong);
   background-color: var(--surface-raised);
@@ -373,22 +401,23 @@ h2.section-header__title {
   color: var(--color-on-band);
 }
 
-.button.on-band--outline:hover {
-  border-color: var(--color-on-band);
+/* Only for a real pointer: after a tap, hover styles stay on. */
+@media (hover: hover) {
+  .button.is-light:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--surface-raised);
+    color: var(--color-text-strong);
+  }
+
+  .button.on-band--outline:hover {
+    border-color: var(--color-on-band);
+  }
 }
 
-.button:active,
-.button.is-primary:active {
+/* Down at once, back up smoothly. */
+.button:active {
   transform: translateY(1px);
-  box-shadow: none;
-}
-
-/* Page-to-page crossfade (experimental.viewTransition in nuxt.config.ts).
-   Short and only on navigation the visitor started. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--dur-base);
-  animation-timing-function: var(--ease-standard);
+  transition-duration: 0ms;
 }
 
 .hero-actions {
@@ -568,12 +597,6 @@ h2.section-header__title {
   color: var(--color-link);
 }
 
-.detail-page__prose .content img {
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline);
-  box-shadow: var(--shadow-soft);
-}
-
 .detail-page__prose .content pre,
 .detail-page__prose .content code {
   font-family: var(--font-mono);
@@ -634,21 +657,23 @@ h2.section-header__title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar,
+  body {
+    --bulma-duration: 0ms;
+  }
+
+  /* Nuxt writes the bar's growth inline. A still, full bar says the same. */
+  .nuxt-loading-indicator {
+    transform: none !important;
+    transition: none !important;
+  }
+
   .site-navbar .navbar-item.is-nav-link::after,
   .button {
     transition: none;
   }
 
-  .button:active,
-  .button.is-primary:hover,
-  .button.is-primary:focus-visible {
+  .button:active {
     transform: none;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
   }
 }
 
@@ -673,13 +698,161 @@ h2.section-header__title {
     max-height: calc(100dvh - var(--navbar-height));
     overflow-y: auto;
     border-top: var(--border-hairline);
-    background: color-mix(in srgb, var(--color-base) 95%, transparent);
+    background: var(--color-base);
   }
 
   .site-navbar .navbar-item.is-nav-link::after {
     display: none;
   }
 
+  /* Color alone doesn't mark the current page. */
+  .site-navbar .navbar-item.is-nav-link:is(.router-link-active, .router-link-exact-active) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.35em;
+  }
+}
+
+/* ---- Touch sizes ----
+   The menu gets them at every width that collapses it. Everything else gets
+   them only when the main pointer is a finger, so a mouse keeps the compact
+   layout, on touchscreen laptops too. Links inside sentences, breadcrumbs and
+   the copy buttons beside headings stay as they are. */
+@media (max-width: 1023px) {
+  .site-navbar .navbar-item.is-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  .site-navbar .navbar-burger {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}
+
+@media (pointer: coarse) {
+  .button,
+  .taginput .taginput-container.input,
+  .input:not(.taginput-container .input),
+  .select select,
+  .select:not(.is-multiple) {
+    min-height: var(--touch-target);
+  }
+
+  .site-navbar .navbar-item.is-nav-link {
+    min-height: var(--touch-target);
+  }
+
+  .detail-page__more-link,
+  .work-item__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  /* A link on a line of its own. Padding on inline text enlarges what answers
+     a tap without moving the lines around it. */
+  .home-about__link a,
+  .home-principles__more a,
+  .work-item__title a,
+  .home-principles__title a,
+  .home-services__title a,
+  .service-row__title a,
+  .service-body__aside p > a:only-child,
+  .services-page__prose p > a:only-child,
+  .post-entry__title a,
+  .post-layout__service a,
+  .case__end p > a:only-child,
+  .case__facts a,
+  .calc__next a:not(.button),
+  .contact-send-error p > a:only-child {
+    padding-block: 0.75rem;
+  }
+}
+
+/* ---- Large text ----
+   With text at 200% the header would be wider than the screen. On phones its
+   parts stop growing with the screen's width; on wide screens it wraps. */
+.button {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+}
+
+@media (max-width: 1023px) {
+  .site-navbar .navbar-item {
+    padding-inline: min(0.75rem, 3.2vw);
+  }
+
+  /* Room for the contact button's long label on one line. */
+  .site-navbar .navbar-item.site-brand {
+    padding-right: min(0.25rem, 1vw);
+  }
+
+  .site-navbar .site-brand__word {
+    font-size: min(1.2rem, 5.6vw);
+  }
+
+  .site-navbar .site-brand__mark {
+    height: min(1.9rem, 8.5vw);
+  }
+
+  .site-navbar .site-navbar__cta.button {
+    padding-inline: min(0.625em, 3.2vw);
+    font-size: min(0.875rem, max(14px, 3.6vw));
+  }
+
+  .site-navbar .site-navbar__cta-item--touch {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .site-navbar .navbar-burger {
+    width: min(var(--touch-target), 12vw);
+    min-width: 0;
+    margin-inline-end: 0;
+  }
+}
+
+/* With large text on a phone, the contact button needs the name's room. The
+   mark stays, and a screen reader still gets the name. */
+@media (max-width: 19.99em) {
+  .site-navbar .site-brand__word {
+    display: none;
+  }
+}
+
+/* The em size is the visitor's own text setting. At the usual setting the
+   header fits from 1024px and must stay on one line. */
+@media (min-width: 1216px), (min-width: 1024px) and (max-width: 63.99em) {
+  .site-navbar__inner,
+  .site-navbar .navbar-menu,
+  .site-navbar .navbar-start,
+  .site-navbar .navbar-end {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+  }
+}
+
+/* Forced colors drop the button fills and paint the nav underline in the
+   page color. */
+@media (forced-colors: active) {
+  .button.button {
+    border: 1px solid ButtonText;
+  }
+
+  /* The menu button's lines are backgrounds, which would turn invisible. */
+  .site-navbar .navbar-burger span {
+    background-color: CanvasText;
+  }
+
+  .site-navbar .navbar-item.is-nav-link::after {
+    background: Highlight;
+  }
+
+  .site-navbar .navbar-item.is-nav-link:is(.router-link-active, .router-link-exact-active) {
+    text-decoration-color: Highlight;
+  }
 }
 
 @media print {
@@ -688,7 +861,7 @@ h2.section-header__title {
     color: black !important;
   }
 
-  .navbar,
+  .site-header,
   .site-footer,
   .hero-actions,
   .site-search-trigger {

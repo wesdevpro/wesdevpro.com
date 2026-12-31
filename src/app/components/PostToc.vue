@@ -82,8 +82,10 @@ onBeforeUnmount(() => observer?.disconnect())
   padding-left: var(--space-lg);
 }
 
-.post-toc__link:hover {
+.post-toc__link:hover,
+.post-toc__link:focus-visible {
   color: var(--color-accent);
+  text-decoration: underline;
 }
 
 .post-toc__link[aria-current="location"] {

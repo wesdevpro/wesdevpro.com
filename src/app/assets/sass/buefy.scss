@@ -47,9 +47,9 @@
 @use "buefy/src/scss/components/tag" as buefy-tag;
 @use "buefy/src/scss/components/taginput";
 
-// The icons in use, instead of all 2,000. The last two are the ones Buefy's
-// inputs show for a success or an error.
-@each $name in (sun, moon, circle-half-stroke, magnifying-glass, copy, link, triangle-exclamation, check, exclamation-circle) {
+// The two icons Buefy's inputs show for a success or an error, instead of all
+// 2,000. The site's own icons are in SiteIcon.vue.
+@each $name in (check, exclamation-circle) {
   .fa-#{$name} {
     --fa: #{string.unquote('"#{map.get(fa.$icons, $name)}"')};
   }

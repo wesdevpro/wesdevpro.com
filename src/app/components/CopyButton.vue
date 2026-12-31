@@ -12,7 +12,7 @@
       :aria-label="label"
       @click="copy(typeof text === 'function' ? text() : text)"
     >
-      <span class="icon is-small" aria-hidden="true"><i class="fas" :class="statusIcon" /></span>
+      <SiteIcon :name="statusIcon" />
       <span v-if="!iconOnly" aria-hidden="true">{{ visibleText }}</span>
     </button>
     <span class="is-sr-only" role="status">{{ announcement }}</span>
@@ -20,13 +20,15 @@
 </template>
 
 <script setup lang="ts">
+import type { IconName } from './SiteIcon.vue'
+
 const props = withDefaults(
   defineProps<{
     /** What to copy, or a function that reads it at click time. */
     text: string | (() => string)
     /** The button's accessible name. */
     label: string
-    icon?: string
+    icon?: IconName
     /** Shows only the icon, which turns to a check or a warning; the
         result is still announced. The button never changes size. */
     iconOnly?: boolean
@@ -34,7 +36,7 @@ const props = withDefaults(
     /** Sits over the top-right corner of a positioned parent. */
     overlay?: boolean
   }>(),
-  { icon: 'fa-copy', copiedText: 'Copied' },
+  { icon: 'copy', copiedText: 'Copied' },
 )
 
 const RESET_MS = 2000
@@ -74,9 +76,9 @@ async function copy(value: string) {
   timer = setTimeout(() => (status.value = 'idle'), RESET_MS)
 }
 
-const statusIcon = computed(() => {
-  if (status.value === 'copied') return 'fa-check'
-  if (status.value === 'failed') return 'fa-triangle-exclamation'
+const statusIcon = computed<IconName>(() => {
+  if (status.value === 'copied') return 'check'
+  if (status.value === 'failed') return 'triangle-exclamation'
   return props.icon
 })
 

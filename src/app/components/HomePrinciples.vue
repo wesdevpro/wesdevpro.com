@@ -3,7 +3,7 @@
     <ul class="ruled">
       <li v-for="item in principles" :key="item.title">
         <h3 class="home-principles__title">{{ item.title }}</h3>
-        <p>{{ item.body }}</p>
+        <p>{{ item.body }}<template v-if="item.link">{{ ' ' }}<NuxtLink :to="item.link.to">{{ item.link.text }}</NuxtLink></template></p>
       </li>
     </ul>
     <p class="home-principles__more"><NuxtLink to="/services#process">See the six steps of a project</NuxtLink></p>
@@ -23,6 +23,7 @@ const principles = [
   {
     title: 'You Own the Result',
     body: 'At handover you get the code, the accounts listed in the scope, and documentation another developer can follow.',
+    link: { to: '/services#ownership', text: 'Who owns what' },
   },
   {
     title: 'Support Is Agreed Before Launch',

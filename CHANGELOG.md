@@ -1,5 +1,140 @@
 # Changelog
 
+## Unreleased: design system notes (2026-12-30)
+
+Branch `docs/design-system`. Documentation only.
+
+- **`docs/DESIGN_SYSTEM.md`:** what each color, font, line and state is for, and what was retired and why.
+- **Style guides:** the second copy of the design tokens is gone. It still described the slash labels and teal card lines removed earlier in December.
+
+## Unreleased: final design review (2026-12-30)
+
+Branch `fix/review-round`. No dependency changes.
+
+- **Search** reads the words on each page, so "maintenance" and "invoice" find answers. Before, it knew only titles and summaries.
+- **Services page:** each row says what the service is, then who it is for.
+- **Tablets:** text in the navy and tan bands starts on the same edge as the rest of the page. It was 24px further in.
+- **Large browser text:** pages fit tablets and desktops at 200%, and the large logo no longer sits behind the words.
+- **Phones:** each row of calculator tabs has its own line. The "Page Not Found" list has space above it.
+- **Wording:** the Work page no longer promises credits that one case study doesn't give. The pull request count on the Buefy page links to its source.
+
+## Unreleased: more automatic checks (2026-12-30)
+
+Branch `test/more-checks`. No page changes, except on links inside articles.
+
+- **Build check:** `npm run check` also fails on broken links and anchors, repeated titles or descriptions, invalid structured data, and missing or wrongly sized share images.
+- **Browser tests:** 16 screen widths, phones held sideways, high-contrast mode, wider text spacing, and project links.
+- **Links in articles** no longer tell search engines to ignore them.
+
+## Unreleased: icons without a font (2026-12-30)
+
+Branch `perf/inline-icons`. No dependency changes.
+
+- **Icons are drawn in the page.** Pages with a copy or link button no longer download a 113KB icon font. The Buefy demo loads it only when it shows a success or error state.
+
+## Unreleased: visual polish (2026-12-30)
+
+Branch `fix/visual-polish`. No dependency changes.
+
+- **Work:** a project's title and picture open its case study. Titles are smaller than the section heading.
+- **Logo:** part of the large logo shows on the homepage on phones, and on the homepage and main pages on tablets.
+- **Header:** solid, with a larger contact label on phones. The phone menu underlines the current page.
+- **Lines:** doubled lines, lines between process steps and the last teal card lines are gone.
+- **Calculator:** numbers line up. When checking takes as long as the work, the prepared message says so and no longer asks to automate it.
+- **High-contrast mode:** buttons, fields and the current page keep visible edges.
+
+## Unreleased: facts and wording (2026-12-30)
+
+Branch `fix/facts-and-wording`. No dependency changes.
+
+- **Imagine Land Works:** the text matches the live site. Three of its nine services show a price range. Older pictures are dated.
+- **Services:** "Priced Separately" is now "Not Included", and every service page says that nothing starts before a written scope is agreed.
+- **Buefy:** the description credits Kikuo Emoto, and the download count says that it includes automated installs.
+- **Full-time job:** one sentence on the About page. Every fact about availability stays.
+- **Sharing:** case studies are marked as articles and declare their image size.
+
+## Unreleased: agent instructions for Omarchy (2026-12-30)
+
+Branch `docs/omarchy-agents`. Documentation only.
+
+- **Local machine:** `AGENTS.md` describes the Omarchy desktop that replaced Windows and WSL: Node through mise, zsh, the browsers, and WebKit tests that run only in CI. System packages are Wesley's to install, like npm packages.
+- **Stale instructions:** the skills and agent guides no longer give an old Buefy version, global Buefy components, a preview command that downloads a server, or a share card command that expects Windows.
+
+## Unreleased: Buefy 3.5.0 (2026-12-30)
+
+Branch `chore/buefy-3-5`. Updates Buefy from 3.4.0 to 3.5.0. Pages are unchanged, except the Buefy demo.
+
+- **Buefy demo:** a click on the Stack label goes to its field, and screen readers hear the message and the error state of a field.
+- **Security fixes:** 3.4.1 and 3.4.2 fix tables, carousels, pagination and sliders, which this site doesn't use.
+
+## Unreleased: roadmap (2026-12-30)
+
+Branch `docs/small-business-roadmap`. Documentation only.
+
+- **Growth roadmap:** records the planned research into small-business positioning and workflow problems, and the finished business-first work. The contact form's Worker is listed as live.
+- **QA report:** the measurements before and after this series.
+
+## Unreleased: steadier text while loading (2026-12-30)
+
+Branch `perf/font-fallback`. No new files to download and no dependency changes.
+
+- **Text stays put when the fonts arrive.** The device's own font is sized to match Inter until it loads. With fonts delayed by 1.2 seconds, layout shift on the Buefy article went from 0.100 to 0.005 on a desktop screen.
+- **Inline code too.** Its font has a stand-in of its own, so the text after a code word no longer jumps when the fonts arrive one by one.
+- **Column widths no longer depend on the font.** Some text columns are a few pixels wider or narrower.
+
+## Unreleased: touch targets (2026-12-30)
+
+Branch `fix/touch-targets`. No dependency changes.
+
+- **Phone menu:** its links, buttons and theme options are at least 44px.
+- **Touch screens:** form fields, buttons, footer links and links on their own line answer a 44px tap. A mouse keeps the compact layout.
+- **Footer on phones:** the short lists sit side by side.
+- **Large text:** the header fits the screen when the browser's text is set to 200%. On small phones it then shows the mark without the name, and the footer uses one column.
+
+## Unreleased: calculator and questions (2026-12-30)
+
+Branch `fix/calculator-questions`. The calculations and messages are unchanged. No dependency changes.
+
+- **Calculator:** clearing a number no longer collapses the panel or shows an error while typing. Old numbers disappear until all three are filled in. Screen readers hear one finished result, not every keystroke.
+- **Calculator message:** it goes only to the page its link opens, so it can't appear in a later message.
+- **Find the Right Service:** the next question appears at once and takes the keyboard focus. A double-click answers one question, and so does a quick double tap in Safari on a phone.
+
+## Unreleased: contact form (2026-12-30)
+
+Branch `fix/contact-reliability`. The Worker and the request it receives are unchanged. No dependency changes.
+
+- **Sending:** the form always answers. If the spam check doesn't load or finish within 15 seconds, it says that nothing was sent. A visitor solving a challenge gets up to two minutes.
+- **What is sent:** the form as it was when Send was pressed. Changes made while it sends aren't sent, and the confirmation says so.
+- **Errors:** they appear below the button, which no longer moves. They separate a message that wasn't sent from one that may have arrived.
+- **Confirmation:** it takes the button's place, under a copy of the message.
+- **Always in view:** the confirmation, or a spam challenge, scrolls into view if the message was sent with Enter or the page was scrolled meanwhile.
+- **Slow connections:** text typed before the page's scripts load is kept.
+- **Leaving too soon:** the page asks before a visitor leaves while a message is still sending.
+
+## Unreleased: less motion (2026-12-30)
+
+Branch `perf/motion-cleanup`. No dependency changes.
+
+- **Pages:** the fade between pages is gone, because the browser stopped drawing while it prepared it.
+- **Menu icon and small details:** they respond in 140ms instead of 294ms, and don't move at all when reduced motion is on.
+- **Buttons:** they no longer rise under the mouse, and press down at once.
+- **Workflow examples:** choosing a tab shows its example at once.
+
+## Unreleased: phone menu and focus (2026-12-30)
+
+Branch `fix/phone-menu`. No dependency changes.
+
+- **Phone menu:** it closes whenever the page changes, including from the contact button, search and Back. It also closes when the keyboard moves past its last item.
+- **Keyboard and screen readers:** Escape returns to the menu button. After a page change, focus goes to the new page, or to the section the link names, unless it's still on something visible.
+- **Search:** tapping inside search no longer closes the menu behind it.
+
+## Unreleased: browser tests (2026-12-30)
+
+Branch `test/browser-tests`. Nothing visible changes. Adds `@playwright/test` and `@axe-core/playwright` for development only.
+
+- **Tests:** every page, search and the contact form are checked in Chromium, Firefox and WebKit. The tests can't send a real message.
+- **Known problem:** the header is wider than the screen when text is set to 200%.
+
 ## Unreleased: unpublished work stays out of the build (2026-12-30)
 
 Branch `fix/unpublished-work`. No page changes and no dependency changes.

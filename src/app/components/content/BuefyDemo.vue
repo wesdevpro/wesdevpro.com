@@ -115,11 +115,6 @@ const code = computed(() => {
 <style scoped>
 .buefy-demo {
   margin: var(--space-lg) 0;
-  padding: var(--space-md);
-  border: var(--border-hairline);
-  border-top: var(--keyline-width) solid var(--color-accent);
-  border-radius: var(--radius-sm) var(--radius-sm) var(--radius-lg) var(--radius-lg);
-  background: var(--surface-card);
 }
 
 .buefy-demo__caption {

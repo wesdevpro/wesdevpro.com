@@ -1,7 +1,9 @@
 <template>
   <div class="site-shell">
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <NavBar />
+    <header class="site-header">
+      <NavBar />
+    </header>
     <main id="main-content" class="container is-fluid site-main" tabindex="-1">
       <slot />
     </main>
@@ -12,7 +14,7 @@
 <style scoped>
 .skip-link {
   position: absolute;
-  top: -3rem;
+  top: -6rem;
   left: var(--space-md);
   /* Above the sticky navbar (z-index 100). */
   z-index: 110;

@@ -113,7 +113,7 @@ export const PROJECT_FIT_PATHS: FitPath[] = [
     service: null,
     question: '',
     needs: [],
-    why: "That's a fine place to start. Describe the problem in a few sentences and I'll tell you which kind of work fits, or say so if it isn't something I'm the right person for.",
+    why: "Describe the problem in a few sentences, and I'll tell you which kind of work fits, or say so if none does.",
   },
 ]
 

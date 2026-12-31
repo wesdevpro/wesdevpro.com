@@ -54,6 +54,12 @@ useSeoMeta({
   font-size: var(--step-4);
 }
 
+@media (max-width: 1023px) {
+  .error-page .lede {
+    margin-bottom: var(--section-header-gap);
+  }
+}
+
 .error-page__link {
   font-family: var(--font-display);
   font-size: var(--step-2);

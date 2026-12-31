@@ -17,7 +17,8 @@ quietly break.
 | Form fields are native controls with `<label for>`, `aria-invalid`, `aria-describedby` to a visible message; status regions take focus | `pages/contact.vue` | Swapping in `b-field`/`b-input`, which render empty on the server |
 | One `<h1>` per page, headings in order, sections labelled via `SectionHeader`'s `title-id` | every page | A decorative heading level chosen for size |
 | Every `<img>` has `alt`; decorative ones `alt=""`; figures have a separate caption | `MediaFrame.vue`, `CaseFigure.vue` | Alt text copied from the caption |
-| All motion is off under `prefers-reduced-motion`, including the page crossfade | `styles.css` and each animated component | A new transition without the media query |
+| All motion is off under `prefers-reduced-motion`, including Bulma's own (`--bulma-duration`) | `styles.css` and each animated component | A new transition without the media query |
+| Important touch targets are 44px (`--touch-target`): the phone menu always, everything else under `pointer: coarse`. Links in sentences, breadcrumbs and heading copy buttons are exempt | `styles.css`, `tests/touch.spec.ts` | A new control sized only for a mouse |
 | Theme choice is user-controlled and both themes pass contrast | `ThemeToggle.vue`, `tokens.css` | A color added to one theme block only |
 
 ## Checks a tool cannot do
@@ -28,8 +29,8 @@ Run these on the touched pages, plus `/` and `/contact`:
    order, nothing traps focus, and the mobile menu, search, FAQ disclosures, tag filter, theme
    toggle and Project Fit Guide all operate with Enter, Space and Escape as expected.
 2. 200% zoom and a 320px-wide viewport: no horizontal scroll, no clipped text.
-3. Screen reader spot check (NVDA or VoiceOver): page title, landmarks, heading outline, form
-   labels and error announcements on `/contact`.
+3. Screen reader spot check (list it as not run if the machine has none): page title,
+   landmarks, heading outline, form labels and error announcements on `/contact`.
 4. Both themes: repeat the contrast-sensitive parts in dark.
 
 A draft accessibility statement lives in `docs/compliance/drafts/`; a known failure belongs

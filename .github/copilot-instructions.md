@@ -6,7 +6,7 @@ These instructions guide AI-assisted contributions (GitHub Copilot, Copilot Chat
 
 Related instruction files:
 
-- `AGENTS.md` (repo root) — the short entry point every agent reads first: hard rules, skill routing, and the definition of done. It wins on conflict; this file is the detailed Vue/Nuxt/security reference it points to.
+- `AGENTS.md` (repo root) — the short entry point every agent reads first: hard rules, the local machine, skill routing, and the definition of done. It wins on conflict; this file is the detailed Vue/Nuxt/security reference it points to.
 - `.github/agents/wesdevpro.agent.md` — operating playbook for autonomous coding agents (terminal rule, workflow steps). Must stay consistent with this file.
 - `.github/website-style-sheet.md` — visual/content design direction. Apply for UI, copy, and modernization tasks.
 - Skills consulted per-task in `.claude/skills/` (indexed in `.claude/skills/README.md` and routed from `AGENTS.md`) — treat as complementary, not a substitute.
@@ -20,8 +20,8 @@ Single Nuxt app rooted at `src/` (all commands run with `src/` as the working di
 - **UI**: Bulma (via `buefy.scss` `@forward`) + Buefy 3, custom CSS tokens (`src/app/assets/styles/tokens.css`), Sass compiled to `buefy.css` by a separate `build:bulma` script — **not** Nuxt's own CSS pipeline.
 - **Modules**: `@nuxt/eslint`, `@nuxt/content`, `@nuxtjs/color-mode`, `@nuxtjs/robots`, `@nuxtjs/sitemap`.
 - **Rendering/hosting**: Fully static (`nuxt generate`), deployed to Netlify free tier via `nitro.preset: "netlify-static"` (see `netlify.toml` and the preset comment in `src/nuxt.config.ts`). **No Netlify Functions, no live Node server in production.** Anything that assumes a request-time backend (auth, sessions, cookies, form POST handlers, per-request personalization) is out of scope unless the hosting model changes — confirm with Wesley before adding one.
-- **Lint**: ESLint `^10.2.0` via `@nuxt/eslint`'s flat config, generated into `src/.nuxt/eslint.config.mjs` and re-exported from `src/eslint.config.mjs`. Don't hand-edit the generated file; add custom rules in `src/eslint.config.mjs`.
-- **CI**: `.github/workflows/build-test.yml` runs `npm ci`, `npm run lint`, `npm run build`, `npm run generate` and `npm run check` from `src/` on push/PR to `main`.
+- **Lint**: ESLint 10 (exact range in `src/package.json`) via `@nuxt/eslint`'s flat config, generated into `src/.nuxt/eslint.config.mjs` and re-exported from `src/eslint.config.mjs`. Don't hand-edit the generated file; add custom rules in `src/eslint.config.mjs`.
+- **CI**: `.github/workflows/build-test.yml` runs `npm ci`, `npm run lint`, `npm run build`, `npm run generate` and `npm run check` from `src/` on push/PR to `main`. A second job runs the browser tests in Chromium, Firefox and WebKit.
 
 ## Repository Layout (Key Paths)
 
@@ -81,8 +81,8 @@ Apply these when touching any code that renders untrusted/external data, handles
   - Pin new dependency versions the way existing ones are pinned (caret ranges in `package.json`); don't add a dependency with a `latest`/unpinned tag.
   - Prefer zero new dependencies for problems solvable with existing stack primitives (Nuxt/Vue built-ins, Bulma/Buefy, `@nuxt/content`) — this repo deliberately avoids stack swaps (locked decision: no Tailwind, no component-library swap, no new build system).
 - **A02 Cryptographic Failures / Secrets**
-  - `.env`/`.env.*` are already gitignored (`!.env.example` allowed) — never commit real secrets, tokens, or API keys, and never hardcode them in `nuxt.config.ts`, `app.config.ts`, or any client-bundled file. If a future feature needs a secret (e.g. the mooted Cloudflare Worker form backend), it belongs server-side/in the external worker, never in `runtimeConfig.public` or `app.config.ts` (both ship to the client).
-  - The contact form (`contact.vue`) composes an email and hands it to the visitor's mail app via `mailto:`; it makes **no network call** by design — do not wire it to a real endpoint without also adding server-side validation/rate-limiting at that endpoint; client-side validation alone (current `fieldErrors` checks) is a UX nicety, never a security boundary.
+  - `.env`/`.env.*` are already gitignored (`!.env.example` allowed) — never commit real secrets, tokens, or API keys, and never hardcode them in `nuxt.config.ts`, `app.config.ts`, or any client-bundled file. If a future feature needs a secret (as the contact form's Worker does), it belongs server-side/in the external worker, never in `runtimeConfig.public` or `app.config.ts` (both ship to the client).
+  - The contact form (`contact.vue`) posts to a Cloudflare Worker in a separate private repository, which validates the input and checks a Turnstile token. A `mailto:` link is the fallback when sending fails. The checks in the page (`fieldErrors`) help the visitor and are never a security boundary. Don't change the endpoint, the fields or the spam check without Wesley's approval.
 - **A01 Broken Access Control**
   - All current `server/api` routes are unauthenticated, read-only `GET` endpoints serving public content (`sections`, `search`, `page-info`) — keep any new endpoint in that category unless there's an explicit reason (and a design discussion) to add mutation or authenticated behavior.
 - **Dependency/asset hygiene**
@@ -98,7 +98,7 @@ Apply these when touching any code that renders untrusted/external data, handles
 
 ## Accessibility
 
-- Every interactive control needs an accessible name (`label-for`/matching `id`, or `aria-label`) — follow the `b-field`/`b-input` `id` + `label-for` pairing already used in `contact.vue`.
+- Every interactive control needs an accessible name (`label-for`/matching `id`, or `aria-label`) — follow the native `<label for>` + `id` pairing already used in `contact.vue`.
 - Wire validation errors with `aria-invalid` + `aria-describedby` pointing at the visible error message's `id`, and give error/success regions `role="alert"`/`role="status"` with a focus target (`tabindex="-1"` + `.focus()` on state change) — mirror the existing `contact.vue` pattern rather than a new one.
 - Preserve desktop and mobile behavior for any navigation/layout change; check both breakpoints before proposing a change complete.
 - Maintain visible focus states (`outline: var(--focus-ring)` tokens already defined) — don't suppress `:focus`/`:focus-visible` outlines.
@@ -123,6 +123,7 @@ Run from `src/`:
 1. `npm run dev` — runtime smoke check.
 2. `npm run lint` (`eslint .`, flat config via `@nuxt/eslint`) — must be clean, or any pre-existing failures explicitly called out as pre-existing.
 3. `npm run build` (runs `build:bulma` then `nuxt build`) and/or `npm run generate` when the change affects prerendering, routing, or anything CI's `build-test.yml` gate would catch.
+4. The remaining gates in `.claude/skills/wesdevpro-production-readiness/SKILL.md` that match the change, including the browser tests.
 
 If full validation isn't possible in the current environment, state explicitly: which commands ran, which didn't, why, and the risk of what wasn't checked. Do not run `npm install`/lockfile-mutating commands or reinstalls on the user's behalf — surface the diagnosis and let them run it.
 

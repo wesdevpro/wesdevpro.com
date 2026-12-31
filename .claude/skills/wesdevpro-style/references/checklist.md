@@ -28,14 +28,14 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 
 - [ ] Paper (warm off-white) carries the bulk of surface area; ink (near-black / logo navy) carries text and structure; teal is the one accent, concentrated rather than scattered — not a diffuse decorative tint on every card.
 - [ ] Text uses `--color-text` / `--color-text-strong` / `--color-text-muted`, never raw opacity on ink.
-- [ ] No `color-mix()` in any border, background, or fill declaration — only in shadows and hover/overlay compositing. The known, permitted exceptions: `--color-shadow` and the sticky-navbar/mobile-menu translucency that pairs with `backdrop-filter: blur()` (a functional glass effect, not a decorative tint). A plain background tint with no blur pairing (e.g. the footer) does not qualify — flatten it.
+- [ ] No `color-mix()` in any border, background, or fill declaration — only in shadows, hover and overlays. The header and phone menu are opaque.
 
 ## Surfaces & depth
 
 - [ ] No ambient radial wash, no gradient sheen on panels or heroes, no textures or patterns.
 - [ ] No gradients.
 - [ ] Cards: 1px hairline border, 10px radius, flat fill.
-- [ ] Hover: border tint + `0 3px 10px` + `translateY(-1px)`. No `-5px`, no scale.
+- [ ] Hover changes color or underline only. Nothing rises or scales.
 - [ ] No wide soft shadows (`0 20px 45px` and friends) anywhere.
 
 ## Shape & controls
@@ -47,15 +47,15 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 
 ## Motion
 
-- [ ] Easing `cubic-bezier(0.2, 0, 0, 1)`, durations 140–240ms.
-- [ ] No bounce, no infinite loop (except the contact form's sending ring), no parallax, no hover scale.
+- [ ] Easing `cubic-bezier(0.2, 0, 0, 1)`, durations 140–180ms.
+- [ ] No bounce, no infinite loop (except the contact form's sending ring), no parallax, no hover scale or rise, no page or step transitions.
 - [ ] `body` background-color is not transitioned.
 
 ## Content & assets
 
 - [ ] Business or "you" as the subject for services, "I" for accountability, no emoji, no exclamation marks, no hype.
 - [ ] Links and buttons carry no arrow and say where they go.
-- [ ] The mark SVG is unmodified and unrecolored. `NavBrand` composes the mark alongside a live-text wordmark (Space Grotesk) rather than the flattened lockup image — fixed brand-ink hex in light mode, site ink/accent tokens in dark mode, no background chip. Icons are Font Awesome `fas`/`fab`, functional only.
+- [ ] The mark SVG is unmodified and unrecolored. `NavBrand` composes the mark alongside a live-text wordmark (Space Grotesk) rather than the flattened lockup image — fixed brand-ink hex in light mode, site ink/accent tokens in dark mode, no background chip. Icons are Font Awesome `fas`/`fab`, functional only, drawn by `SiteIcon.vue`.
 
 ## Editorial
 
@@ -63,8 +63,8 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 - [ ] Every figure has a caption and a separate alt attribute.
 - [ ] No page is a centered single-column stack.
 - [ ] Margin column content is present and readable on mobile, not hidden.
-- [ ] No page shows more than five type sizes.
-- [ ] `--text-display` appears exactly once across the whole site.
+- [ ] Each heading level is visibly smaller than the one above it.
+- [ ] Colored bands, sections and the footer share one left edge.
 - [ ] Every section meets its density minimum (see `SKILL.md`), or carries a marked `TODO`.
 - [ ] No fabricated prose, quotes, metrics, prices, or imagery.
 - [ ] Section padding varies by importance rather than being uniform.

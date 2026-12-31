@@ -63,10 +63,34 @@ defineProps<{ title: string; subtitle?: string }>()
   color: var(--color-on-band);
 }
 
-/* Phones and small tablets keep the words only: the text would run into the
-   diamond. */
+/* Phones keep the words only: the diamond would make the band taller or sit
+   under the text. */
 .page-band__mark {
   display: none;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .page-band__inner > :deep(*) {
+    margin-right: 28%;
+  }
+
+  .page-band__mark {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 24%;
+    overflow: hidden;
+  }
+
+  .page-band__mark img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 18rem;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -85,6 +109,13 @@ defineProps<{ title: string; subtitle?: string }>()
     max-width: none;
     height: min(150%, 30rem); /* smaller on a short band, so the inner diamond fits */
     transform: translateY(-50%);
+  }
+}
+
+/* Large browser text needs the whole width. */
+@media (min-width: 768px) and (max-width: 47.99em), (min-width: 1024px) and (max-width: 63.99em) {
+  .page-band__mark {
+    display: none;
   }
 }
 </style>
