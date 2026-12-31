@@ -121,7 +121,9 @@ if (first === '--diff') {
   }
   const found = differences({ ...before, sizes: null }, { ...after, sizes: null })
   console.log(found.length ? `\n${found.join('\n')}` : 'No other differences.')
-  process.exit(found.length ? 1 : 0)
+  // Not process.exit(): that cuts off output still going into a pipe.
+  process.exitCode = found.length ? 1 : 0
+} else {
+  await writeFile(second, JSON.stringify(await snapshot(first), null, 2))
+  console.log(`Wrote ${second}`)
 }
-await writeFile(second, JSON.stringify(await snapshot(first), null, 2))
-console.log(`Wrote ${second}`)
