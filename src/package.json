@@ -34,7 +34,7 @@
     "@nuxt/eslint": "^1.15.2",
     "@playwright/test": "^1.66.1",
     "eslint": "^10.17.0",
-    "sass": "^1.108.2"
+    "sass": "^2.3.0"
   },
   "overrides": {
     "zod": "^4.6.6",
