@@ -37,7 +37,7 @@ Branch `perf/inline-icons`. No dependency changes.
 Branch `fix/visual-polish`. No dependency changes.
 
 - **Work:** a project's title and picture open its case study. Titles are smaller than the section heading.
-- **Logo:** phones and tablets show part of the large logo at the top of the homepage and main pages.
+- **Logo:** part of the large logo shows on the homepage on phones, and on the homepage and main pages on tablets.
 - **Header:** solid, with a larger contact label on phones. The phone menu underlines the current page.
 - **Lines:** doubled lines, lines between process steps and the last teal card lines are gone.
 - **Calculator:** numbers line up. When checking takes as long as the work, the prepared message says so and no longer asks to automate it.

@@ -261,6 +261,35 @@ The CSS growth is the Inter stand-ins, the touch sizes, the large-text rules and
 
 **Still to check:** WebKit in CI, a real iPhone and Android phone, the real spam check, field INP once Cloudflare has enough visits, and the manual tasks in section 4a.
 
+## 4c. Design and wording series (2026-12-30)
+
+Branches `docs/omarchy-agents` to `docs/design-system`, measured against production (`6306de7`).
+
+| Check | Result |
+|---|---|
+| Lint, generate, `npm run check` | Pass, 14 pages, 0 problems |
+| Browser tests: Chromium, Firefox, phone-size Chromium | 411 passed, 12 skipped because they don't apply to that browser, 0 failed |
+| Sideways scroll | None at 16 widths from 320 to 3440px and three landscape phones |
+| Browser text at 200% | Fits at 820 and 1440px. At 390px some pages are still wider than the screen |
+| JavaScript, compressed | 311,433 to 317,141 bytes (+1.8%), of which Buefy 3.5.0 is about 1,700 |
+| CSS, compressed | 56,467 to 57,777 bytes (+2.3%) |
+
+Lighthouse, median of three runs per page and device. Another project was using the computer, so compare the columns and don't quote the absolute numbers.
+
+| Page, phone | Performance | LCP |
+|---|---|---|
+| `/` | 100 to 100 | 1.50s to 1.50s |
+| `/services` | 100 to 100 | 1.50s to 1.50s |
+| `/services/web-development` | 99 to 99 | 1.65s to 1.65s |
+| `/work/buefy` | 97 to 97 | 2.40s to 2.48s |
+| `/work/imagine-land-works` | 98 to 97 | 2.33s to 2.40s |
+| `/contact` | 100 to 100 | 1.35s to 1.35s |
+| `/blog/buefy-migration` | 100 to 100 | 1.50s to 1.50s |
+
+Desktop performance was 100 on every page. Accessibility, Best Practices and SEO were 100 in every run. CLS was 0.003 or less.
+
+**Watch:** the two case studies load their main picture about 0.07s later on a phone. `/work/buefy` is close to the 2.5s limit.
+
 ## 5. Structured data and headers
 
 | Check | Tool | Result |
