@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: unpublished work stays out of the build (2026-12-30)
+
+Branch `fix/unpublished-work`. No page changes and no dependency changes.
+
+- **Work entries marked offline:** their text is no longer in the site's data files. Before, only the page was hidden.
+- **Check:** `npm run check` fails if any built file contains one.
+
 ## Unreleased: code cleanup (2026-12-28)
 
 Branch `refactor/remove-dead-code`. Nothing visible changes. The stylesheet every page loads is 12% smaller, because two unused Buefy colors are gone, along with dead selectors, unused tokens, stale comments and an unused font file.

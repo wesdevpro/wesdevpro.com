@@ -103,7 +103,7 @@ collections:
       - { name: dateVerified, label: Date verified, widget: boolean, required: false, default: true, hint: "Turn off when the date is a placeholder: the site then hides the date instead of showing it." }
       - { name: order, label: Order, widget: number, value_type: int, required: false, hint: "Sort key on /work. 1 comes first." }
       - { name: concept, label: Concept, widget: boolean, required: false, hint: "For work that was not delivered to a client. Shows a Concept label and keeps it off the homepage." }
-      - { name: offline, label: Offline, widget: boolean, required: false, hint: "Hides the entry on the site, but its text stays in the public repository and the site's search data. Its page returns 404 and the next build leaves it out of the sitemap. If another page still links to it, the build fails until that link is removed." }
+      - { name: offline, label: Offline, widget: boolean, required: false, hint: "Leaves the entry out of the site: its page returns 404 and no file on the site contains it. Its text stays in the public repository. If another page still links to it, the build fails until that link is removed." }
       - { name: repoUrl, label: Repository URL, widget: string, required: false }
       - { name: liveUrl, label: Live site URL, widget: string, required: false }
       - { name: coverImage, label: Cover image, widget: string, required: false, hint: "A path under /images/." }

@@ -1,20 +1,3 @@
-import { readdirSync, readFileSync } from "node:fs";
-
-// Work entries with `offline: true` in their frontmatter 404 (work/[slug].vue's
-// visiblePost guard), but @nuxtjs/sitemap's content discovery doesn't read
-// that flag. Reading it here keeps the sitemap and robots rules in step with
-// the flag, so toggling it (by hand or in the CMS) needs no config edit.
-const workDir = new URL("./content/work/", import.meta.url);
-const offlineWorkRoutes = Object.fromEntries(
-  readdirSync(workDir)
-    .filter((file) => file.endsWith(".md"))
-    .filter((file) => {
-      const frontmatter = readFileSync(new URL(file, workDir), "utf8").split(/^---\s*$/m)[1] ?? "";
-      return /^offline:\s*true\b/m.test(frontmatter);
-    })
-    .map((file) => [`/work/${file.slice(0, -3)}`, { sitemap: false, robots: false }]),
-);
-
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   modules: [
@@ -137,8 +120,6 @@ export default defineNuxtConfig({
     // `_redirects` ends with a `/* /404.html 404` catch-all, and Netlify reads
     // `_redirects` before netlify.toml, so the toml rule never ran.
     "/blog/introduction-post": { redirect: { to: "/about", statusCode: 301 }, prerender: false },
-    // Offline work entries: kept out of the sitemap and robots (see top of file).
-    ...offlineWorkRoutes,
   },
   sourcemap: {
     client: false,
