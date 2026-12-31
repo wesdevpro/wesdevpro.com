@@ -11,11 +11,17 @@ system is in the `wesdevpro-style` skill, and wording is in [BRAND_GUIDELINES.md
 | Page | `--color-base` | Warm off-white. Long text is easier to read on it than on pure white |
 | Section that needs separating | `--color-surface-2` | One step darker, used for the calculator and the footer |
 | Text | `--color-text`, `--color-text-strong`, `--color-text-muted` | Muted text keeps 4.5:1 on the darkest surface |
-| The brand's own ground | `--color-band` | The logo's navy, the same in both themes, so the logo always sits on its own color |
+| The brand's own ground | `--color-band` | The logo's navy in light and dark, so the logo sits on its own color. Purple in the purple theme |
 | Action | `--color-accent` | Teal means "you can act here". It loses that meaning if it also decorates |
 | Link | `--color-link` | Blue, so a link in a sentence isn't mistaken for a button |
 | Field outline | `--color-border-control` | 3:1 on every surface. `--color-border` is a divider and is too faint for a control |
 | Keyboard focus | `--color-focus`, `--focus-ring` | The same ring on every control |
+
+## Themes
+
+Light and dark follow the visitor's device. The purple theme is Buefy's Night, and only shows when a
+visitor picks it. It keeps the same roles in other colors: pink means "you can act here", and links are
+lavender. Share images and the logo don't change. A new color token needs a value in all three.
 
 ## Type
 
@@ -63,5 +69,5 @@ system is in the `wesdevpro-style` skill, and wording is in [BRAND_GUIDELINES.md
 
 ## Changing it
 
-Change a token before a component, check both themes at 390, 820 and 1440px, and record a new role or
+Change a token before a component, check all three themes at 390, 820 and 1440px, and record a new role or
 a retired one here.

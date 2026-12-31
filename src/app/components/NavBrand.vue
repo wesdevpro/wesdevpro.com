@@ -41,11 +41,13 @@ defineProps<{ compact?: boolean }>()
    color: #006089;
 }
 
-[data-theme="dark"] .site-brand__word {
+[data-theme="dark"] .site-brand__word,
+[data-theme="night"] .site-brand__word {
    color: var(--color-ink);
 }
 
-[data-theme="dark"] .site-brand__word--accent {
+[data-theme="dark"] .site-brand__word--accent,
+[data-theme="night"] .site-brand__word--accent {
    color: var(--color-accent);
 }
 </style>

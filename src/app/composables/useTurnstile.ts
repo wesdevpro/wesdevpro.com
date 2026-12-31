@@ -51,7 +51,7 @@ export function useTurnstile(container: Ref<HTMLElement | null>, action: string)
     widget = api()!.render(container.value, {
       sitekey,
       action,
-      theme: colorMode.value === 'dark' ? 'dark' : 'light',
+      theme: colorMode.value === 'light' ? 'light' : 'dark',
       size: 'flexible',
       // Stays hidden unless Cloudflare needs the visitor to do something.
       appearance: 'interaction-only',

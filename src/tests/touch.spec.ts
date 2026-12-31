@@ -26,8 +26,8 @@ test('the phone menu has 44px targets, even with a mouse', async ({ page, open }
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
   const header = page.getByRole('navigation', { name: 'main navigation' })
   const targets = await header.locator('.navbar-start a, .navbar-burger, .site-search-trigger, .theme-switch__option').all()
-  // Five links, the menu button, search and three theme options.
-  expect(targets).toHaveLength(10)
+  // Five links, the menu button, search and four theme options.
+  expect(targets).toHaveLength(11)
   for (const target of targets) {
     const box = (await target.boundingBox())!
     expect(box.height).toBeGreaterThanOrEqual(TARGET)
