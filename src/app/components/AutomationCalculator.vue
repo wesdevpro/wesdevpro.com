@@ -48,7 +48,7 @@
       <div class="calc__summary">
         <p v-if="shown.savedMinutes > 0" ref="summaryEl" class="calc__outcome">
           About <strong>{{ duration(shown.savedMinutes) }} a week</strong> back, or roughly
-          <strong>{{ hoursPerYear(shown.savedMinutes) }} hours a year</strong> over {{ WORKING_WEEKS }} working weeks.
+          <strong>{{ hoursPerYear(shown.savedMinutes) }} a year</strong> over {{ WORKING_WEEKS }} working weeks.
         </p>
         <p v-else ref="summaryEl" class="calc__outcome">
           With these numbers, automating this would not save time. Not every task is worth automating.
@@ -178,7 +178,8 @@ function duration(minutes: number) {
 }
 
 function hoursPerYear(minutes: number) {
-  return Math.round((minutes * WORKING_WEEKS) / 60).toLocaleString('en-US')
+  const hours = Math.round((minutes * WORKING_WEEKS) / 60)
+  return `${hours.toLocaleString('en-US')} ${hours === 1 ? 'hour' : 'hours'}`
 }
 </script>
 

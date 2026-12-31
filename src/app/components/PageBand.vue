@@ -111,4 +111,11 @@ defineProps<{ title: string; subtitle?: string }>()
     transform: translateY(-50%);
   }
 }
+
+/* Large browser text needs the whole width. */
+@media (min-width: 768px) and (max-width: 47.99em), (min-width: 1024px) and (max-width: 63.99em) {
+  .page-band__mark {
+    display: none;
+  }
+}
 </style>

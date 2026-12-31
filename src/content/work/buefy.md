@@ -40,7 +40,7 @@ Buefy was built for Vue 2, a framework that stopped getting security fixes at th
 
 The credit for the code belongs mostly to my co-maintainer, [Kikuo Emoto](https://github.com/kikuomax). He started the Vue 3 version in April 2021 and wrote nearly all of it, including the component tests and most of the conversion to TypeScript. The work happened in public, in the [buefy-next repository](https://github.com/ntohq/buefy-next).
 
-I joined in July 2023, mostly as project manager, with some development. I published the packages that developers installed, set up the tests to run on every pull request, and reviewed more than 200 pull requests. I also converted six of the components to TypeScript. Several other contributors sent fixes along the way.
+I joined in July 2023, mostly as project manager, with some development. I published the packages that developers installed, set up the tests to run on every pull request, and reviewed [more than 200 pull requests](https://github.com/ntohq/buefy-next/pulls?q=is%3Apr+reviewed-by%3Awesdevpro+-author%3Awesdevpro). I also converted six of the components to TypeScript. Several other contributors sent fixes along the way.
 
 The components kept their old structure, and the way developers use them stayed as close to the Vue 2 version as possible. A team upgrading its application had less of its own code to change.
 

@@ -37,7 +37,7 @@ import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
 .home-hero .home-hero__title {
   max-width: 12ch;
   margin-bottom: var(--space-md);
-  font-size: clamp(2.3rem, 1.5rem + 3vw, 4rem);
+  font-size: min(clamp(2.3rem, 1.5rem + 3vw, 4rem), 11.5vw); /* the vw cap keeps words whole with large browser text */
   line-height: 1.06;
   color: var(--color-on-band);
 }
@@ -106,6 +106,13 @@ import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
 @media (min-width: 1216px) {
   .home-hero__mark img {
     left: 6%;
+  }
+}
+
+/* Large browser text needs the whole width. */
+@media (min-width: 768px) and (max-width: 47.99em), (min-width: 1024px) and (max-width: 63.99em) {
+  .home-hero__mark {
+    display: none;
   }
 }
 </style>

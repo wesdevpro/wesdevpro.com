@@ -7,7 +7,7 @@ whoFor: "For businesses with no website yet, one that is slow or hard to update,
 includes:
   - "Design and build of the full site, with every page checked on phones and desktops"
   - "A contact form that reaches your inbox"
-  - "Page titles, descriptions, structured data, a sitemap, and local business details for search engines"
+  - "The details search engines read, such as page titles, descriptions, and your business name and location"
   - "Accessible pages, tested with a keyboard"
   - "A walkthrough of routine updates, plus the source code and accounts listed in the scope"
 excludes:
@@ -18,7 +18,7 @@ faq:
   - question: "Do you use a website builder or write custom code?"
     answer: "It depends on what you need to do after launch. If you want to edit pages often, a content management system may suit you. If the site changes rarely and speed matters most, a lighter custom site is better. You hear the tradeoff before we pick."
   - question: "Will my new site help me show up in search?"
-    answer: "The build covers the parts a developer controls: fast pages, a logical heading structure, titles and descriptions, structured data, and a sitemap. Rankings also depend on your content, your reviews, and time, so I won't promise you one."
+    answer: "The build covers the parts a developer controls: fast pages, a logical heading structure, titles and descriptions, and the behind-the-scenes details search engines read. Rankings also depend on your content, your reviews, and time, so I won't promise you one."
 relatedWork:
   - /work/imagine-land-works
 order: 3

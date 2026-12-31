@@ -31,3 +31,18 @@ test('"/" types a slash inside a field', async ({ page, open }) => {
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('/')
   await expect(page.getByRole('dialog')).toBeHidden()
 })
+
+for (const [word, title] of [
+  ['maintenance', 'Custom Software, Integrations, and Websites'],
+  ['invoice', 'Custom Software'],
+  ['spreadsheet', 'Custom Software'],
+  ['how much', 'Web Development'],
+]) {
+  test(`searching "${word}" finds the page that answers it @chromium`, async ({ page, open }) => {
+    await open('/')
+    await page.keyboard.press('/')
+    const search = page.getByRole('dialog', { name: 'Search the Site' })
+    await search.getByRole('combobox').fill(word)
+    await expect(search.getByRole('option').filter({ hasText: title }).first()).toBeVisible()
+  })
+}

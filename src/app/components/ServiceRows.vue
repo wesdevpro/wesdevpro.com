@@ -3,7 +3,8 @@
     <li v-for="service in services" :key="service.path">
       <h2 class="service-row__title"><NuxtLink :to="service.path">{{ service.title }}</NuxtLink></h2>
       <div>
-        <p>{{ service.whoFor || service.summary }}</p>
+        <p v-if="service.summary">{{ service.summary }}</p>
+        <p v-if="service.whoFor" class="service-row__for">{{ service.whoFor }}</p>
         <p v-if="service.startingPrice">Starting at {{ service.startingPrice }}</p>
       </div>
     </li>
@@ -31,6 +32,10 @@ defineProps<{
 p {
   max-width: var(--measure-prose);
   margin-bottom: var(--space-2xs);
+}
+
+.service-row__for {
+  color: var(--color-text-muted);
 }
 
 /* The same four and eight columns as the split sections below it. */

@@ -2,7 +2,7 @@
   <div>
     <PageBand
       title="Client Work and Case Studies"
-      subtitle="A client website, and the open source library I maintain. Each page says what I did and who else worked on it."
+      subtitle="A client website, and the open source library I maintain. Each page says what I did."
     />
 
     <section class="section" aria-label="Projects">

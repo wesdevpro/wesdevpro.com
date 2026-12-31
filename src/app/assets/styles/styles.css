@@ -250,8 +250,14 @@ pre:focus-visible,
    main's 2rem side padding, which phones don't have. */
 @media (min-width: 769px) {
   .bleed {
-    margin-inline: -2rem;
-    padding-inline: 5rem; /* main's 2rem + .section's 3rem */
+    margin-inline: -32px; /* Bulma sets it in px, so it doesn't grow with large text */
+    padding-inline: calc(32px + 1.5rem); /* main's + .section's */
+  }
+}
+
+@media (min-width: 1024px) {
+  .bleed {
+    padding-inline: calc(32px + 3rem); /* .section's padding grows */
   }
 }
 
