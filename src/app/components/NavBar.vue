@@ -92,7 +92,7 @@ const sectionAttrs = (section: string) =>
 /* Pushes the touch CTA to the right, next to the burger. */
 .site-navbar__cta-item--touch {
   margin-left: auto;
-  padding-right: 0;
+  padding-inline: 0.5rem 0;
 }
 
 .site-navbar__cta-short {

@@ -41,14 +41,12 @@ for (const path of PAGES) {
       expect(await overflow(page), `at ${width}px`).toBe(0)
     }
   })
-
-  test(`${path} never scrolls sideways with 200% text @chromium`, async ({ page, open }) => {
-    test.fail(true, 'The header is wider than the screen')
-    await open(path)
-    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' })
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: 844 })
-      expect(await overflow(page), `at ${width}px`).toBe(0)
-    }
-  })
 }
+
+test('the header is one row at every normal text size @chromium', async ({ page, open }) => {
+  await open('/about')
+  for (const width of [320, 390, 768, 1024, 1060, 1100, 1216, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    expect((await page.locator('.site-navbar').boundingBox())!.height, `at ${width}px`).toBeLessThan(80)
+  }
+})

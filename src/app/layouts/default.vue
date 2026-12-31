@@ -12,7 +12,7 @@
 <style scoped>
 .skip-link {
   position: absolute;
-  top: -3rem;
+  top: -6rem;
   left: var(--space-md);
   /* Above the sticky navbar (z-index 100). */
   z-index: 110;

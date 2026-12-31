@@ -354,6 +354,9 @@
   --focus-ring: 2px solid var(--color-focus);
   --focus-offset: 2px;
 
+  /* --- Touch ---------------------------------------------- */
+  --touch-target: 2.75rem;       /* 44px */
+
   /* --- Motion (precise, not bouncy) ----------------------- */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 140ms;

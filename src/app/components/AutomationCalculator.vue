@@ -331,11 +331,6 @@ function hoursPerYear(minutes: number) {
   font-weight: var(--weight-semibold);
 }
 
-.calc__next .button {
-  max-width: 100%;
-  height: auto;
-  white-space: normal;
-}
 
 @media (max-width: 900px) {
   .calc {

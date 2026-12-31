@@ -677,6 +677,121 @@ h2.section-header__title {
 
 }
 
+/* ---- Touch sizes ----
+   The menu gets them at every width that collapses it. Everything else gets
+   them only when the main pointer is a finger, so a mouse keeps the compact
+   layout, on touchscreen laptops too. Links inside sentences, breadcrumbs and
+   the copy buttons beside headings stay as they are. */
+@media (max-width: 1023px) {
+  .site-navbar .navbar-item.is-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  .site-navbar .navbar-burger {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}
+
+@media (pointer: coarse) {
+  .button,
+  .taginput .taginput-container.input,
+  .input:not(.taginput-container .input),
+  .select select,
+  .select:not(.is-multiple) {
+    min-height: var(--touch-target);
+  }
+
+  .site-navbar .navbar-item.is-nav-link {
+    min-height: var(--touch-target);
+  }
+
+  .detail-page__more-link,
+  .work-item__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+
+  /* A link on a line of its own. Padding on inline text enlarges what answers
+     a tap without moving the lines around it. */
+  .home-about__link a,
+  .home-principles__more a,
+  .home-services__title a,
+  .service-row__title a,
+  .service-body__aside p > a:only-child,
+  .services-page__prose p > a:only-child,
+  .post-entry__title a,
+  .post-layout__service a,
+  .case__end p > a:only-child,
+  .case__facts a,
+  .calc__next a:not(.button),
+  .contact-send-error p > a:only-child {
+    padding-block: 0.75rem;
+  }
+}
+
+/* ---- Large text ----
+   With text at 200% the header would be wider than the screen. On phones its
+   parts stop growing with the screen's width; on wide screens it wraps. */
+.button {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+}
+
+@media (max-width: 1023px) {
+  .site-navbar .navbar-item {
+    padding-inline: min(0.75rem, 3.2vw);
+  }
+
+  .site-navbar .site-brand__word {
+    font-size: min(1.2rem, 5.6vw);
+  }
+
+  .site-navbar .site-brand__mark {
+    height: min(1.9rem, 8.5vw);
+  }
+
+  .site-navbar .site-navbar__cta.button {
+    padding-inline: min(1em, 3.2vw);
+    font-size: min(0.75rem, max(12px, 3.4vw));
+  }
+
+  .site-navbar .site-navbar__cta-item--touch {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .site-navbar .navbar-burger {
+    width: min(var(--touch-target), 12vw);
+    min-width: 0;
+    margin-inline-end: 0;
+  }
+}
+
+/* With large text on a phone, the contact button needs the name's room. The
+   mark stays, and a screen reader still gets the name. */
+@media (max-width: 19.99em) {
+  .site-navbar .site-brand__word {
+    display: none;
+  }
+}
+
+/* The em size is the visitor's own text setting. At the usual setting the
+   header fits from 1024px and must stay on one line. */
+@media (min-width: 1216px), (min-width: 1024px) and (max-width: 63.99em) {
+  .site-navbar__inner,
+  .site-navbar .navbar-menu,
+  .site-navbar .navbar-start,
+  .site-navbar .navbar-end {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+  }
+}
+
 @media print {
   body {
     background: white !important;

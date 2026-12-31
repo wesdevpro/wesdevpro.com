@@ -221,4 +221,10 @@ function reset() {
     transition: none;
   }
 }
+
+@media (pointer: coarse) {
+  .fit-guide__back {
+    min-height: var(--touch-target);
+  }
+}
 </style>

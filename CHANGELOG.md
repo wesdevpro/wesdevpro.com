@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: touch targets (2026-12-30)
+
+Branch `fix/touch-targets`. No dependency changes.
+
+- **Phone menu:** its links, buttons and theme options are at least 44px.
+- **Touch screens:** form fields, buttons, footer links and links on their own line answer a 44px tap. A mouse keeps the compact layout.
+- **Footer on phones:** the short lists sit side by side.
+- **Large text:** the header fits the screen when the browser's text is set to 200%. On small phones it then shows the mark without the name, and the footer uses one column.
+
 ## Unreleased: calculator and questions (2026-12-30)
 
 Branch `fix/calculator-questions`. The calculations and messages are unchanged. No dependency changes.

@@ -376,4 +376,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
     transition: none;
   }
 }
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .site-search-trigger {
+    min-height: var(--touch-target);
+  }
+}
+
+@media (pointer: coarse) {
+  .site-search__close {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+}
 </style>

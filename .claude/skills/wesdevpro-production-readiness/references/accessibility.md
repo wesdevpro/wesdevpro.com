@@ -18,6 +18,7 @@ quietly break.
 | One `<h1>` per page, headings in order, sections labelled via `SectionHeader`'s `title-id` | every page | A decorative heading level chosen for size |
 | Every `<img>` has `alt`; decorative ones `alt=""`; figures have a separate caption | `MediaFrame.vue`, `CaseFigure.vue` | Alt text copied from the caption |
 | All motion is off under `prefers-reduced-motion`, including Bulma's own (`--bulma-duration`) | `styles.css` and each animated component | A new transition without the media query |
+| Important touch targets are 44px (`--touch-target`): the phone menu always, everything else under `pointer: coarse`. Links in sentences, breadcrumbs and heading copy buttons are exempt | `styles.css`, `tests/touch.spec.ts` | A new control sized only for a mouse |
 | Theme choice is user-controlled and both themes pass contrast | `ThemeToggle.vue`, `tokens.css` | A color added to one theme block only |
 
 ## Checks a tool cannot do

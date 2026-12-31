@@ -124,4 +124,26 @@ function onKeydown(event: KeyboardEvent) {
     display: none;
   }
 }
+
+@media (max-width: 1023px) {
+  .theme-switch__option {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+}
+
+/* The desktop header has no room for bigger buttons, so only the area that
+   answers a tap grows. */
+@media (min-width: 1024px) and (pointer: coarse) {
+  .theme-switch__option {
+    position: relative;
+  }
+
+  .theme-switch__option::after {
+    content: "";
+    position: absolute;
+    inset-block: calc((2rem - var(--touch-target)) / 2);
+    inset-inline: 0;
+  }
+}
 </style>
