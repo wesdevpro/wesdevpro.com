@@ -1,5 +1,18 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { defineContentConfig, defineCollection } from "@nuxt/content";
 import { z } from "zod";
+
+// Work entries with `offline: true` stay out of the collection. Nuxt Content
+// publishes every entry of a collection, with its full text, in
+// /__nuxt_content/<collection>/sql_dump.txt, so hiding one in a page isn't enough.
+const workDir = new URL("./content/work/", import.meta.url);
+const offlineWork = readdirSync(workDir)
+  .filter((file) => file.endsWith(".md"))
+  .filter((file) => {
+    const frontmatter = readFileSync(new URL(file, workDir), "utf8").split(/^---\s*$/m)[1] ?? "";
+    return /^offline:\s*true\b/m.test(frontmatter);
+  })
+  .map((file) => `work/${file}`);
 
 export default defineContentConfig({
   collections: {
@@ -29,7 +42,7 @@ export default defineContentConfig({
       }),
     }),
     work: defineCollection({
-      source: "work/*.md",
+      source: { include: "work/*.md", exclude: offlineWork },
       type: "page",
       schema: z.object({
         name: z.string(),
@@ -42,7 +55,7 @@ export default defineContentConfig({
         dateVerified: z.boolean().optional(), // set false when `date` is a known placeholder — render code hides the date instead of showing an unverified value; omitted/true = render normally
         order: z.number().optional(), // explicit sort key: 1 = Imagine Land Works, 2 = Buefy, 3 = BlueBird Theatre
         concept: z.boolean().optional(), // drives the "Concept" label on the card + case-study page for non-delivered work
-        offline: z.boolean().optional(), // set true to pull an entry out of display entirely (Work index + its own case-study page 404s) without deleting the content — e.g. a concept build that isn't actually live/finished yet
+        offline: z.boolean().optional(), // set true to leave an entry out of the build (its page 404s) without deleting the content — e.g. a concept build that isn't actually live/finished yet
         repoUrl: z.string().optional(), // client work may have no public repo
         liveUrl: z.string().optional(), // the deployed site, if it's public — surfaced as a clear link, not buried in body prose
         coverImage: z.string().optional(),

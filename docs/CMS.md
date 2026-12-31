@@ -58,9 +58,9 @@ chose.
 - **concept**: adds the Concept label and keeps the entry off the homepage
   (`HomeWork.vue`).
 - **offline**: hides the entry everywhere, and its page returns 404
-  (`useContent.ts`). The build reads the flag and leaves offline entries out
-  of the sitemap and robots rules (`nuxt.config.ts`), so no config edit is
-  needed. If another page still links to the entry, `npm run generate` fails
+  (`content.config.ts`). The build leaves offline entries out of the site's
+  data files and sitemap too, and `npm run check` fails if one gets in. The
+  text is still in the public repository. If another page still links to the entry, `npm run generate` fails
   on the dead link until that link is removed; the deploy preview shows it.
 - **stat**: one real, measured figure. Always fill in `asOf` and `source`.
 

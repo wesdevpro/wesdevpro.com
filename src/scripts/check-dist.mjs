@@ -8,8 +8,9 @@
 // Exits 1 and lists every failure if any page breaks a rule.
 
 import { readdir, readFile } from 'node:fs/promises'
-import { join, relative, sep } from 'node:path'
+import { basename, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 
 const root = fileURLToPath(new URL('../dist', import.meta.url))
 
@@ -134,6 +135,33 @@ for (const file of files.sort()) {
   } else {
     console.log(`ok   ${page}`)
   }
+}
+
+// Work entries marked `offline: true` must not reach a visitor in any file,
+// including the content dumps, which are gzipped and base64 encoded.
+const workDir = fileURLToPath(new URL('../content/work', import.meta.url))
+const offlinePaths = []
+for (const file of await readdir(workDir)) {
+  const frontmatter = (await readFile(join(workDir, file), 'utf-8')).split(/^---\s*$/m)[1] ?? ''
+  if (/^offline:\s*true\b/m.test(frontmatter)) offlinePaths.push(`/work/${basename(file, '.md')}`)
+}
+let dumps = 0
+for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile() || !/\.(?:html|json|txt|xml|js)$|^_(?:headers|redirects)$/.test(entry.name)) continue
+  const file = join(entry.parentPath, entry.name)
+  let text = await readFile(file, 'utf-8')
+  if (entry.name === 'sql_dump.txt') {
+    text = gunzipSync(Buffer.from(text, 'base64')).toString()
+    dumps++
+  }
+  for (const path of offlinePaths.filter((path) => text.includes(path))) {
+    failures++
+    console.log(`FAIL ${relative(root, file)}\n  - contains the unpublished work entry ${path}`)
+  }
+}
+if (!dumps) {
+  failures++
+  console.log('FAIL no content dump found, so unpublished work entries could not be checked')
 }
 
 console.log(`\n${files.length} pages checked, ${failures} problem${failures === 1 ? '' : 's'}.`)
