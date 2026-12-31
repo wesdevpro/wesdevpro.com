@@ -139,6 +139,9 @@ test.describe('phone menu', () => {
     await openMenu(page)
     await menuLink(page, 'Work').focus()
     await page.setViewportSize({ width: 1280, height: 800 })
+    // The desktop layout hides the button, so find it without its role. Going
+    // back before the browser draws the wide page would skip the change.
+    await expect(page.locator('.navbar-burger')).toHaveAttribute('aria-expanded', 'false')
     await expect(menuLink(page, 'Work')).toBeFocused()
     await page.setViewportSize({ width: 390, height: 844 })
     await expectClosed(page)

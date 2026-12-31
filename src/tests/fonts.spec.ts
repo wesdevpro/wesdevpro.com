@@ -1,7 +1,12 @@
 import { expect, test } from './support/fixtures'
 
 // Linux rounds letter widths to whole pixels, which phones and most laptops don't.
-test.use({ launchOptions: { args: ['--font-render-hinting=none'] } })
+// The option is Chromium's own: WebKit doesn't start with it.
+test.use({
+  launchOptions: async ({ browserName }, use) => {
+    await use(browserName === 'chromium' ? { args: ['--font-render-hinting=none'] } : {})
+  },
+})
 
 // Text first shows in a font the device has. The stand-ins in tokens.css match
 // Inter's size, so the lines stay where they are when it arrives.
