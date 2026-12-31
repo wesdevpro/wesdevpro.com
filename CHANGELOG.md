@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: purple theme (2026-12-31)
+
+Branch `feat/night-theme`. No dependency changes.
+
+- **Theme switch:** a fourth choice, a dark purple theme based on Buefy's Night. Light and dark are unchanged, and nobody sees purple unless they pick it.
+
 ## Unreleased: content manager login (2026-12-31)
 
 Branch `feat/finish-cms`. No page changes and no dependency changes.

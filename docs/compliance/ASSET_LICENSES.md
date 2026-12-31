@@ -29,7 +29,7 @@ All are self-hosted in `src/public/fonts/`, with licenses in `src/public/fonts/l
 | Inconsolata | SIL OFL 1.1 | Yes | Same | OK |
 | Font Awesome Free 7 webfonts (`fa-*.woff2`) | SIL OFL 1.1 (fonts); MIT (CSS) | Yes | Same | **Fixed 2026-12-07** (license file added) |
 
-The CC BY 4.0 part of the Font Awesome Free license covers the eight icons drawn in `SiteIcon.vue`. `/third-party-notices.txt` credits them and links the license.
+The CC BY 4.0 part of the Font Awesome Free license covers the nine icons drawn in `SiteIcon.vue`. `/third-party-notices.txt` credits them and links the license.
 
 ## Code and dependencies
 

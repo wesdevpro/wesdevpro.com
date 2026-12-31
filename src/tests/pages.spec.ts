@@ -34,6 +34,13 @@ for (const path of PAGES) {
     })
   }
 
+  test(`${path} passes axe in the purple theme @chromium`, async ({ page, open }) => {
+    await page.addInitScript(() => localStorage.setItem('nuxt-color-mode', 'night'))
+    await open(path)
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'night')
+    expect(await accessibilityProblems(page)).toEqual([])
+  })
+
   test(`${path} never scrolls sideways @chromium`, async ({ page, open }) => {
     await open(path)
     for (const [width, height] of SCREENS) {

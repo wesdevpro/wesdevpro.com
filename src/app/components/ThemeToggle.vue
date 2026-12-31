@@ -26,7 +26,7 @@
 <script setup lang="ts">
 import type { IconName } from './SiteIcon.vue'
 
-type Preference = 'light' | 'dark' | 'system'
+type Preference = 'light' | 'dark' | 'night' | 'system'
 
 const colorMode = useColorMode()
 const mounted = ref(false)
@@ -37,6 +37,7 @@ onMounted(() => {
 const options: { value: Preference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Light theme', icon: 'sun' },
   { value: 'dark', label: 'Dark theme', icon: 'moon' },
+  { value: 'night', label: 'Purple theme', icon: 'star' },
   { value: 'system', label: 'Match system theme', icon: 'circle-half-stroke' },
 ]
 
@@ -129,6 +130,13 @@ function onKeydown(event: KeyboardEvent) {
   .theme-switch__option {
     width: var(--touch-target);
     height: var(--touch-target);
+  }
+}
+
+/* The narrowest desktop header has no room for four full-width buttons. */
+@media (min-width: 1024px) and (max-width: 1215px) {
+  .theme-switch__option {
+    width: 1.625rem;
   }
 }
 
