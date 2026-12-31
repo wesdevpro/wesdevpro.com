@@ -21,7 +21,7 @@ Single Nuxt app rooted at `src/` (all commands run with `src/` as the working di
 - **Modules**: `@nuxt/eslint`, `@nuxt/content`, `@nuxtjs/color-mode`, `@nuxtjs/robots`, `@nuxtjs/sitemap`.
 - **Rendering/hosting**: Fully static (`nuxt generate`), deployed to Netlify free tier via `nitro.preset: "netlify-static"` (see `netlify.toml` and the preset comment in `src/nuxt.config.ts`). **No Netlify Functions, no live Node server in production.** Anything that assumes a request-time backend (auth, sessions, cookies, form POST handlers, per-request personalization) is out of scope unless the hosting model changes — confirm with Wesley before adding one.
 - **Lint**: ESLint `^10.2.0` via `@nuxt/eslint`'s flat config, generated into `src/.nuxt/eslint.config.mjs` and re-exported from `src/eslint.config.mjs`. Don't hand-edit the generated file; add custom rules in `src/eslint.config.mjs`.
-- **CI**: `.github/workflows/build-test.yml` runs `npm ci`, `npm run lint`, `npm run build`, `npm run generate` and `npm run check` from `src/` on push/PR to `main`.
+- **CI**: `.github/workflows/build-test.yml` runs `npm ci`, `npm run lint`, `npm run build`, `npm run generate` and `npm run check` from `src/` on push/PR to `main`. A second job runs the browser tests in Chromium, Firefox and WebKit.
 
 ## Repository Layout (Key Paths)
 

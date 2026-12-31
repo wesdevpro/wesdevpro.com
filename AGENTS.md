@@ -30,7 +30,8 @@ a generated template, in code, design or copy, is a defect here.
 
 ## Commands
 
-Run from `src/`. There is no unit test suite; the gates are lint, generate and check.
+Run from `src/`. There are no unit tests; the gates are lint, generate, check and
+the browser tests.
 
 - `npm run dev`: dev server. It does not compile Sass.
 - `npm run build:bulma`: compile `app/assets/sass/buefy.scss` to the committed `buefy.css`.
@@ -39,9 +40,15 @@ Run from `src/`. There is no unit test suite; the gates are lint, generate and c
 - `npm run generate`: the static build Netlify deploys, written to `dist/`.
 - `npm run check`: checks the HTML in `dist/` (meta, headings, alt text, em dashes,
   third-party hosts). Run `generate` first or it checks stale output.
+- `npm run test:build`, then `npm run test:e2e -- --project=chromium`: browser tests
+  (Playwright and axe, in `tests/`). The test build's contact form posts to this computer,
+  and the tests block every other outside request. Run `generate` again before `check`.
+- `node scripts/snapshot-dist.mjs`: compares titles, links, structured data and sizes between
+  two builds. Usage is in the file.
 - `npm run check:preview -- <url>`: headers, redirects and caching on a deployed copy.
 
-CI (Node 26) runs lint, build, generate and check on pushes and PRs to `main`.
+CI (Node 26) runs lint, build, generate, check and the browser tests (Chromium, Firefox and
+WebKit) on pushes and PRs to `main`.
 
 ## Architecture
 

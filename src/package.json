@@ -14,7 +14,9 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "check": "node scripts/check-dist.mjs",
-    "check:preview": "node scripts/check-preview.mjs"
+    "check:preview": "node scripts/check-preview.mjs",
+    "test:build": "NUXT_PUBLIC_CONTACT_ENDPOINT=http://127.0.0.1:4173/__contact NUXT_PUBLIC_CF_BEACON_TOKEN= nuxt generate",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@nuxt/content": "^3.17.0",
@@ -27,8 +29,10 @@
     "vue-router": "^5.7.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "@nuxt/eslint": "^1.15.2",
+    "@playwright/test": "^1.66.1",
     "eslint": "^10.17.0",
     "sass": "^1.108.2"
   },

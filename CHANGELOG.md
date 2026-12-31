@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: browser tests (2026-12-30)
+
+Branch `test/browser-tests`. Nothing visible changes. Adds `@playwright/test` and `@axe-core/playwright` for development only.
+
+- **Tests:** every page, search and the contact form are checked in Chromium, Firefox and WebKit. The tests can't send a real message.
+- **Known problem:** the header is wider than the screen when text is set to 200%.
+
 ## Unreleased: unpublished work stays out of the build (2026-12-30)
 
 Branch `fix/unpublished-work`. No page changes and no dependency changes.

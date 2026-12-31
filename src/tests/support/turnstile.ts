@@ -1,0 +1,97 @@
+import type { Page, Route } from '@playwright/test'
+
+/** What the spam check does when the form starts it. */
+export type TurnstileMode = 'pass' | 'wait' | 'blocked' | 'hanging' | 'empty'
+
+type TurnstileCallback =
+  | 'callback'
+  | 'expired-callback'
+  | 'error-callback'
+  | 'timeout-callback'
+  | 'before-interactive-callback'
+  | 'after-interactive-callback'
+
+export interface TurnstileCounts { renders: number; resets: number; removes: number }
+
+// Stands in for Cloudflare's script, with the documented functions only.
+// `wait` leaves every widget unanswered until a test calls `fire`.
+const SCRIPT = `
+(() => {
+  const widgets = new Map()
+  const counts = { renders: 0, resets: 0, removes: 0 }
+  let tokens = 0
+  const state = window.__turnstile = {
+    counts,
+    passes: PASSES,
+    fire(name, id) {
+      const [last] = [...widgets.keys()].slice(-1)
+      const widget = widgets.get(id ?? last)
+      return widget?.[name]?.(name === 'callback' ? 'test-token-' + ++tokens : undefined)
+    },
+  }
+  const answer = (id) => { if (state.passes) setTimeout(() => state.fire('callback', id)) }
+  window.turnstile = {
+    render(element, options) {
+      const id = 'widget-' + ++counts.renders
+      element.append(document.createElement('div'))
+      widgets.set(id, options)
+      answer(id)
+      return id
+    },
+    reset(id) { counts.resets++; answer(id) },
+    remove(id) { counts.removes++; widgets.delete(id) },
+  }
+})()
+`
+
+export class FakeTurnstile {
+  mode: TurnstileMode = 'pass'
+  /** How many times the page asked for the script. */
+  scriptLoads = 0
+  private held: Route[] = []
+
+  constructor(private page: Page) {}
+
+  async handle(route: Route) {
+    this.scriptLoads++
+    if (this.mode === 'blocked') return route.abort('blockedbyclient')
+    if (this.mode === 'hanging') {
+      this.held.push(route)
+      return
+    }
+    await this.answer(route)
+  }
+
+  private answer(route: Route) {
+    const body = this.mode === 'empty' ? '' : SCRIPT.replace('PASSES', String(this.mode === 'pass'))
+    return route.fulfill({ contentType: 'text/javascript', body })
+  }
+
+  /** Lets a hanging script arrive after all. */
+  async release(mode: TurnstileMode = 'pass') {
+    this.mode = mode
+    await Promise.all(this.held.splice(0).map((route) => this.answer(route)))
+  }
+
+  /** Calls one of the page's callbacks, as Cloudflare would. */
+  fire(name: TurnstileCallback) {
+    return this.page.evaluate((callback) => {
+      const fake = (window as unknown as { __turnstile: { fire: (name: string) => void } }).__turnstile
+      fake.fire(callback)
+    }, name)
+  }
+
+  /** From now on, every new or reset widget passes. */
+  passFromNowOn() {
+    this.mode = 'pass'
+    return this.page.evaluate(() => {
+      const fake = (window as unknown as { __turnstile?: { passes: boolean } }).__turnstile
+      if (fake) fake.passes = true
+    })
+  }
+
+  counts() {
+    return this.page.evaluate(() =>
+      (window as unknown as { __turnstile: { counts: TurnstileCounts } }).__turnstile.counts)
+  }
+}

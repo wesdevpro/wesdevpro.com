@@ -1,0 +1,33 @@
+import { expect, test } from './support/fixtures'
+
+test('the keyboard opens search, finds a page and goes there', async ({ page, open }) => {
+  await open('/about')
+  await page.keyboard.press('/')
+  const search = page.getByRole('dialog', { name: 'Search the Site' })
+  const input = search.getByRole('combobox')
+  await expect(input).toBeFocused()
+  await input.fill('imagine')
+  await expect(search.getByRole('option').first()).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(search).toBeHidden()
+  await expect(page).toHaveURL('/work/imagine-land-works')
+})
+
+test('Ctrl+K opens search and Escape closes it', async ({ page, open }) => {
+  await open('/')
+  await page.keyboard.press('Control+k')
+  const search = page.getByRole('dialog', { name: 'Search the Site' })
+  await expect(search).toBeVisible()
+  await search.getByRole('combobox').fill('zzzz')
+  await expect(search.getByText('Nothing matches')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(search).toBeHidden()
+})
+
+test('"/" types a slash inside a field', async ({ page, open }) => {
+  await open('/contact')
+  await page.getByLabel('Name', { exact: true }).focus()
+  await page.keyboard.press('/')
+  await expect(page.getByLabel('Name', { exact: true })).toHaveValue('/')
+  await expect(page.getByRole('dialog')).toBeHidden()
+})

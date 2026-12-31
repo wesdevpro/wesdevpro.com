@@ -135,3 +135,7 @@ web_modules/
 *.report.html
 *.report.json
 *lighthouse.*/
+
+# Browser test output
+playwright-report/
+test-results/
