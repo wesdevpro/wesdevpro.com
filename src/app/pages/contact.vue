@@ -235,7 +235,6 @@ const submitEl = ref<HTMLButtonElement | null>(null)
 const errorEl = ref<HTMLElement | null>(null)
 const captcha = useTurnstile(captchaEl, 'contact')
 const { isChallenging } = captcha
-const starter = useContactStarter()
 
 /** The added addresses plus whatever is still in the field. */
 const emails = computed(() => [...new Set([...form.emails, form.email.trim()])].filter(Boolean))
@@ -294,8 +293,8 @@ onMounted(() => {
   }
 
   // The calculator leaves a sentence with the visitor's own numbers.
-  if (starter.value && !form.needs.trim()) form.needs = `${starter.value}\n\n`
-  starter.value = ''
+  const starter = takeContactStarter()
+  if (starter && !form.needs.trim()) form.needs = `${starter}\n\n`
 
   // The Project Fit Guide links here with ?need=<key>. Start the message
   // with the matching sentence, which the visitor can edit or delete. Never

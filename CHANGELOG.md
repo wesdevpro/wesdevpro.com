@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: calculator and questions (2026-12-30)
+
+Branch `fix/calculator-questions`. The calculations and messages are unchanged. No dependency changes.
+
+- **Calculator:** clearing a number no longer collapses the panel or shows an error while typing. Old numbers disappear until all three are filled in. Screen readers hear one finished result, not every keystroke.
+- **Calculator message:** it goes only to the page its link opens, so it can't appear in a later message.
+- **Find the Right Service:** the next question appears at once and takes the keyboard focus. A double-click answers one question.
+
 ## Unreleased: contact form (2026-12-30)
 
 Branch `fix/contact-reliability`. The Worker and the request it receives are unchanged. No dependency changes.

@@ -11,56 +11,54 @@
         </div>
 
         <div class="column is-7">
-          <div class="fit-guide__panel">
-            <Transition name="fit-step" mode="out-in" @after-enter="onStepEntered">
-              <!-- Step 1. Each option is a real link to the matching service
-                   page, so it still works before JavaScript loads. -->
-              <div v-if="step === 1" key="step-1" class="fit-step">
-                <p class="fit-step__count">Question 1 of 2</p>
-                <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">What do you need help with?</h3>
-                <ul class="fit-options">
-                  <li v-for="option in PROJECT_FIT_PATHS" :key="option.key">
-                    <a
-                      :href="option.service ? `/services/${option.service}` : '/contact'"
-                      class="fit-option"
-                      @click.prevent="choosePath(option)"
-                    >
-                      {{ option.label }}
-                    </a>
-                  </li>
-                </ul>
-              </div>
+          <div class="fit-guide__panel" @mousedown.capture="ignoreDoubleClick" @click.capture="ignoreDoubleClick">
+            <!-- Step 1. Each option is a real link to the matching service
+                 page, so it still works before JavaScript loads. -->
+            <div v-if="step === 1" key="step-1" class="fit-step">
+              <p class="fit-step__count">Question 1 of 2</p>
+              <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">What do you need help with?</h3>
+              <ul class="fit-options">
+                <li v-for="option in PROJECT_FIT_PATHS" :key="option.key">
+                  <a
+                    :href="option.service ? `/services/${option.service}` : '/contact'"
+                    class="fit-option"
+                    @click.exact.prevent="choosePath(option)"
+                  >
+                    {{ option.label }}
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-              <div v-else-if="step === 2 && path" key="step-2" class="fit-step">
-                <p class="fit-step__count">Question 2 of 2</p>
-                <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">{{ path.question }}</h3>
-                <ul class="fit-options">
-                  <li v-for="choice in path.needs" :key="choice.key">
-                    <button type="button" class="fit-option" @click="chooseNeed(choice)">
-                      {{ choice.label }}
-                    </button>
-                  </li>
-                </ul>
-                <button type="button" class="fit-guide__back" @click="reset">Back</button>
-              </div>
+            <div v-else-if="step === 2 && path" key="step-2" class="fit-step">
+              <p class="fit-step__count">Question 2 of 2</p>
+              <h3 ref="headingEl" class="title is-5 fit-step__question" tabindex="-1">{{ path.question }}</h3>
+              <ul class="fit-options">
+                <li v-for="choice in path.needs" :key="choice.key">
+                  <button type="button" class="fit-option" @click="chooseNeed(choice)">
+                    {{ choice.label }}
+                  </button>
+                </li>
+              </ul>
+              <button type="button" class="fit-guide__back" @click="reset">Back</button>
+            </div>
 
-              <div v-else-if="step === 3 && path" key="step-3" class="fit-step fit-result">
-                <p v-if="service" class="fit-step__count">Suggested service</p>
-                <h3 ref="headingEl" class="title is-4 fit-step__question" tabindex="-1">
-                  {{ service ? service.title : 'Tell Me About It' }}
-                </h3>
-                <p class="fit-result__why">{{ path.why }}</p>
-                <p v-if="need" class="fit-result__starter">
-                  <span class="fit-step__count">Your message will start with</span>
-                  <q>{{ need.starter }}</q>
-                </p>
-                <div class="fit-result__actions">
-                  <NuxtLink :to="contactLink" class="button is-primary">Discuss Your Project</NuxtLink>
-                  <NuxtLink v-if="service" :to="service.path" class="button is-light">Read About {{ service.title }}</NuxtLink>
-                </div>
-                <button type="button" class="fit-guide__back" @click="reset">Start Over</button>
+            <div v-else-if="step === 3 && path" key="step-3" class="fit-step fit-result">
+              <p v-if="service" class="fit-step__count">Suggested service</p>
+              <h3 ref="headingEl" class="title is-4 fit-step__question" tabindex="-1">
+                {{ service ? service.title : 'Tell Me About It' }}
+              </h3>
+              <p class="fit-result__why">{{ path.why }}</p>
+              <p v-if="need" class="fit-result__starter">
+                <span class="fit-step__count">Your message will start with</span>
+                <q>{{ need.starter }}</q>
+              </p>
+              <div class="fit-result__actions">
+                <NuxtLink :to="contactLink" class="button is-primary">Discuss Your Project</NuxtLink>
+                <NuxtLink v-if="service" :to="service.path" class="button is-light">Read About {{ service.title }}</NuxtLink>
               </div>
-            </Transition>
+              <button type="button" class="fit-guide__back" @click="reset">Start Over</button>
+            </div>
           </div>
         </div>
       </div>
@@ -87,37 +85,33 @@ const contactLink = computed(() => {
   return { path: '/contact', query }
 })
 
-// After each step, move focus to the new question so keyboard and screen
-// reader users land on it instead of on a button that no longer exists.
-// The out-in transition mounts the new step only after the old one has
-// left, so focus waits for its after-enter hook (which also fires straight
-// away when reduced motion zeroes the transition).
-let focusOnEnter = false
+// Keyboard and screen reader users land on the new question, not on a button
+// that no longer exists.
+watch(step, () => headingEl.value?.focus(), { flush: 'post' })
 
-function onStepEntered() {
-  if (!focusOnEnter) return
-  focusOnEnter = false
-  headingEl.value?.focus()
+/** The next question appears under the pointer, so the second half of a
+ *  double-click would answer it, or take the focus from the question. */
+function ignoreDoubleClick(event: MouseEvent) {
+  if (event.detail < 2) return
+  event.preventDefault()
+  event.stopPropagation()
 }
 
 function choosePath(chosen: FitPath) {
   path.value = chosen
   need.value = null
   step.value = chosen.needs.length ? 2 : 3
-  focusOnEnter = true
 }
 
 function chooseNeed(chosen: FitNeed) {
   need.value = chosen
   step.value = 3
-  focusOnEnter = true
 }
 
 function reset() {
   step.value = 1
   path.value = null
   need.value = null
-  focusOnEnter = true
 }
 </script>
 
@@ -222,31 +216,9 @@ function reset() {
   margin-top: var(--space-md);
 }
 
-/* Step change: a short fade and 4px rise, triggered by the visitor's own
-   choice. It confirms the click; nothing moves on its own. */
-.fit-step-enter-active,
-.fit-step-leave-active {
-  transition: opacity var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
-}
-
-.fit-step-enter-from {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.fit-step-leave-to {
-  opacity: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .fit-option,
-  .fit-step-enter-active,
-  .fit-step-leave-active {
+  .fit-option {
     transition: none;
-  }
-
-  .fit-step-enter-from {
-    transform: none;
   }
 }
 </style>

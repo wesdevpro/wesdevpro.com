@@ -358,7 +358,6 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 140ms;
   --dur-base: 180ms;
-  --dur-slow: 240ms;
 
   /* --- Figure & caption ------------------------------------ */
   --figure-gap: 0.75rem;         /* figure to caption */

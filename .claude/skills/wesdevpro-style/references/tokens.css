@@ -442,7 +442,6 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
   --dur-fast: 140ms;  /* @kind other */
   --dur-base: 180ms;  /* @kind other */
-  --dur-slow: 240ms;  /* @kind other */
 
   /* --- Figure & caption ------------------------------------ */
   --figure-gap: 0.75rem;         /* figure to caption */
