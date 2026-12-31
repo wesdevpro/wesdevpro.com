@@ -74,7 +74,7 @@ const faqItems = [
   },
   {
     question: 'Can I reach you during the workday?',
-    answer: 'I work full-time in financial technology, so I\'m not on call during the workday. If your project may need urgent help at certain times, tell me early. We agree on what is realistic in the scope, and I say so if I\'m not the right fit.',
+    answer: 'I have a full-time job, so I\'m not on call during the workday. If your project may need urgent help at certain times, tell me early. We agree on what is realistic in the scope, and I say so if I\'m not the right fit.',
   },
   {
     question: 'Is accessibility part of the build?',

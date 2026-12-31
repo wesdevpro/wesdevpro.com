@@ -84,18 +84,17 @@ useHead({
           },
           // Defined here, not only on /about, so the Organization's founder
           // and every BlogPosting author resolve on the page that cites them.
-          // Fintech is a credential here, not the target market: the site
-          // still targets small businesses (owner decision, 2026-12-07).
+          // The field of the day job is named on /about only (owner decision,
+          // 2026-12-30).
           {
             '@type': 'Person',
             '@id': `${SITE_URL}/about#person`,
             name: 'Wesley Ford',
             url: absoluteUrl('/about'),
             jobTitle: 'Software Engineer',
-            description: 'Software engineer in financial technology and lead maintainer of Buefy, an open source Vue component library. Builds custom software, systems integrations, and websites for small businesses.',
+            description: 'Software engineer and lead maintainer of Buefy, an open source Vue component library. Builds custom software, systems integrations, and websites for small businesses.',
             knowsAbout: [
               'Software engineering',
-              'Financial technology',
               'Systems integration',
               'Workflow automation',
               'Web development',
