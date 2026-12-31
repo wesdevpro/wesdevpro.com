@@ -30,7 +30,7 @@ async function checkHeaders() {
     'x-frame-options': /^deny$/i,
     'referrer-policy': /strict-origin-when-cross-origin/,
     'permissions-policy': /camera=\(\)/,
-    'cross-origin-opener-policy': /same-origin/,
+    'cross-origin-opener-policy': /^same-origin$/,
   }
   for (const [name, re] of Object.entries(expect)) {
     const value = h.get(name)
@@ -40,6 +40,19 @@ async function checkHeaders() {
   const mode = h.has('content-security-policy') ? 'enforced' : h.has('content-security-policy-report-only') ? 'report-only' : 'missing'
   record(!!csp && csp.includes("default-src 'self'"), 'header CSP', mode)
   record(!/fonts\.(googleapis|gstatic)\.com/.test(csp ?? ''), 'CSP has no Google Fonts origins')
+}
+
+// The content manager needs GitHub and Netlify; the public pages must not get
+// them. If both header rules applied, the browser would enforce both policies.
+async function checkAdminHeaders() {
+  const [home, admin] = await Promise.all([get('/'), get('/admin/')])
+  const policy = (page) => page.res.headers.get('content-security-policy') ?? ''
+  const csp = policy(admin)
+  record(csp.split('default-src').length === 2, '/admin/ sends one CSP', `${csp.split('default-src').length - 1} found`)
+  record(csp.includes('https://api.github.com') && !csp.includes('forms.wesdevpro.com'), '/admin/ has its own CSP')
+  const opener = admin.res.headers.get('cross-origin-opener-policy')
+  record(opener === 'same-origin-allow-popups', '/admin/ lets the login popup report back', opener ?? 'missing')
+  record(!policy(home).includes('github'), 'public pages cannot reach GitHub')
 }
 
 async function checkRedirects() {
@@ -119,6 +132,7 @@ async function checkAssets() {
 
 try {
   await checkHeaders()
+  await checkAdminHeaders()
   await checkRedirects()
   await checkStatuses()
   await checkSeoFiles()

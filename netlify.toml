@@ -45,13 +45,16 @@
 # The content manager (src/public/admin, docs/CMS.md) is never indexed. Its
 # HTML also carries a robots meta tag; this covers config.yml and the script.
 # robots.txt does not disallow /admin, so crawlers can see this header.
-# Login does not work yet: the /* policy above also applies here and blocks
-# api.github.com. The proposed admin policy is in docs/CMS.md and needs the
-# owner's approval.
+# Login and saving go to GitHub through Netlify, so this page has its own
+# policy; the public pages keep the one above. The login popup reports back to
+# the page that opened it, which `same-origin` would prevent. The reason for
+# each origin is in docs/CMS.md.
 [[headers]]
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com https://api.netlify.com https://www.githubstatus.com; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 
 # Redirects live in src/nuxt.config.ts routeRules, which nuxt generate writes
 # to `_redirects`. Don't add [[redirects]] here: Netlify reads `_redirects`
