@@ -1,6 +1,7 @@
 import { expect, test } from './support/fixtures'
 import { accessibilityProblems, overflow } from './support/measure'
 import { PAGES } from './support/pages'
+import { SCREENS } from './support/sizes'
 
 test('the sitemap lists every public page', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
@@ -35,18 +36,18 @@ for (const path of PAGES) {
 
   test(`${path} never scrolls sideways @chromium`, async ({ page, open }) => {
     await open(path)
-    const sizes = [[320, 640], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [844, 390]]
-    for (const [width, height] of sizes as [number, number][]) {
+    for (const [width, height] of SCREENS) {
       await page.setViewportSize({ width, height })
-      expect(await overflow(page), `at ${width}px`).toBe(0)
+      expect(await overflow(page), `at ${width}x${height}`).toBe(0)
     }
   })
 }
 
 test('the header is one row at every normal text size @chromium', async ({ page, open }) => {
   await open('/about')
-  for (const width of [320, 390, 768, 1024, 1060, 1100, 1216, 1440]) {
-    await page.setViewportSize({ width, height: 844 })
-    expect((await page.locator('.site-navbar').boundingBox())!.height, `at ${width}px`).toBeLessThan(80)
+  // Every screen size, plus widths where the desktop bar is tightest.
+  for (const [width, height] of [...SCREENS, [1060, 844], [1100, 844], [1216, 844]] as const) {
+    await page.setViewportSize({ width, height })
+    expect((await page.locator('.site-navbar').boundingBox())!.height, `at ${width}x${height}`).toBeLessThan(80)
   }
 })

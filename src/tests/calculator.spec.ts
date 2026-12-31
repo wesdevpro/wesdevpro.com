@@ -35,6 +35,17 @@ test.describe('home page calculator', () => {
     await expect(link(page)).toBeHidden()
   })
 
+  test('numbers that save nothing never ask to automate the work', async ({ page }) => {
+    const fields = calculator(page).getByRole('textbox')
+    for (const [index, value] of ['40', '2', '5'].entries()) await fields.nth(index).fill(value)
+    await expect(calculator(page).locator('.calc__summary')).toContainText('would not save time')
+    // No link is a fine answer. A link must not contradict the result.
+    if (!await link(page).isVisible()) return
+    await link(page).click()
+    await expect(needs(page)).toHaveValue(/40/)
+    expect(await needs(page).inputValue()).not.toMatch(/(?:like|want) to automate|hours? (?:a week )?back|save (?:us )?time/i)
+  })
+
   test('typing shows no error until the field is left', async ({ page }) => {
     const input = perWeek(page)
     await input.fill('12.')
