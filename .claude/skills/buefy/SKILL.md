@@ -50,12 +50,12 @@ In anything that renders on the server, prefer plain Font Awesome markup (`<span
 
 1. **Build-time (SCSS, sets the palette Bulma/Buefy compile against)**
    [buefy.scss](../../../src/app/assets/sass/buefy.scss) sets Bulma's base colors (`$primary`,
-   `$background`, `$text`, `$link`) and a `$buefy-custom-colors` map (`secondary`, `accent`) via
-   `@forward "bulma/sass" with (...)`, then pulls in FontAwesome and `buefy/src/scss/buefy`.
+   `$background`, `$text`, `$link`) via `@forward "bulma/sass/utilities" with (...)`, then pulls in
+   the Bulma and Buefy modules in use.
    - This file is compiled by `npm run build:bulma`
      (`sass ... buefy.scss ./app/assets/styles/buefy.css`), **not** by `nuxt dev`/`nuxt build`
      directly. If you change `buefy.scss` and don't see the effect, you forgot to rerun the sass
-     build (`npm run build:bulma`, or use `npm run build:dev` / `npm run start` which watch it).
+     build: `npm run build:bulma` once, or `npm run start` to watch it beside `npm run dev`.
    - The compiled `buefy.css` is what `buefy-plugin.ts` actually imports at runtime.
 
 2. **Runtime (CSS custom properties, drives light/dark mode)**
@@ -75,7 +75,7 @@ In anything that renders on the server, prefer plain Font Awesome markup (`<span
 | Pitfall | Fix |
 |---|---|
 | `<b-icon>` renders blank | Add `pack="fas"` (default pack `mdi` isn't installed) |
-| SCSS palette edit has no visible effect | Rerun `npm run build:bulma` (or use `build:dev`/`start`, which watch it) — `nuxt dev` alone doesn't recompile it |
+| SCSS palette edit has no visible effect | Rerun `npm run build:bulma` (or keep `npm run start` watching it) — `nuxt dev` alone doesn't recompile it |
 | New theme color only shows in light mode | Add it to both the `:root` and the dark-mode blocks in `tokens.css`, not just `buefy.scss`'s defaults |
 | Following Buefy docs/StackOverflow examples that use Options API mixins or Vue 2 global config | This is the Vue 3 fork — use Composition API (`<script setup>`) and standard Vue 3 plugin registration, per `buefy-plugin.ts` |
 

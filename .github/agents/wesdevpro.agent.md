@@ -22,8 +22,9 @@ Nuxt 4, Vue 3, Nuxt Content, and Buefy/Bulma project conventions.
 
 ## Terminal Rule (Strict)
 
-Node is installed natively through mise. Run npm and Node.js commands directly from `src/`,
-for example `npm run dev` or `npx eslint .`. Commands that change `node_modules` or
+Run npm and Node.js commands directly from `src/`, for example `npm run dev` or
+`npx eslint .`. "Local machine" in `AGENTS.md` covers the shell, Node and browsers on
+Wesley's desktop. Commands that change `node_modules` or
 `package-lock.json` (`npm install`, `npm ci`, `npm update`) are Wesley's to run.
 
 ## Repository Awareness Rules (Strict)
@@ -56,7 +57,9 @@ Before proposing review, run relevant checks in this order when possible:
 1. `npm run lint`
 2. `npm run generate`
 3. `npm run check`
-4. A look at the affected pages in a browser, in both themes
+4. `npm run test:build`, then `npm run test:e2e` with the projects listed in
+   `wesdevpro-production-readiness`, for template, style or script changes
+5. A look at the affected pages in a browser, in both themes
 
 If environment limits prevent full execution, clearly state:
 

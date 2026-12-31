@@ -53,7 +53,9 @@ share cards in `public/images/og-*.png`, `ogImageWidth`/`ogImageHeight`. With no
   reads it for `<lastmod>`.
 
 Share cards are rendered from HTML with headless Chrome by
-`docs/brand/render-share-cards.py` (stdlib Python; run `python -I docs/brand/render-share-cards.py src`).
+`docs/brand/render-share-cards.py` (stdlib Python). From the repo root, run
+`CHROME=/usr/bin/google-chrome-stable python -I docs/brand/render-share-cards.py src`; without
+`CHROME` the script looks for Chrome at a Windows path. It rewrites every card and icon.
 Change a card's text there and re-render rather than editing the PNGs by hand. A new card also
 needs an entry in `OG_CARDS` in `app/utils/site.ts` so it gets its size and alt text.
 

@@ -102,7 +102,8 @@ paths or Python, unpinned `npx`); `netlify-deploy` (a manual `--prod` deploy pat
 remaining marketing skills (SaaS, GA4/GTM, paid-link or pressure tactics, or a second house
 style competing with `writing`).
 
-`microsoft/playwright-cli` is the browser driver `wesdevpro-visual-qa` would use. It is not
+`microsoft/playwright-cli` could drive the browser for `wesdevpro-visual-qa`, which uses the
+`@playwright/test` dev dependency or the session's own browser tool instead. It is not
 installed because it needs a global npm install and pre-approves `npx playwright` commands;
 that is Wesley's call.
 

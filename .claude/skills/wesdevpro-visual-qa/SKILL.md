@@ -10,12 +10,14 @@ browser, on the pages the change touched plus `/`, in both themes.
 
 ## Setup
 
-1. Serve the site from `src/`: `npm run dev` for iteration, or `npm run generate` then
-   `npm run preview` for the final pass (the generated output is what ships; see
-   `wesdevpro-production-readiness` for who runs npm commands).
-2. Drive it with whatever browser tool the session has: the `playwright-cli` skill, a Chrome
-   DevTools or Playwright MCP server, or an in-app browser. With no browser tool, hand the
-   owner the matrix below as a checklist and report the pass as **not run**.
+1. Serve the site from `src/`: `npm run dev` for iteration, or `npm run test:build` then
+   `node scripts/serve-dist.mjs` for the final pass. That serves the generated output with
+   the CSP from `netlify.toml`, and its contact form can't send a real message. Avoid `npm run preview`,
+   which downloads a server through `npx`. Run `npm run generate` again before `npm run check`.
+2. Drive it with whatever browser tool the session has: a script using the installed
+   `@playwright/test`, a Chrome DevTools or Playwright MCP server, or an in-app browser.
+   With no browser tool, hand the owner the matrix below as a checklist and report the pass as
+   **not run**.
 3. Save screenshots outside the repo (the session scratch directory). Nothing from this pass is
    committed.
 
@@ -34,7 +36,8 @@ For each page in scope, capture full-page screenshots at every cell, then read t
 Each width in **light** and **dark**. Set the theme with the site's toggle once, and with an
 emulated `prefers-color-scheme` once, since an explicit choice must beat the OS setting.
 Browsers: Chromium for the matrix; one Firefox and one WebKit pass at 390 and 1440 when layout
-CSS changed (grid, `color-mix()`, `text-wrap`).
+CSS changed (grid, `color-mix()`, `text-wrap`). WebKit can't start on Wesley's desktop, so report
+that pass as not run; CI's browser tests are the WebKit evidence.
 
 ## What to look for
 

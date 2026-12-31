@@ -69,9 +69,9 @@ plain Vue 3 plugin, not a Nuxt-aware one.
 
 ## Plugin registration pattern
 
-[buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) is the only plugin. It loads the global
-stylesheets in order and registers nothing; Buefy components are imported where they are used (see
-the `buefy` skill).
+[buefy-plugin.ts](../../../src/app/plugins/buefy-plugin.ts) loads the global stylesheets in
+order and registers nothing; Buefy components are imported where they are used (see the
+`buefy` skill). `page-focus.client.ts` moves keyboard focus after a page change.
 
 Anything auto-imported/registered app-wide (a Vue plugin, a directive, a third-party library that
 needs `app.use()`) goes in `app/plugins/` as a `defineNuxtPlugin` — don't call `app.use()` from

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: agent instructions for Omarchy (2026-12-30)
+
+Branch `docs/omarchy-agents`. Documentation only.
+
+- **Local machine:** `AGENTS.md` describes the Omarchy desktop that replaced Windows and WSL: Node through mise, zsh, the browsers, and WebKit tests that run only in CI. System packages are Wesley's to install, like npm packages.
+- **Stale instructions:** the skills and agent guides no longer give an old Buefy version, global Buefy components, a preview command that downloads a server, or a share card command that expects Windows.
+
 ## Unreleased: Buefy 3.5.0 (2026-12-30)
 
 Branch `chore/buefy-3-5`. Updates Buefy from 3.4.0 to 3.5.0. Pages are unchanged, except the Buefy demo.

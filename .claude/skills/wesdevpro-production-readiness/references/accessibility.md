@@ -29,8 +29,8 @@ Run these on the touched pages, plus `/` and `/contact`:
    order, nothing traps focus, and the mobile menu, search, FAQ disclosures, tag filter, theme
    toggle and Project Fit Guide all operate with Enter, Space and Escape as expected.
 2. 200% zoom and a 320px-wide viewport: no horizontal scroll, no clipped text.
-3. Screen reader spot check (NVDA or VoiceOver): page title, landmarks, heading outline, form
-   labels and error announcements on `/contact`.
+3. Screen reader spot check (list it as not run if the machine has none): page title,
+   landmarks, heading outline, form labels and error announcements on `/contact`.
 4. Both themes: repeat the contrast-sensitive parts in dark.
 
 A draft accessibility statement lives in `docs/compliance/drafts/`; a known failure belongs
