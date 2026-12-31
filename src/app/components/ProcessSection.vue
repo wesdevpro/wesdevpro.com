@@ -8,7 +8,7 @@
       />
 
       <ol class="process-section__list">
-        <li v-for="step in steps" :key="step.step" class="process-section__step">
+        <li v-for="step in steps" :key="step.step">
           <h3 class="title is-5 process-section__title"><span aria-hidden="true">{{ step.step }}. </span>{{ step.title }}</h3>
           <p class="process-section__body">{{ step.body }}</p>
         </li>
@@ -60,11 +60,6 @@ const steps = [
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.process-section__step {
-  padding-top: var(--space-sm);
-  border-top: var(--border-hairline);
 }
 
 .process-section__title {

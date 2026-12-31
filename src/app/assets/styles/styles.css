@@ -24,7 +24,7 @@ a:hover {
 /* Links inside running text are underlined so they don't rely on color
    alone (WCAG 1.4.1, Lighthouse link-in-text-block). Buttons, nav and
    cards keep their own treatment. */
-:where(p, li, td, dd, blockquote, figcaption) a:not(.button):not(.navbar-item):not(.fit-option) {
+:where(p, li, td, dd, blockquote, figcaption) a:where(:not(.button, .navbar-item, .fit-option)) {
   text-decoration-line: underline;
 }
 
@@ -59,12 +59,14 @@ body {
   text-wrap: pretty;
 }
 
-.navbar {
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: color-mix(in srgb, var(--color-base) 80%, transparent);
-  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  background: var(--color-base);
   border-bottom: var(--border-hairline);
 }
 
@@ -289,6 +291,16 @@ pre:focus-visible,
   }
 }
 
+/* A ruled section already has a rule above; its list adds no outer rules. */
+.section.is-ruled .ruled > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.section.is-ruled .ruled > li:last-child {
+  border-bottom: 0;
+}
+
 /* Ruled list: rows separated by hairlines, the default for lists of
    problems, services and steps instead of a grid of cards. */
 .ruled {
@@ -336,11 +348,16 @@ h2.section-header__title {
   line-height: var(--leading-prose);
 }
 
-/* Screenshots of real projects on the homepage. */
 .home-shot {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* One frame for every project screenshot. */
+.home-shot,
+.media-frame,
+.detail-page__prose .content img {
   border: var(--border-emphasis);
   border-radius: var(--radius-lg);
 }
@@ -360,7 +377,6 @@ h2.section-header__title {
   color: var(--color-text-strong);
 }
 
-.button.is-light:hover,
 .button.is-light:focus-visible {
   border-color: var(--color-border-strong);
   background-color: var(--surface-raised);
@@ -379,8 +395,17 @@ h2.section-header__title {
   color: var(--color-on-band);
 }
 
-.button.on-band--outline:hover {
-  border-color: var(--color-on-band);
+/* Only for a real pointer: after a tap, hover styles stay on. */
+@media (hover: hover) {
+  .button.is-light:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--surface-raised);
+    color: var(--color-text-strong);
+  }
+
+  .button.on-band--outline:hover {
+    border-color: var(--color-on-band);
+  }
 }
 
 /* Down at once, back up smoothly. */
@@ -566,12 +591,6 @@ h2.section-header__title {
   color: var(--color-link);
 }
 
-.detail-page__prose .content img {
-  border-radius: var(--radius-lg);
-  border: var(--border-hairline);
-  box-shadow: var(--shadow-soft);
-}
-
 .detail-page__prose .content pre,
 .detail-page__prose .content code {
   font-family: var(--font-mono);
@@ -673,13 +692,18 @@ h2.section-header__title {
     max-height: calc(100dvh - var(--navbar-height));
     overflow-y: auto;
     border-top: var(--border-hairline);
-    background: color-mix(in srgb, var(--color-base) 95%, transparent);
+    background: var(--color-base);
   }
 
   .site-navbar .navbar-item.is-nav-link::after {
     display: none;
   }
 
+  /* Color alone doesn't mark the current page. */
+  .site-navbar .navbar-item.is-nav-link:is(.router-link-active, .router-link-exact-active) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.35em;
+  }
 }
 
 /* ---- Touch sizes ----
@@ -724,6 +748,8 @@ h2.section-header__title {
      a tap without moving the lines around it. */
   .home-about__link a,
   .home-principles__more a,
+  .work-item__title a,
+  .home-principles__title a,
   .home-services__title a,
   .service-row__title a,
   .service-body__aside p > a:only-child,
@@ -752,6 +778,11 @@ h2.section-header__title {
     padding-inline: min(0.75rem, 3.2vw);
   }
 
+  /* Room for the contact button's long label on one line. */
+  .site-navbar .navbar-item.site-brand {
+    padding-right: min(0.25rem, 1vw);
+  }
+
   .site-navbar .site-brand__word {
     font-size: min(1.2rem, 5.6vw);
   }
@@ -761,8 +792,8 @@ h2.section-header__title {
   }
 
   .site-navbar .site-navbar__cta.button {
-    padding-inline: min(1em, 3.2vw);
-    font-size: min(0.75rem, max(12px, 3.4vw));
+    padding-inline: min(0.625em, 3.2vw);
+    font-size: min(0.875rem, max(14px, 3.6vw));
   }
 
   .site-navbar .site-navbar__cta-item--touch {
@@ -797,13 +828,34 @@ h2.section-header__title {
   }
 }
 
+/* Forced colors drop the button fills and paint the nav underline in the
+   page color. */
+@media (forced-colors: active) {
+  .button.button {
+    border: 1px solid ButtonText;
+  }
+
+  /* The menu button's lines are backgrounds, which would turn invisible. */
+  .site-navbar .navbar-burger span {
+    background-color: CanvasText;
+  }
+
+  .site-navbar .navbar-item.is-nav-link::after {
+    background: Highlight;
+  }
+
+  .site-navbar .navbar-item.is-nav-link:is(.router-link-active, .router-link-exact-active) {
+    text-decoration-color: Highlight;
+  }
+}
+
 @media print {
   body {
     background: white !important;
     color: black !important;
   }
 
-  .navbar,
+  .site-header,
   .site-footer,
   .hero-actions,
   .site-search-trigger {

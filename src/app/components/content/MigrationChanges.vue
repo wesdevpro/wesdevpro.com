@@ -84,7 +84,7 @@ const changes = [
     document.removeEventListener('keyup', this.onKey)
   },
 }`,
-    why: 'A renamed hook fails quietly. If the old name stays, the cleanup never runs and a listener outlives the component that added it, which is a slow leak nobody sees until it matters.',
+    why: 'A renamed hook fails without an error. If the old name stays, the cleanup never runs, and the listener stays active after the component is gone.',
     source: 'https://v3-migration.vuejs.org/breaking-changes/#other-minor-changes',
   },
   {

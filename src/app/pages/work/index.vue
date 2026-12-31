@@ -7,12 +7,11 @@
 
     <section class="section" aria-label="Projects">
       <div class="wrap">
-        <WorkItem v-for="(item, index) in items" :key="item.path" :title="item.name" level="h2" :image="item.image" :eager="index === 0">
+        <WorkItem v-for="(item, index) in items" :key="item.path" :title="item.name" :to="item.path" level="h2" :image="item.image" :eager="index === 0">
           <p>{{ item.description }}</p>
           <p class="work-status">{{ item.status }}</p>
-          <template #links>
-            <NuxtLink :to="item.path">Read about {{ item.name }}</NuxtLink>
-            <a v-if="item.link" :href="item.link.href" target="_blank" rel="noopener">{{ item.link.label }}</a>
+          <template v-if="item.link" #links>
+            <a :href="item.link.href" target="_blank" rel="noopener">{{ item.link.label }}</a>
           </template>
         </WorkItem>
       </div>

@@ -5,6 +5,7 @@
 
       <WorkItem
         title="Imagine Land Works"
+        to="/work/imagine-land-works"
         :image="{
           src: '/images/work/imagine-land-works/home.webp',
           alt: 'Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button.',
@@ -12,18 +13,14 @@
           height: 900,
         }"
       >
-        <p>A land-clearing and site-prep company in Lakeland, Florida. I built its website, including pages for its services and the areas it covers. Visitors pick a service and a lot size to see a rough price range before they ask for a quote.</p>
+        <p>A land-clearing and site-prep company in Lakeland, Florida. I built its website, including pages for its services and the areas it covers. For three of its services, visitors pick a lot size to see a rough price range before they ask for a quote.</p>
         <template #links>
-          <NuxtLink to="/work/imagine-land-works">Read about the Imagine Land Works site</NuxtLink>
           <a href="https://imaginelandworks.com" target="_blank" rel="noopener">Visit imaginelandworks.com</a>
         </template>
       </WorkItem>
 
-      <WorkItem title="Buefy">
+      <WorkItem title="Buefy" to="/work/buefy">
         <p>Buefy is a free library of buttons, forms, tables, and other parts that developers use to build web applications. I'm its lead maintainer. Other people's products run on it, so each release has to keep them working. A system your staff rely on every day needs the same care.</p>
-        <template #links>
-          <NuxtLink to="/work/buefy">Read about my work on Buefy</NuxtLink>
-        </template>
         <template v-if="buefy?.stat && buefy.secondaryStat && asOf" #aside>
           <dl class="home-work__figures">
             <div>

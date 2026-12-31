@@ -257,7 +257,7 @@ useHead(() => {
   display: grid;
   gap: var(--space-md);
   padding-top: var(--space-sm);
-  border-top: var(--keyline-width) solid var(--color-accent);
+  border-top: var(--border-hairline);
 }
 
 .case__aside-note {

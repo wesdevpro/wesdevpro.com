@@ -83,14 +83,14 @@ const appConfig = useAppConfig()
    display: inline-flex;
    align-items: center;
    min-height: 24px;
-   color: var(--color-text);
    font-size: var(--text-small);
-   text-decoration: none;
+   text-decoration: none; /* a titled list of links; the link color marks them */
 }
 
 .site-footer__list a:hover,
 .site-footer__list a:focus-visible {
    color: var(--color-accent);
+   text-decoration: underline;
 }
 
 .site-footer__legal {

@@ -61,7 +61,8 @@
       <p class="calc__caveat">
         An estimate from the numbers above, not a measured result. It leaves out the cost of building and running the automation, which depends on how the work happens today. That is what the first conversation is for.
       </p>
-      <p class="calc__next">
+      <!-- With nothing done each week there is nothing to ask about. -->
+      <p class="calc__next" :class="{ 'is-empty': !shown.perWeek }">
         <NuxtLink :to="withContactStarter('/contact', { service: workflow.service.slug }, message)" :class="{ 'button is-light': shown.savedMinutes > 0 }">Start a message with these numbers</NuxtLink>
       </p>
     </div>
@@ -153,8 +154,12 @@ onBeforeUnmount(() => clearTimeout(timer))
 
 // In the visitor's voice: it lands in their message, where they can edit it.
 const message = computed(() => {
-  const { perWeek, manual } = shown.value
-  return `We handle about ${fmt(perWeek)} ${unit[perWeek === 1 ? 0 : 1]} a week, and each one takes about ${fmt(manual)} ${manual === 1 ? 'minute' : 'minutes'} by hand. I would like to automate that work.`
+  const { perWeek, manual, review, savedMinutes } = shown.value
+  const minutes = (value: number) => `${fmt(value)} ${value === 1 ? 'minute' : 'minutes'}`
+  const work = `We handle about ${fmt(perWeek)} ${unit[perWeek === 1 ? 0 : 1]} a week, and each one takes about ${minutes(manual)} by hand.`
+  return savedMinutes > 0
+    ? `${work} I would like to automate that work.`
+    : `${work} Checking an automated result would take about ${minutes(review)}, so the calculator shows no time saved. Is there something else that would help?`
 })
 
 const barWidth = computed(() => {
@@ -242,6 +247,12 @@ function hoursPerYear(minutes: number) {
   font-weight: var(--weight-semibold);
 }
 
+/* Figures that change as people type keep their width. */
+.calc__row strong,
+.calc__summary {
+  font-variant-numeric: tabular-nums;
+}
+
 .calc__rows {
   margin: var(--space-2xs) 0 var(--space-md);
 }
@@ -260,6 +271,7 @@ function hoursPerYear(minutes: number) {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0 var(--space-sm);
   margin: 0;
 }
@@ -329,6 +341,10 @@ function hoursPerYear(minutes: number) {
 .calc__next {
   margin: var(--space-md) 0 0;
   font-weight: var(--weight-semibold);
+}
+
+.calc__next.is-empty {
+  visibility: hidden;
 }
 
 

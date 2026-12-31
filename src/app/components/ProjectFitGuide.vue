@@ -165,10 +165,17 @@ function reset() {
   transition: border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 
-.fit-option:hover,
 .fit-option:focus-visible {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* After a tap, hover would leave the next question's option looking chosen. */
+@media (hover: hover) {
+  .fit-option:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
 }
 
 .fit-guide__back {

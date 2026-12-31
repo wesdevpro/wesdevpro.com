@@ -92,7 +92,7 @@ const sectionAttrs = (section: string) =>
 /* Pushes the touch CTA to the right, next to the burger. */
 .site-navbar__cta-item--touch {
   margin-left: auto;
-  padding-inline: 0.5rem 0;
+  padding-inline: 0.25rem 0;
 }
 
 .site-navbar__cta-short {
@@ -100,7 +100,7 @@ const sectionAttrs = (section: string) =>
 }
 
 /* The full label doesn't fit next to the logo and burger on narrow phones. */
-@media (max-width: 379px) {
+@media (max-width: 389px) {
   .site-navbar__cta-long {
     display: none;
   }

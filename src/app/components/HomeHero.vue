@@ -49,9 +49,36 @@ import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
   color: var(--color-on-band-muted);
 }
 
-/* Phones and small tablets keep the words only, so the services start sooner. */
+/* Phones: half of it beside the buttons, cut by the band's right edge. It adds
+   no height. Narrower screens and large text have no room beside the buttons. */
 .home-hero__mark {
-  display: none;
+  position: absolute;
+  right: calc(-7.5rem - max(0px, 390px - 100vw)); /* keeps clear of the button */
+  bottom: -1rem;
+  width: 15rem;
+}
+
+@media (max-width: 22.4em) {
+  .home-hero__mark {
+    display: none;
+  }
+}
+
+/* Small tablets: beside the words. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .home-hero__mark {
+    inset: 0 0 0 auto;
+    width: 28%;
+  }
+
+  .home-hero__mark img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    max-width: none;
+    width: 24rem;
+    transform: translateY(-50%);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -62,8 +89,6 @@ import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
   }
 
   .home-hero__mark {
-    display: block;
-    position: absolute;
     inset: 0 0 0 auto;
     width: 55%;
   }
