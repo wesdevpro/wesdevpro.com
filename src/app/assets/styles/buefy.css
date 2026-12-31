@@ -9636,34 +9636,6 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
   opacity: 0.5;
 }
 
-.fa-sun {
-  --fa: "";
-}
-
-.fa-moon {
-  --fa: "";
-}
-
-.fa-circle-half-stroke {
-  --fa: "";
-}
-
-.fa-magnifying-glass {
-  --fa: "";
-}
-
-.fa-copy {
-  --fa: "";
-}
-
-.fa-link {
-  --fa: "";
-}
-
-.fa-triangle-exclamation {
-  --fa: "";
-}
-
 .fa-check {
   --fa: "";
 }

@@ -19,12 +19,13 @@ These are the principal components. Versions are from `src/package-lock.json` as
 | Nuxt Color Mode (`@nuxtjs/color-mode`) | 4.2.0 | MIT | Copyright (c) Nuxt Team |
 | Unhead (`unhead`, `@unhead/vue`) | 3.5.5 | MIT | Copyright (c) Harlan Wilton |
 | ofetch, h3, destr, defu, hookable | various | MIT | Copyright (c) Pooya Parsa |
-| Buefy | 3.1.0 | MIT | Copyright (c) 2017-2024 Buefy contributors |
+| Buefy | 3.5.0 | MIT | Copyright (c) 2017-2024 Buefy contributors |
 | Bulma | 1.0.4 | MIT | Copyright (c) 2023 Jeremy Thomas |
 | bulma-steps (styles embedded in Buefy) | n/a | MIT | Wikiki |
 | SQLite WASM (`@sqlite.org/sqlite-wasm`) | 3.53.0-build1 | Apache-2.0 (wrapper); SQLite itself is public domain | SQLite authors |
 | pako | 1.0.11 | MIT AND Zlib | Copyright (C) 2014-2017 Vitaly Puzrin and Andrei Tuputcyn |
 | Font Awesome Free (CSS) | 7.x | MIT | Copyright Fonticons, Inc. |
+| Font Awesome Free icons (drawn in `SiteIcon.vue`) | 7.x | CC BY 4.0 | Copyright Fonticons, Inc.; credited in `/third-party-notices.txt` |
 
 ## Fonts (served from `/fonts/`)
 

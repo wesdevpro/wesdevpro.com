@@ -17,15 +17,15 @@
         :tabindex="tabIndexFor(index)"
         @click="choose(option.value)"
       >
-        <!-- Plain Font Awesome markup rather than <b-icon>: this renders on
-             the server, where Buefy components have come out empty before. -->
-        <span class="icon is-small" aria-hidden="true"><i :class="['fas', `fa-${option.icon}`]" /></span>
+        <SiteIcon :name="option.icon" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { IconName } from './SiteIcon.vue'
+
 type Preference = 'light' | 'dark' | 'system'
 
 const colorMode = useColorMode()
@@ -34,7 +34,7 @@ onMounted(() => {
   mounted.value = true
 })
 
-const options: { value: Preference; label: string; icon: string }[] = [
+const options: { value: Preference; label: string; icon: IconName }[] = [
   { value: 'light', label: 'Light theme', icon: 'sun' },
   { value: 'dark', label: 'Dark theme', icon: 'moon' },
   { value: 'system', label: 'Match system theme', icon: 'circle-half-stroke' },

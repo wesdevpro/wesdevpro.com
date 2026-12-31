@@ -8,7 +8,7 @@
       aria-keyshortcuts="/ Control+K Meta+K"
       @click="open"
     >
-      <span class="icon is-small" aria-hidden="true"><i class="fas fa-magnifying-glass" /></span>
+      <SiteIcon name="magnifying-glass" />
       <span class="site-search-trigger__label">Search</span>
       <kbd class="site-search-trigger__kbd" aria-hidden="true">/</kbd>
     </button>
