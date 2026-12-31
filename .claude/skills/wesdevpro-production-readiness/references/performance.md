@@ -24,7 +24,7 @@ TBT 0 to 56ms (215ms on `/contact`), Performance 96 to 100. Known remaining weig
 - No layout shift: reserve space for anything that loads late (images, the mounted-only tag
   filter, search results).
 - Client JS added to every page needs a reason; page-specific code stays in that page's chunk.
-- Motion uses `transform` and `opacity` only, 140 to 240ms, and is off under
+- Motion uses `transform` and `opacity` only, 140 to 180ms, and is off under
   `prefers-reduced-motion`.
 - Images in `public/images/` are sized for their rendered box; a share card is 1200x630.
 

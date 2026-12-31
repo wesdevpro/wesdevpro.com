@@ -34,7 +34,7 @@ For each page in scope, capture full-page screenshots at every cell, then read t
 Each width in **light** and **dark**. Set the theme with the site's toggle once, and with an
 emulated `prefers-color-scheme` once, since an explicit choice must beat the OS setting.
 Browsers: Chromium for the matrix; one Firefox and one WebKit pass at 390 and 1440 when layout
-CSS changed (grid, `color-mix()`, `text-wrap`, view transitions).
+CSS changed (grid, `color-mix()`, `text-wrap`).
 
 ## What to look for
 

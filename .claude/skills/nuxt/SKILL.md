@@ -61,8 +61,8 @@ From [nuxt.config.ts](../../../src/nuxt.config.ts):
   (drives `[data-theme]` selectors in `tokens.css`; see the buefy skill)
 - `@nuxtjs/robots`, `@nuxtjs/sitemap` — on defaults, with `site.url` set to
   `https://wesdevpro.com` in `nuxt.config.ts`
-- `experimental.viewTransition: true` — page crossfade on client-side navigation, styled in
-  `styles.css` and turned off under `prefers-reduced-motion`
+- No page transitions. `experimental.viewTransition` was removed in December 2026 because the
+  crossfade froze rendering on every navigation
 
 Buefy is **not** a Nuxt module — it's registered manually as a plugin (see below), because it's a
 plain Vue 3 plugin, not a Nuxt-aware one.

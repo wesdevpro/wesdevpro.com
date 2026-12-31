@@ -17,7 +17,7 @@ quietly break.
 | Form fields are native controls with `<label for>`, `aria-invalid`, `aria-describedby` to a visible message; status regions take focus | `pages/contact.vue` | Swapping in `b-field`/`b-input`, which render empty on the server |
 | One `<h1>` per page, headings in order, sections labelled via `SectionHeader`'s `title-id` | every page | A decorative heading level chosen for size |
 | Every `<img>` has `alt`; decorative ones `alt=""`; figures have a separate caption | `MediaFrame.vue`, `CaseFigure.vue` | Alt text copied from the caption |
-| All motion is off under `prefers-reduced-motion`, including the page crossfade | `styles.css` and each animated component | A new transition without the media query |
+| All motion is off under `prefers-reduced-motion`, including Bulma's own (`--bulma-duration`) | `styles.css` and each animated component | A new transition without the media query |
 | Theme choice is user-controlled and both themes pass contrast | `ThemeToggle.vue`, `tokens.css` | A color added to one theme block only |
 
 ## Checks a tool cannot do

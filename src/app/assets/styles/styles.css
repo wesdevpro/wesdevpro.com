@@ -28,10 +28,11 @@ a:hover {
   text-decoration-line: underline;
 }
 
-/* body is deliberately not here: transitioning its background on a theme
-   switch can leave Chromium painting the old theme (see tokens.css). */
-.navbar {
-  transition: background-color var(--dur-slow) var(--ease-standard), color var(--dur-slow) var(--ease-standard), border-color var(--dur-slow) var(--ease-standard);
+/* Bulma times its own parts (the menu icon, icons, tags, select arrows) at
+   294ms. Its theme blocks set that on :root, so body wins without !important. */
+body {
+  --bulma-duration: var(--dur-fast);
+  --bulma-easing: var(--ease-standard);
 }
 
 .title {
@@ -346,12 +347,6 @@ h2.section-header__title {
   transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard);
 }
 
-.button.is-primary:hover,
-.button.is-primary:focus-visible {
-  transform: translateY(var(--lift-hover));
-  box-shadow: var(--shadow-card-hover);
-}
-
 /* Secondary (light) button recipe: raised paper fill, hairline border, ink
    text. Bulma's stock .is-light is a flat grey that isn't in the palette. */
 .button.is-light {
@@ -383,18 +378,10 @@ h2.section-header__title {
   border-color: var(--color-on-band);
 }
 
-.button:active,
-.button.is-primary:active {
+/* Down at once, back up smoothly. */
+.button:active {
   transform: translateY(1px);
-  box-shadow: none;
-}
-
-/* Page-to-page crossfade (experimental.viewTransition in nuxt.config.ts).
-   Short and only on navigation the visitor started. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--dur-base);
-  animation-timing-function: var(--ease-standard);
+  transition-duration: 0ms;
 }
 
 .hero-actions {
@@ -640,21 +627,23 @@ h2.section-header__title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .navbar,
+  body {
+    --bulma-duration: 0ms;
+  }
+
+  /* Nuxt writes the bar's growth inline. A still, full bar says the same. */
+  .nuxt-loading-indicator {
+    transform: none !important;
+    transition: none !important;
+  }
+
   .site-navbar .navbar-item.is-nav-link::after,
   .button {
     transition: none;
   }
 
-  .button:active,
-  .button.is-primary:hover,
-  .button.is-primary:focus-visible {
+  .button:active {
     transform: none;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
   }
 }
 

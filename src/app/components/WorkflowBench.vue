@@ -130,16 +130,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
   display: none;
 }
 
-.bench__panel:not([hidden]) {
-  animation: bench-in var(--dur-base) var(--ease-standard);
-}
-
-@keyframes bench-in {
-  from {
-    opacity: 0;
-  }
-}
-
 .bench__title {
   margin-bottom: var(--space-2xs);
   font-size: var(--step-2);
@@ -209,12 +199,6 @@ function onKeydown(event: KeyboardEvent, index: number) {
 
   .bench__tab.is-active {
     border-bottom-color: Highlight;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bench__panel:not([hidden]) {
-    animation: none;
   }
 }
 </style>

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: less motion (2026-12-30)
+
+Branch `perf/motion-cleanup`. No dependency changes.
+
+- **Pages:** the fade between pages is gone, because the browser stopped drawing while it prepared it.
+- **Menu icon and small details:** they respond in 140ms instead of 294ms, and don't move at all when reduced motion is on.
+- **Buttons:** they no longer rise under the mouse, and press down at once.
+- **Workflow examples:** choosing a tab shows its example at once.
+
 ## Unreleased: phone menu and focus (2026-12-30)
 
 Branch `fix/phone-menu`. No dependency changes.

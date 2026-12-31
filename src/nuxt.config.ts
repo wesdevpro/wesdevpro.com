@@ -125,12 +125,6 @@ export default defineNuxtConfig({
     client: false,
     server: true,
   },
-  experimental: {
-    // Same-document View Transitions on in-site navigation. Browsers without
-    // the API navigate as before. The crossfade itself is styled in
-    // styles.css and switched off under prefers-reduced-motion.
-    viewTransition: true,
-  },
   features: {
     // Netlify prerender failed with a Rollup error resolving an internal
     // chunk-reference placeholder ("!~{00z}~") inside the auto-generated
