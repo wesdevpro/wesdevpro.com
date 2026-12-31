@@ -9196,7 +9196,6 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
 
 .icon {
   --bulma-icon-svg-width: 100%;
-  --bulma-icon-svg-height: 100%;
 }
 
 .icon {
@@ -9214,7 +9213,7 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
   stroke: currentColor;
   pointer-events: none;
   width: var(--bulma-icon-svg-width);
-  height: var(--bulma-icon-svg-width);
+  height: var(--bulma-icon-svg-height, var(--bulma-icon-svg-width));
 }
 
 .navbar.has-navbar-centered .navbar-start {
@@ -9464,6 +9463,9 @@ a.navbar-item.is-active, a.navbar-item.is-selected,
   transform: translate3d(-50%, 0, 0) scaleX(1.5);
 }
 
+.tag {
+  --bulma-light-light-invert-l: var(--bulma-light-invert-l);
+}
 .tag .has-ellipsis {
   max-width: 10em;
   overflow: hidden;

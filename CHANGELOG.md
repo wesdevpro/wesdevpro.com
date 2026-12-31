@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: Buefy 3.5.0 (2026-12-30)
+
+Branch `chore/buefy-3-5`. Updates Buefy from 3.4.0 to 3.5.0. Pages are unchanged, except the Buefy demo.
+
+- **Buefy demo:** a click on the Stack label goes to its field, and screen readers hear the message and the error state of a field.
+- **Security fixes:** 3.4.1 and 3.4.2 fix tables, carousels, pagination and sliders, which this site doesn't use.
+
 ## Unreleased: roadmap (2026-12-30)
 
 Branch `docs/small-business-roadmap`. Documentation only.
