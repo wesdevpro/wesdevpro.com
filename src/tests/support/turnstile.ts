@@ -1,4 +1,4 @@
-import type { Page, Route } from '@playwright/test'
+import { expect, type Page, type Route } from '@playwright/test'
 
 /** What the spam check does when the form starts it. */
 export type TurnstileMode = 'pass' | 'wait' | 'blocked' | 'hanging' | 'empty'
@@ -8,6 +8,7 @@ type TurnstileCallback =
   | 'expired-callback'
   | 'error-callback'
   | 'timeout-callback'
+  | 'unsupported-callback'
   | 'before-interactive-callback'
   | 'after-interactive-callback'
 
@@ -26,7 +27,8 @@ const SCRIPT = `
     fire(name, id) {
       const [last] = [...widgets.keys()].slice(-1)
       const widget = widgets.get(id ?? last)
-      return widget?.[name]?.(name === 'callback' ? 'test-token-' + ++tokens : undefined)
+      if (name === 'callback') state.lastCallback = widget?.callback ?? state.lastCallback
+      return (widget?.[name] ?? (name === 'callback' ? state.lastCallback : undefined))?.(name === 'callback' ? 'test-token-' + ++tokens : undefined)
     },
   }
   const answer = (id) => { if (state.passes) setTimeout(() => state.fire('callback', id)) }
@@ -74,11 +76,18 @@ export class FakeTurnstile {
   }
 
   /** Calls one of the page's callbacks, as Cloudflare would. */
-  fire(name: TurnstileCallback) {
+  async fire(name: TurnstileCallback) {
+    await this.rendered()
     return this.page.evaluate((callback) => {
       const fake = (window as unknown as { __turnstile: { fire: (name: string) => void } }).__turnstile
       fake.fire(callback)
     }, name)
+  }
+
+  /** The script loads while the visitor types, so it may not be there yet. */
+  private rendered() {
+    return expect.poll(() => this.page.evaluate(() =>
+      (window as unknown as { __turnstile?: { counts: TurnstileCounts } }).__turnstile?.counts.renders ?? 0)).toBeGreaterThan(0)
   }
 
   /** From now on, every new or reset widget passes. */

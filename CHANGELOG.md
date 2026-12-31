@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased: contact form (2026-12-30)
+
+Branch `fix/contact-reliability`. The Worker and the request it receives are unchanged. No dependency changes.
+
+- **Sending:** the form always answers. If the spam check doesn't load or finish within 15 seconds, it says that nothing was sent. A visitor solving a challenge gets up to two minutes.
+- **What is sent:** the form as it was when Send was pressed. Changes made while it sends aren't sent, and the confirmation says so.
+- **Errors:** they appear below the button, which no longer moves. They separate a message that wasn't sent from one that may have arrived.
+- **Confirmation:** it takes the button's place, under a copy of the message.
+- **Always in view:** the confirmation, or a spam challenge, scrolls into view if the message was sent with Enter or the page was scrolled meanwhile.
+- **Slow connections:** text typed before the page's scripts load is kept.
+- **Leaving too soon:** the page asks before a visitor leaves while a message is still sending.
+
 ## Unreleased: less motion (2026-12-30)
 
 Branch `perf/motion-cleanup`. No dependency changes.

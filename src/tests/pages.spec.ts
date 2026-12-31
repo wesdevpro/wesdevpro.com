@@ -1,6 +1,5 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from './support/fixtures'
-import { overflow } from './support/measure'
+import { accessibilityProblems, overflow } from './support/measure'
 import { PAGES } from './support/pages'
 
 test('the sitemap lists every public page', async ({ request }) => {
@@ -30,14 +29,7 @@ for (const path of PAGES) {
     test(`${path} passes axe in the ${colorScheme} theme @chromium`, async ({ page, open }) => {
       await page.emulateMedia({ colorScheme })
       await open(path)
-      const { violations } = await new AxeBuilder({ page })
-        .options({
-          runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
-          // Off by default in axe, even for WCAG 2.2.
-          rules: { 'target-size': { enabled: true } },
-        })
-        .analyze()
-      expect(violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(', ')}`)).toEqual([])
+      expect(await accessibilityProblems(page)).toEqual([])
     })
   }
 

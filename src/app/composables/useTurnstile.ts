@@ -8,7 +8,10 @@ interface TurnstileApi {
 }
 
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+/** Loading the script and passing the check, when nothing is asked of the visitor. */
 const WAIT_MS = 15000
+/** The most that sending waits, even for a visitor working on a challenge. */
+const CHALLENGE_MS = 120000
 
 const api = () => (window as unknown as { turnstile?: TurnstileApi }).turnstile
 
@@ -20,13 +23,14 @@ function loadScript() {
     const script = document.createElement('script')
     script.src = SCRIPT
     script.async = true
-    script.onload = () => resolve()
-    script.onerror = () => {
+    const fail = () => {
       // Forget the failure, so sending again tries the download again.
       loading = null
       script.remove()
       reject(new Error('Turnstile did not load'))
     }
+    script.onload = () => (api() ? resolve() : fail())
+    script.onerror = fail
     document.head.append(script)
   })
   return loading
@@ -36,7 +40,10 @@ export function useTurnstile(container: Ref<HTMLElement | null>, action: string)
   const sitekey = useRuntimeConfig().public.turnstileSiteKey
   const colorMode = useColorMode()
   const token = ref('')
+  /** Cloudflare is asking the visitor to do something. */
+  const isChallenging = ref(false)
   let widget: string | null = null
+  let giveUp = () => {}
 
   async function start() {
     await loadScript()
@@ -51,37 +58,55 @@ export function useTurnstile(container: Ref<HTMLElement | null>, action: string)
       'response-field': false,
       callback: (value: string) => { token.value = value },
       'expired-callback': () => { token.value = '' },
+      // Not a reason to give up: Turnstile tries again by itself.
       'error-callback': () => { token.value = '' },
+      'before-interactive-callback': () => { isChallenging.value = true },
+      'after-interactive-callback': () => { isChallenging.value = false },
+      'timeout-callback': () => giveUp(),
+      'unsupported-callback': () => giveUp(),
     })
   }
 
-  /** The token, once the check passes. Rejects if it can't load or takes too long. */
+  /** The token, once the check passes. Rejects if it can't load or takes too
+   *  long. A script that is only slow keeps loading for the next attempt. */
   async function getToken() {
-    await start()
     if (token.value) return token.value
-    return new Promise<string>((resolve, reject) => {
-      const stop = watch(token, (value) => {
-        if (value) finish(() => resolve(value))
+    const deadline = Date.now() + CHALLENGE_MS
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let stop = () => {}
+    try {
+      return await new Promise<string>((resolve, reject) => {
+        giveUp = () => reject(new Error('Turnstile did not finish'))
+        const wait = () => {
+          clearTimeout(timer)
+          const left = deadline - Date.now()
+          timer = setTimeout(giveUp, isChallenging.value ? left : Math.min(WAIT_MS, left))
+        }
+        wait()
+        const stopToken = watch(token, (value) => { if (value) resolve(value) })
+        const stopChallenge = watch(isChallenging, wait)
+        stop = () => { stopToken(); stopChallenge() }
+        start().catch(reject)
       })
-      const timer = setTimeout(() => finish(() => reject(new Error('Turnstile timed out'))), WAIT_MS)
-      function finish(done: () => void) {
-        stop()
-        clearTimeout(timer)
-        done()
-      }
-    })
+    } finally {
+      stop()
+      clearTimeout(timer)
+      giveUp = () => {}
+    }
   }
 
   /** A token works once, so every attempt needs a new one. */
   function reset() {
     token.value = ''
+    isChallenging.value = false
     if (widget !== null) api()?.reset(widget)
   }
 
   onBeforeUnmount(() => {
+    giveUp()
     if (widget !== null) api()?.remove(widget)
     widget = null
   })
 
-  return { start, getToken, reset }
+  return { start, getToken, reset, isChallenging }
 }
