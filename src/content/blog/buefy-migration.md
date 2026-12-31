@@ -1,17 +1,19 @@
 ---
-title: "Migrating Buefy from Vue 2 to Vue 3"
-description: "What moving Buefy, an open source Vue component library, from Vue 2 to Vue 3 involved, and what it means if your own app still runs on Vue 2."
+title: Migrating Buefy from Vue 2 to Vue 3
+description: What moving Buefy, an open source VueJS component library, from Vue
+  2 to Vue 3 involved, and what it means if your own app still runs on Vue 2.
 tags:
-  - "Buefy"
-  - "Vue 3"
-  - "Migration"
-  - "Open source"
-category: "Open source"
-date: "2025-09-07"
-updated: "2026-12-28"
-coverImage: "/images/buefy-banner.png"
-coverAlt: "Buefy logo above the line const buefy = vue + bulma, with the Vue and Bulma logos."
-author: "wesdevpro"
+  - Buefy
+  - Vue 3
+  - Migration
+  - Open source
+category: Open source
+date: 2025-09-07
+updated: 2026-12-28
+coverImage: /images/buefy-banner.png
+coverAlt: Buefy logo above the line const buefy = vue + bulma, with the Vue and
+  Bulma logos.
+author: wesdevpro
 ---
 
 <!--
