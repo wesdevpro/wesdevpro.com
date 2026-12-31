@@ -19,14 +19,14 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@nuxt/content": "^3.17.0",
+    "@nuxt/content": "^3.17.1",
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/robots": "^7.3.1",
     "@nuxtjs/sitemap": "^9.4.1",
     "buefy": "^3.5.0",
     "nuxt": "^4.7.1",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.5"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -39,13 +39,16 @@
   "overrides": {
     "zod": "^4.6.6",
     "@mapbox/node-pre-gyp": {
-      "tar": "^8.0.2"
+      "tar": "^8.2.3"
+    },
+    "@vercel/nft": {
+      "glob": "^15.0.20"
     },
     "engine.io-client": {
-      "ws": "^8.23.0"
+      "ws": "^8.23.4"
     },
     "readdir-glob": {
-      "minimatch": "^11.0.10"
+      "minimatch": "^11.0.31"
     }
   },
   "allowScripts": {
