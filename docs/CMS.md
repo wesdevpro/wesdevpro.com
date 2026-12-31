@@ -1,10 +1,9 @@
 # Content manager (Decap CMS)
 
-> **Status (2026-12-11): not usable in production yet.** Two owner steps are
-> still open. The site-wide Content Security Policy in `netlify.toml` also
-> applies to `/admin/` and blocks the GitHub API. The OAuth app and Netlify
-> provider also do not exist yet. See "Before first use" below. Nothing on
-> the public site links to `/admin/`.
+> **Status (2026-12-31): ready for a first login.** The page's own security
+> policy, the smaller GitHub permission and lossless saving are in place. The
+> OAuth app, the Netlify provider and branch protection are owner steps: see
+> "Before first use". Nothing on the public site links to `/admin/`.
 
 ## What it is
 
@@ -25,6 +24,8 @@ pull request deploys like any other commit.
   The client secret lives in Netlify, never in this repository.
 - Who can edit: anyone who can sign in with a GitHub account that has write
   access to the repository. Nobody else can save anything.
+- Permission: `auth_scope: public_repo`, which covers public repositories only.
+  Decap's default, `repo`, would include every private one.
 - Not used: Netlify Identity and Git Gateway.
 
 ## Collections
@@ -83,9 +84,8 @@ To use a component in a body, type it exactly as the existing files do:
 Decap re-serializes the frontmatter of any file it saves (the `yaml`
 package, 1.x, with its default settings). For our files that means:
 
-- YAML comments in frontmatter are deleted. `blog/buefy-migration.md`,
-  `work/buefy.md` and `services/systems-integration.md` carry comments that
-  record where facts came from.
+- YAML comments in frontmatter are deleted. Put a note in an HTML comment at
+  the top of the body instead: it survives a save and is not published.
 - Quoting and array style change: `tags: ["a", "b"]` becomes a block list,
   and quoted strings lose their quotes where YAML does not need them.
 - Long strings are folded at 80 characters.
@@ -106,21 +106,16 @@ in `MODE=git`, then compared to the original and built:
 - `npm run generate` and `npm run check` passed, and the built site was
   identical to the unsaved build: 41 of 42 compared files byte-identical,
   and `sitemap.xml` differed only in its generation timestamp.
-- What was lost: the YAML comments, 12 lines across three files.
+- What was lost: the YAML comments. They have since moved into the body, so a
+  save no longer loses anything.
 
-| Collection | Without the patch | With the patch |
-|---|---|---|
-| Blog posts | **BLOCKED**: a save drops the `TODO(wesley)` note | Content-lossless; formatting diff on first save |
-| Work | **BLOCKED** for `buefy.md`: a save drops the stack and npm-figure provenance notes | Content-lossless; formatting diff on first save |
-| Services | **BLOCKED** for `systems-integration.md`: a save drops the `relatedWork` note | Content-lossless; formatting diff on first save |
-| Authors | Usable: formatting diff only (indentation, line endings) | Same |
+#### Repeat test (2026-12-31)
 
-The patch is `docs/overnight/2026-12-11/decap-normalize.patch`. It moves each
-frontmatter comment into an HTML comment at the top of the body, where the
-CMS keeps it. It also contains a separate, optional change of the two
-`01-01-2026` dates to `2026-01-01`, explained at the top of the file. It is
-not applied; apply it with `git apply`, review, and commit it yourself. After
-it, the round trip above loses nothing, and the build is again identical.
+Six entries (1 post, 2 case studies, 3 services) were edited and saved in
+Chromium with the `/admin/*` headers from `netlify.toml`, against a stand-in
+for GitHub and Netlify. Login worked, each save opened its own pull request,
+and only the edited field changed. With the public page's headers, login
+failed.
 
 The first save of each existing entry still reformats its frontmatter, so
 that pull request shows more lines than the field you changed. Review the
@@ -181,19 +176,16 @@ GitHub > Settings > Branches (or Rules > Rulesets), for `main`:
    Providers > Install Provider > GitHub. Paste the client ID and secret
    there and nowhere else.
 3. Set the branch protection above.
-4. Approve and deploy an admin header policy (next section).
-5. On a deploy preview, run `curl -sI https://<preview>/admin/` and confirm
-   exactly one Content-Security-Policy header, with the admin values.
-6. Log in, change one word in a draft, **Save** (do not publish), and check
+4. Log in, change one word in a draft, **Save** (do not publish), and check
    the pull request, its diff and its deploy preview. Then confirm GitHub
    refuses the merge while the checks are pending. Close the pull request
    and delete the branch.
 
-### Proposed admin header policy (needs approval)
+### Header policy
 
-The `/*` rule in `netlify.toml` sets a CSP that allows connections only to
-this site and Cloudflare's analytics. That rule also matches `/admin/*`. The
-admin page needs these additions, and the public pages need none of them:
+The `/*` rule in `netlify.toml` allows connections only to this site, its
+contact form and Cloudflare. The `/admin/*` rule after it replaces two of its
+headers for the content manager. The public pages need none of this:
 
 | Directive | Admin needs | Why |
 |---|---|---|
@@ -202,33 +194,14 @@ admin page needs these additions, and the public pages need none of them:
 | `style-src` | `'unsafe-inline'` (already allowed site-wide) | The editor injects its styles |
 | `script-src` | `'self'` only | The vendored files. No `'unsafe-eval'`: Decap 3.18 and later run without it |
 
-It also needs this:
+And one more header:
 
 | Header | Admin needs | Why |
 |---|---|---|
-| `Cross-Origin-Opener-Policy` | `same-origin-allow-popups` instead of `same-origin` | The login popup reports back through `window.opener`, which `same-origin` cuts off for a cross-origin popup. This was inferred from the COOP specification and has not been tested |
+| `Cross-Origin-Opener-Policy` | `same-origin-allow-popups` instead of `same-origin` | The login popup reports back through `window.opener`, which `same-origin` cuts off for a cross-origin popup. Tested in Chromium on 2026-12-31: with `same-origin`, login never finishes |
 
-Proposed full admin policy:
-
-```
-default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com; connect-src 'self' https://api.github.com https://api.netlify.com https://www.githubstatus.com; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
-```
-
-**Why this is not in `netlify.toml` yet.** Netlify's documentation does not
-say what happens when two `[[headers]]` rules match one path and both set
-the same header. Reports show both behaviours: the later rule replacing the
-earlier one, and two values being sent. Two CSP values are enforced as both
-policies, so the admin page would stay blocked. The safe options, in order
-of preference:
-
-1. Add a `/admin/*` rule after `/*` with the policy above and
-   `Cross-Origin-Opener-Policy = "same-origin-allow-popups"`, then test it
-   on a deploy preview with `curl -sI`. Keep it only if the response carries
-   exactly one CSP and one COOP header, and both are the admin values. Check
-   that `/` still returns the public values, byte for byte.
-2. If Netlify sends both, serve the admin from its own small Netlify site
-   (for example `cms.wesdevpro.com`) whose `netlify.toml` has only the admin
-   policy. The public site's headers then never change.
+`npm run check:preview` fails if a deployed `/admin/` sends two policies or the
+public one, or if the public pages can reach GitHub.
 
 Do not widen the public `/*` policy to make the admin work.
 
@@ -298,11 +271,10 @@ whenever `docs/compliance/MAINTENANCE_CHECKLIST.md` comes up.
 
 ## Known limitations
 
-- Login is blocked until the admin header policy is approved and verified.
-- A save rewrites frontmatter formatting and drops YAML comments. Blog,
-  Work and Services stay BLOCKED until `decap-normalize.patch` is applied.
+- The real GitHub and Netlify login has not been tested yet.
+- A save rewrites frontmatter formatting and drops YAML comments.
 - Inner fields of optional objects are not enforced (see "Optional objects").
-- Publishing from the CMS was not tested locally; only saving drafts was.
+- Publishing from the CMS has not been tested; only saving drafts has.
 - No live preview of the site's real components in the editor. Use the
   deploy preview.
 - Services cannot be created from the CMS, by design.

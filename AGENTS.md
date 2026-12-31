@@ -85,6 +85,8 @@ WebKit) on pushes and PRs to `main`.
   `queryCollection`. List work and services through `useVisibleWork()` and `useServices()`,
   which own the sort order and the `offline` filter. `content.config.ts` leaves `offline: true` work
   entries out of the build, because Nuxt Content publishes the full text of every entry it loads.
+  Notes go in an HTML comment at the top of the body, not in the frontmatter: the content
+  manager at `/admin` (`docs/CMS.md`) deletes YAML comments when it saves.
 - **Async data:** `useAsyncData` keys are app-wide. Derive them from the route on `[slug]`
   pages, or navigating between entries shows stale data.
 - **Styles:** `buefy-plugin.ts` loads `tokens.css` → `buefy.css` → `styles.css`; order matters.

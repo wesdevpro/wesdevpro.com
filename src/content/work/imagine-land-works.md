@@ -7,8 +7,8 @@ tags: ["client-work", "website", "small-business"]
 liveUrl: "https://imaginelandworks.com"
 coverImage: "/images/work/imagine-land-works/home.webp"
 coverAlt: "Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button."
-stack: ["Astro", "Tailwind CSS", "Netlify"] # read from the live site and its source, 2026-12-24; checked again 2026-12-30
-date: "2026-05-27" # production certificate and DNS change, from public records
+stack: ["Astro", "Tailwind CSS", "Netlify"]
+date: "2026-05-27"
 dateVerified: true
 order: 1
 ---
@@ -20,6 +20,9 @@ TODO(wesley), still to supply:
 - measured traffic or inquiry figures, dated, for Results
 Everything below was checked against the live site on 2026-12-30. The pictures
 were taken on 2026-12-24 and show the estimator before its wording changed.
+stack: read from the live site and its source, 2026-12-24; checked again
+2026-12-30.
+date: production certificate and DNS change, from public records.
 -->
 
 ## The Problem

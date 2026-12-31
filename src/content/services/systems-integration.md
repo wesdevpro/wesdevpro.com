@@ -19,10 +19,13 @@ faq:
     answer: "Usually not. Most modern business software has an official way to connect to other tools, and I work with what you already use. If one of your tools can't be connected, I tell you before the work starts and explain the options."
   - question: "Is it safe to connect my business systems this way?"
     answer: "I use each vendor's official sign-in method and give every connection only the access it needs. Passwords and keys stay out of the code, in storage made for them. I document what each connection can read and write, so you always know what has access to what."
-# relatedWork: add a case study here once one actually shows integration
-# work. Imagine Land Works is a website project, so it isn't listed.
 order: 2
 ---
+
+<!--
+relatedWork: add a case study here once one actually shows integration
+work. Imagine Land Works is a website project, so it isn't listed.
+-->
 
 ## Common Connections
 

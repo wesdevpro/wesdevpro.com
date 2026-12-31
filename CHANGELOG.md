@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: content manager login (2026-12-31)
+
+Branch `feat/finish-cms`. No page changes and no dependency changes.
+
+- **`/admin`** has its own security policy, so it can reach GitHub and Netlify to log in and save. The public pages' policy is unchanged.
+- **Less access:** the login asks for public repositories only.
+- **Saving:** notes in blog, work and service entries moved to where the editor keeps them.
+
 ## Unreleased: design system notes (2026-12-30)
 
 Branch `docs/design-system`. Documentation only.

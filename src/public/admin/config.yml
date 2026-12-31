@@ -23,6 +23,9 @@ backend:
   name: github
   repo: wesdevpro/wesdevpro.com
   branch: main
+  # The repository is public, so this is enough to save. The default, `repo`,
+  # would also give the editor access to every private repository.
+  auth_scope: public_repo
 
 # Every save is a branch and a pull request. Publishing from the CMS merges
 # that pull request, so the real review gate is GitHub branch protection on
