@@ -17,10 +17,12 @@
          browser returns focus to the trigger afterwards. Teleported to
          <body> because the navbar menu is display:none on touch screens
          while the burger is closed, which would hide the dialog with it.
-         Client-only: a closed dialog has nothing worth prerendering. -->
+         Client-only: a closed dialog has nothing worth prerendering.
+         Its taps stop here, or the navbar would count them as taps outside
+         and close the menu that search was opened from. -->
     <ClientOnly>
     <Teleport to="body">
-    <dialog ref="dialogEl" class="site-search" aria-labelledby="site-search-title" @close="onClose" @click="onBackdropClick">
+    <dialog ref="dialogEl" class="site-search" aria-labelledby="site-search-title" @close="onClose" @click.stop="onBackdropClick" @touchstart.stop.passive>
       <div class="site-search__panel">
         <div class="site-search__header">
           <h2 id="site-search-title" class="label">Search the Site</h2>

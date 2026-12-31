@@ -105,6 +105,12 @@ pre:focus-visible,
   outline-offset: var(--focus-offset);
 }
 
+/* Page content that receives focus after a navigation (page-focus.client.ts)
+   or from the skip link. It isn't a control, so it shows no ring. */
+:is(main, section, h2)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Bulma's arrow takes the page's link color, too dark on the dark theme. */
 .select:not(.is-multiple):not(.is-loading)::after {
   border-color: var(--color-text-strong);

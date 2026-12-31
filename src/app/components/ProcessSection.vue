@@ -1,8 +1,9 @@
 <template>
-  <section id="process" class="section process-section">
+  <section id="process" class="section process-section" aria-labelledby="process-title">
     <div class="wrap">
       <SectionHeader
         title="How a Project Runs"
+        title-id="process-title"
         subtitle="Six steps, from the first conversation to handover."
       />
 

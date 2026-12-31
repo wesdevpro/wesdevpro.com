@@ -1,5 +1,5 @@
 <template>
-   <b-navbar class="site-navbar" wrapper-class="wrap site-navbar__inner" centered>
+   <b-navbar v-model="menuOpen" class="site-navbar" wrapper-class="wrap site-navbar__inner" centered @keyup.esc="onEscape" @focusout="onFocusOut">
       <template #brand>
          <NavBrand />
          <!-- Phones and tablets: the menu collapses behind the burger, so the
@@ -11,7 +11,7 @@
       <!-- Buefy's own burger is a link with a button role; a real button
            answers Space as well as Enter and always states if it's open. -->
       <template #burger="{ isOpened, toggleActive }">
-         <button type="button" class="navbar-burger" :class="{ 'is-active': isOpened }" aria-label="Menu" :aria-expanded="isOpened ? 'true' : 'false'" @click="toggleActive">
+         <button ref="burgerEl" type="button" class="navbar-burger" :class="{ 'is-active': isOpened }" aria-label="Menu" :aria-expanded="isOpened ? 'true' : 'false'" @click="toggleActive">
             <span v-for="line in 4" :key="line" aria-hidden="true" />
          </button>
       </template>
@@ -40,6 +40,37 @@
 import { BNavbar, BNavbarItem } from "buefy/dist/esm/navbar";
 
 const route = useRoute();
+const router = useRouter();
+
+const menuOpen = ref(false);
+const burgerEl = ref<HTMLButtonElement | null>(null);
+
+// Buefy closes the menu when one of its own links is tapped. The contact
+// button, a search result and the Back button change the page without that.
+onBeforeUnmount(router.afterEach(() => { menuOpen.value = false; }));
+
+/** Buefy also closes the menu on Escape, but later and without moving focus,
+ *  which would leave it on a link that is no longer visible. */
+function onEscape(event: KeyboardEvent) {
+   if (!menuOpen.value) return;
+   menuOpen.value = false;
+   if ((event.target as HTMLElement).closest(".navbar-menu")) burgerEl.value?.focus({ preventScroll: true });
+}
+
+/** The open menu covers the page, so focus that moves on would be hidden
+ *  behind it. Search opens from the menu and comes back to it. */
+function onFocusOut(event: FocusEvent) {
+   const next = event.relatedTarget as HTMLElement | null;
+   if (next && !next.closest(".site-navbar, .site-search")) menuOpen.value = false;
+}
+
+// The desktop layout has no menu button to close an open menu with.
+onMounted(() => {
+   const desktop = window.matchMedia("(min-width: 1024px)");
+   const closeMenu = () => { menuOpen.value = false; };
+   desktop.addEventListener("change", closeMenu);
+   onBeforeUnmount(() => desktop.removeEventListener("change", closeMenu));
+});
 
 /** Keeps a section marked on the pages inside it. The router only marks the
  *  section's own page, because the pages inside aren't nested routes. */

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: phone menu and focus (2026-12-30)
+
+Branch `fix/phone-menu`. No dependency changes.
+
+- **Phone menu:** it closes whenever the page changes, including from the contact button, search and Back. It also closes when the keyboard moves past its last item.
+- **Keyboard and screen readers:** Escape returns to the menu button. After a page change, focus goes to the new page, or to the section the link names, unless it's still on something visible.
+- **Search:** tapping inside search no longer closes the menu behind it.
+
 ## Unreleased: browser tests (2026-12-30)
 
 Branch `test/browser-tests`. Nothing visible changes. Adds `@playwright/test` and `@axe-core/playwright` for development only.
