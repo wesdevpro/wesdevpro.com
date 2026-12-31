@@ -11,7 +11,7 @@
         </div>
 
         <div class="column is-7">
-          <div class="fit-guide__panel" @mousedown.capture="ignoreDoubleClick" @click.capture="ignoreDoubleClick">
+          <div class="fit-guide__panel" @touchstart.capture.passive="noteTouch" @mousedown.capture="ignoreDoubleClick" @click.capture="ignoreDoubleClick">
             <!-- Step 1. Each option is a real link to the matching service
                  page, so it still works before JavaScript loads. -->
             <div v-if="step === 1" key="step-1" class="fit-step">
@@ -89,10 +89,24 @@ const contactLink = computed(() => {
 // that no longer exists.
 watch(step, () => headingEl.value?.focus(), { flush: 'post' })
 
+/** Safari counts each tap as a first click, so a double tap shows only in the
+ *  time and place of its touches. */
+let lastTouch = { time: -Infinity, x: 0, y: 0 }
+let isDoubleTap = false
+
+function noteTouch(event: TouchEvent) {
+  const { clientX: x, clientY: y } = event.changedTouches[0]!
+  const time = event.timeStamp
+  isDoubleTap = time - lastTouch.time < 500 && Math.hypot(x - lastTouch.x, y - lastTouch.y) < 24
+  lastTouch = { time, x, y }
+}
+
 /** The next question appears under the pointer, so the second half of a
  *  double-click would answer it, or take the focus from the question. */
 function ignoreDoubleClick(event: MouseEvent) {
-  if (event.detail < 2) return
+  const ignore = event.detail > 1 || isDoubleTap
+  if (event.type === 'click') isDoubleTap = false
+  if (!ignore) return
   event.preventDefault()
   event.stopPropagation()
 }
