@@ -11,11 +11,7 @@ coverWidth: 950
 coverHeight: 500
 coverAlt: "Buefy logo above the line const buefy = vue + bulma, with the Vue and Bulma logos."
 collaborators: ["kikuo", "buefy-vue3-development-team"]
-stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"] # verified against buefy/buefy package.json, 2026-12-05
-# Measured from the public npm downloads API (api.npmjs.org), summed across
-# 18-month windows because the API caps a single range at 18 months. The
-# earlier "2.8M all-time" figure was one 18-month window, not the total.
-# Re-measure and update `asOf` before changing these numbers.
+stack: ["Vue 3", "TypeScript", "Bulma", "Sass", "Rollup", "Vitest"]
 stat:
   value: "19.7M"
   label: "npm downloads, all-time, including automated installs"
@@ -25,6 +21,14 @@ secondaryStat:
   value: "1.99M"
   label: "npm downloads, past 12 months"
 ---
+
+<!--
+stack: verified against buefy/buefy package.json, 2026-12-05.
+stat and secondaryStat: measured from the public npm downloads API
+(api.npmjs.org), summed across 18-month windows because the API caps a single
+range at 18 months. The earlier "2.8M all-time" figure was one 18-month window,
+not the total. Re-measure and update `asOf` before changing these numbers.
+-->
 
 Buefy gives developers ready-made buttons, forms, tables, dialogs, and other interface pieces for web applications. It is free, open source, and has been around since 2017. I'm its lead maintainer.
 

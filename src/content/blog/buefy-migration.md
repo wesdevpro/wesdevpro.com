@@ -12,11 +12,14 @@ updated: "2026-12-28"
 coverImage: "/images/buefy-banner.png"
 coverAlt: "Buefy logo above the line const buefy = vue + bulma, with the Vue and Bulma logos."
 author: "wesdevpro"
-# TODO(wesley): if you measured bundle size or load time before and after the
-# port, add the numbers and how they were measured. The earlier "about 30%"
-# figure was removed because it had no source. Also confirm whether the Vue 3
-# documentation and migration guide are still outstanding; if so, say so.
 ---
+
+<!--
+TODO(wesley): if you measured bundle size or load time before and after the
+port, add the numbers and how they were measured. The earlier "about 30%"
+figure was removed because it had no source. Also confirm whether the Vue 3
+documentation and migration guide are still outstanding; if so, say so.
+-->
 
 Vue 2 stopped getting security fixes on December 31, 2023. Buefy, the component library I now maintain, was built on it, so it had to move to Vue 3 to stay usable.
 
