@@ -44,7 +44,8 @@ for (const path of PAGES) {
     await page.addStyleTag({ content: SPACING })
     for (const [width, height] of [[390, 844], [1024, 800], [1100, 800], [1280, 800]] as const) {
       await page.setViewportSize({ width, height })
-      expect(await overflow(page), `sideways scroll at ${width}px`).toBe(0)
+      // The header measures itself just after the window changes size.
+      await expect.poll(() => overflow(page), `sideways scroll at ${width}px`).toBe(0)
       expect(await clippedText(page), `clipped text at ${width}px`).toEqual([])
     }
   })

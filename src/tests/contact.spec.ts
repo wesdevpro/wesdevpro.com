@@ -430,6 +430,160 @@ test.describe('spam check', () => {
   })
 })
 
+test.describe('a spam check the visitor has to complete', () => {
+  test.beforeEach(async ({ page, open, turnstile }) => {
+    await page.clock.install()
+    turnstile.mode = 'wait'
+    await open('/contact')
+    await fillIn(page)
+  })
+
+  const instruction = (page: Page) => page.getByText('Complete this check')
+
+  test('says what to do instead of "Sending", then sends by itself', async ({ page, contact, turnstile }) => {
+    await sendButton(page).click()
+    await expect(sendButton(page)).toHaveText('Sending')
+    await turnstile.fire('before-interactive-callback')
+    await expect(instruction(page)).toBeFocused()
+    await expect(instruction(page)).toContainText('it sends by itself')
+    await expect(sendButton(page)).toHaveText('Send Message')
+    await expect(sendButton(page)).not.toHaveAttribute('aria-disabled')
+    await expect(page.locator('.contact-panel form')).toHaveAttribute('aria-busy', 'false')
+
+    // Pressing Send again leads back to the check.
+    await sendButton(page).click()
+    await expect(instruction(page)).toBeFocused()
+    expect(contact.requests).toHaveLength(0)
+
+    await turnstile.fire('after-interactive-callback')
+    await turnstile.fire('callback')
+    await expect(confirmation(page)).toBeFocused()
+    expect(contact.requests).toHaveLength(1)
+  })
+
+  test('is explained before Send too, without moving focus or the button', async ({ page, turnstile }) => {
+    const before = await documentTop(sendButton(page))
+    await turnstile.fire('before-interactive-callback')
+    await expect(instruction(page)).toContainText('before you send')
+    await expect(page.getByLabel('What do you need?')).toBeFocused()
+    expect(await documentTop(sendButton(page))).toBe(before)
+  })
+
+  test('sends the text as it is when the check is completed', async ({ page, contact, turnstile }) => {
+    await sendButton(page).click()
+    await turnstile.fire('before-interactive-callback')
+    await page.getByLabel('What do you need?').fill('A different message')
+    await turnstile.fire('callback')
+    await turnstile.fire('after-interactive-callback')
+    await expect(confirmation(page)).toBeVisible()
+    expect(contact.requests.map((sent) => sent.get('message'))).toEqual(['A different message'])
+  })
+
+  test('sends nothing if a field was emptied meanwhile', async ({ page, contact, turnstile }) => {
+    await sendButton(page).click()
+    await turnstile.fire('before-interactive-callback')
+    await page.getByLabel('Name', { exact: true }).fill('')
+    await turnstile.fire('callback')
+    await turnstile.fire('after-interactive-callback')
+    await expect(page.getByText('Enter your name.')).toBeVisible()
+    await expect(page.getByLabel('Name', { exact: true })).toBeFocused()
+    expect(contact.requests).toHaveLength(0)
+
+    await page.getByLabel('Name', { exact: true }).fill('Test Person')
+    await sendButton(page).click()
+    await expect(confirmation(page)).toBeVisible()
+    expect(contact.requests).toHaveLength(1)
+  })
+
+  test('leaving while it waits asks nothing and sends nothing', async ({ page, contact, turnstile }) => {
+    const asked: string[] = []
+    page.on('dialog', (dialog) => {
+      asked.push(dialog.message())
+      return dialog.accept()
+    })
+    await sendButton(page).click()
+    await turnstile.fire('before-interactive-callback')
+    await expect(instruction(page)).toBeVisible()
+    await page.locator('form').getByRole('link', { name: 'privacy notice' }).click()
+    await expect(page).toHaveURL('/privacy')
+    expect(asked).toEqual([])
+    expect(contact.requests).toHaveLength(0)
+  })
+
+  test('an error in the middle of it is reported within 15 seconds', async ({ page, contact, turnstile }) => {
+    await sendButton(page).click()
+    await turnstile.fire('before-interactive-callback')
+    await expect(instruction(page)).toBeVisible()
+    await turnstile.fire('error-callback', '300030')
+    await expect(instruction(page)).toBeHidden()
+    await page.clock.runFor(15_500)
+    await expect(alert(page)).toContainText('The spam check failed, so nothing was sent.')
+    await expect(alert(page)).toContainText('Problem code: check-300030')
+    expect(contact.requests).toHaveLength(0)
+  })
+
+  test('an error that trying again can\'t fix is reported at once', async ({ page, turnstile }) => {
+    await sendButton(page).click()
+    await turnstile.fire('error-callback', '110200')
+    await expect(alert(page)).toContainText('Problem code: check-110200')
+    // And when it happened before Send.
+    await turnstile.fire('error-callback', '110200')
+    await sendButton(page).click()
+    await expect(alert(page)).toContainText('Problem code: check-110200')
+  })
+
+  test('is not covered by a phone\'s keyboard', async ({ page, turnstile }) => {
+    await page.setViewportSize({ width: 390, height: 664 })
+    await page.evaluate(() => Object.defineProperty(window, 'visualViewport', { value: { offsetTop: 0, height: 320 } }))
+    await page.getByLabel('Name', { exact: true }).press('Enter')
+    await turnstile.fire('before-interactive-callback')
+    await expect(instruction(page)).toBeFocused()
+    await expect.poll(() => page.locator('.fake-turnstile').evaluate((box) => box.getBoundingClientRect().bottom)).toBeLessThanOrEqual(320)
+  })
+
+  test('has no accessibility problems, and neither does its failure @chromium', async ({ page, turnstile }) => {
+    await sendButton(page).click()
+    await turnstile.fire('before-interactive-callback')
+    await expect(instruction(page)).toBeVisible()
+    expect(await accessibilityProblems(page)).toEqual([])
+    await turnstile.fire('timeout-callback')
+    await expect(alert(page)).toContainText('wasn\'t completed in time')
+    expect(await accessibilityProblems(page)).toEqual([])
+  })
+})
+
+test('the spam check fits a narrow phone', async ({ page, open, turnstile }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  turnstile.mode = 'wait'
+  await open('/contact')
+  await fillIn(page)
+  await turnstile.fire('before-interactive-callback')
+  expect(await turnstile.sizes()).toEqual(['compact'])
+  const right = (selector: string) => page.locator(selector).evaluate((element) => element.getBoundingClientRect().right)
+  expect(await right('.fake-turnstile')).toBeLessThanOrEqual(await right('.contact-panel'))
+  expect(await overflow(page)).toBe(0)
+})
+
+test('a failed send offers an email with the message and the problem code', async ({ page, open, contact, turnstile }) => {
+  turnstile.mode = 'blocked'
+  await open('/contact')
+  await fillIn(page)
+  await sendButton(page).click()
+  await expect(alert(page)).toContainText('Problem code: check-load')
+  const email = page.getByRole('link', { name: 'Email It Instead' })
+  const href = decodeURIComponent((await email.getAttribute('href'))!)
+  expect(href).toContain(MESSAGE)
+  expect(href).toContain('Form problem: check-load')
+
+  // It may have arrived, so the button doesn't ask for it a second time.
+  await turnstile.passFromNowOn()
+  contact.reply({ status: 500 })
+  await sendButton(page).click()
+  await expect(alert(page)).toContainText('Problem code: send-unknown')
+  await expect(page.getByRole('link', { name: 'Email Me to Check' })).toBeVisible()
+  await expect(email).toBeHidden()
+})
+
 test.describe('leaving while a message is sending', () => {
   for (const [name, leave] of [
     ['a link', (page: Page) => page.locator('form').getByRole('link', { name: 'privacy notice' }).click()],

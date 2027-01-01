@@ -20,27 +20,36 @@ const SCRIPT = `
 (() => {
   const widgets = new Map()
   const counts = { renders: 0, resets: 0, removes: 0 }
+  // The box, at its documented size. Hidden until the visitor is asked.
+  const draw = (widget, shown) => {
+    widget.box.style.cssText = (widget.options.size === 'compact' ? 'width:150px;height:140px' : 'width:100%;min-width:300px;height:65px') + (shown ? '' : ';display:none')
+  }
   let tokens = 0
   const state = window.__turnstile = {
     counts,
     passes: PASSES,
-    fire(name, id) {
+    sizes: [],
+    fire(name, id, code) {
       const [last] = [...widgets.keys()].slice(-1)
       const widget = widgets.get(id ?? last)
-      if (name === 'callback') state.lastCallback = widget?.callback ?? state.lastCallback
-      return (widget?.[name] ?? (name === 'callback' ? state.lastCallback : undefined))?.(name === 'callback' ? 'test-token-' + ++tokens : undefined)
+      if (name === 'callback') state.lastCallback = widget?.options.callback ?? state.lastCallback
+      if (widget) draw(widget, name === 'before-interactive-callback')
+      return (widget?.options[name] ?? (name === 'callback' ? state.lastCallback : undefined))?.(name === 'callback' ? 'test-token-' + ++tokens : code)
     },
   }
   const answer = (id) => { if (state.passes) setTimeout(() => state.fire('callback', id)) }
   window.turnstile = {
     render(element, options) {
       const id = 'widget-' + ++counts.renders
-      element.append(document.createElement('div'))
-      widgets.set(id, options)
+      const widget = { options, box: element.appendChild(document.createElement('div')) }
+      widget.box.className = 'fake-turnstile'
+      draw(widget, false)
+      state.sizes.push(options.size)
+      widgets.set(id, widget)
       answer(id)
       return id
     },
-    reset(id) { counts.resets++; answer(id) },
+    reset(id) { counts.resets++; draw(widgets.get(id), false); answer(id) },
     remove(id) { counts.removes++; widgets.delete(id) },
   }
 })()
@@ -76,12 +85,12 @@ export class FakeTurnstile {
   }
 
   /** Calls one of the page's callbacks, as Cloudflare would. */
-  async fire(name: TurnstileCallback) {
+  async fire(name: TurnstileCallback, code?: string) {
     await this.rendered()
-    return this.page.evaluate((callback) => {
-      const fake = (window as unknown as { __turnstile: { fire: (name: string) => void } }).__turnstile
-      fake.fire(callback)
-    }, name)
+    return this.page.evaluate(([callback, errorCode]) => {
+      const fake = (window as unknown as { __turnstile: { fire: (name: string, id?: string, code?: string) => void } }).__turnstile
+      fake.fire(callback!, undefined, errorCode)
+    }, [name, code])
   }
 
   /** The script loads while the visitor types, so it may not be there yet. */
@@ -97,6 +106,11 @@ export class FakeTurnstile {
       const fake = (window as unknown as { __turnstile?: { passes: boolean } }).__turnstile
       if (fake) fake.passes = true
     })
+  }
+
+  /** The size asked for, one entry for each widget. */
+  sizes() {
+    return this.page.evaluate(() => (window as unknown as { __turnstile: { sizes: string[] } }).__turnstile.sizes)
   }
 
   counts() {
