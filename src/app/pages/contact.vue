@@ -20,7 +20,7 @@
       </div>
 
       <div class="contact-panel">
-        <form v-if="status !== 'sent'" novalidate :aria-busy="status === 'sending'" @submit.prevent="onSubmit" @focusin.once="warmUp">
+        <form v-if="status !== 'sent'" novalidate :aria-busy="sending" @submit.prevent="onSubmit" @focusin.once="warmUp">
           <!--
             Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
             inside Nuxt's server render those components came out as empty
@@ -119,22 +119,25 @@
             </div>
           </details>
 
-          <p v-if="isChallenging" ref="challengeEl" class="contact-challenge">Complete this check to send your message. It keeps spam out.</p>
-          <div ref="captchaEl" class="contact-captcha" />
-
           <!-- Disabled until the page can handle the click. Before then a
                submit would put the visitor's message in the page address. -->
-          <button ref="submitEl" type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="status === 'sending' ? 'true' : undefined">
-            <span v-if="status === 'sending'" class="contact-spinner" aria-hidden="true" />
-            <span>{{ status === 'sending' ? 'Sending' : 'Send Message' }}</span>
+          <button ref="submitEl" type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="sending ? 'true' : undefined">
+            <span v-if="sending" class="contact-spinner" aria-hidden="true" />
+            <span>{{ sending ? 'Sending' : 'Send Message' }}</span>
           </button>
           <p class="is-sr-only" role="status">{{ progress }}</p>
-          <!-- Below the button, so the button doesn't move when sending fails. -->
+          <!-- Below the button, so the button doesn't move when the check asks
+               for something or sending fails. -->
+          <div ref="checkEl" :class="{ 'contact-check': isChallenging }">
+            <p v-if="isChallenging" ref="challengeEl" tabindex="-1">{{ status === 'sending' ? 'Complete this check to send your message. Tick the box below and it sends by itself.' : 'Complete this check before you send. Tick the box below. It keeps spam out.' }}</p>
+            <div ref="captchaEl" class="contact-captcha" />
+          </div>
           <div ref="errorEl" role="alert">
             <div v-if="sendError" class="contact-send-error">
               <p><strong>{{ sendError.reason }}</strong> {{ sendError.advice }}</p>
-              <p><a :href="mailtoHref">Open this message in your email app</a></p>
+              <p><a :href="mailtoHref" class="button">{{ sendError.button ?? 'Email It Instead' }}</a></p>
               <p>No email app? Copy your message and send it to {{ appConfig.contactEmail }}. <CopyButton :text="() => composed.body" label="Copy your message" /></p>
+              <p class="contact-send-error__code">Problem code: {{ sendError.code }}</p>
             </div>
           </div>
           <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
@@ -219,17 +222,41 @@ const SHORTENED_NOTE = '\n\n[Shortened to fit. The full message can be copied fr
 
 const TRY_AGAIN = 'Your text is still here. Try again, or email it to me instead.'
 const CHECK_FIRST = 'It may have. Your text is still here, but email me to check before you send it again.'
-const PROBLEMS: Record<Exclude<DeliveryOutcome, 'sent'>, { reason: string; advice: string }> = {
-  blocked: { reason: 'The spam check didn\'t pass, so nothing was sent.', advice: TRY_AGAIN },
-  refused: { reason: 'Your message wasn\'t sent.', advice: TRY_AGAIN },
-  unknown: { reason: 'I can\'t confirm that your message arrived.', advice: CHECK_FIRST },
+
+interface Problem {
+  reason: string
+  advice: string
+  /** Shown, and part of the email draft, so a visitor who writes instead also
+   *  reports what went wrong. */
+  code: string
+  button?: string
 }
+
+const PROBLEMS: Record<Exclude<DeliveryOutcome, 'sent'>, Problem> = {
+  blocked: { reason: 'The spam check didn\'t pass, so nothing was sent.', advice: TRY_AGAIN, code: 'send-blocked' },
+  refused: { reason: 'Your message wasn\'t sent.', advice: TRY_AGAIN, code: 'send-refused' },
+  unknown: { reason: 'I can\'t confirm that your message arrived.', advice: CHECK_FIRST, code: 'send-unknown', button: 'Email Me to Check' },
+}
+
+function checkProblem(error: unknown): Problem {
+  const { kind, code } = error instanceof TurnstileProblem ? error : new TurnstileProblem('stall')
+  const reason = {
+    load: 'The spam check couldn\'t load, so nothing was sent.',
+    stall: 'The spam check didn\'t finish, so nothing was sent.',
+    timeout: 'The spam check wasn\'t completed in time, so nothing was sent.',
+    unsupported: 'The spam check doesn\'t work in this browser, so nothing was sent.',
+    error: 'The spam check failed, so nothing was sent.',
+  }[kind]
+  const advice = kind === 'unsupported' ? 'Your text is still here. Email it to me instead, or try another browser.' : TRY_AGAIN
+  return { reason, advice, code: `check-${code || kind}` }
+}
+
 // The Worker's limits. The second counts the addresses joined together.
 const EMAILS_MAX = 5
 const EMAILS_MAX_LENGTH = 254
 
 const status = ref<'idle' | 'sending' | 'sent'>('idle')
-const sendError = ref<{ reason: string; advice: string } | null>(null)
+const sendError = ref<Problem | null>(null)
 const ready = ref(false)
 const fieldErrors = reactive({
   name: '',
@@ -240,6 +267,7 @@ const nameEl = ref<HTMLInputElement | null>(null)
 const emailEl = ref<{ focus: () => void } | null>(null)
 const needsEl = ref<HTMLTextAreaElement | null>(null)
 const captchaEl = ref<HTMLElement | null>(null)
+const checkEl = ref<HTMLElement | null>(null)
 const challengeEl = ref<HTMLElement | null>(null)
 const sentEl = ref<HTMLElement | null>(null)
 const recordEl = ref<HTMLElement | null>(null)
@@ -247,6 +275,9 @@ const submitEl = ref<HTMLButtonElement | null>(null)
 const errorEl = ref<HTMLElement | null>(null)
 const captcha = useTurnstile(captchaEl, 'contact')
 const { isChallenging } = captcha
+/** Send was pressed, and the visitor has to complete the check first. */
+const waiting = computed(() => status.value === 'sending' && isChallenging.value)
+const sending = computed(() => status.value === 'sending' && !isChallenging.value)
 
 /** The added addresses plus whatever is still in the field. */
 const emails = computed(() => [...new Set([...form.emails, form.email.trim()])].filter(Boolean))
@@ -423,7 +454,7 @@ const sentRows = computed(() => {
 
 const progress = computed(() => {
   if (status.value !== 'sending') return ''
-  return isChallenging.value ? 'Complete the spam check to send your message' : 'Sending your message'
+  return waiting.value ? 'Complete the spam check to send your message' : 'Sending your message'
 })
 
 const composed = computed(() => {
@@ -435,6 +466,7 @@ const composed = computed(() => {
     service ? `Service: ${service}` : '',
     form.source ? `Heard about me via: ${labelFor(sourceOptions, form.source)}` : '',
     arrivedFrom.value ? `Came from: ${arrivedFrom.value}` : '',
+    sendError.value ? `Form problem: ${sendError.value.code}` : '',
   ].filter(Boolean)
   const subjectService = service && form.service !== 'not-sure' ? `: ${service}` : ''
   const subjectBusiness = form.business.trim() ? ` (${form.business.trim()})` : ''
@@ -472,34 +504,54 @@ function warmUp() {
   captcha.start().catch(() => {}) // onSubmit tries again and reports it
 }
 
-async function onSubmit() {
-  if (status.value === 'sending') return
-  sendError.value = null
-
+/** Shows what is missing. Returns the first field that needs the visitor. */
+function firstInvalid() {
   fieldErrors.name = form.name.trim() ? '' : 'Enter your name.'
   fieldErrors.email = emailProblem.value
   fieldErrors.needs = form.needs.trim() ? '' : 'Tell me what you need.'
 
-  const invalid = fieldErrors.name ? nameEl.value : fieldErrors.email ? emailEl.value : fieldErrors.needs ? needsEl.value : null
-  if (invalid) {
-    // After the error renders, so a screen reader reads it with the field.
-    await nextTick()
-    invalid.focus()
-    return
-  }
+  return fieldErrors.name ? nameEl.value : fieldErrors.email ? emailEl.value : fieldErrors.needs ? needsEl.value : null
+}
 
+async function correct(field: { focus: () => void }) {
+  status.value = 'idle'
+  // After the error renders, so a screen reader reads it with the field.
+  await nextTick()
+  field.focus()
+}
+
+/** The visitor had to complete the check after pressing Send. */
+let asked = false
+
+async function onSubmit() {
+  if (waiting.value) return showChallenge()
+  if (status.value === 'sending') return
+  sendError.value = null
+
+  const invalid = firstInvalid()
+  if (invalid) return correct(invalid)
+
+  asked = false
   status.value = 'sending'
+  // Closes a phone's keyboard, which could cover the check.
+  submitEl.value?.focus({ preventScroll: true })
   // Taken now, because the form stays editable while the spam check runs.
-  const sending = inquiry.value
+  let message = inquiry.value
   let token = ''
   try {
     token = await captcha.getToken()
-  } catch {
-    return fail('The spam check didn\'t finish, so nothing was sent.', TRY_AGAIN)
+  } catch (error) {
+    return fail(checkProblem(error))
   }
-  if (!navigator.onLine) return fail('You\'re offline, so nothing was sent.', TRY_AGAIN)
+  if (!navigator.onLine) return fail({ reason: 'You\'re offline, so nothing was sent.', advice: TRY_AGAIN, code: 'offline' })
 
-  await settle(deliver(contactEndpoint, sending, token))
+  // The button said Send again while the check waited, so changes made then count.
+  if (asked) {
+    const missing = firstInvalid()
+    if (missing) return correct(missing)
+    message = inquiry.value
+  }
+  await settle(deliver(contactEndpoint, message, token))
 }
 
 /** Shows how a send ended, or keeps it for the visitor's return. */
@@ -513,7 +565,7 @@ async function settle(delivery: ContactDelivery<typeof inquiry.value>) {
     if (outcome !== 'sent' && draft.value) draft.value.problem = outcome
     return
   }
-  if (outcome !== 'sent') return fail(PROBLEMS[outcome].reason, PROBLEMS[outcome].advice)
+  if (outcome !== 'sent') return fail(PROBLEMS[outcome])
   sent.value = delivery.message
   started.value = ''
   await showConfirmation()
@@ -525,12 +577,25 @@ function reveal(element: HTMLElement | null) {
   if (!element) return
   const { top, bottom } = element.getBoundingClientRect()
   const headerBottom = document.querySelector('.site-navbar')?.getBoundingClientRect().bottom ?? 0
-  if (top < headerBottom || bottom > window.innerHeight) element.scrollIntoView({ block: 'center', behavior: 'instant' })
+  // What a phone's keyboard leaves uncovered, which innerHeight ignores on iOS.
+  const { offsetTop: start, height } = window.visualViewport ?? { offsetTop: 0, height: window.innerHeight }
+  if (top < Math.max(start, headerBottom) || bottom > start + height) {
+    window.scrollBy({ top: (top + bottom) / 2 - start - height / 2, behavior: 'instant' })
+  }
 }
 
-// The visitor has to see the check to complete it.
-watch(() => status.value === 'sending' && isChallenging.value, (needed) => {
-  if (needed) reveal(challengeEl.value)
+/** The visitor has to see the check to complete it. */
+function showChallenge() {
+  challengeEl.value?.focus({ preventScroll: true })
+  reveal(checkEl.value)
+}
+
+watch(waiting, (needed) => {
+  if (!needed) return
+  asked = true
+  // Not when the visitor has gone back to a field and is typing.
+  if (document.activeElement?.matches('input, textarea, select')) reveal(checkEl.value)
+  else showChallenge()
 }, { flush: 'post' })
 
 /** Puts the confirmation where the button was, so nothing the visitor is
@@ -558,18 +623,18 @@ async function showConfirmation() {
 
 // Leaving now could lose the message, and its result would never be shown.
 const LEAVE_WARNING = 'Your message is still sending. If you leave now, it might not arrive. Leave this page?'
-onBeforeRouteLeave(() => status.value !== 'sending' || window.confirm(LEAVE_WARNING))
+onBeforeRouteLeave(() => !sending.value || window.confirm(LEAVE_WARNING))
 
 // The same for closing the tab or reloading, in the browser's own words.
 const warnBeforeUnload = (event: BeforeUnloadEvent) => event.preventDefault()
-watch(status, (now) => {
-  if (now === 'sending') window.addEventListener('beforeunload', warnBeforeUnload)
+watch(sending, (now) => {
+  if (now) window.addEventListener('beforeunload', warnBeforeUnload)
   else window.removeEventListener('beforeunload', warnBeforeUnload)
 }, { flush: 'sync' })
 onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeUnload))
 
-async function fail(reason: string, advice: string) {
-  sendError.value = { reason, advice }
+async function fail(problem: Problem) {
+  sendError.value = problem
   status.value = 'idle'
   captcha.reset()
   await nextTick()
@@ -707,12 +772,12 @@ useSeoMeta({
   margin-top: var(--space-2xs);
 }
 
-.contact-challenge {
-  margin-bottom: var(--space-2xs);
+.contact-check {
+  margin-top: var(--space-sm);
 }
 
-.contact-captcha:not(:empty) {
-  margin-bottom: var(--space-sm);
+.contact-check p {
+  margin-bottom: var(--space-2xs);
 }
 
 /* Wide enough for both labels, so the button keeps its size while sending. */
@@ -754,5 +819,10 @@ useSeoMeta({
 
 .contact-send-error p:last-child {
   margin-bottom: 0;
+}
+
+.contact-send-error__code {
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
 }
 </style>

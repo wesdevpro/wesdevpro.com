@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: a way through when the spam check gets stuck (2027-01-01)
+
+Branch `fix/spam-check-recovery`. No dependency changes.
+
+- **Contact form:** when Cloudflare asks the visitor to tick a box, the page says so below the button instead of showing "Sending", and the message sends by itself once they do. The box fits narrow phones.
+- **Failed sends:** an "Email It Instead" button opens an email with the whole message, and a short problem code says what went wrong. The code is also in that email. Nothing is tracked.
+
 ## Unreleased: start a message on the homepage (2027-01-01)
 
 Branch `feat/message-start`. No dependency changes.

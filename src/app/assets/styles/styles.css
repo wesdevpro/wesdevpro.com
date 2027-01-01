@@ -764,8 +764,7 @@ h2.section-header__title {
   .post-layout__service a,
   .case__end p > a:only-child,
   .case__facts a,
-  .calc__next a:not(.button),
-  .contact-send-error p > a:only-child {
+  .calc__next a:not(.button) {
     padding-block: 0.75rem;
   }
 }
