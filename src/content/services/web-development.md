@@ -37,8 +37,8 @@ Imagine Land Works clears land around Lakeland, Florida. Each of its nine servic
 ::case-figure
 ---
 src: /images/work/imagine-land-works/service-page.webp
-alt: "Land clearing page on the Imagine Land Works website, with a Get a Free Estimate button and a list of what the service includes."
-caption: "The land clearing page, one of nine service pages, on December 24, 2026."
+alt: "Land clearing page on the Imagine Land Works website, with a photo of a backhoe clearing a lot and a Get a Free Estimate button."
+caption: "The land clearing page, one of nine service pages, on January 1, 2027."
 width: 1440
 height: 900
 ---
@@ -49,10 +49,10 @@ The cost of clearing land depends on the lot, the trees on it, and how easily eq
 ::case-figure
 ---
 src: /images/work/imagine-land-works/estimator.webp
-alt: "Price estimator set to land clearing on a 2 acre lot, showing an estimated range of $9,000 to $16,000."
-caption: "The estimator set to land clearing on two acres, on December 24, 2026. It called the figure a ballpark and said what could change it. The wording has been updated since."
+alt: "Price estimator set to land clearing on a 2 acre lot, showing a typical price range of $9,000 to $16,000."
+caption: "The estimator set to land clearing on two acres, on January 1, 2027."
 width: 1280
-height: 920
+height: 1044
 ---
 ::
 
@@ -61,10 +61,10 @@ Visitors can also type a ZIP code to see whether the company works in their area
 ::case-figure
 ---
 src: /images/work/imagine-land-works/zip-check.webp
-alt: "ZIP code check for 33801, answering: Yes, we serve Lakeland. View local services."
+alt: "ZIP code check for 33801, answering: Yes, we serve Lakeland (33801). View local services."
 caption: "The ZIP code check, answering for a Lakeland address."
 width: 980
-height: 704
+height: 676
 ---
 ::
 
