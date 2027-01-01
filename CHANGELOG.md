@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: wider search button (2027-01-01)
+
+Branch `feat/wider-search`. No dependency changes.
+
+- **Search** fills the menu's width on phones. On desktop it is longer on screens of 1280px and up.
+
 ## Unreleased: security updates (2026-12-31)
 
 Branch `fix/security-updates`. No changes to page content or design.

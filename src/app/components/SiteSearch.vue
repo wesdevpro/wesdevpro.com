@@ -245,8 +245,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 <style scoped>
 .site-search-trigger {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: 100%;
   gap: var(--space-2xs);
   min-height: 2.25rem;
   padding: 0 var(--space-2xs) 0 var(--space-xs);
@@ -266,6 +267,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 }
 
 .site-search-trigger__kbd {
+  margin-left: auto;
   padding: 0 0.4em;
   border: var(--border-hairline);
   border-radius: var(--radius-sm);
@@ -372,7 +374,26 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
   font-size: var(--text-small);
 }
 
+/* Wider where the header has room. In px, so large browser text keeps that
+   room for the links. */
+@media (min-width: 1280px) {
+  .site-search-trigger {
+    min-width: 160px;
+  }
+}
+
+@media (min-width: 1408px) {
+  .site-search-trigger {
+    min-width: 208px;
+  }
+}
+
 @media (max-width: 1023px) {
+  /* As wide as the menu on phones; a full tablet row would be too long. */
+  .site-search-trigger {
+    max-width: 30rem;
+  }
+
   .site-search-trigger__kbd {
     display: none;
   }
