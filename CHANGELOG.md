@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: start a message on the homepage (2027-01-01)
+
+Branch `feat/message-start`. No dependency changes.
+
+- **Homepage:** the first screen has a sentence with two blanks. "Continue" opens the contact form with that sentence already in the message. Nothing is sent until the visitor sends the form, and their words never appear in the page address.
+- **Contact form:** a message that arrives already started is shown at the top of the page. An unsent message is kept while the visitor reads other pages, in the browser's memory only. Coming back while a message is still sending shows how it ended, so it can't be sent twice. The page also says how to ask for a quote, and that the first call and the written scope are free. What it sends is unchanged.
+- **Services:** a contact button in the first screen, and "Find the Right Service" keeps its answer while the visitor reads other pages.
+- **Search** finds the contact page for "quote", "estimate" and "hire".
+- **Large text:** pages no longer scroll sideways on phones with text at 200%, or on small laptops with wider letter spacing.
+- **Name:** the homepage, its share text, the blog feed and the site manifest say wesdevpro. Wesley Ford is named where the site introduces who is behind it.
+
 ## Unreleased: new Imagine Land Works pictures (2027-01-01)
 
 Branch `content/imagine-land-works-images`. No dependency changes.

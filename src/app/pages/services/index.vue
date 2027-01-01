@@ -3,7 +3,11 @@
     <PageBand
       title="Software, Integrations, and Websites for Small Businesses"
       subtitle="The scope and price are in writing before work starts, and you work directly with the engineer."
-    />
+    >
+      <div class="hero-actions">
+        <NuxtLink to="/contact" class="button is-medium on-band">Discuss Your Project</NuxtLink>
+      </div>
+    </PageBand>
 
     <section class="section" aria-label="Services">
       <div class="wrap">

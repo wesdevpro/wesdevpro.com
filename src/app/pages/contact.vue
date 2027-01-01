@@ -4,9 +4,18 @@
       <div class="contact-layout__intro">
         <SectionHeader
           title="Discuss Your Project"
-          subtitle="Tell me what your business does and what you need. A few sentences is enough."
+          :subtitle="started ? undefined : 'Tell me what your business does and what you need. A few sentences is enough.'"
           level="h1"
         />
+        <!-- Phones show this before the form. The element is always here, so a
+             screen reader announces the text when it arrives. -->
+        <div role="status">
+          <div v-if="started" class="contact-started">
+            <p>Your message was started with these words. Change them or add to them below.</p>
+            <blockquote>{{ started }}</blockquote>
+          </div>
+        </div>
+        <p>This is also how to ask for a quote. The first call and the written scope are free, and you agree to the price before any work starts.</p>
         <p>Prefer email? Write to me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
       </div>
 
@@ -43,7 +52,7 @@
 
           <div class="field">
             <label class="label" for="contact-email">Email</label>
-            <p id="contact-email-hint" class="contact-field-hint">To copy someone else on my reply, add their address after a comma.</p>
+            <p id="contact-email-hint" class="contact-field-hint">To copy someone else, add a comma and their address.</p>
             <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
             <EmailListInput
               id="contact-email"
@@ -208,10 +217,13 @@ const NEEDS_MAX = 4000
 const MAILTO_MAX = 1950
 const SHORTENED_NOTE = '\n\n[Shortened to fit. The full message can be copied from the website.]'
 
-const SEND_TIMEOUT_MS = 20000
-
 const TRY_AGAIN = 'Your text is still here. Try again, or email it to me instead.'
 const CHECK_FIRST = 'It may have. Your text is still here, but email me to check before you send it again.'
+const PROBLEMS: Record<Exclude<DeliveryOutcome, 'sent'>, { reason: string; advice: string }> = {
+  blocked: { reason: 'The spam check didn\'t pass, so nothing was sent.', advice: TRY_AGAIN },
+  refused: { reason: 'Your message wasn\'t sent.', advice: TRY_AGAIN },
+  unknown: { reason: 'I can\'t confirm that your message arrived.', advice: CHECK_FIRST },
+}
 // The Worker's limits. The second counts the addresses joined together.
 const EMAILS_MAX = 5
 const EMAILS_MAX_LENGTH = 254
@@ -268,11 +280,66 @@ onBeforeMount(() => {
   if (useNuxtApp().isHydrating && visit?.type === 'navigate' && early) typedEarly = Object.fromEntries(new FormData(early)) as typeof typedEarly
 })
 
+/** An unsent message, so reading another page doesn't lose it. In memory only:
+ *  a reload, a closed tab or a sent message clears it. `placed` holds what the
+ *  site wrote or chose, to tell it apart from the visitor's own changes. */
+interface Draft {
+  form: typeof form
+  placed: typeof placed
+  /** Why the last send failed, when the visitor had already left. */
+  problem?: keyof typeof PROBLEMS
+}
+const draft = useState<Draft | null>('contact-draft', () => null)
+const placed = { home: '', calculator: '', guide: '', need: '', service: '' }
+let gone = false
+onBeforeUnmount(() => {
+  gone = true
+  // An emptied message starts over, so the next Continue fills it again.
+  if (!form.needs.trim()) {
+    Object.assign(placed, { home: '', calculator: '', guide: '', need: '' })
+    homeWords.value = { business: '', need: '' }
+  }
+  draft.value = status.value === 'sent' ? null : { form: { ...form, emails: [...form.emails] }, placed }
+})
+
+/** Starts the message with a sentence, or swaps the one an earlier visit put
+ *  there. What the visitor wrote stays. */
+function place(key: 'home' | 'calculator' | 'guide', text: string) {
+  const before = placed[key]
+  if (text === before) return
+  let needs = form.needs
+  if (!text) {
+    const own = [placed.home, placed.calculator, placed.guide].reduce((rest, starter) => rest.replace(starter, ''), needs)
+    if (own.trim()) return
+    needs = needs.replace(before, '').trimStart()
+  }
+  else if (before && needs.includes(before)) needs = needs.replace(before, () => text)
+  else if (!needs.trim()) needs = `${text}\n\n`
+  else if (key !== 'home') needs = `${needs.trimEnd()}\n\n${text}\n\n`
+  // Reworded by the visitor, who doesn't need a second version of it.
+  else if (!before) needs = `${text}\n\n${needs}`
+  if (needs.length > NEEDS_MAX) return
+  form.needs = needs
+  placed[key] = text
+}
+
+/** The message as it stood on arrival, shown above the form. */
+const started = ref('')
+const homeWords = useHomeSentence()
+/** A page opened at this address already shows its subtitle, and swapping it
+ *  for the note would move the form. */
+const openedHere = useNuxtApp().isHydrating
+
 // Service pages link here as /contact?service=<slug>. Applied after mount,
 // because the prerendered HTML has no query string and setting it during
 // setup would make the server and client markup disagree.
 onMounted(() => {
   ready.value = true
+  if (draft.value) {
+    Object.assign(form, draft.value.form)
+    Object.assign(placed, draft.value.placed)
+    if (draft.value.problem) sendError.value = PROBLEMS[draft.value.problem]
+  }
   Object.assign(form, typedEarly)
 
   const back = window.history.state?.back
@@ -287,23 +354,36 @@ onMounted(() => {
   else if (utm) arrivedFrom.value = `campaign ${utm}`
   else if (referrerHost && referrerHost !== window.location.hostname) arrivedFrom.value = referrerHost
 
-  const requested = route.query.service
-  if (!form.service && typeof requested === 'string' && serviceOptions.some((o) => o.value === requested)) {
-    form.service = requested
-  }
-
-  // The calculator leaves a sentence with the visitor's own numbers.
-  const starter = takeContactStarter()
-  if (starter && !form.needs.trim()) form.needs = `${starter}\n\n`
-
-  // The Project Fit Guide links here with ?need=<key>. Start the message
-  // with the matching sentence, which the visitor can edit or delete. Never
-  // overwrite something they already typed.
+  // A message can arrive started: by the homepage's sentence, by the
+  // calculator, or by the Project Fit Guide's ?need=<key>.
   const needKey = route.query.need
   const fit = typeof needKey === 'string' ? findFitNeed(needKey) : null
-  if (fit && !form.needs.trim()) {
-    form.needs = `${fit.need.starter}\n\n`
-    if (!form.service && fit.path.service) form.service = fit.path.service
+  if (!typedEarly.needs?.trim()) {
+    // The latest answer about the need counts: the guide's, or the homepage's.
+    // The header's link says nothing about it, so it changes nothing.
+    const { business, need } = homeWords.value
+    const otherService = route.query.service && route.query.service !== placed.service
+    if (fit) place('guide', fit.need.starter)
+    else if (otherService || need !== placed.need) place('guide', '')
+    placed.need = need
+    const fromCalculator = takeContactStarter()
+    if (fromCalculator) place('calculator', fromCalculator)
+    place('home', homeSentence({ business, need: placed.guide ? '' : need }))
+    if (!openedHere) started.value = form.needs.trim()
+  }
+
+  // A link for another service changes the choice. Coming back doesn't.
+  const requested = route.query.service ?? fit?.path.service
+  if (!typedEarly.service && typeof requested === 'string' && requested !== placed.service && serviceOptions.some((o) => o.value === requested)) {
+    form.service = requested
+    placed.service = requested
+  }
+
+  const underway = deliveryUnderway<typeof inquiry.value>()
+  if (underway) {
+    arrivedFrom.value = underway.message.cameFrom
+    status.value = 'sending'
+    settle(underway)
   }
 })
 
@@ -419,23 +499,23 @@ async function onSubmit() {
   }
   if (!navigator.onLine) return fail('You\'re offline, so nothing was sent.', TRY_AGAIN)
 
-  try {
-    // Form encoding, because JSON would add a second request to every send.
-    const response = await fetch(contactEndpoint, {
-      method: 'POST',
-      body: new URLSearchParams({ ...sending, token }),
-      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
-    })
-    if (response.status === 403) return fail('The spam check didn\'t pass, so nothing was sent.', TRY_AGAIN)
-    // The Worker refuses a message with a 4xx, before emailing anything. A 5xx
-    // can also mean that the email went out and the confirmation was lost.
-    if (response.status >= 400 && response.status < 500) return fail('Your message wasn\'t sent.', TRY_AGAIN)
-    if (!response.ok) throw new Error(`Reply ${response.status}`)
-  } catch {
-    return fail('I can\'t confirm that your message arrived.', CHECK_FIRST)
-  }
+  await settle(deliver(contactEndpoint, sending, token))
+}
 
-  sent.value = sending
+/** Shows how a send ended, or keeps it for the visitor's return. */
+async function settle(delivery: ContactDelivery<typeof inquiry.value>) {
+  const outcome = await delivery.outcome
+  if (outcome === 'sent') {
+    homeWords.value = { business: '', need: '' }
+    draft.value = null
+  }
+  if (gone) {
+    if (outcome !== 'sent' && draft.value) draft.value.problem = outcome
+    return
+  }
+  if (outcome !== 'sent') return fail(PROBLEMS[outcome].reason, PROBLEMS[outcome].advice)
+  sent.value = delivery.message
+  started.value = ''
   await showConfirmation()
 }
 
@@ -506,6 +586,21 @@ useSeoMeta({
 </script>
 
 <style scoped>
+.contact-started {
+  margin-bottom: var(--space-sm);
+}
+
+.contact-started blockquote {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: var(--space-2xs);
+  color: var(--color-text-strong);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 .contact-layout {
   display: grid;
   gap: var(--space-xl) var(--grid-gutter);
@@ -622,7 +717,7 @@ useSeoMeta({
 
 /* Wide enough for both labels, so the button keeps its size while sending. */
 .contact-submit {
-  min-width: 11.5rem;
+  min-width: min(11.5rem, 100%);
 }
 
 .contact-spinner {

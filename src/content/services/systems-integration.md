@@ -6,7 +6,7 @@ seoTitle: Systems Integration and Workflow Automation
 whoFor: "For businesses that already run several tools, where someone spends part of the day copying information from one to another."
 includes:
   - "A short map of the systems you use and where data gets copied by hand"
-  - "Connections built on each tool's official API or a well-supported automation platform"
+  - "Connections through each tool's official way to share data (its API), or an established automation service"
   - "Testing with your real data before anything goes live"
   - "A plan for what happens when a connection fails, such as an alert"
   - "Documentation of every connection, and the accounts listed in the scope"

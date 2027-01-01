@@ -15,7 +15,7 @@ useSeoMeta({
   title: 'Custom Software and Websites for Small Businesses',
   description: 'Custom applications, connected business systems, and websites for small businesses. You get a written scope and price first. Based in South Carolina.',
   ogTitle: 'Custom Software and Websites for Small Businesses · wesdevpro',
-  ogDescription: 'Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them.',
+  ogDescription: 'Custom applications, connected business systems, and websites for small businesses. You work directly with the engineer who builds them.',
   ...ogImageMeta(),
 })
 

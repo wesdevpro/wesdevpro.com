@@ -46,3 +46,14 @@ for (const [word, title] of [
     await expect(search.getByRole('option').filter({ hasText: title }).first()).toBeVisible()
   })
 }
+
+for (const words of ['quote', 'estimate', 'hire']) {
+  test(`searching for "${words}" finds the contact page`, async ({ page, open }) => {
+    await open('/')
+    await page.keyboard.press('Control+k')
+    const search = page.getByRole('dialog', { name: 'Search the Site' })
+    await search.getByRole('combobox').fill(words)
+    await search.getByRole('option').filter({ hasText: 'Discuss Your' }).first().click()
+    await expect(page).toHaveURL('/contact')
+  })
+}

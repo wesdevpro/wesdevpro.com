@@ -69,9 +69,10 @@
 <script setup lang="ts">
 const { data: services } = await useServices()
 
-const step = ref<1 | 2 | 3>(1)
-const path = ref<FitPath | null>(null)
-const need = ref<FitNeed | null>(null)
+// Kept while the visitor looks at other pages, so Back shows the suggestion again.
+const step = useState<1 | 2 | 3>('fit-step', () => 1)
+const path = useState<FitPath | null>('fit-path', () => null)
+const need = useState<FitNeed | null>('fit-need', () => null)
 const headingEl = ref<HTMLElement | null>(null)
 
 const service = computed(() =>

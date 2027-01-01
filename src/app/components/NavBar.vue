@@ -76,6 +76,28 @@ onMounted(() => {
  *  section's own page, because the pages inside aren't nested routes. */
 const sectionAttrs = (section: string) =>
    route.path.startsWith(`${section}/`) ? { class: "router-link-active", "aria-current": "true" as const } : {};
+
+/** Letter spacing that a visitor forces onto the page can push the bar past a
+ *  small laptop's edge. CSS can't see that, so measure it, and let the bar wrap
+ *  as it does for large text. */
+onMounted(() => {
+   const bar = burgerEl.value?.closest<HTMLElement>(".site-navbar");
+   const menu = bar?.querySelector(".navbar-menu");
+   const link = bar?.querySelector(".is-nav-link");
+   if (!bar || !menu || !link) return;
+   const fit = () => {
+      delete bar.dataset.crowded;
+      if (menu.getBoundingClientRect().right > document.documentElement.clientWidth) bar.dataset.crowded = "";
+   };
+   // A link's width follows the spacing and never the wrapping.
+   const spacing = new ResizeObserver(fit);
+   spacing.observe(link);
+   window.addEventListener("resize", fit);
+   onBeforeUnmount(() => {
+      spacing.disconnect();
+      window.removeEventListener("resize", fit);
+   });
+});
 </script>
 
 <style scoped>

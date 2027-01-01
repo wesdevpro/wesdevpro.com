@@ -125,6 +125,7 @@ const code = computed(() => {
 
 .buefy-demo__live {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* large text can't push it past a phone's edge */
   gap: var(--space-md);
   margin-bottom: var(--space-sm);
 }
@@ -159,6 +160,11 @@ const code = computed(() => {
   border: var(--border-hairline);
   border-radius: var(--radius-lg);
   background: var(--color-base);
+}
+
+.buefy-demo__preview :deep(.taginput :is(.autocomplete, .input)) {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .buefy-demo__preview--waiting {

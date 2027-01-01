@@ -820,6 +820,13 @@ h2.section-header__title {
   .site-navbar .site-brand__word {
     display: none;
   }
+
+  /* A long word would be wider than the screen, and everything beside it
+     would grow to match. */
+  body {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* The em size is the visitor's own text setting. At the usual setting the
@@ -829,6 +836,14 @@ h2.section-header__title {
   .site-navbar .navbar-menu,
   .site-navbar .navbar-start,
   .site-navbar .navbar-end {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+  }
+}
+
+/* NavBar.vue sets this when wider letter spacing leaves no room. */
+@media (min-width: 1024px) {
+  .site-navbar[data-crowded] :is(.site-navbar__inner, .navbar-menu, .navbar-start, .navbar-end) {
     flex-shrink: 1;
     flex-wrap: wrap;
   }
