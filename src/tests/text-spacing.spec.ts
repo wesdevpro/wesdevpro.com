@@ -42,10 +42,22 @@ for (const path of PAGES) {
   test(`${path} keeps all its text with wider text spacing @chromium`, async ({ page, open }) => {
     await open(path)
     await page.addStyleTag({ content: SPACING })
-    for (const [width, height] of [[390, 844], [1280, 800]] as const) {
+    for (const [width, height] of [[390, 844], [1024, 800], [1100, 800], [1280, 800]] as const) {
       await page.setViewportSize({ width, height })
       expect(await overflow(page), `sideways scroll at ${width}px`).toBe(0)
       expect(await clippedText(page), `clipped text at ${width}px`).toEqual([])
     }
   })
 }
+
+test('the header wraps only while the spacing needs it @chromium', async ({ page, open }) => {
+  await page.setViewportSize({ width: 1024, height: 800 })
+  await open('/about')
+  const height = () => page.locator('.site-navbar').evaluate((bar) => bar.getBoundingClientRect().height)
+  const usual = await height()
+  expect(usual).toBeLessThan(80)
+  const style = await page.addStyleTag({ content: SPACING })
+  await expect.poll(height).toBeGreaterThan(usual)
+  await style.evaluate((element) => (element as HTMLStyleElement).remove())
+  await expect.poll(height).toBe(usual)
+})

@@ -1,4 +1,6 @@
 import { expect, test } from './support/fixtures'
+import { overflow } from './support/measure'
+import { PAGES } from './support/pages'
 
 // The browser's own text setting at 200%. Page styles can't imitate it,
 // because media queries in em follow the setting and nothing else.
@@ -29,3 +31,13 @@ test('pages fit tablets and desktops with 200% text @chromium', async ({ page, o
     }
   }
 })
+
+for (const path of PAGES) {
+  test(`${path} fits a phone with 200% text @chromium`, async ({ page, open }) => {
+    await open(path)
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      expect(await overflow(page), `${width}px`).toBe(0)
+    }
+  })
+}
