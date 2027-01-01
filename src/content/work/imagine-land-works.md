@@ -6,7 +6,7 @@ sector: "land clearing and site prep"
 tags: ["client-work", "website", "small-business"]
 liveUrl: "https://imaginelandworks.com"
 coverImage: "/images/work/imagine-land-works/home.webp"
-coverAlt: "Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button."
+coverAlt: "Home page of the Imagine Land Works website, with a photo of a man sitting on a track loader and a Get a Free Estimate button."
 stack: ["Astro", "Tailwind CSS", "Netlify"]
 date: "2026-05-27"
 dateVerified: true
@@ -18,10 +18,10 @@ TODO(wesley), still to supply:
 - anything the owner asked for that shaped the site, in their words
 - a testimonial, only if a real one exists, in the testimonial frontmatter
 - measured traffic or inquiry figures, dated, for Results
-Everything below was checked against the live site on 2026-12-30. The pictures
-were taken on 2026-12-24 and show the estimator before its wording changed.
+Everything below was checked against the live site on 2027-01-01, after its
+redesign. The pictures were taken the same day.
 stack: read from the live site and its source, 2026-12-24; checked again
-2026-12-30.
+2027-01-01.
 date: production certificate and DNS change, from public records.
 -->
 
@@ -29,7 +29,7 @@ date: production certificate and DNS change, from public records.
 
 Imagine Land Works is an insured land-clearing and site-prep company in Lakeland, Florida. It needed a website that looked credible and that people could find when they searched for a crew.
 
-Land work is also hard to price from a distance. The company's own cost guide calls price one of the first questions property owners ask, and one of the hardest to answer with a single number. The amount of land, the trees on it, and how easily equipment can reach it all change the answer.
+Land work is also hard to price from a distance. The company's own cost guide gives planning ranges, and says the actual price comes from a site visit and a written estimate. The amount of land, the trees on it, and how easily equipment can reach it all change the answer.
 
 ## A Rough Price Before the Phone Call
 
@@ -40,10 +40,10 @@ Land clearing, forestry mulching, and bush hogging show a price range for lots u
 ::case-figure
 ---
 src: /images/work/imagine-land-works/estimator.webp
-alt: "Price estimator set to land clearing on a 2 acre lot, showing an estimated range of $9,000 to $16,000."
-caption: "The estimator set to land clearing on two acres, on December 24, 2026. It called the figure a ballpark and said what could change it. The wording has been updated since."
+alt: "Price estimator set to land clearing on a 2 acre lot, showing a typical price range of $9,000 to $16,000."
+caption: "The estimator set to land clearing on two acres, on January 1, 2027."
 width: 1280
-height: 920
+height: 1044
 ---
 ::
 
@@ -56,10 +56,10 @@ The company covers Lakeland and the towns around it. A visitor can type a ZIP co
 ::case-figure
 ---
 src: /images/work/imagine-land-works/zip-check.webp
-alt: "ZIP code check for 33801, answering: Yes, we serve Lakeland. View local services."
+alt: "ZIP code check for 33801, answering: Yes, we serve Lakeland (33801). View local services."
 caption: "The ZIP code check, answering for a Lakeland address."
 width: 980
-height: 704
+height: 676
 ---
 ::
 

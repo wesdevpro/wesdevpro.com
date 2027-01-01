@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: new Imagine Land Works pictures (2027-01-01)
+
+Branch `content/imagine-land-works-images`. No dependency changes.
+
+- **Imagine Land Works:** the four pictures of the client's website show its new design, with captions and descriptions to match. One sentence in the case study now matches the client's updated cost guide.
+
 ## Unreleased: wider search button (2027-01-01)
 
 Branch `feat/wider-search`. No dependency changes.

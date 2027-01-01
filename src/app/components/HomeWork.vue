@@ -8,7 +8,7 @@
         to="/work/imagine-land-works"
         :image="{
           src: '/images/work/imagine-land-works/home.webp',
-          alt: 'Home page of the Imagine Land Works website, with an excavator illustration and a Request an Estimate button.',
+          alt: 'Home page of the Imagine Land Works website, with a photo of a man sitting on a track loader and a Get a Free Estimate button.',
           width: 1600,
           height: 900,
         }"
