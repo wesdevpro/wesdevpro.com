@@ -89,7 +89,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | Headings | A plain heading, with no label above it. No uppercase labels, slash prefixes, numbering that isn't a sequence, tag pills or trailing arrows (removed December 2026). |
 | Identity | The diamond logo at large scale on navy, on the homepage and page headers (wide screens) and share cards. The homepage tried a made-up example job in its place, and the owner chose the logo (2026-12-28). Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
 | Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients. |
-| Motion | 140 to 180ms, `cubic-bezier(0.2,0,0,1)`, for color, underlines and small state changes. Pages, tabs and questions change at once. Buttons don't rise on hover. No loops, no parallax. Reduced motion is respected. |
+| Motion | 140 to 180ms, `cubic-bezier(0.2,0,0,1)`, for color, underlines and small state changes. Pages, tabs and questions change at once. Buttons don't rise on hover. No loops, except the homepage's examples, which change until a blank is selected (owner decision, 2027-01-01). No parallax. Reduced motion is respected. |
 | Icons | `SiteIcon.vue` (Font Awesome shapes), functional only. |
 
 ## 5. Component inventory

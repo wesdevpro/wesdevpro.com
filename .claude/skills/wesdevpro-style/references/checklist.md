@@ -48,7 +48,7 @@ Run this before calling work done, and as the audit pass when refactoring an exi
 ## Motion
 
 - [ ] Easing `cubic-bezier(0.2, 0, 0, 1)`, durations 140–180ms.
-- [ ] No bounce, no infinite loop (except the contact form's sending ring), no parallax, no hover scale or rise, no page or step transitions.
+- [ ] No bounce, no infinite loop (except the contact form's sending ring and the homepage's examples), no parallax, no hover scale or rise, no page or step transitions.
 - [ ] `body` background-color is not transitioned.
 
 ## Content & assets

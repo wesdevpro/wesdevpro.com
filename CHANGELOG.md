@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: changing examples on the homepage (2027-01-01)
+
+Branch `feat/hero-examples`. No dependency changes.
+
+- **Homepage:** the examples in the two blanks change every 3.5 seconds, through twelve kinds of business and what each might need. They stop for good when the visitor selects a blank. A button pauses them, and they stay still for visitors who ask for reduced motion.
+
 ## Unreleased: a way through when the spam check gets stuck (2027-01-01)
 
 Branch `fix/spam-check-recovery`. No dependency changes.
