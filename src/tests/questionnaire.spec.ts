@@ -82,7 +82,11 @@ test('every answer starts the right message', async ({ page }) => {
       if (starter) await expect(message).toHaveValue(`${starter}\n\n`)
       else await expect(message).toHaveValue('')
       results.push(starter)
+      // Back shows the same suggestion.
       await page.goBack()
+      await expect(guide(page).getByRole('link', { name: 'Discuss Your Project' })).toBeVisible()
+      if (starter) await expect(guide(page).locator('q')).toHaveText(starter)
+      await guide(page).getByRole('button', { name: 'Start Over' }).click()
       await expect(count(page)).toHaveText('Question 1 of 2')
       if (second < answers - 1) await guide(page).getByRole('link').nth(first).click()
     }

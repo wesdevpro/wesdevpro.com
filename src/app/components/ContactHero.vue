@@ -3,9 +3,8 @@
         <div class="home-contact">
             <div class="home-contact__message">
               <h2 class="title is-2">{{ title }}</h2>
-              <!-- TODO(wesley): if you want to commit to a reply time or a free first
-                   call, say so here. Neither is promised anywhere on the site yet. -->
-              <p class="subtitle is-5">Describe the problem in a few sentences. I read every message myself and write the reply.</p>
+              <!-- TODO(wesley): if you want to commit to a reply time, say so here. None is promised on the site. -->
+              <p class="subtitle is-5">Describe the problem in a few sentences. I read every message myself and write the reply. The first call and the written scope are free.</p>
             </div>
             <div class="home-contact__action">
               <NuxtLink :to="href" class="button is-medium on-band">Discuss Your Project</NuxtLink>

@@ -217,7 +217,7 @@ export async function buildMcpManifest(event: H3Event) {
   return {
     schema_version: '1.0',
     name: 'wesdevpro.com',
-    description: 'Wesley Ford (wesdevpro): custom software, systems integration, and websites for small businesses. Machine-readable manifest of this site\'s pages and content-lookup actions.',
+    description: 'The website of wesdevpro: custom software, systems integration, and websites for small businesses. Machine-readable manifest of this site\'s pages and content-lookup actions.',
     site_url: SITE_URL,
     generated_at: new Date().toISOString(),
     pages,

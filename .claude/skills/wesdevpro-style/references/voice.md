@@ -27,8 +27,8 @@ Talk about the work the business stops doing by hand, not about features.
 
 ## Examples
 
-- Hero: "Software built around your business."
-- Hero subtitle: "Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them."
+- Hero: "Tell wesdevpro what's slowing you down."
+- Hero subtitle: "Custom software, connected systems, and websites for small businesses. You get a written scope and price before work starts."
 
 ## Off-brand — rewrite on sight
 

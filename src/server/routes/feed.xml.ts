@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
     <title>wesdevpro blog</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
-    <description>Wesley Ford on custom software, automation, and websites for small businesses, plus notes from maintaining Buefy.</description>
+    <description>Articles from wesdevpro on custom software, automation, and websites for small businesses, plus notes from maintaining Buefy.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuild}</lastBuildDate>
 ${items.join('\n')}

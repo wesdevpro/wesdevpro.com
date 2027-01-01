@@ -19,7 +19,7 @@ stat:
   source: "npm registry"
 secondaryStat:
   value: "1.99M"
-  label: "npm downloads, past 12 months"
+  label: "Downloads, past 12 months"
 ---
 
 <!--

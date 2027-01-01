@@ -121,7 +121,11 @@ async function loadIndex() {
     // JSON, and $fetch would otherwise hand back a Blob.
     const raw = await $fetch<string>('/api/mcp/search', { responseType: 'text' })
     const data = JSON.parse(raw) as { results: SearchEntry[] }
-    entries.value = data.results.filter((entry) => entry.path !== '/privacy')
+    // What visitors call it when they look for the contact page.
+    const contactWords = ['quote', 'estimate', 'hire', 'cost']
+    entries.value = data.results
+      .filter((entry) => entry.path !== '/privacy')
+      .map((entry) => (entry.path === '/contact' ? { ...entry, tags: contactWords } : entry))
     state.value = 'ready'
   } catch {
     state.value = 'error'

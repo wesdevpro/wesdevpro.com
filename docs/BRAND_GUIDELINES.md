@@ -31,9 +31,10 @@ Publish only what exists today. Maintenance may be described as optional and agr
 | "Custom software, integrations, and websites for small businesses." | High | Low | Medium | Accurate but reads as a list of services. |
 | "I build software that takes the repetitive work off your team's plate." (previous) | High | High | High | It names an outcome, but doesn't say who is speaking or that websites are part of the work. |
 | "I'm Wesley Ford. I build software and websites for small businesses." (previous) | High | High | Medium | It introduces a person, so the site read as a portfolio instead of a business. |
-| **"Software built around your business."** | Medium | Medium | High | **Selected, December 2026.** It leads with the customer. On its own it could belong to another firm, so the supporting line must name what is sold, who it's for, and who does the work. |
+| "Software built around your business." (previous) | Medium | Medium | High | It leads with the customer, but on its own it could belong to another firm. |
+| **"Tell wesdevpro what's slowing you down."** | Medium | High | Not measured | **Selected, January 2027.** It opens a sentence the visitor completes, which becomes the first line of their message. The supporting line must name what is sold and who it's for. The default share card keeps the previous line, because a card has no blanks to fill in. |
 
-**Supporting line (selected):** "Custom applications, connected business systems, and websites for small businesses. You work directly with Wesley Ford, the engineer who builds them."
+**Supporting line (selected):** "Custom software, connected systems, and websites for small businesses. You get a written scope and price before work starts."
 
 The brief's line stays useful as an internal north star, but not as copy.
 
@@ -42,8 +43,8 @@ The brief's line stays useful as an internal north star, but not as copy.
 1. **Outcome:** less repetitive work, connected systems, more inquiries.
 2. **How:** custom software, systems integration, web development.
 3. **Proof:** Buefy maintainership (dated download figures), professional engineering, the Imagine Land Works site.
-4. **Risk reversal:** written scope first, you own everything, built to be handed over.
-5. **Action:** "Discuss Your Project", with "Explore Services" beside it on the homepage.
+4. **Risk reversal:** a free first call and written scope, you own everything, built to be handed over.
+5. **Action:** "Discuss Your Project". On the homepage's first screen it is the sentence and its "Continue" button, with links to the two questions and the services below.
 
 ### AI messaging rule
 
@@ -54,7 +55,7 @@ AI work is part of custom software and systems integration. Sell it by the job i
 These rules apply alongside `.claude/skills/writing/SKILL.md` and `wesdevpro-style/references/voice.md`:
 
 - **Business first, then "I".** Describe services, deliverables and process with the business, the software or "you" as the subject. Use "I" where Wesley is personally accountable or speaks from experience: About, case studies, the blog, and what happens to a message. Never "we", which implies a team.
-- **The name** is lowercase "wesdevpro". Don't start a sentence with it.
+- **The name** is lowercase "wesdevpro". Don't start a sentence with it. Use it wherever the copy names the business. "Wesley Ford" appears only where the site introduces who is behind it: About, "Who You Work With", article authors and the search data for the person (owner decision, 2027-01-01). wesdevpro is the business and Wesley is a person in it, for now the only one, so write about the business in ways that stay true if that changes.
 - **Plain English.** Explain it the way you would to a business owner across a table. Name the technology only when it helps the buyer decide.
 - **Understated.** No hype, no exclamation marks, no superlatives, no emoji.
 - **Complete sentences,** of medium length. No fragment bullet lists in prose.
@@ -105,7 +106,7 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `WorkItem` | One project as a picture beside its description, on the homepage and /work. |
 | `MediaFrame` | A bordered 16:9 image, used for case study covers. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title and link are props. Used at the end of every page except contact, privacy and the error page. |
-| `HomeHero` | The homepage's first screen: the offer, with the cropped logo beside it on wide screens. |
+| `HomeHero` | The homepage's first screen: the offer, and a sentence with two blanks that starts the contact message. The cropped logo sits at the right edge. |
 | `PageBand` | The navy page header on Services, each service, Work and About: heading, subtitle and the cropped logo (hidden on phones). |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
 | `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
