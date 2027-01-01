@@ -47,6 +47,89 @@ for (const [words, expected] of [
   })
 }
 
+const EXAMPLE_COUNT = 12
+const shown = (page: Page) => page.locator('.home-hero__examples').allTextContents()
+
+test.describe('the examples in the blanks', () => {
+  test.beforeEach(({ page }) => page.clock.install())
+
+  /** Runs the page's clock past the next change and the end of its motion. */
+  const nextExample = async (page: Page) => {
+    await page.clock.runFor(3_500)
+    await expect.poll(async () => (await page.locator('.home-hero__examples > span').count())).toBe(2)
+  }
+
+  test('change in pairs, fit their blanks and move nothing', async ({ page, open }) => {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 })
+      await open('/')
+      await expect.poll(() => shown(page)).toEqual(['a roofing company', 'scheduling jobs'])
+      const heroHeight = () => page.locator('.home-hero').evaluate((hero) => hero.getBoundingClientRect().height)
+      const height = await heroHeight()
+      const seen = new Set<string>()
+      for (let step = 0; step < EXAMPLE_COUNT; step++) {
+        seen.add((await shown(page)).join(' / '))
+        const cut = await page.locator('.home-hero__examples > span').evaluateAll((texts) =>
+          texts.filter((text) => text.scrollWidth > text.clientWidth).map((text) => text.textContent))
+        expect(cut, `cut off at ${width}px`).toEqual([])
+        await nextExample(page)
+      }
+      expect(seen.size).toBe(EXAMPLE_COUNT)
+      expect(await shown(page)).toEqual(['a roofing company', 'scheduling jobs'])
+      expect(await heroHeight()).toBe(height)
+    }
+  })
+
+  for (const [name, blank] of [['first', business], ['second', need]] as const) {
+    test(`stop for good when the ${name} blank is selected`, async ({ page, open }) => {
+      await open('/')
+      await nextExample(page)
+      await blank(page).click()
+      await expect(page.locator('.home-hero__examples')).toHaveCount(0)
+      await expect(business(page)).toHaveAttribute('placeholder', 'a coffee shop')
+      await expect(need(page)).toHaveAttribute('placeholder', 'online orders')
+      await expect(page.getByRole('button', { name: 'Pause Examples' })).toBeHidden()
+      await page.locator('h1').click()
+      await page.clock.runFor(10_000)
+      await expect(business(page)).toHaveAttribute('placeholder', 'a coffee shop')
+      // An example is never an answer.
+      await expect(business(page)).toHaveValue('')
+      await next(page).click()
+      await expect(message(page)).toHaveValue('')
+    })
+  }
+
+  test('pause and play with the button', async ({ page, open }) => {
+    await open('/')
+    await page.getByRole('button', { name: 'Pause Examples' }).click()
+    await page.clock.runFor(10_000)
+    await expect(business(page)).toHaveAttribute('placeholder', 'a roofing company')
+    await expect(page.locator('.home-hero__examples')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Play Examples' }).click()
+    await nextExample(page)
+    expect(await shown(page)).toEqual(['a coffee shop', 'online orders'])
+  })
+
+  test('don\'t run over words the visitor already typed', async ({ page, open }) => {
+    await open('/')
+    await business(page).fill('a bakery')
+    await page.locator('.home-hero').getByRole('link', { name: 'read about the services' }).click()
+    await expect(page).toHaveURL('/services')
+    await page.goBack()
+    await expect(business(page)).toHaveValue('a bakery')
+    await expect(page.locator('.home-hero__examples')).toHaveCount(0)
+  })
+
+  test('stay still with reduced motion', async ({ page, open }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await open('/')
+    await page.clock.runFor(10_000)
+    await expect(page.locator('.home-hero__examples')).toHaveCount(0)
+    await expect(business(page)).toHaveAttribute('placeholder', 'a roofing company')
+    await expect(page.getByRole('button', { name: 'Pause Examples' })).toBeHidden()
+  })
+})
+
 test('the words follow the visitor however they leave', async ({ page, open }) => {
   await open('/')
   await business(page).fill('a bakery')

@@ -38,7 +38,7 @@ adding decoration.
 | A fourth typeface, or all-Inter headings | Lost type system | Space Grotesk, Inter, Inconsolata |
 | Teal on many small elements | Diffuse accent | Fewer, larger placements |
 | Rounded-everything, soft wide shadows, hover scale | SaaS kit defaults | 3/6/10px radii, no lift |
-| Scroll reveals, looping or decorative motion | Motion as ornament | Motion only as the response to an action |
+| Scroll reveals, looping or decorative motion | Motion as ornament | Motion only as the response to an action. The homepage's changing examples are the owner's exception |
 | A uniform three-up stat row; a stat with no date | Padding out proof | One large `ProofStat` with its measurement date |
 | Stock imagery, AI illustration, dashboard mock shown as real work | Invented proof | Real screenshots in `MediaFrame`, or labelled concept |
 | Hardcoded hex, radius, shadow, duration | Bypassed tokens | The token |

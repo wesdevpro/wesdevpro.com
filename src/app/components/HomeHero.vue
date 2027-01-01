@@ -11,11 +11,23 @@
           <legend class="is-sr-only">Start your message</legend>
           <span class="home-hero__part">
             <label for="hero-business">Our business is</label>
-            <input id="hero-business" ref="businessEl" class="home-hero__blank" type="text" placeholder="a roofing company" maxlength="500" autocomplete="off" autocapitalize="none" enterkeyhint="next" @input="save" @keydown.enter="toNeed">
+            <span class="home-hero__field">
+              <input id="hero-business" ref="businessEl" class="home-hero__blank" :class="{ 'is-cycling': cycling }" type="text" :placeholder="example.business" maxlength="500" autocomplete="off" autocapitalize="none" enterkeyhint="next" @input="save" @keydown.enter="toNeed" @focus="stopForGood">
+              <span v-if="cycling" class="home-hero__examples" aria-hidden="true">
+                <Transition name="example" :css="moving"><span :key="index">{{ EXAMPLES[index]!.business }}</span></Transition>
+              </span>
+              <span class="home-hero__longest" aria-hidden="true">{{ longest('business') }}</span>
+            </span>
           </span>
           <span class="home-hero__part">
             <label for="hero-need">and we need help with</label>
-            <input id="hero-need" ref="needEl" class="home-hero__blank home-hero__blank--long" type="text" placeholder="scheduling jobs" maxlength="3000" autocomplete="off" autocapitalize="none" enterkeyhint="go" aria-describedby="hero-next" @input="save">
+            <span class="home-hero__field home-hero__field--long">
+              <input id="hero-need" ref="needEl" class="home-hero__blank" :class="{ 'is-cycling': cycling }" type="text" :placeholder="example.need" maxlength="3000" autocomplete="off" autocapitalize="none" enterkeyhint="go" aria-describedby="hero-next" @input="save" @focus="stopForGood">
+              <span v-if="cycling" class="home-hero__examples" aria-hidden="true">
+                <Transition name="example" :css="moving"><span :key="index">{{ EXAMPLES[index]!.need }}</span></Transition>
+              </span>
+              <span class="home-hero__longest" aria-hidden="true">{{ longest('need') }}</span>
+            </span>
           </span>
         </fieldset>
         <div class="home-hero__go">
@@ -28,6 +40,9 @@
       <noscript data-allow-mismatch="children"><p class="home-hero__noscript">Starting a message here needs JavaScript. My <a href="/contact">email address</a> is on the contact page.</p></noscript>
 
       <p class="home-hero__unsure">Not sure what you need? <NuxtLink to="/services#fit-guide">Answer two questions</NuxtLink>, or <NuxtLink to="/services">read about the services</NuxtLink>.</p>
+      <!-- WCAG 2.2.2: what changes by itself needs a way to stop it. Hidden
+           once a blank is selected, which stops it for good. -->
+      <button type="button" class="home-hero__pause" :class="{ 'is-idle': !started || stopped }" @click="togglePause">{{ paused ? 'Play Examples' : 'Pause Examples' }}</button>
     </div>
     <div class="home-hero__mark">
       <img :src="brandMark" width="288" height="288" alt="">
@@ -47,11 +62,74 @@ const needEl = useTemplateRef('needEl')
 const words = useHomeSentence()
 const ready = ref(false)
 
+// Examples of who might write and what about, not clients. Each pair completes
+// the sentence, and names something on the services pages.
+const EXAMPLES = [
+  { business: 'a roofing company', need: 'scheduling jobs' },
+  { business: 'a coffee shop', need: 'online orders' },
+  { business: 'a church', need: 'a new website' },
+  { business: 'a law office', need: 'sorting email with AI' },
+  { business: 'a plumbing shop', need: 'sending invoices' },
+  { business: 'a dental office', need: 'connecting our tools' },
+  { business: 'a hair salon', need: 'booking appointments' },
+  { business: 'a lawn service', need: 'tracking job costs' },
+  { business: 'a tax office', need: 'reading receipts with AI' },
+  { business: 'a nonprofit', need: 'tracking donations' },
+  { business: 'a repair shop', need: 'cutting paperwork' },
+  { business: 'a bakery', need: 'weekly sales reports' },
+]
+const INTERVAL_MS = 3500
+
+/** Widens a blank for its longest example, when the visitor's own letter
+ *  spacing needs more room than it has. */
+const longest = (part: 'business' | 'need') =>
+  EXAMPLES.map((pair) => pair[part]).reduce((long, text) => (text.length > long.length ? text : long))
+
+const index = ref(0)
+/** Changing by itself. It can only start in the browser. */
+const started = ref(false)
+const paused = ref(false)
+const stopped = ref(false)
+const cycling = computed(() => started.value && !paused.value && !stopped.value)
+/** False until the first change, so that starting doesn't animate. */
+const moving = ref(false)
+/** The placeholder stays the same while the examples move on top of it, so a
+ *  screen reader doesn't find a different one each time. */
+const example = shallowRef(EXAMPLES[0]!)
+let timer: ReturnType<typeof setInterval> | undefined
+
+watch(cycling, (now) => {
+  clearInterval(timer)
+  moving.value = false
+  if (!now) {
+    example.value = EXAMPLES[index.value]!
+    return
+  }
+  timer = setInterval(() => {
+    if (document.hidden) return
+    moving.value = true
+    index.value = (index.value + 1) % EXAMPLES.length
+  }, INTERVAL_MS)
+}, { flush: 'sync' })
+onBeforeUnmount(() => clearInterval(timer))
+
+function stopForGood() {
+  stopped.value = true
+}
+
+function togglePause() {
+  paused.value = !paused.value
+}
+
 onMounted(() => {
   businessEl.value!.value ||= words.value.business
   needEl.value!.value ||= words.value.need
   save()
   ready.value = true
+
+  const blanks = [businessEl.value!, needEl.value!]
+  const inUse = blanks.some((blank) => blank.value || blank === document.activeElement)
+  started.value = !inUse && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 })
 
 function save() {
@@ -121,10 +199,15 @@ function toNeed(event: KeyboardEvent) {
   margin-top: var(--space-xs);
 }
 
-.home-hero__blank {
-  display: block;
-  width: 100%;
+.home-hero__field {
+  position: relative;
+  display: flex;
   margin-top: var(--space-3xs);
+}
+
+.home-hero__blank {
+  width: 100%;
+  min-width: 0;
   padding: 0.15em 0.3em;
   border: 0;
   border-bottom: 3px solid var(--color-on-band-border);
@@ -135,9 +218,57 @@ function toNeed(event: KeyboardEvent) {
   letter-spacing: inherit;
 }
 
-.home-hero__blank::placeholder {
+.home-hero__blank::placeholder,
+.home-hero__examples {
   color: color-mix(in srgb, var(--color-on-band-border) 85%, var(--color-on-band)); /* 4.5:1 on the blank in every theme */
   opacity: 1;
+}
+
+.home-hero__blank.is-cycling::placeholder {
+  color: transparent;
+}
+
+/* Exactly over the placeholder. */
+.home-hero__examples {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home-hero__examples > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 0.15em 0.3em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-hero__longest {
+  display: none;
+  height: 0;
+  overflow: hidden;
+  padding: 0 0.3em;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+/* Slower than the site's other motion, so it reads as calm (owner decision,
+   2027-01-01). */
+.example-enter-active,
+.example-leave-active {
+  transition: opacity 600ms var(--ease-standard), transform 600ms var(--ease-standard);
+}
+
+.example-enter-from {
+  opacity: 0;
+  transform: translateY(0.7em);
+}
+
+.example-leave-to {
+  opacity: 0;
+  transform: translateY(-0.7em);
 }
 
 .home-hero__blank:placeholder-shown {
@@ -184,6 +315,33 @@ function toNeed(event: KeyboardEvent) {
   color: var(--color-on-band);
 }
 
+.home-hero__pause {
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-on-band-muted);
+  font: inherit;
+  font-size: var(--step--1);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.home-hero__pause:hover {
+  color: var(--color-on-band);
+}
+
+/* Keeps its space, so nothing moves when it goes. */
+.home-hero__pause.is-idle {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .home-hero__pause {
+    display: none;
+  }
+}
+
 /* Phones: part of it beside the last lines, cut by the band's corner. It adds
    no height. Narrower screens and large text have no room for it. */
 .home-hero__mark {
@@ -212,15 +370,25 @@ function toNeed(event: KeyboardEvent) {
     margin-top: var(--space-xl);
   }
 
-  .home-hero__blank {
-    display: inline-block;
-    width: 10em;
+  .home-hero__field {
+    display: inline-grid;
+    min-width: min(10em, 100%);
     max-width: 100%;
     margin-left: 0.25em;
   }
 
-  .home-hero__blank--long {
-    width: 12.5em;
+  .home-hero__field--long {
+    min-width: min(12.5em, 100%);
+  }
+
+  .home-hero__longest {
+    display: block;
+  }
+
+  /* Takes the field's width without adding its own default one. */
+  .home-hero__blank {
+    width: 0;
+    min-width: 100%;
   }
 
   .home-hero__go {

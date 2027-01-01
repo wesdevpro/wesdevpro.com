@@ -49,8 +49,8 @@ lavender. Share images and the logo don't change. A new color token needs a valu
   would stay on after a tap.
 - **State is never color alone.** The current page is also underlined, and high-contrast mode keeps
   borders on buttons and fields.
-- **Content changes at once,** with no fade or slide. The one looping animation is the ring while a
-  message sends.
+- **Content changes at once,** with no fade or slide. Two things loop: the ring while a
+  message sends, and the homepage's examples, until the visitor selects a blank or pauses them.
 - **Touch targets** are 44px on touch screens (`--touch-target`).
 - **A project's title is its link.** The picture goes to the same page but is skipped by the keyboard, so
   nobody tabs through the same link twice.
