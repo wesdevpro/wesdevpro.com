@@ -94,6 +94,15 @@ test.describe('phone menu', () => {
     await expect(page.locator('#main-content')).toBeFocused()
   })
 
+  test('focus is handled before a busy phone has settled', async ({ page, open }) => {
+    await page.addInitScript(() => { window.requestIdleCallback = () => 0 })
+    await open('/about')
+    await openMenu(page)
+    await menuLink(page, 'About').press('Enter')
+    await expectClosed(page)
+    await expect(page.locator('#main-content')).toBeFocused()
+  })
+
   test('Back and Forward close it', async ({ page }) => {
     await openMenu(page)
     await menuLink(page, 'Work').press('Enter')

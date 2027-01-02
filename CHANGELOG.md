@@ -7,6 +7,12 @@ Branch `feat/ai-files`. No dependency changes, and nothing on the pages looks di
 - **`/llms.txt`:** a short guide to the business and a list of every page, for AI assistants. It is built from the pages' own titles and descriptions.
 - **`robots.txt`:** names the crawlers that ChatGPT, Claude, Perplexity, and Apple use for search and answers, and allows them. They were already allowed.
 
+## Unreleased: phone menu keeps keyboard focus (2027-01-01)
+
+Branch `fix/menu-focus`. No dependency changes.
+
+- **Phone menu:** choosing a page with a keyboard right after the site loads on a slow phone now moves focus to the page. It used to be lost until the browser had finished its other work.
+
 ## Unreleased: changing examples on the homepage (2027-01-01)
 
 Branch `feat/hero-examples`. No dependency changes.
