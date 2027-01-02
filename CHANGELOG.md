@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: a guide for AI assistants (2027-01-01)
+
+Branch `feat/ai-files`. No dependency changes, and nothing on the pages looks different.
+
+- **`/llms.txt`:** a short guide to the business and a list of every page, for AI assistants. It is built from the pages' own titles and descriptions.
+- **`robots.txt`:** names the crawlers that ChatGPT, Claude, Perplexity, and Apple use for search and answers, and allows them. They were already allowed.
+
 ## Unreleased: changing examples on the homepage (2027-01-01)
 
 Branch `feat/hero-examples`. No dependency changes.
