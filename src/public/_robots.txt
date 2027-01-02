@@ -1,2 +1,14 @@
+# Everyone may read the whole site, AI services included.
 User-Agent: *
 Disallow:
+
+# Search and answers in AI assistants. The rule above already allows them. They
+# are named so that a later rule for everyone can't shut them out by accident.
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Applebot
+Allow: /
