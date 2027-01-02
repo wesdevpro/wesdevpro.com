@@ -77,6 +77,7 @@ export default defineNuxtConfig({
         "/services/systems-integration",
         "/services/web-development",
         "/privacy",
+        "/concepts",
         // RSS feed (server/routes/feed.xml.ts). Only linked from a <link
         // rel="alternate"> in the head, which the crawler doesn't follow.
         "/feed.xml",
