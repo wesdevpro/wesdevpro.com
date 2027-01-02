@@ -1,8 +1,9 @@
 <template>
-  <ul class="ruled">
+  <ul class="service-rows">
     <li v-for="service in services" :key="service.path">
-      <h2 class="service-row__title"><NuxtLink :to="service.path">{{ service.title }}</NuxtLink></h2>
+      <TownScene class="service-row__scene" :name="serviceScene(service.path)" />
       <div>
+        <h2 class="service-row__title"><NuxtLink :to="service.path">{{ service.title }}</NuxtLink></h2>
         <p v-if="service.summary">{{ service.summary }}</p>
         <p v-if="service.whoFor" class="service-row__for">{{ service.whoFor }}</p>
         <p v-if="service.startingPrice">Starting at {{ service.startingPrice }}</p>
@@ -24,9 +25,26 @@ defineProps<{
 </script>
 
 <style scoped>
+.service-rows {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+}
+
+li {
+  display: grid;
+  gap: var(--space-sm) var(--space-xl);
+  align-items: center;
+}
+
+.service-row__scene {
+  border-radius: var(--radius-lg);
+  background: var(--town-sky);
+}
+
 .service-row__title {
   margin: 0 0 var(--space-2xs);
-  font-size: var(--step-3);
+  font-size: var(--step-4);
 }
 
 p {
@@ -38,20 +56,19 @@ p {
   color: var(--color-text-muted);
 }
 
-/* The same four and eight columns as the split sections below it. */
-@media (min-width: 1024px) {
+/* The pictures change sides down the page. In em, like the other new columns,
+   so larger browser text goes back to one. */
+@media (min-width: 48em) {
   li {
-    display: grid;
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-    column-gap: var(--grid-gutter);
+    grid-template-columns: 5fr 7fr;
   }
 
-  .service-row__title {
-    grid-column: 1 / span 4;
+  li:nth-child(even) {
+    grid-template-columns: 7fr 5fr;
   }
 
-  li > div {
-    grid-column: 5 / span 8;
+  li:nth-child(even) .service-row__scene {
+    order: 1;
   }
 }
 </style>

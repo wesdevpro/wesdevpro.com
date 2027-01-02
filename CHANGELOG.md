@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased: a new look on every page (2027-01-01)
+
+Branch `feat/main-street`. No dependency changes.
+
+- **Homepage:** the logo turns once as it comes on screen, then its four sides close. On desktop it turns again under the mouse. Below it are drawn scenes for the three services, the client's website on a billboard, what every project comes with around the logo, the six steps as a road, and a street with one building for each example in the sentence. The street moves with the examples and has its own pause button.
+- **Every other page** opens with its own drawing on the same road. Case studies open with the project on a billboard, and About shows both projects.
+- **Three themes, three times of day:** the drawings are in morning light, night or dusk.
+- **Service pages:** what's included comes first, then the detail, then a related project where there is one.
+- **Case studies, posts and the privacy notice** use the page's width: headings on the left, text beside them, pictures right across.
+- **Calculator:** a number outside the range says what to enter before the visitor leaves the field.
+- No page address, title or description changed. The homepage's service list no longer repeats who each service is for, which is on the services pages.
+
 ## Unreleased: changing examples on the homepage (2027-01-01)
 
 Branch `feat/hero-examples`. No dependency changes.

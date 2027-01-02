@@ -1,5 +1,5 @@
 <template>
-  <SplitSection title="Who You Work With" title-id="home-about-title" class="is-ruled">
+  <SplitSection title="Who You Work With" title-id="home-about-title">
     <div class="home-about">
       <p>I'm Wesley Ford, and wesdevpro is my business. I talk to you, write the scope, and build the software myself.</p>
       <p>I'm a software engineer in South Carolina, and I take on a small number of client projects alongside a full-time job. I also lead the maintenance of Buefy, a free library that other developers build their products with.</p>

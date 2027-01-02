@@ -3,17 +3,20 @@
     <PageBand
       title="Client Work and Case Studies"
       subtitle="A client website, and the open source library I maintain. Each page says what I did."
+      scene="work"
     />
 
-    <section class="section" aria-label="Projects">
-      <div class="wrap">
-        <WorkItem v-for="(item, index) in items" :key="item.path" :title="item.name" :to="item.path" level="h2" :image="item.image" :eager="index === 0">
-          <p>{{ item.description }}</p>
-          <p class="work-status">{{ item.status }}</p>
-          <template v-if="item.link" #links>
-            <a :href="item.link.href" target="_blank" rel="noopener">{{ item.link.label }}</a>
-          </template>
-        </WorkItem>
+    <section aria-label="Projects">
+      <div v-for="(item, index) in items" :key="item.path" class="section bleed on-road project">
+        <div class="wrap">
+          <WorkItem :title="item.name" :to="item.path" level="h2" :image="item.image" :eager="index === 0" :flip="index % 2 === 1">
+            <p>{{ item.description }}</p>
+            <p class="work-status">{{ item.status }}</p>
+            <template v-if="item.link" #links>
+              <a :href="item.link.href" target="_blank" rel="noopener">{{ item.link.label }}</a>
+            </template>
+          </WorkItem>
+        </div>
       </div>
     </section>
     <ContactHero title="Want something like this for your business?" />
@@ -83,6 +86,14 @@ useHead(() => ({
 </script>
 
 <style scoped>
+.project {
+  padding-bottom: 0;
+}
+
+.project:nth-child(even) {
+  background: var(--surface-raised);
+}
+
 .work-status {
   margin-top: var(--space-2xs);
   font-size: var(--step--1);

@@ -1,16 +1,15 @@
 <template>
   <NuxtLayout name="default">
-    <section class="section error-page">
-      <div class="wrap split">
-        <div class="split__aside">
-          <h1 class="title error-page__title">{{ heading }}</h1>
-          <p class="lede">
-            {{ isNotFound
-              ? "The page you're looking for doesn't exist, or the link is out of date."
-              : "Sorry, something broke on this end. Reloading the page usually fixes it." }}
-          </p>
-        </div>
-        <nav class="split__body" aria-label="Where to go instead">
+    <PageBand
+      :title="heading"
+      :subtitle="isNotFound
+        ? 'The page you\'re looking for doesn\'t exist, or the link is out of date.'
+        : 'Sorry, something broke on this end. Reloading the page usually fixes it.'"
+      scene="lost"
+    />
+    <div class="section">
+      <div class="wrap">
+        <nav aria-label="Where to go instead">
           <ul class="ruled error-page__links">
             <li v-for="link in links" :key="link.to">
               <NuxtLink :to="link.to" class="error-page__link" @click="clearError()">{{ link.label }}</NuxtLink>
@@ -19,7 +18,7 @@
           </ul>
         </nav>
       </div>
-    </section>
+    </div>
   </NuxtLayout>
 </template>
 
@@ -50,13 +49,11 @@ useSeoMeta({
 </script>
 
 <style scoped>
-.error-page__title {
-  font-size: var(--step-4);
-}
-
-@media (max-width: 1023px) {
-  .error-page .lede {
-    margin-bottom: var(--section-header-gap);
+@media (min-width: 48em) {
+  .error-page__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-xl);
   }
 }
 

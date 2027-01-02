@@ -379,6 +379,123 @@
 }
 
 /* ============================================================
+   The town: the drawn streets, buildings and skies, and the logo when it is
+   drawn in pieces (BrandMark.vue). Each theme is a time of day: morning,
+   night and dusk. Text on the sky uses --town-ink and --town-ink-muted.
+   ============================================================ */
+
+:root {
+  --town-sky: linear-gradient(#BFDDE6, #E6F0EE 62%, #FBEBD0);
+  --town-ink: #07294A;
+  --town-ink-muted: #21405A;
+  --town-line: #0F756D;
+  --town-wall: #A9CBD6;
+  --town-wall-shade: #94BAC8;
+  --town-roof: #5E8CA2;
+  --town-pane: #CFE3E8;
+  --town-leaf: #7FB3A6;
+  --town-leaf-shade: #6BA294;
+  --town-road: #2F4A60;
+  --town-board: #0B3A5E;
+  --town-steel: #5E8CA2;
+  --town-lane: #C9D8DF;
+  --town-open-wall: #F2A65A;
+  --town-open-shade: #DD8A3E;
+  --town-open-roof: #0B3A5E;
+  --town-open-door: #0F756D;
+  --town-light: #FFF1C2;
+  --mark-from: #006089;
+  --mark-to: #002F5A;
+  --mark-core-from: #C0D7DD;
+  --mark-core-to: #90B8C7;
+
+  /* The same in every theme: road paint, paper, and text on the road. */
+  --town-paint: #F6C667;
+  --town-paper: #FFF6E3;
+  --town-on-road: #F6F4F0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --town-sky: linear-gradient(#0B1A2B, #14304A 65%, #1F4A5F);
+    --town-ink: #F6F4F0;
+    --town-ink-muted: #D5E1E8;
+    --town-line: #2DD2BC;
+    --town-wall: #274C66;
+    --town-wall-shade: #1F4059;
+    --town-roof: #15304A;
+    --town-pane: #33607C;
+    --town-leaf: #1F5A5A;
+    --town-leaf-shade: #194C4E;
+    --town-road: #14304A;
+    --town-board: #8A4A22;
+    --town-steel: #5F7889;
+    --town-lane: #5F7889;
+    --town-open-wall: #C9723A;
+    --town-open-shade: #A95A2A;
+    --town-open-roof: #7F4420;
+    --town-open-door: #2DD2BC;
+    --town-light: #FFD884;
+    --mark-from: #5CC8DA;
+    --mark-to: #2A93A8;
+    --mark-core-from: #F6F4F0;
+    --mark-core-to: #C3CDD1;
+  }
+}
+
+[data-theme="dark"] {
+  --town-sky: linear-gradient(#0B1A2B, #14304A 65%, #1F4A5F);
+  --town-ink: #F6F4F0;
+  --town-ink-muted: #D5E1E8;
+  --town-line: #2DD2BC;
+  --town-wall: #274C66;
+  --town-wall-shade: #1F4059;
+  --town-roof: #15304A;
+  --town-pane: #33607C;
+  --town-leaf: #1F5A5A;
+  --town-leaf-shade: #194C4E;
+  --town-road: #14304A;
+  --town-board: #8A4A22;
+  --town-steel: #5F7889;
+  --town-lane: #5F7889;
+  --town-open-wall: #C9723A;
+  --town-open-shade: #A95A2A;
+  --town-open-roof: #7F4420;
+  --town-open-door: #2DD2BC;
+  --town-light: #FFD884;
+  --mark-from: #5CC8DA;
+  --mark-to: #2A93A8;
+  --mark-core-from: #F6F4F0;
+  --mark-core-to: #C3CDD1;
+}
+
+[data-theme="night"] {
+  --town-sky: linear-gradient(#26103A, #5A2468 55%, #9C4378 92%);
+  --town-ink: #F9F3FC;
+  --town-ink-muted: #EBDDF2;
+  --town-line: #F28CF2;
+  --town-wall: #5B2F73;
+  --town-wall-shade: #4B2562;
+  --town-roof: #341748;
+  --town-pane: #7A478F;
+  --town-leaf: #4A3478;
+  --town-leaf-shade: #3D2A66;
+  --town-road: #42265A;
+  --town-board: #7F4FA8;
+  --town-steel: #B48AC8;
+  --town-lane: #8F6AA3;
+  --town-open-wall: #F0908A;
+  --town-open-shade: #D4706F;
+  --town-open-roof: #7E4BA3;
+  --town-open-door: #7A2F86;
+  --town-light: #FFE3A3;
+  --mark-from: #D69BF0;
+  --mark-to: #7F4FA8;
+  --mark-core-from: #F9F3FC;
+  --mark-core-to: #D9BFE6;
+}
+
+/* ============================================================
    Typography
    Space Grotesk for headings, Inter for text and controls,
    Inconsolata for short labels, metadata and code.

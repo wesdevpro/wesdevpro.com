@@ -1,46 +1,27 @@
 <template>
-  <article class="work-item" :class="{ 'work-item--image': image }">
-    <!-- The picture repeats the title's link for a pointer, so keyboards and
-         screen readers get only the title. -->
-    <component :is="to ? NuxtLink : 'div'" v-if="image" class="work-item__shot" :to="to" :tabindex="to ? -1 : undefined" :aria-hidden="to ? 'true' : undefined">
-      <img
-        class="home-shot"
-        v-bind="responsiveImage(image.src, '(min-width: 1024px) 50vw, 100vw')"
-        :src="image.src"
-        :alt="image.alt"
-        :width="image.width"
-        :height="image.height"
-        :loading="eager ? undefined : 'lazy'"
-        :fetchpriority="eager ? 'high' : undefined"
-        decoding="async"
-      >
-    </component>
-    <div>
-      <component :is="level" class="work-item__title">
-        <NuxtLink v-if="to" :to="to">{{ title }}</NuxtLink>
-        <template v-else>{{ title }}</template>
-      </component>
+  <article class="work-item" :class="{ 'work-item--board': image, 'is-flipped': flip }">
+    <RoadsideBoard v-if="image" v-bind="image" :to="to" :eager="eager" />
+    <div class="work-item__text">
+      <component :is="level" class="work-item__title"><NuxtLink :to="to">{{ title }}</NuxtLink></component>
       <slot />
       <p v-if="$slots.links" class="work-item__links"><slot name="links" /></p>
     </div>
-    <div v-if="$slots.aside"><slot name="aside" /></div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { NuxtLink } from '#components'
-
 withDefaults(defineProps<{
   title: string
   level?: 'h2' | 'h3'
   /** The case study, linked from the title and the picture. */
-  to?: string
+  to: string
   image?: { src: string; alt: string; width: number; height: number }
   /** Load the image at once, for the first one in view. */
   eager?: boolean
+  /** Puts the picture on the right. */
+  flip?: boolean
 }>(), {
   level: 'h3',
-  to: undefined,
   image: undefined,
 })
 </script>
@@ -48,32 +29,13 @@ withDefaults(defineProps<{
 <style scoped>
 .work-item {
   display: grid;
-  gap: var(--space-md) var(--space-xl);
-  align-items: start;
-}
-
-.work-item--image {
+  gap: var(--space-xl);
   align-items: center;
 }
 
-.work-item + .work-item {
-  margin-top: var(--space-xl);
-  padding-top: var(--space-xl);
-  border-top: var(--border-hairline);
-}
-
-.work-item__shot {
-  display: block;
-}
-
-a.work-item__shot .home-shot {
-  transition: border-color var(--dur-fast) var(--ease-standard);
-}
-
-@media (hover: hover) {
-  a.work-item__shot:hover .home-shot {
-    border-color: var(--color-accent);
-  }
+/* Phones read the words first, so the board can stand on the road. */
+.work-item--board .work-item__text {
+  order: -1;
 }
 
 .work-item__title {
@@ -81,13 +43,12 @@ a.work-item__shot .home-shot {
   font-size: var(--step-3);
 }
 
-/* Under a section heading, a step smaller than it. */
-h3.work-item__title {
-  font-size: var(--step-2);
-}
-
 .work-item__title a {
   text-decoration-line: underline;
+}
+
+.work-item__text > :deep(p + p) {
+  margin-top: var(--space-sm);
 }
 
 .work-item__links {
@@ -98,9 +59,22 @@ h3.work-item__title {
   font-weight: var(--weight-semibold);
 }
 
-@media (min-width: 900px) {
-  .work-item {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 56.25em) {
+  .work-item--board {
+    --legs: 7rem;
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .work-item--board .work-item__text {
+    order: 0;
+  }
+
+  .work-item--board.is-flipped {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .work-item--board.is-flipped .work-item__text {
+    order: -1;
   }
 }
 </style>

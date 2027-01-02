@@ -14,7 +14,7 @@
             <span class="home-hero__field">
               <input id="hero-business" ref="businessEl" class="home-hero__blank" :class="{ 'is-cycling': cycling }" type="text" :placeholder="example.business" maxlength="500" autocomplete="off" autocapitalize="none" enterkeyhint="next" @input="save" @keydown.enter="toNeed" @focus="stopForGood">
               <span v-if="cycling" class="home-hero__examples" aria-hidden="true">
-                <Transition name="example" :css="moving"><span :key="index">{{ EXAMPLES[index]!.business }}</span></Transition>
+                <Transition name="example" :css="moving"><span :key="index">{{ HOME_EXAMPLES[index]!.business }}</span></Transition>
               </span>
               <span class="home-hero__longest" aria-hidden="true">{{ longest('business') }}</span>
             </span>
@@ -24,7 +24,7 @@
             <span class="home-hero__field home-hero__field--long">
               <input id="hero-need" ref="needEl" class="home-hero__blank" :class="{ 'is-cycling': cycling }" type="text" :placeholder="example.need" maxlength="3000" autocomplete="off" autocapitalize="none" enterkeyhint="go" aria-describedby="hero-next" @input="save" @focus="stopForGood">
               <span v-if="cycling" class="home-hero__examples" aria-hidden="true">
-                <Transition name="example" :css="moving"><span :key="index">{{ EXAMPLES[index]!.need }}</span></Transition>
+                <Transition name="example" :css="moving"><span :key="index">{{ HOME_EXAMPLES[index]!.need }}</span></Transition>
               </span>
               <span class="home-hero__longest" aria-hidden="true">{{ longest('need') }}</span>
             </span>
@@ -33,7 +33,7 @@
         <div class="home-hero__go">
           <!-- Disabled until the page is ready, or an early press would lose
                the words. -->
-          <button type="submit" class="button is-medium on-band" :disabled="!ready">Continue</button>
+          <button type="submit" class="button is-medium is-primary" :disabled="!ready">Continue</button>
           <p id="hero-next">Next you add your name and email, and read it over. Nothing is sent yet.</p>
         </div>
       </form>
@@ -44,15 +44,13 @@
            once a blank is selected, which stops it for good. -->
       <button type="button" class="home-hero__pause" :class="{ 'is-idle': !started || stopped }" @click="togglePause">{{ paused ? 'Play Examples' : 'Pause Examples' }}</button>
     </div>
-    <div class="home-hero__mark">
-      <img :src="brandMark" width="288" height="288" alt="">
+    <div ref="markEl" class="home-hero__mark" :class="{ 'is-seen': seen, 'is-landed': landed, 'is-turning': turning }" @pointerenter="turn">
+      <BrandMark @animationend.self="landed = true; turning = false" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import brandMark from '~/assets/images/wesdevpro-profile-logo.svg'
-
 // Read from the page instead of bound with v-model, which would clear anything
 // typed before the page was ready.
 const businessEl = useTemplateRef('businessEl')
@@ -62,56 +60,43 @@ const needEl = useTemplateRef('needEl')
 const words = useHomeSentence()
 const ready = ref(false)
 
-// Examples of who might write and what about, not clients. Each pair completes
-// the sentence, and names something on the services pages.
-const EXAMPLES = [
-  { business: 'a roofing company', need: 'scheduling jobs' },
-  { business: 'a coffee shop', need: 'online orders' },
-  { business: 'a church', need: 'a new website' },
-  { business: 'a law office', need: 'sorting email with AI' },
-  { business: 'a plumbing shop', need: 'sending invoices' },
-  { business: 'a dental office', need: 'connecting our tools' },
-  { business: 'a hair salon', need: 'booking appointments' },
-  { business: 'a lawn service', need: 'tracking job costs' },
-  { business: 'a tax office', need: 'reading receipts with AI' },
-  { business: 'a nonprofit', need: 'tracking donations' },
-  { business: 'a repair shop', need: 'cutting paperwork' },
-  { business: 'a bakery', need: 'weekly sales reports' },
-]
 const INTERVAL_MS = 3500
 
 /** Widens a blank for its longest example, when the visitor's own letter
  *  spacing needs more room than it has. */
 const longest = (part: 'business' | 'need') =>
-  EXAMPLES.map((pair) => pair[part]).reduce((long, text) => (text.length > long.length ? text : long))
+  HOME_EXAMPLES.map((pair) => pair[part]).reduce((long, text) => (text.length > long.length ? text : long))
 
-const index = ref(0)
+const { index, running, paused } = useHomeExamples()
 /** Changing by itself. It can only start in the browser. */
 const started = ref(false)
-const paused = ref(false)
 const stopped = ref(false)
 const cycling = computed(() => started.value && !paused.value && !stopped.value)
 /** False until the first change, so that starting doesn't animate. */
 const moving = ref(false)
 /** The placeholder stays the same while the examples move on top of it, so a
  *  screen reader doesn't find a different one each time. */
-const example = shallowRef(EXAMPLES[0]!)
+const example = shallowRef(HOME_EXAMPLES[index.value]!)
 let timer: ReturnType<typeof setInterval> | undefined
 
 watch(cycling, (now) => {
   clearInterval(timer)
   moving.value = false
   if (!now) {
-    example.value = EXAMPLES[index.value]!
+    example.value = HOME_EXAMPLES[index.value]!
     return
   }
   timer = setInterval(() => {
     if (document.hidden) return
     moving.value = true
-    index.value = (index.value + 1) % EXAMPLES.length
+    index.value = (index.value + 1) % HOME_EXAMPLES.length
   }, INTERVAL_MS)
 }, { flush: 'sync' })
-onBeforeUnmount(() => clearInterval(timer))
+watchEffect(() => { running.value = started.value && !stopped.value })
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  running.value = false
+})
 
 function stopForGood() {
   stopped.value = true
@@ -136,6 +121,27 @@ function save() {
   words.value = { business: businessEl.value!.value, need: needEl.value!.value }
 }
 
+// On phones the logo is below the first screen, so it waits to be seen.
+const markEl = useTemplateRef('markEl')
+const seen = ref(false)
+let observer: IntersectionObserver | undefined
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry!.isIntersecting) return
+    seen.value = true
+    observer!.disconnect()
+  }, { threshold: 0.15 })
+  observer.observe(markEl.value!)
+})
+onBeforeUnmount(() => observer?.disconnect())
+
+/** One whole turn when a mouse reaches the logo, on desktop only. */
+const landed = ref(false)
+const turning = ref(false)
+function turn() {
+  turning.value = landed.value && window.matchMedia('(hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches
+}
+
 /** A phone's Go key would leave with half the sentence. */
 function toNeed(event: KeyboardEvent) {
   if (event.isComposing || needEl.value!.value) return
@@ -145,33 +151,33 @@ function toNeed(event: KeyboardEvent) {
 </script>
 
 <style scoped>
-/* The logo file as it is, enlarged and cropped by the band. The navbar loads
-   the same file, so the picture costs no extra download. */
 .home-hero {
-  --focus-ring: 2px solid var(--color-on-band); /* the teal ring is too dark on navy */
+  view-timeline: --home-hero;
   position: relative;
   overflow: hidden;
   margin-top: calc(-1 * var(--main-top)); /* sits against the navbar */
-  background: var(--color-band);
 }
 
 .home-hero__inner {
   position: relative;
   z-index: 1;
+  pointer-events: none; /* its empty side covers the logo */
+}
+
+.home-hero__inner > * {
+  pointer-events: auto;
 }
 
 .home-hero .home-hero__title {
-  max-width: 22ch;
-  margin-bottom: var(--space-xs);
-  font-size: min(clamp(1.6rem, 1.3rem + 1.3vw, 2.4rem), 9vw); /* the vw cap keeps words whole with large browser text */
-  line-height: 1.15;
-  color: var(--color-on-band);
+  max-width: 13ch;
+  margin-bottom: var(--space-sm);
+  font-size: min(clamp(2.3rem, 1.4rem + 3.6vw, 4.4rem), 11vw); /* the vw cap keeps words whole with large browser text */
+  line-height: 1.02;
 }
 
 .home-hero__lede {
-  max-width: 52ch;
+  max-width: 44ch;
   margin: 0;
-  color: var(--color-on-band-muted);
 }
 
 .home-hero__form {
@@ -188,7 +194,7 @@ function toNeed(event: KeyboardEvent) {
   font-weight: var(--weight-medium);
   letter-spacing: -0.02em;
   line-height: 1.3;
-  color: var(--color-on-band);
+  color: var(--color-text-strong);
 }
 
 .home-hero__part {
@@ -210,17 +216,17 @@ function toNeed(event: KeyboardEvent) {
   min-width: 0;
   padding: 0.15em 0.3em;
   border: 0;
-  border-bottom: 3px solid var(--color-on-band-border);
+  border-bottom: 3px solid var(--color-accent);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
-  background: color-mix(in srgb, var(--color-on-band) 8%, var(--color-band));
-  color: var(--color-on-band);
+  background: var(--surface-raised);
+  color: var(--color-text-strong);
   font: inherit;
   letter-spacing: inherit;
 }
 
 .home-hero__blank::placeholder,
 .home-hero__examples {
-  color: color-mix(in srgb, var(--color-on-band-border) 85%, var(--color-on-band)); /* 4.5:1 on the blank in every theme */
+  color: var(--color-text-muted);
   opacity: 1;
 }
 
@@ -276,7 +282,7 @@ function toNeed(event: KeyboardEvent) {
 }
 
 .home-hero__blank:focus {
-  border-bottom-color: var(--color-on-band);
+  border-bottom-color: var(--color-text-strong);
 }
 
 .home-hero__go {
@@ -286,7 +292,6 @@ function toNeed(event: KeyboardEvent) {
 .home-hero__go p {
   max-width: 44ch;
   margin: var(--space-xs) 0 0;
-  color: var(--color-on-band-muted);
 }
 
 /* Ready within a moment, so the button doesn't flash on every visit. */
@@ -298,21 +303,11 @@ function toNeed(event: KeyboardEvent) {
 
 .home-hero__noscript {
   margin: var(--space-sm) 0 0;
-  color: var(--color-on-band-muted);
-}
-
-.home-hero__noscript a {
-  color: var(--color-on-band);
 }
 
 .home-hero__unsure {
   max-width: 15rem; /* leaves the corner to the logo */
   margin: var(--space-md) 0 0;
-  color: var(--color-on-band-muted);
-}
-
-.home-hero__unsure a {
-  color: var(--color-on-band);
 }
 
 .home-hero__pause {
@@ -320,7 +315,7 @@ function toNeed(event: KeyboardEvent) {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-on-band-muted);
+  color: var(--color-text-muted);
   font: inherit;
   font-size: var(--step--1);
   text-decoration: underline;
@@ -328,7 +323,7 @@ function toNeed(event: KeyboardEvent) {
 }
 
 .home-hero__pause:hover {
-  color: var(--color-on-band);
+  color: var(--color-text-strong);
 }
 
 /* Keeps its space, so nothing moves when it goes. */
@@ -342,13 +337,62 @@ function toNeed(event: KeyboardEvent) {
   }
 }
 
-/* Phones: part of it beside the last lines, cut by the band's corner. It adds
-   no height. Narrower screens and large text have no room for it. */
+/* Phones: part of it beside the last lines, cut by the corner. It adds no
+   height. Narrower screens and large text have no room for it. */
 .home-hero__mark {
   position: absolute;
   right: calc(-7.5rem - max(0px, 390px - 100vw));
-  bottom: -6rem;
-  width: 14rem;
+  bottom: -4.5rem;
+  width: 15rem;
+}
+
+/* As it comes on screen the logo turns once with its four sides apart, then
+   they close. Scrolling on opens them again. Only the position moves, so
+   nothing waits to be read. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero__mark :deep(.mark) {
+    animation: turn 1100ms cubic-bezier(0.35, 0, 0.2, 1);
+  }
+
+  .home-hero__mark :deep(.mark__side) {
+    animation: join 800ms var(--ease-standard) 900ms backwards;
+  }
+
+  /* So a turn on hover can use the same animation again. */
+  .home-hero__mark.is-landed:not(.is-turning) :deep(.mark) {
+    animation: none;
+  }
+
+  .home-hero__mark :deep(.mark__out--0) { --dx: -26px; --dy: -26px; }
+  .home-hero__mark :deep(.mark__out--1) { --dx: 26px; --dy: -26px; }
+  .home-hero__mark :deep(.mark__out--2) { --dx: -26px; --dy: 26px; }
+  .home-hero__mark :deep(.mark__out--3) { --dx: 26px; --dy: 26px; }
+
+  @supports (view-timeline: --home-hero) {
+    .home-hero__mark :deep(.mark__out) {
+      animation: part linear both;
+      animation-timeline: --home-hero;
+      animation-range: exit 0% exit 90%; /* starts once the whole logo has been in view */
+    }
+  }
+}
+
+@media (max-width: 1023px) and (scripting: enabled) {
+  .home-hero__mark:not(.is-seen) :deep(:is(.mark, .mark__side)) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes turn {
+  from { transform: rotate(-1turn); }
+}
+
+@keyframes join {
+  from { transform: translate(var(--dx), var(--dy)); }
+}
+
+@keyframes part {
+  to { transform: translate(var(--dx), var(--dy)); }
 }
 
 @media (max-width: 22.4em) {
@@ -403,14 +447,14 @@ function toNeed(event: KeyboardEvent) {
   }
 
   .home-hero__unsure {
-    max-width: none;
+    max-width: 32rem;
     margin-top: var(--space-lg);
   }
 
   .home-hero__mark {
-    right: -14rem;
-    bottom: -9rem;
-    width: 24rem;
+    right: -9rem;
+    bottom: -7rem;
+    width: 20rem;
   }
 }
 
@@ -418,21 +462,36 @@ function toNeed(event: KeyboardEvent) {
   .home-hero {
     display: flex;
     align-items: center;
-    min-height: min(42rem, calc(100svh - var(--navbar-height)));
+    min-height: min(54rem, calc(100svh - var(--navbar-height)));
+    padding-block: var(--space-lg);
+  }
+
+  .home-hero__form fieldset {
+    font-size: clamp(1.5rem, 0.6rem + 1.3vw, 2.1rem);
+  }
+
+  .home-hero__form {
+    margin-top: var(--space-lg);
+  }
+
+  .home-hero__unsure {
+    max-width: none;
   }
 
   .home-hero__mark {
-    inset: 0 0 0 auto;
-    width: 30%;
+    top: 50%;
+    right: max(-15rem, calc(50vw - 62rem));
+    bottom: auto;
+    width: min(54rem, 60vw);
+    transform: translateY(-50%);
   }
+}
 
-  .home-hero__mark img {
-    position: absolute;
-    top: -25%;
-    left: 22%;
-    max-width: none;
-    width: auto;
-    height: 150%;
+/* Wide screens have room for all of it. */
+@media (min-width: 1800px) {
+  .home-hero__mark {
+    right: calc(50vw - 58rem);
+    width: 50rem;
   }
 }
 
@@ -440,6 +499,36 @@ function toNeed(event: KeyboardEvent) {
 @media (min-width: 768px) and (max-width: 47.99em), (min-width: 1024px) and (max-width: 63.99em) {
   .home-hero__mark {
     display: none;
+  }
+}
+
+/* A phone on its side: the title on one line, so the button stays in reach. */
+@media (min-width: 600px) and (max-height: 30rem) {
+  .home-hero.home-hero {
+    padding-block: var(--space-sm);
+  }
+
+  .home-hero .home-hero__title {
+    max-width: none;
+    margin-bottom: var(--space-3xs);
+    font-size: 1.9rem;
+  }
+
+  .home-hero__lede {
+    max-width: none;
+    line-height: 1.5;
+  }
+
+  .home-hero__form {
+    margin-top: var(--space-xs);
+  }
+
+  .home-hero__form fieldset {
+    font-size: 1.5rem;
+  }
+
+  .home-hero__go {
+    margin-top: var(--space-sm);
   }
 }
 </style>

@@ -1,13 +1,9 @@
 <template>
   <div>
-    <section class="section">
-      <div class="wrap">
-        <SectionHeader
-          title="Writing on Software"
-          subtitle="Notes on building software and maintaining Buefy."
-          level="h1"
-        />
+    <PageBand title="Writing on Software" subtitle="Notes on building software and maintaining Buefy." scene="blog" />
 
+    <section class="section" aria-label="Posts">
+      <div class="wrap">
         <!-- A filter over one post only gets in the way. -->
         <TagFilter
           v-if="(posts?.length ?? 0) > 1"
@@ -18,7 +14,7 @@
           @select="setTag"
         />
 
-        <ul v-if="filtered.length" class="ruled">
+        <ul v-if="filtered.length" class="posts">
           <li v-for="post in filtered" :key="post.path">
             <BlogCard
               :title="post.title"
@@ -26,6 +22,7 @@
               :path="post.path"
               :date="post.date"
               :reading-minutes="minutesByPath[post.path]"
+              :image="post.coverImage"
             />
           </li>
         </ul>
@@ -77,3 +74,11 @@ useHead(() => ({
   ],
 }))
 </script>
+
+<style scoped>
+.posts {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+}
+</style>

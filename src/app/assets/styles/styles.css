@@ -261,6 +261,84 @@ pre:focus-visible,
   }
 }
 
+/* A section that stands on a road: drawings and billboards end on it. */
+.on-road {
+  --road: 1.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.on-road::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--road);
+  border-top: 3px solid var(--town-lane); /* the curb, which keeps the road clear of a dark page */
+  background: linear-gradient(90deg, var(--town-lane) 55%, transparent 0) 0 50% / 2.5rem 2px repeat-x, var(--town-road);
+}
+
+/* Long text that uses the page's width: each h2 in the left four columns, its
+   text beside it, and pictures and demonstrations right across. The text
+   before the first heading opens the page in larger type. */
+@media (min-width: 64em) {
+  .prose-split > div {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--grid-gutter);
+  }
+
+  .prose-split > div > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .prose-split > div > .prose-heading:has(> h2) {
+    grid-column: 1;
+    align-self: start;
+    padding-right: var(--space-lg);
+  }
+
+  /* Side by side, so both start at the same height. */
+  .prose-split.content > div > .prose-heading:has(> h2),
+  .prose-split.content > div > .prose-heading:has(> h2) + * {
+    margin-top: var(--space-xl);
+  }
+
+  .prose-split.content > div > .prose-heading:has(> h2):first-child,
+  .prose-split.content > div > .prose-heading:has(> h2):first-child + * {
+    margin-top: 0;
+  }
+
+  .prose-split > div > figure,
+  .prose-split > div > :not(.prose-heading, .prose-heading ~ *) {
+    grid-column: 1 / -1;
+  }
+
+  /* Margins don't collapse in a grid. */
+  .prose-split.content > div > :is(ul, ol) {
+    margin-top: 0;
+  }
+
+  /* Screenshots stop before they outgrow the window. */
+  .prose-split > div > .case-figure {
+    justify-self: end;
+    width: 100%;
+    max-width: 60rem;
+  }
+
+  .prose-split > div > p:not(.prose-heading ~ *) {
+    font-size: var(--step-1);
+  }
+}
+
+.detail-page__prose:has(> .prose-split) {
+  max-width: none;
+}
+
+.prose-split > div > :is(p, ul, ol, blockquote) {
+  max-width: var(--measure-prose);
+}
+
 /* A rule above a section, as wide as its content. */
 .section.is-ruled {
   padding-top: 0;
@@ -344,6 +422,12 @@ pre:focus-visible,
 
 h2.section-header__title {
   font-size: var(--step-3);
+}
+
+/* A section heading without a subtitle. */
+.title.is-section {
+  margin: 0;
+  font-size: var(--step-4);
 }
 
 .section-header__subtitle,
@@ -753,12 +837,11 @@ h2.section-header__title {
   /* A link on a line of its own. Padding on inline text enlarges what answers
      a tap without moving the lines around it. */
   .home-about__link a,
-  .home-principles__more a,
+  .process-section__more a,
   .work-item__title a,
-  .home-principles__title a,
   .home-services__title a,
   .service-row__title a,
-  .service-body__aside p > a:only-child,
+  .scope__rest p > a:only-child,
   .services-page__prose p > a:only-child,
   .post-entry__title a,
   .post-layout__service a,
