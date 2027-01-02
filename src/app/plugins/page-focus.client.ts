@@ -12,6 +12,14 @@ export default defineNuxtPlugin((nuxtApp) => {
   let isBrowserMove = false
   window.addEventListener('popstate', () => { isBrowserMove = true })
 
+  // Nuxt repeats the first navigation while it starts, and with a "#" in the
+  // address once more after that. The visitor hasn't changed the page until
+  // they press something.
+  let hasActed = false
+  for (const type of ['click', 'keydown', 'popstate']) {
+    window.addEventListener(type, () => { hasActed = true }, { capture: true, once: true })
+  }
+
   async function moveFocus() {
     await nextTick() // The menu may still be closing.
     if (hash === null) return
@@ -25,16 +33,13 @@ export default defineNuxtPlugin((nuxtApp) => {
     destination.focus({ preventScroll: true })
   }
 
-  // Nuxt repeats the first navigation while it starts, which isn't a page
-  // change to the visitor.
-  onNuxtReady(() => {
-    router.afterEach((to, _from, failure) => {
-      // The router reports a link to the current page as a failure, but the
-      // visitor still followed it.
-      if (failure && !isNavigationFailure(failure, NavigationFailureType.duplicated)) return
-      hash = isBrowserMove ? '' : to.hash
-      isBrowserMove = false
-    })
+  router.afterEach((to, _from, failure) => {
+    if (nuxtApp.isHydrating || !hasActed) return
+    // The router reports a link to the current page as a failure, but the
+    // visitor still followed it.
+    if (failure && !isNavigationFailure(failure, NavigationFailureType.duplicated)) return
+    hash = isBrowserMove ? '' : to.hash
+    isBrowserMove = false
   })
   nuxtApp.hook('page:loading:end', moveFocus)
 })

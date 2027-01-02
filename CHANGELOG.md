@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased: phone menu keeps keyboard focus (2027-01-01)
+
+Branch `fix/menu-focus`. No dependency changes.
+
+- **Phone menu:** choosing a page with a keyboard right after the site loads on a slow phone now moves focus to the page. It used to be lost until the browser had finished its other work.
+
 ## Unreleased: changing examples on the homepage (2027-01-01)
 
 Branch `feat/hero-examples`. No dependency changes.
