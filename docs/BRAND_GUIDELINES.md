@@ -84,12 +84,12 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 
 | Element | Rule |
 |---|---|
-| Color | Paper (warm off-white) for reading, ink (near-black) for text, teal for actions. The logo's navy fills the homepage hero, the page headers on Services, Work and About, and the closing contact band, the same in both themes. |
+| Color | Paper (warm off-white) for reading, ink (near-black) for text, teal for actions. The logo's navy fills the closing contact band. The drawn town has its own colors (`--town-*`), which never mean "act". |
 | Type | Space Grotesk for headings, Inter for body and UI, Inconsolata for code and worked arithmetic only. No fourth face. |
 | Headings | A plain heading, with no label above it. No uppercase labels, slash prefixes, numbering that isn't a sequence, tag pills or trailing arrows (removed December 2026). |
-| Identity | The diamond logo at large scale on navy, on the homepage and page headers (wide screens) and share cards. The homepage tried a made-up example job in its place, and the owner chose the logo (2026-12-28). Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
-| Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px, no gradients. |
-| Motion | 140 to 180ms, `cubic-bezier(0.2,0,0,1)`, for color, underlines and small state changes. Pages, tabs and questions change at once. Buttons don't rise on hover. No loops, except the homepage's examples, which change until a blank is selected (owner decision, 2027-01-01). No parallax. Reduced motion is respected. |
+| Identity | The diamond logo at large scale on the homepage and share cards, and a drawn town of small businesses on every page (owner decision, 2027-01-01; see DESIGN_SYSTEM.md). Client work never stands in for wesdevpro's own identity: it appears as evidence, below the offer. |
+| Surfaces | Flat, 1px hairline borders, radii of 3, 6 and 10px. No gradients, except the logo's own and the skies. |
+| Motion | 140 to 180ms, `cubic-bezier(0.2,0,0,1)`, for color, underlines and small state changes. Pages, tabs and questions change at once. Buttons don't rise on hover. No loops, except the homepage's examples and the street that follows them, which change until a blank is selected or they are paused. The homepage logo turns as it arrives, and under the mouse on desktop (owner decisions, 2027-01-01). No parallax. Reduced motion is respected. |
 | Icons | `SiteIcon.vue` (Font Awesome shapes), functional only. |
 
 ## 5. Component inventory
@@ -100,14 +100,16 @@ The full spec is in `wesdevpro-style`, and the tokens are in `src/app/assets/sty
 | `SplitSection`, `.wrap`, `.split`, `.ruled` | Page layout on the 12-column grid (1280px). `SplitSection` puts the section heading in the left four columns, sticky on desktop, and content in the right eight. `.ruled` is a hairline-separated list. Mix split and full-width sections so pages don't repeat one composition. |
 | `.label` (global class) | Small semibold label for form fields, link groups and facts. |
 | `SiteBreadcrumbs` | Visible trail and `BreadcrumbList` schema from one `items` prop. Used on service, case-study and blog pages. |
-| `ServiceRows` | Ruled list of services on /services, read from the services collection. |
-| `ProcessSection` | The six-step process. It lives once, at `/services#process`; other pages link to it. |
+| `ServiceRows` | The services on /services, each beside its drawing, read from the services collection. |
+| `ProcessSection` | The six-step process, as a road. In full at `/services#process`; `brief` gives the homepage's shorter version. |
 | `FaqSection` | Disclosure FAQ. Don't repeat an answer that another service page already gives. |
-| `WorkItem` | One project as a picture beside its description, on the homepage and /work. |
-| `MediaFrame` | A bordered 16:9 image, used for case study covers. |
+| `WorkItem` | One project as a billboard beside its description, on the homepage and /work. |
+| `RoadsideBoard` | A picture of real work on a billboard, standing on an `.on-road` section. |
+| `TownScene`, `HomeStreet`, `BrandMark` | The page drawings, the homepage's street, and the logo in pieces that can move. |
+| `MediaFrame` | A bordered 16:9 image, used for extra case study screenshots. |
 | `ContactHero` (in `AccentBand`) | The closing CTA band. Its title and link are props. Used at the end of every page except contact, privacy and the error page. |
-| `HomeHero` | The homepage's first screen: the offer, and a sentence with two blanks that starts the contact message. The cropped logo sits at the right edge. |
-| `PageBand` | The navy page header on Services, each service, Work and About: heading, subtitle and the cropped logo (hidden on phones). |
+| `HomeHero` | The homepage's first screen: the offer, and a sentence with two blanks that starts the contact message. The logo at the right turns as it arrives. |
+| `PageBand` | The header of every page but the homepage: heading, subtitle, and the page's drawing or billboard on the road. `compact` keeps it short on phones. |
 | `AutomationCalculator` | The time estimate from the visitor's own numbers. Used on the homepage and inside `WorkflowBench`. |
 | `WorkflowBench` | The full Automation Calculator, with all five examples, on the Systems Integration page only. Data lives in `utils/workflows.ts`; every number is labelled illustrative. |
 | `MigrationChanges` (content component) | The Vue 2 to Vue 3 comparison inside the Buefy case study, used in Markdown as `::migration-changes`. |

@@ -58,3 +58,14 @@ test('the header is one row at every normal text size @chromium', async ({ page,
     expect((await page.locator('.site-navbar').boundingBox())!.height, `at ${width}x${height}`).toBeLessThan(80)
   }
 })
+
+test('AI assistants get a guide to every public page', async ({ page, request }) => {
+  const guide = await (await request.get('/llms.txt')).text()
+  expect(guide).toMatch(/^# wesdevpro\n\n> /)
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)) expect(guide).toContain(`](${url!.replace(/\/$/, '')}`)
+  expect(guide).not.toMatch(/TODO|undefined|bluebird|\): $/im)
+
+  await page.goto('/')
+  await expect(page.locator('link[href="/llms.txt"]')).toHaveCount(1)
+})

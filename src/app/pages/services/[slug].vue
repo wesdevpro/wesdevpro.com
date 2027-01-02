@@ -1,42 +1,56 @@
 <template>
   <div v-if="service">
-    <PageBand :title="service.headline || service.title" :subtitle="service.summary">
+    <PageBand :title="service.headline || service.title" :subtitle="service.summary" :scene="serviceScene(service.path)">
       <template #breadcrumbs>
         <SiteBreadcrumbs :items="[{ label: 'Services', to: '/services' }, { label: service.title, to: service.path }]" />
       </template>
       <p v-if="service.whoFor" class="service-hero__who">{{ service.whoFor }}</p>
-      <NuxtLink :to="contactHref" class="button is-medium on-band service-hero__action">Discuss Your Project</NuxtLink>
+      <NuxtLink :to="contactHref" class="button is-medium is-primary service-hero__action">Discuss Your Project</NuxtLink>
     </PageBand>
 
     <WorkflowBench v-if="slug === 'systems-integration'" />
 
-    <section class="section">
-      <div class="wrap service-body">
-        <div class="detail-page__prose service-body__prose">
-          <div class="content">
-            <ContentRenderer :value="service" />
-          </div>
-        </div>
-        <aside class="service-body__aside" aria-labelledby="service-included-title">
-          <h2 id="service-included-title" class="service-body__title">What's Included</h2>
-          <ul>
+    <!-- What the written scope would say, in the order people ask. -->
+    <section class="section" aria-labelledby="service-included-title">
+      <div class="wrap scope">
+        <div>
+          <h2 id="service-included-title" class="title is-section">What's Included</h2>
+          <ul class="scope__included">
             <li v-for="item in service.includes" :key="item">{{ item }}</li>
           </ul>
+        </div>
+        <div class="scope__rest">
           <template v-if="service.excludes?.length">
-            <h3 class="service-body__subtitle">Not Included</h3>
+            <h3>Not Included</h3>
             <ul>
               <li v-for="item in service.excludes" :key="item">{{ item }}</li>
             </ul>
           </template>
           <template v-if="service.priceFactors">
-            <h3 class="service-body__subtitle">What Raises the Price</h3>
+            <h3>What Raises the Price</h3>
             <p>{{ service.priceFactors }}</p>
           </template>
           <p>Nothing starts until you agree to a written scope that says what will be built, what is left out, how long it should take, and what it costs.</p>
           <p><NuxtLink to="/services#process">See how a project runs</NuxtLink></p>
-        </aside>
+        </div>
       </div>
     </section>
+
+    <section class="section is-ruled" :aria-label="`About ${service.title.toLowerCase()}`">
+      <div class="wrap detail-page__prose">
+        <div class="content prose-split">
+          <ContentRenderer :value="service" />
+        </div>
+      </div>
+    </section>
+
+    <div v-for="item in relatedWork" :key="item.path" class="section bleed on-road service-proof">
+      <div class="wrap">
+        <WorkItem :title="item.name" :to="item.path" level="h2" :image="item.image">
+          <p>{{ item.description }}</p>
+        </WorkItem>
+      </div>
+    </div>
 
     <FaqSection v-if="faqItems.length" :items="faqItems" />
 
@@ -58,6 +72,14 @@ const { data: service } = await useAsyncData(`service:${route.path}`, () =>
 if (!service.value) {
   throw createError({ statusCode: 404, statusMessage: 'Service not found', fatal: true })
 }
+
+const { data: work } = await useVisibleWork()
+const relatedWork = computed(() => (work.value ?? [])
+  .filter((item) => service.value?.relatedWork?.includes(item.path) && item.coverImage)
+  .map(({ path, name, description, coverImage, coverAlt, coverWidth = 1600, coverHeight = 900 }) => ({
+    path, name, description,
+    image: { src: coverImage!, alt: coverAlt ?? '', width: coverWidth, height: coverHeight },
+  })))
 
 const slug = computed(() => route.path.split('/').pop())
 const contactHref = computed(() => `/contact?service=${slug.value}`)
@@ -131,70 +153,71 @@ useHead(() => {
   margin-top: var(--space-md);
 }
 
-.service-body {
+.scope {
   display: grid;
-  gap: var(--space-xl) var(--grid-gutter);
+  gap: var(--space-xl);
 }
 
-.service-body__prose {
-  min-width: 0;
-}
-
-.service-body__prose :deep(.content > div > .prose-heading:first-child) {
-  margin-top: 0;
-}
-
-.service-body__prose .content :deep(:is(th, td):first-child) {
-  width: 40%;
-  padding-left: 0;
-}
-
-.service-body__title {
-  margin-bottom: var(--space-sm);
-  font-size: var(--step-2);
-}
-
-.service-body__subtitle {
-  margin: var(--space-md) 0 var(--space-2xs);
+.scope__included {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
   font-size: var(--step-1);
 }
 
-.service-body__aside ul {
-  margin: 0 0 var(--space-md);
+.scope__included li {
+  position: relative;
+  padding-left: 2.4rem;
+  line-height: 1.5;
+}
+
+/* The tick from the drawings. */
+.scope__included li::before {
+  content: '';
+  position: absolute;
+  top: 0.3em;
+  left: 0.35rem;
+  width: 0.5rem;
+  height: 0.95rem;
+  border: solid var(--town-line);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.scope__rest {
+  align-self: start;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+
+.scope__rest h3 {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--step-1);
+}
+
+.scope__rest :is(ul, p) + h3 {
+  margin-top: var(--space-md);
+}
+
+.scope__rest ul {
+  margin: 0;
   padding-left: 1.2rem;
   list-style: disc;
 }
 
-.service-body__aside li + li {
-  margin-top: var(--space-2xs);
-}
-
-.service-body__aside p + p {
+.scope__rest p + p {
   margin-top: var(--space-sm);
 }
 
-@media (min-width: 1024px) {
-  .service-body {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  }
-
-  .service-body__prose {
-    grid-column: 1 / span 7;
-  }
-
-  .service-body__aside {
-    grid-column: 9 / span 4;
-    align-self: start;
-  }
+.service-proof {
+  padding-bottom: 0;
+  background: var(--surface-raised);
 }
 
-/* Follows the text only where the window is tall enough for the whole panel,
-   which grows as its column narrows. Otherwise its last lines would be out of
-   reach until the section ends. */
-@media (min-width: 1280px) and (min-height: 53rem), (min-width: 1024px) and (min-height: 61rem) {
-  .service-body__aside {
-    position: sticky;
-    top: calc(var(--navbar-height) + var(--space-lg));
+@media (min-width: 56.25em) {
+  .scope {
+    grid-template-columns: 7fr 5fr;
   }
 }
 </style>

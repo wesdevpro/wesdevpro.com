@@ -74,7 +74,7 @@ WebKit) on pushes and PRs to `main`.
 
 ## Architecture
 
-- **No production server.** Every route is prerendered. `src/server/` handlers (RSS feed,
+- **No production server.** Every route is prerendered. `src/server/` handlers (RSS feed, `/llms.txt`,
   `/.well-known/mcp.json`, `/api/mcp/*`) only serve their build-time response.
 - **Contact form:** the page posts to a Cloudflare Worker that lives in a separate private
   repository and is deployed by Wesley.

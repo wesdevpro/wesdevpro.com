@@ -59,7 +59,7 @@ test.describe('with a finger', () => {
     await expectTall(page.locator('#fit-guide :is(.fit-option, .fit-guide__back)'))
     await open('/')
     await expectTall(page.locator('.calc :is(input, .button)'))
-    await expectTall(page.locator('.home-about__link a, .home-principles__more a, .home-services__title a, .work-item__links a'))
+    await expectTall(page.locator('.home-about__link a, .process-section__more a, .home-services__title a, .work-item__links a'))
   })
 
   test('nothing overlaps or overflows on a wide touch screen', async ({ page, open }) => {

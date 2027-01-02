@@ -1,27 +1,27 @@
 <template>
   <div v-if="post">
-    <article class="detail-page detail-page--post section">
-      <div class="wrap">
-        <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
-        <header class="detail-page__header">
-          <h1 class="detail-page__title">{{ post.title }}</h1>
-          <p v-if="post.description" class="detail-page__description">{{ post.description }}</p>
-          <div class="detail-page__meta">
-            <span v-if="author?.name" class="detail-page__meta-item">
-              By <NuxtLink v-if="author.url" :to="author.url">{{ author.name }}</NuxtLink><template v-else>{{ author.name }}</template>
-            </span>
-            <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
-            <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
-            <span class="detail-page__meta-item">{{ minutes }} min read</span>
-          </div>
-        </header>
+    <article>
+      <PageBand class="post__band" :title="post.title" :subtitle="post.description" scene="blog">
+        <template #breadcrumbs>
+          <SiteBreadcrumbs :items="[{ label: 'Blog', to: '/blog' }, { label: post.title, to: post.path }]" />
+        </template>
+        <div class="detail-page__meta">
+          <span v-if="author?.name" class="detail-page__meta-item">
+            By <NuxtLink v-if="author.url" :to="author.url">{{ author.name }}</NuxtLink><template v-else>{{ author.name }}</template>
+          </span>
+          <span v-if="published" class="detail-page__meta-item">Published <time :datetime="published.iso">{{ published.label }}</time></span>
+          <span v-if="updated" class="detail-page__meta-item">Updated <time :datetime="updated.iso">{{ updated.label }}</time></span>
+          <span class="detail-page__meta-item">{{ minutes }} min read</span>
+        </div>
+      </PageBand>
 
+      <div class="section"><div class="wrap">
         <div class="post-layout" :class="{ 'post-layout--with-toc': showToc }">
           <PostToc v-if="showToc" :links="tocLinks" class="post-layout__toc" />
 
           <div class="post-layout__body">
             <section class="detail-page__prose">
-              <div class="content">
+              <div class="content" :class="{ 'prose-split': !showToc }">
                 <ContentRenderer :value="post" />
               </div>
             </section>
@@ -40,7 +40,7 @@
             </nav>
           </div>
         </div>
-      </div>
+      </div></div>
     </article>
     <ContactHero :href="contactPath(relatedServices)" />
   </div>
@@ -188,16 +188,15 @@ useHead(() => {
 </script>
 
 <style scoped>
-/* On the 12-column grid like the case studies: contents in the margin
-   column when the post has enough headings, prose at its measure beside it. */
-.detail-page--post {
-  max-width: none;
+/* A post's title is long, so the drawing gives it room. */
+@media (min-width: 48em) {
+  .post__band.post__band {
+    --scene: min(26rem, 34vw);
+  }
 }
 
-.detail-page--post .detail-page__header > * {
-  max-width: 52rem;
-}
-
+/* Contents in the margin column when the post has enough headings, and the
+   words at their measure beside it. */
 .post-layout__service {
   margin-top: var(--space-md);
 }
@@ -211,7 +210,12 @@ useHead(() => {
   }
 
   .post-layout__body {
-    grid-column: 1 / span 8;
+    grid-column: 1 / -1;
+  }
+
+  /* Under the text, not under its headings. */
+  .post-layout:not(.post-layout--with-toc) :is(.post-layout__service, .detail-page__more) {
+    margin-left: calc((100% - var(--grid-gutter)) / 3 + var(--grid-gutter));
   }
 
   .post-layout--with-toc .post-layout__toc {

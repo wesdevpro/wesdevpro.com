@@ -4,8 +4,10 @@
     <HomeServices />
     <HomeWork />
     <HomePrinciples />
-    <HomeAbout />
+    <ProcessSection brief />
     <HomeCalculator />
+    <HomeAbout />
+    <HomeStreet />
     <ContactHero />
   </div>
 </template>

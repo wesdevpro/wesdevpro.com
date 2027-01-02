@@ -52,6 +52,7 @@ test.describe('home page calculator', () => {
     await expect(calculator(page).getByText(/^12 × /).first()).toBeVisible()
     await input.fill('5000')
     await expect(input).not.toHaveAttribute('aria-invalid')
+    await expect(calculator(page).locator('.calc__summary')).toContainText('Invoices a week: Enter 0 to 2,000.')
     await input.blur()
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     await expect(input).toHaveAccessibleDescription('Enter 0 to 2,000.')

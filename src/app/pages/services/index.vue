@@ -3,9 +3,10 @@
     <PageBand
       title="Software, Integrations, and Websites for Small Businesses"
       subtitle="The scope and price are in writing before work starts, and you work directly with the engineer."
+      scene="services"
     >
       <div class="hero-actions">
-        <NuxtLink to="/contact" class="button is-medium on-band">Discuss Your Project</NuxtLink>
+        <NuxtLink to="/contact" class="button is-medium is-primary">Discuss Your Project</NuxtLink>
       </div>
     </PageBand>
 
@@ -19,7 +20,7 @@
 
     <ProcessSection />
 
-    <SplitSection title="Your Team Checks the Work Instead of Typing It" title-id="services-ai-title" class="is-ruled">
+    <SplitSection title="Your Team Checks the Work Instead of Typing It" title-id="services-ai-title">
       <div class="services-page__prose">
         <p>Some jobs are mostly reading and retyping: supplier invoices, website inquiries, the same questions answered again. AI can do the reading. The invoice arrives as a draft bill, and the inquiry arrives as a customer record with a reply drafted. Someone on your team approves each one before it reaches a customer or your books.</p>
         <p>Checking still takes time, so the <NuxtLink to="/services/systems-integration#workflow-examples">Automation Calculator</NuxtLink> counts it. If an AI subscription you already pay for would do the job, I'll tell you that instead.</p>

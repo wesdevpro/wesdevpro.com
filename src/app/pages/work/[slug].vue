@@ -1,49 +1,43 @@
 <template>
   <div v-if="visiblePost">
-    <article class="detail-page case section">
-      <div class="wrap">
-        <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
-        <header class="detail-page__header case__header">
-          <h1 class="detail-page__title">{{ visiblePost.name }}</h1>
-          <p class="detail-page__description">{{ visiblePost.description }}</p>
-        </header>
+    <article>
+      <PageBand class="case__band" :title="visiblePost.name" :subtitle="visiblePost.description">
+        <template #breadcrumbs>
+          <SiteBreadcrumbs :items="[{ label: 'Work', to: '/work' }, { label: visiblePost.name, to: visiblePost.path }]" />
+        </template>
+        <template v-if="visiblePost.coverImage" #board>
+          <RoadsideBoard :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" :width="visiblePost.coverWidth" :height="visiblePost.coverHeight" eager />
+        </template>
+      </PageBand>
 
-        <div class="case__intro">
-          <MediaFrame v-if="visiblePost.coverImage" class="case__cover" :src="visiblePost.coverImage" :alt="visiblePost.coverAlt || `${visiblePost.name} logo`" eager />
-          <dl class="case__facts">
-            <div v-for="item in articleMeta" :key="item.label">
-              <dt class="label">{{ item.label }}</dt>
-              <dd>
-                <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.value }}</a>
-                <template v-else>{{ item.value }}</template>
-              </dd>
-            </div>
-          </dl>
-        </div>
+      <div class="section"><div class="wrap">
+        <dl class="case__facts">
+          <div v-for="item in articleMeta" :key="item.label">
+            <dt class="label">{{ item.label }}</dt>
+            <dd>
+              <a v-if="item.href" :href="item.href" target="_blank" rel="noopener">{{ item.value }}</a>
+              <template v-else>{{ item.value }}</template>
+            </dd>
+          </div>
+        </dl>
 
         <div v-if="visiblePost.screenshots?.length" class="detail-page__screenshots">
           <MediaFrame v-for="src in visiblePost.screenshots" :key="src" :src="src" :alt="`${visiblePost.name} screenshot`" />
         </div>
 
-        <div class="case__body">
-          <section class="detail-page__prose case__prose">
-            <div class="content">
-              <ContentRenderer :value="visiblePost" />
-            </div>
-          </section>
+        <!-- Always with their date and source. -->
+        <div v-if="visiblePost.stat" class="case__numbers" role="group" aria-label="In numbers">
+          <ProofStat big :value="visiblePost.stat.value" :label="visiblePost.stat.label" />
+          <ProofStat v-if="visiblePost.secondaryStat" big :value="visiblePost.secondaryStat.value" :label="visiblePost.secondaryStat.label" />
+          <p v-if="visiblePost.stat.asOf" class="case__numbers-note">
+            Measured {{ formatDate(visiblePost.stat.asOf, 'short') }}<template v-if="visiblePost.stat.source"> from the {{ visiblePost.stat.source }}</template>.
+          </p>
+        </div>
 
-          <!-- Figures stay beside the prose on desktop, always with their date
-               and source. -->
-          <aside v-if="visiblePost.stat" class="case__aside" aria-label="In numbers">
-            <div class="case__aside-inner">
-              <p class="label">In Numbers</p>
-              <ProofStat big :value="visiblePost.stat.value" :label="visiblePost.stat.label" />
-              <ProofStat v-if="visiblePost.secondaryStat" :value="visiblePost.secondaryStat.value" :label="visiblePost.secondaryStat.label" />
-              <p v-if="visiblePost.stat.asOf" class="case__aside-note">
-                Measured {{ formatDate(visiblePost.stat.asOf, 'short') }}<template v-if="visiblePost.stat.source"> from the {{ visiblePost.stat.source }}</template>.
-              </p>
-            </div>
-          </aside>
+        <div class="detail-page__prose case__prose">
+          <div class="content prose-split">
+            <ContentRenderer :value="visiblePost" />
+          </div>
         </div>
 
         <div class="case__end">
@@ -68,7 +62,7 @@
             </NuxtLink>
           </nav>
         </div>
-      </div>
+      </div></div>
     </article>
     <ContactHero :title="visiblePost.client ? 'Want something like this for your business?' : undefined" :href="contactPath(relatedServices)" />
   </div>
@@ -222,24 +216,22 @@ useHead(() => {
 </script>
 
 <style scoped>
-.case {
-  max-width: none;
-}
+/* A billboard needs more of the band than a drawing. */
+@media (min-width: 48em) {
+  .case__band {
+    --scene: 54%;
+  }
 
-.case__header {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.case__intro {
-  display: grid;
-  gap: var(--space-lg) var(--grid-gutter);
-  align-items: start;
+  .case__band.case__band {
+    --road: 1.75rem;
+    --legs: 5rem;
+  }
 }
 
 .case__facts {
   display: grid;
-  gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: var(--space-sm) var(--space-lg);
   margin: 0;
 }
 
@@ -247,31 +239,24 @@ useHead(() => {
   margin: 0;
 }
 
-.case__body {
-  display: grid;
-  gap: var(--space-xl) var(--grid-gutter);
-  margin-top: var(--space-xl);
-}
-
-.case__aside-inner {
-  display: grid;
-  gap: var(--space-md);
-  padding-top: var(--space-sm);
+.case__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
   border-top: var(--border-hairline);
 }
 
-.case__aside-note {
+.case__numbers-note {
+  align-self: end;
   margin: 0;
   font-size: var(--step--1);
   color: var(--color-text-muted);
 }
 
-/* The case study's own text already gives these figures, so small screens,
-   where the box would land right below them, leave it out. */
-@media (max-width: 1023px) {
-  .case__aside {
-    display: none;
-  }
+.case__prose {
+  margin-top: var(--space-xl);
 }
 
 .case__end {
@@ -279,31 +264,10 @@ useHead(() => {
   margin-top: var(--space-xl);
 }
 
-@media (min-width: 1024px) {
-  .case__intro,
-  .case__body {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-  }
-
-  .case__cover {
-    grid-column: 1 / span 8;
-  }
-
-  .case__facts {
-    grid-column: 10 / span 3;
-  }
-
-  .case__prose {
-    grid-column: 1 / span 8;
-  }
-
-  .case__aside {
-    grid-column: 10 / span 3;
-  }
-
-  .case__aside-inner {
-    position: sticky;
-    top: calc(var(--navbar-height) + var(--space-lg));
+/* Under the text, not under its headings. */
+@media (min-width: 64em) {
+  .case__end {
+    margin-left: calc((100% - var(--grid-gutter)) / 3 + var(--grid-gutter));
   }
 }
 

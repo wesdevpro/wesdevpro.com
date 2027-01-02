@@ -135,10 +135,10 @@ type Result = NonNullable<typeof result.value>
 const shown = computed<Result>((last) => result.value ?? last!)
 
 const incomplete = computed(() => {
-  const isBlank = fields.some((field) => !values.value[field.key].trim())
-  return fieldsWithErrors.value.length && !isBlank
-    ? 'Fix the highlighted number to see the result.'
-    : 'Enter all three numbers to see the result.'
+  if (fields.some((field) => !values.value[field.key].trim())) return 'Enter all three numbers to see the result.'
+  if (fieldsWithErrors.value.length) return 'Fix the highlighted number to see the result.'
+  const wrong = fields.find((field) => parse(field) === null)
+  return wrong ? `${wrong.label}: ${helpFor(wrong)}` : ''
 })
 
 const ANNOUNCE_AFTER_MS = 700

@@ -1,16 +1,12 @@
 <template>
-  <section class="section home-services" aria-labelledby="home-services-title">
+  <section class="section" aria-labelledby="home-services-title">
     <div class="wrap">
-      <SectionHeader
-        title="What You Can Hire wesdevpro For"
-        subtitle="You get the scope and price in writing before any work starts."
-        title-id="home-services-title"
-      />
-      <ul class="ruled">
-        <li v-for="service in services" :key="service.path" class="home-services__row">
+      <h2 id="home-services-title" class="title is-section">What You Can Hire wesdevpro For</h2>
+      <ul class="home-services">
+        <li v-for="service in services" :key="service.path">
+          <TownScene class="home-services__scene" :name="serviceScene(service.path)" />
           <h3 class="home-services__title"><NuxtLink :to="service.path">{{ service.title }}</NuxtLink></h3>
           <p>{{ service.summary }}</p>
-          <p class="home-services__who">{{ service.whoFor }}</p>
         </li>
       </ul>
       <p class="home-services__guide">Not sure which you need? <NuxtLink to="/services#fit-guide">Answer two questions</NuxtLink> to get a suggestion.</p>
@@ -25,36 +21,39 @@ const { data: services } = await useServices()
 </script>
 
 <style scoped>
-.home-services :deep(.section-header__title) {
-  max-width: none;
+.home-services {
+  display: grid;
+  gap: var(--space-xl) var(--space-lg);
+  margin: var(--space-lg) 0 0;
 }
 
-.home-services__row {
-  display: grid;
-  gap: var(--space-2xs) var(--space-xl);
+.home-services__scene {
+  border-radius: var(--radius-lg);
+  background: var(--town-sky);
 }
 
 .home-services__title {
-  margin: 0;
-  font-size: var(--step-2);
-}
-
-.home-services__row p {
-  max-width: var(--measure-prose);
-  margin: 0;
-}
-
-.home-services__who {
-  color: var(--color-text-muted);
+  margin: var(--space-sm) 0 var(--space-2xs);
+  font-size: var(--step-3);
 }
 
 .home-services__guide {
-  margin-top: var(--space-md);
+  margin-top: var(--space-lg);
 }
 
-@media (min-width: 900px) {
-  .home-services__row {
-    grid-template-columns: 3fr 5fr 5fr;
+@media (min-width: 48em) {
+  .home-services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-services__title {
+    font-size: var(--step-2);
+  }
+}
+
+@media (min-width: 76em) {
+  .home-services__title {
+    font-size: var(--step-3);
   }
 }
 </style>

@@ -15,7 +15,7 @@ chips, sidenotes and highlighted words were deleted in December 2026; don't rebu
 | Screenshot with a caption | `CaseFigure`; `MediaFrame` for a case study cover |
 | Code | `CodeSample` |
 | Questions and answers | `FaqSection` |
-| Page header on Services, Work and About | `PageBand` |
+| Page header on every page but the homepage | `PageBand` with its `scene` |
 | Closing contact band | `ContactHero`, which wraps `AccentBand` |
 
 ## Rules
@@ -24,9 +24,12 @@ chips, sidenotes and highlighted words were deleted in December 2026; don't rebu
 - **Labels:** `.label` is Inter, semibold, sentence case. Never uppercase or monospace.
 - **Captions:** alt text describes the image for someone who can't see it. The caption says what it
   shows and why it matters. Neither replaces the other.
-- **Navy bands:** the homepage hero, `PageBand` and the closing contact band use `--color-band`,
-  `--color-on-band` and `.button.on-band`, the same in both themes. Add `.bleed` so a section with
-  its own background reaches the window edges.
+- **Navy band:** the closing contact band uses `--color-band`, `--color-on-band` and
+  `.button.on-band`, the same in both themes. Add `.bleed` so a section with its own background
+  reaches the window edges.
+- **The town:** `.on-road` ends a section on the road, `TownScene` draws a page's building and
+  `RoadsideBoard` shows real work. Text on the sky uses `--town-ink` and `--town-ink-muted`, and
+  buttons there are `.is-primary`.
 - **Quotes:** no name until there is a real quote from a real person.
 - **Questions:** native `<details>`, so they work without JavaScript. Answers run 40 to 80 words.
 - **Logo:** `NavBrand` sets the diamond mark beside "wesdevpro" as live text in Space Grotesk. In the

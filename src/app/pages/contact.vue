@@ -1,176 +1,179 @@
 <template>
-  <section class="section">
-    <div class="wrap contact-layout">
-      <div class="contact-layout__intro">
-        <SectionHeader
-          title="Discuss Your Project"
-          :subtitle="started ? undefined : 'Tell me what your business does and what you need. A few sentences is enough.'"
-          level="h1"
-        />
-        <!-- Phones show this before the form. The element is always here, so a
-             screen reader announces the text when it arrives. -->
-        <div role="status">
-          <div v-if="started" class="contact-started">
-            <p>Your message was started with these words. Change them or add to them below.</p>
-            <blockquote>{{ started }}</blockquote>
-          </div>
-        </div>
-        <p>This is also how to ask for a quote. The first call and the written scope are free, and you agree to the price before any work starts.</p>
-        <p>Prefer email? Write to me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
-      </div>
-
-      <div class="contact-panel">
-        <form v-if="status !== 'sent'" novalidate :aria-busy="sending" @submit.prevent="onSubmit" @focusin.once="warmUp">
-          <!--
-            Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
-            inside Nuxt's server render those components came out as empty
-            comments, so the prerendered page had no form fields at all and
-            hydration reported mismatches (found 2026-12-07). Native controls
-            render on the server, work before JavaScript loads, and look the
-            same because Buefy only wraps these Bulma classes.
-          -->
-          <div class="field">
-            <label class="label" for="contact-name">Name</label>
-            <p v-if="fieldErrors.name" id="contact-name-error" class="contact-field-error">{{ fieldErrors.name }}</p>
-            <div class="control">
-              <input
-                id="contact-name"
-                ref="nameEl"
-                v-model="form.name"
-                class="input"
-                type="text"
-                name="name"
-                autocomplete="name"
-                maxlength="120"
-                required
-                aria-required="true"
-                :aria-invalid="fieldErrors.name ? 'true' : undefined"
-                :aria-describedby="fieldErrors.name ? 'contact-name-error' : undefined"
-              >
+  <div>
+    <PageBand
+      title="Discuss Your Project"
+      :subtitle="started ? undefined : 'Tell me what your business does and what you need. A few sentences is enough.'"
+      scene="contact"
+      compact
+    />
+    <section class="section contact" aria-label="Your message">
+      <div class="wrap contact-layout">
+        <div class="contact-layout__intro">
+          <!-- Phones show this before the form. The element is always here, so a
+               screen reader announces the text when it arrives. -->
+          <div role="status">
+            <div v-if="started" class="contact-started">
+              <p>Your message was started with these words. Change them or add to them below.</p>
+              <blockquote>{{ started }}</blockquote>
             </div>
           </div>
+          <p>This is also how to ask for a quote. The first call and the written scope are free, and you agree to the price before any work starts.</p>
+          <p>Prefer email? Write to me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+        </div>
 
-          <div class="field">
-            <label class="label" for="contact-email">Email</label>
-            <p id="contact-email-hint" class="contact-field-hint">To copy someone else, add a comma and their address.</p>
-            <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
-            <EmailListInput
-              id="contact-email"
-              ref="emailEl"
-              v-model:added="form.emails"
-              v-model:text="form.email"
-              :invalid="Boolean(fieldErrors.email)"
-              :describedby="fieldErrors.email ? 'contact-email-error contact-email-hint' : 'contact-email-hint'"
-              @malformed="fieldErrors.email = EMAIL_HELP"
-            />
-          </div>
+        <div class="contact-panel">
+          <form v-if="status !== 'sent'" novalidate :aria-busy="sending" @submit.prevent="onSubmit" @focusin.once="warmUp">
+            <!--
+              Plain Bulma markup rather than Buefy's b-field/b-input/b-select:
+              inside Nuxt's server render those components came out as empty
+              comments, so the prerendered page had no form fields at all and
+              hydration reported mismatches (found 2026-12-07). Native controls
+              render on the server, work before JavaScript loads, and look the
+              same because Buefy only wraps these Bulma classes.
+            -->
+            <div class="field">
+              <label class="label" for="contact-name">Name</label>
+              <p v-if="fieldErrors.name" id="contact-name-error" class="contact-field-error">{{ fieldErrors.name }}</p>
+              <div class="control">
+                <input
+                  id="contact-name"
+                  ref="nameEl"
+                  v-model="form.name"
+                  class="input"
+                  type="text"
+                  name="name"
+                  autocomplete="name"
+                  maxlength="120"
+                  required
+                  aria-required="true"
+                  :aria-invalid="fieldErrors.name ? 'true' : undefined"
+                  :aria-describedby="fieldErrors.name ? 'contact-name-error' : undefined"
+                >
+              </div>
+            </div>
 
-          <div class="field">
-            <label class="label" for="contact-needs">What do you need?</label>
-            <p id="contact-needs-hint" class="contact-field-hint">What you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
-            <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
-            <div class="control">
-              <textarea
-                id="contact-needs"
-                ref="needsEl"
-                v-model="form.needs"
-                class="textarea"
-                name="needs"
-                required
-                aria-required="true"
-                :maxlength="NEEDS_MAX"
-                :aria-invalid="fieldErrors.needs ? 'true' : undefined"
-                :aria-describedby="fieldErrors.needs ? 'contact-needs-error contact-needs-hint' : 'contact-needs-hint'"
+            <div class="field">
+              <label class="label" for="contact-email">Email</label>
+              <p id="contact-email-hint" class="contact-field-hint">To copy someone else, add a comma and their address.</p>
+              <p v-if="fieldErrors.email" id="contact-email-error" class="contact-field-error">{{ fieldErrors.email }}</p>
+              <EmailListInput
+                id="contact-email"
+                ref="emailEl"
+                v-model:added="form.emails"
+                v-model:text="form.email"
+                :invalid="Boolean(fieldErrors.email)"
+                :describedby="fieldErrors.email ? 'contact-email-error contact-email-hint' : 'contact-email-hint'"
+                @malformed="fieldErrors.email = EMAIL_HELP"
               />
             </div>
-          </div>
 
-          <div class="field">
-            <label class="label" for="contact-service">Service (optional)</label>
-            <div class="control is-expanded">
-              <div class="select is-fullwidth">
-                <select id="contact-service" v-model="form.service" name="service">
-                  <option value="" disabled hidden>Select a service</option>
-                  <option v-for="option in serviceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <details class="contact-details">
-            <summary>Add more details (optional)</summary>
             <div class="field">
-              <label class="label" for="contact-business">Business name</label>
+              <label class="label" for="contact-needs">What do you need?</label>
+              <p id="contact-needs-hint" class="contact-field-hint">What you want built or fixed, and any deadline. Up to {{ NEEDS_MAX.toLocaleString('en-US') }} characters.</p>
+              <p v-if="fieldErrors.needs" id="contact-needs-error" class="contact-field-error">{{ fieldErrors.needs }}</p>
               <div class="control">
-                <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization" maxlength="160">
+                <textarea
+                  id="contact-needs"
+                  ref="needsEl"
+                  v-model="form.needs"
+                  class="textarea"
+                  name="needs"
+                  required
+                  aria-required="true"
+                  :maxlength="NEEDS_MAX"
+                  :aria-invalid="fieldErrors.needs ? 'true' : undefined"
+                  :aria-describedby="fieldErrors.needs ? 'contact-needs-error contact-needs-hint' : 'contact-needs-hint'"
+                />
               </div>
             </div>
 
             <div class="field">
-              <label class="label" for="contact-source">How did you hear about me?</label>
+              <label class="label" for="contact-service">Service (optional)</label>
               <div class="control is-expanded">
                 <div class="select is-fullwidth">
-                  <select id="contact-source" v-model="form.source" name="source">
-                    <option value="" disabled hidden>Select one</option>
-                    <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                  <select id="contact-service" v-model="form.service" name="service">
+                    <option value="" disabled hidden>Select a service</option>
+                    <option v-for="option in serviceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
                   </select>
                 </div>
               </div>
             </div>
-          </details>
 
-          <!-- Disabled until the page can handle the click. Before then a
-               submit would put the visitor's message in the page address. -->
-          <button ref="submitEl" type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="sending ? 'true' : undefined">
-            <span v-if="sending" class="contact-spinner" aria-hidden="true" />
-            <span>{{ sending ? 'Sending' : 'Send Message' }}</span>
-          </button>
-          <p class="is-sr-only" role="status">{{ progress }}</p>
-          <!-- Below the button, so the button doesn't move when the check asks
-               for something or sending fails. -->
-          <div ref="checkEl" :class="{ 'contact-check': isChallenging }">
-            <p v-if="isChallenging" ref="challengeEl" tabindex="-1">{{ status === 'sending' ? 'Complete this check to send your message. Tick the box below and it sends by itself.' : 'Complete this check before you send. Tick the box below. It keeps spam out.' }}</p>
-            <div ref="captchaEl" class="contact-captcha" />
-          </div>
-          <div ref="errorEl" role="alert">
-            <div v-if="sendError" class="contact-send-error">
-              <p><strong>{{ sendError.reason }}</strong> {{ sendError.advice }}</p>
-              <p><a :href="mailtoHref" class="button">{{ sendError.button ?? 'Email It Instead' }}</a></p>
-              <p>No email app? Copy your message and send it to {{ appConfig.contactEmail }}. <CopyButton :text="() => composed.body" label="Copy your message" /></p>
-              <p class="contact-send-error__code">Problem code: {{ sendError.code }}</p>
+            <details class="contact-details">
+              <summary>Add more details (optional)</summary>
+              <div class="field">
+                <label class="label" for="contact-business">Business name</label>
+                <div class="control">
+                  <input id="contact-business" v-model="form.business" class="input" type="text" name="business" autocomplete="organization" maxlength="160">
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="contact-source">How did you hear about me?</label>
+                <div class="control is-expanded">
+                  <div class="select is-fullwidth">
+                    <select id="contact-source" v-model="form.source" name="source">
+                      <option value="" disabled hidden>Select one</option>
+                      <option v-for="option in sourceOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Disabled until the page can handle the click. Before then a
+                 submit would put the visitor's message in the page address. -->
+            <button ref="submitEl" type="submit" class="button is-primary is-medium contact-submit" :disabled="!ready" :aria-disabled="sending ? 'true' : undefined">
+              <span v-if="sending" class="contact-spinner" aria-hidden="true" />
+              <span>{{ sending ? 'Sending' : 'Send Message' }}</span>
+            </button>
+            <p class="is-sr-only" role="status">{{ progress }}</p>
+            <!-- Below the button, so the button doesn't move when the check asks
+                 for something or sending fails. -->
+            <div ref="checkEl" :class="{ 'contact-check': isChallenging }">
+              <p v-if="isChallenging" ref="challengeEl" tabindex="-1">{{ status === 'sending' ? 'Complete this check to send your message. Tick the box below and it sends by itself.' : 'Complete this check before you send. Tick the box below. It keeps spam out.' }}</p>
+              <div ref="captchaEl" class="contact-captcha" />
             </div>
-          </div>
-          <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
-          <p class="contact-submit-hint">Your message goes to my inbox, along with the page or site you came from. Cloudflare Turnstile checks for spam. The <NuxtLink to="/privacy">privacy notice</NuxtLink> has the details.</p>
-        </form>
+            <div ref="errorEl" role="alert">
+              <div v-if="sendError" class="contact-send-error">
+                <p><strong>{{ sendError.reason }}</strong> {{ sendError.advice }}</p>
+                <p><a :href="mailtoHref" class="button">{{ sendError.button ?? 'Email It Instead' }}</a></p>
+                <p>No email app? Copy your message and send it to {{ appConfig.contactEmail }}. <CopyButton :text="() => composed.body" label="Copy your message" /></p>
+                <p class="contact-send-error__code">Problem code: {{ sendError.code }}</p>
+              </div>
+            </div>
+            <noscript data-allow-mismatch="children"><p class="contact-submit-hint">This form needs JavaScript. You can email me at {{ appConfig.contactEmail }} instead.</p></noscript>
+            <p class="contact-submit-hint">Your message goes to my inbox, along with the page or site you came from. Cloudflare Turnstile checks for spam. The <NuxtLink to="/privacy">privacy notice</NuxtLink> has the details.</p>
+          </form>
 
-        <div v-else-if="sent" ref="sentEl" class="contact-sent">
-          <h2 id="contact-record" class="contact-sent__title">What You Sent</h2>
-          <div ref="recordEl" class="contact-sent__record" role="group" aria-labelledby="contact-record">
-            <dl>
-              <template v-for="[label, value] in sentRows" :key="label">
-                <dt>{{ label }}</dt>
-                <dd>{{ value }}</dd>
-              </template>
-            </dl>
+          <div v-else-if="sent" ref="sentEl" class="contact-sent">
+            <h2 id="contact-record" class="contact-sent__title">What You Sent</h2>
+            <div ref="recordEl" class="contact-sent__record" role="group" aria-labelledby="contact-record">
+              <dl>
+                <template v-for="[label, value] in sentRows" :key="label">
+                  <dt>{{ label }}</dt>
+                  <dd>{{ value }}</dd>
+                </template>
+              </dl>
+            </div>
+            <h2 ref="successEl" class="contact-sent__title" tabindex="-1" :aria-describedby="editedSince ? 'contact-edited' : undefined">Your message was sent.</h2>
+            <p>I'll read it and reply to <strong>{{ sent.email }}</strong>.</p>
+            <p>If {{ sent.email.includes(',') ? 'an address' : 'that address' }} is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
+            <p v-if="editedSince" id="contact-edited">You changed the form after pressing Send, and I didn't get those changes. <a :href="mailtoHref">Email me the new version</a>. <CopyButton :text="() => composed.body" label="Copy the new version" /></p>
           </div>
-          <h2 ref="successEl" class="contact-sent__title" tabindex="-1" :aria-describedby="editedSince ? 'contact-edited' : undefined">Your message was sent.</h2>
-          <p>I'll read it and reply to <strong>{{ sent.email }}</strong>.</p>
-          <p>If {{ sent.email.includes(',') ? 'an address' : 'that address' }} is wrong, or you don't hear back, email me at <a :href="`mailto:${appConfig.contactEmail}`">{{ appConfig.contactEmail }}</a>.</p>
-          <p v-if="editedSince" id="contact-edited">You changed the form after pressing Send, and I didn't get those changes. <a :href="mailtoHref">Email me the new version</a>. <CopyButton :text="() => composed.body" label="Copy the new version" /></p>
+        </div>
+
+        <div class="contact-layout__next">
+          <h2 class="contact-next__title">What Happens Next</h2>
+          <ol class="contact-next">
+            <li>I read your message and write back myself.</li>
+            <li>If it looks like a good fit, I suggest a short call. If it isn't, I say so.</li>
+            <li>You get a written scope, a timeline, and a price to agree to before any work starts.</li>
+          </ol>
         </div>
       </div>
-
-      <div class="contact-layout__next">
-        <h2 class="contact-next__title">What Happens Next</h2>
-        <ol class="contact-next">
-          <li>I read your message and write back myself.</li>
-          <li>If it looks like a good fit, I suggest a short call. If it isn't, I say so.</li>
-          <li>You get a written scope, a timeline, and a price to agree to before any work starts.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -670,6 +673,17 @@ useSeoMeta({
   display: grid;
   gap: var(--space-xl) var(--grid-gutter);
   align-items: start;
+}
+
+/* Phones reach the form sooner. */
+@media (max-width: 767px) {
+  .contact {
+    padding-top: var(--space-md);
+  }
+
+  .contact-layout {
+    row-gap: var(--space-md);
+  }
 }
 
 .contact-next__title {
