@@ -32,6 +32,7 @@ export default defineNuxtConfig({
         { rel: "apple-touch-icon", href: "/images/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
         { rel: "alternate", type: "application/rss+xml", title: "wesdevpro blog", href: "/feed.xml" },
+        { rel: "alternate", type: "text/plain", title: "Guide for AI assistants", href: "/llms.txt" },
       ],
       meta: [
         // Browser UI tint, matched to the --color-base paper in each theme.
@@ -80,6 +81,8 @@ export default defineNuxtConfig({
         // RSS feed (server/routes/feed.xml.ts). Only linked from a <link
         // rel="alternate"> in the head, which the crawler doesn't follow.
         "/feed.xml",
+        // Guide for AI assistants (server/routes/llms.txt.ts), linked the same way.
+        "/llms.txt",
       ],
     },
   },
